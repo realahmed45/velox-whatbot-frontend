@@ -72,6 +72,7 @@ const TestAiPage = lazyWithRetry(() => import("@/pages/hotel/TestAiPage"));
 const BookingsPage = lazyWithRetry(() => import("@/pages/hotel/BookingsPage"));
 const PropertyPage = lazyWithRetry(() => import("@/pages/hotel/PropertyPage"));
 const TransfersPage = lazyWithRetry(() => import("@/pages/hotel/TransfersPage"));
+const GetListedPage = lazyWithRetry(() => import("@/pages/hotel/GetListedPage"));
 const ChannelsPage = lazyWithRetry(() => import("@/pages/hotel/ChannelsPage"));
 const ManageWebsitePage = lazyWithRetry(
   () => import("@/pages/website/ManageWebsitePage"),
@@ -237,6 +238,7 @@ export default function App() {
                 <Route path="property" element={<PropertyPage />} />
                 <Route path="transfers" element={<TransfersPage />} />
                 <Route path="channels" element={<ChannelsPage />} />
+                <Route path="get-listed" element={<GetListedPage />} />
                 {/* The hotel's own website — design, content, gallery. */}
                 <Route path="website" element={<ManageWebsitePage />} />
 

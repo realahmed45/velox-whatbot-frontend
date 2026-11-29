@@ -19,6 +19,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
+import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowRight,
@@ -301,6 +302,19 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
             )}
           </div>
         </div>
+
+        {/* Brand-new hotels: get listed first */}
+        {!liveSites.length && (
+          <Link
+            to="/dashboard/get-listed"
+            className="group relative mt-4 flex items-center gap-2.5 rounded-xl bg-sunset-soft px-3.5 py-2.5 text-[13px] text-ink-800 transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <span className="flex-1">
+              <span className="font-semibold">Not on Booking.com or Airbnb yet?</span> We'll get your hotel listed. Step by step, or done for you.
+            </span>
+            <span className="font-semibold text-sunset-flame transition-transform duration-300 group-hover:translate-x-0.5">Get listed →</span>
+          </Link>
+        )}
 
         {/* Not switched on for this account yet */}
         {!configured && (

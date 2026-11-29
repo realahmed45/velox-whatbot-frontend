@@ -529,7 +529,8 @@ export default function HotelOnboarding() {
       /* ignore */
     }
     if (activeWorkspace) await fetchWorkspace(activeWorkspace, { force: true });
-    navigate("/dashboard", { replace: true });
+    // New to booking sites → straight into the "Get listed" wizard.
+    navigate(s.path === "manual" && !s.imported ? "/dashboard/get-listed" : "/dashboard", { replace: true });
   };
 
   // Next, with whatever saving this screen needs first.
@@ -683,8 +684,8 @@ export default function HotelOnboarding() {
               <Choice
                 active={s.path === "manual"}
                 onClick={() => set({ path: "manual", otas: {} })}
-                title="No, I'll set it up"
-                body="A few quick questions about your place."
+                title="No — I'm new to booking sites"
+                body="Set up your place here, then we'll help you get listed on Booking.com and Airbnb."
                 icon={<PenLine className="w-6 h-6" strokeWidth={1.8} />}
               />
             </div>
@@ -1122,7 +1123,9 @@ export default function HotelOnboarding() {
             </h1>
             <p className="text-base sm:text-lg text-ink-600 mt-4 max-w-md mx-auto">
               Your calendar and website are live, and your AI knows your rooms and prices.
-              Everything else can be fine-tuned in Settings.
+              {s.path === "manual" && !s.imported
+                ? " Next, we'll get you listed on Booking.com and Airbnb."
+                : " Everything else can be fine-tuned in Settings."}
             </p>
             <div className="mt-9 grid sm:grid-cols-3 gap-3 text-left">
               <Summary i={0} label="Rooms" value={`${s.rooms.reduce((n, r) => n + (Number(r.units) || 0), 0)} across ${s.rooms.length} type${s.rooms.length === 1 ? "" : "s"}`} />

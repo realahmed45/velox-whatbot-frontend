@@ -20,6 +20,7 @@ import axios from "axios";
 import DriversPanel from "@/components/DriversPanel";
 import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
+import AdminListings from "./AdminListings";
 import {
   Loader2,
   LogOut,
@@ -406,6 +407,7 @@ function AdminDashboard({ onLogout }) {
                 },
                 { value: "drivers", label: "Drivers" },
                 { value: "money", label: "Money" },
+                { value: "listings", label: "Listings" },
               ]}
               />
             </div>
@@ -679,6 +681,9 @@ function AdminDashboard({ onLogout }) {
 
             {/* ── MONEY ── guest payments + automatic payouts */}
             {tab === "money" && <AdminMoney client={adminApi} />}
+
+            {/* ── LISTINGS ── new hotels getting onto Booking.com / Airbnb */}
+            {tab === "listings" && <AdminListings client={adminApi} />}
 
             {/* ── SUBS ── */}
             {tab === "subs" && (
