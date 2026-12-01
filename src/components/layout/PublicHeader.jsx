@@ -14,13 +14,13 @@ import Logo from "@/components/Logo";
 const NAV = [
   { label: "Product", href: "/#features" },
   { label: "How it works", href: "/#how" },
+  { label: "Try it", href: "/#try" },
   { label: "Pricing", to: "/pricing" },
-  { label: "Channel manager", to: "/channel-manager" },
   { label: "Agents", to: "/agents" },
 ];
 
 const CTA =
-  "inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-brand-500 px-4 text-[14px] font-semibold text-onbrand shadow-[0_8px_20px_-10px_rgba(255,90,31,0.8)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-brand-400 active:scale-[0.98]";
+  "inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-500 px-5 text-[15px] font-semibold text-onbrand transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-brand-400 active:scale-[0.98]";
 
 function NavItem({ l, className, onClick, active }) {
   return l.to ? (
@@ -52,8 +52,8 @@ export default function PublicHeader() {
     <header
       className={`sticky top-0 z-50 w-full font-geist transition-[background-color,box-shadow,height] duration-300 ${
         scrolled || open
-          ? "bg-white/80 shadow-[0_1px_0_rgba(10,10,10,0.06),0_8px_24px_-16px_rgba(10,10,10,0.18)] backdrop-blur-xl"
-          : "bg-white/0"
+          ? "bg-cream/90 shadow-[0_1px_0_rgba(17,17,17,0.12)] backdrop-blur-xl"
+          : "bg-cream shadow-[0_1px_0_rgba(17,17,17,0.06)]"
       }`}
     >
       <div
@@ -64,13 +64,13 @@ export default function PublicHeader() {
         <Link to="/" aria-label="Botlify home" className="shrink-0">
           <Logo size="sm" />
         </Link>
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 md:flex">
           {NAV.map((l) => (
             <NavItem
               key={l.label}
               l={l}
               active={l.to === pathname}
-              className="rounded-lg px-3 py-2 text-[14px] font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-950 aria-[current=page]:text-ink-950"
+              className="rounded-full px-3.5 py-2 text-[15px] font-medium text-ink-800 transition-colors hover:bg-peach hover:text-ink-950 aria-[current=page]:bg-peach"
             />
           ))}
         </nav>
@@ -81,7 +81,7 @@ export default function PublicHeader() {
             </Link>
           ) : (
             <>
-              <Link to="/login" className="hidden rounded-lg px-3 py-2 text-[14px] font-medium text-ink-700 hover:text-ink-950 sm:inline-flex">
+              <Link to="/login" className="hidden rounded-full px-3.5 py-2 text-[15px] font-medium text-ink-950 hover:bg-peach sm:inline-flex">
                 Log in
               </Link>
               <Link to="/register" className={`${CTA} hidden sm:inline-flex`}>
@@ -92,7 +92,7 @@ export default function PublicHeader() {
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="grid h-10 w-10 place-items-center rounded-[10px] text-ink-950 transition-colors hover:bg-ink-100 md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-ink-950 text-ink-950 transition-colors hover:bg-peach md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -119,11 +119,11 @@ export default function PublicHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
-            className="border-t border-ink-200 bg-white px-4 pb-6 pt-3 md:hidden"
+            className="border-t border-ink-950/15 bg-cream px-4 pb-6 pt-3 md:hidden"
           >
             {NAV.map((l, i) => (
               <motion.div key={l.label} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.03 * i }}>
-                <NavItem l={l} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-[16px] font-medium text-ink-900 hover:bg-ink-100" />
+                <NavItem l={l} onClick={() => setOpen(false)} className="block rounded-2xl px-3 py-3.5 font-display text-[22px] font-extrabold tracking-[-0.03em] text-ink-950 hover:bg-peach" />
               </motion.div>
             ))}
             <div className="mt-3 grid gap-2">
@@ -136,7 +136,7 @@ export default function PublicHeader() {
                   <Link to="/register" className={`${CTA} h-12 justify-center`}>
                     Start free trial
                   </Link>
-                  <Link to="/login" className="inline-flex h-12 items-center justify-center rounded-[10px] border border-ink-200 text-[15px] font-semibold text-ink-950">
+                  <Link to="/login" className="inline-flex h-12 items-center justify-center rounded-full border-[1.5px] border-ink-950 text-[15px] font-semibold text-ink-950">
                     Log in
                   </Link>
                 </>

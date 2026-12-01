@@ -1,92 +1,59 @@
 /**
- * Botlify public footer — every marketing page. Near-black (one of the few
- * deliberate black surfaces), four link columns including the SEO landing
- * pages, and an oversized crest-serif wordmark sign-off.
+ * Botlify public footer (owner's design): a dark hairline, the logo with ©,
+ * and a quiet row of links — plus a compact row of SEO pages underneath.
  */
 import { Link } from "react-router-dom";
 import Logo from "@/components/Logo";
 import { FOOTER_SEO_LINKS } from "@/data/seoPages";
 
-const COLS = [
-  {
-    title: "Product",
-    links: [
-      { label: "Features", to: "/features" },
-      { label: "How it works", href: "/#how" },
-      { label: "Pricing", to: "/pricing" },
-      { label: "Guide", to: "/guide" },
-    ],
-  },
-  { title: "Solutions", links: FOOTER_SEO_LINKS.slice(0, 7).map((l) => ({ label: l.label, to: l.path })) },
-  { title: "For hotels", links: FOOTER_SEO_LINKS.slice(7).map((l) => ({ label: l.label, to: l.path })) },
-  {
-    title: "Company",
-    links: [
-      { label: "About", to: "/about" },
-      { label: "Agent program", to: "/agents" },
-      { label: "Help", to: "/help" },
-      { label: "Contact", to: "/contact" },
-      { label: "Privacy", to: "/privacy" },
-      { label: "Terms", to: "/terms" },
-    ],
-  },
+const MAIN = [
+  { label: "Product", href: "/#features" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Agents", to: "/agents" },
+  { label: "Guide", to: "/guide" },
+  { label: "Help", to: "/help" },
+  { label: "Privacy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
+  { label: "Contact", to: "/contact" },
 ];
 
-const LINK = "text-[14px] text-white/60 transition-colors duration-200 hover:text-white";
+const L = ({ l, className }) =>
+  l.to ? (
+    <Link to={l.to} className={className}>
+      {l.label}
+    </Link>
+  ) : (
+    <a href={l.href} className={className}>
+      {l.label}
+    </a>
+  );
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink-950 font-geist text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Logo size="sm" dark />
-            <p className="mt-5 max-w-sm text-[14.5px] leading-relaxed text-white/60">
-              The AI channel manager for hotels. Rooms, rates and availability in sync across Booking.com, Airbnb, Trip.com
-              and Expedia, and every guest answered, 24/7.
-            </p>
-            <a href="mailto:contactus@botlify.site" className="mt-5 inline-block text-[14.5px] font-medium text-white underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-400">
-              contactus@botlify.site
-            </a>
+    <footer className="bg-cream font-sans text-ink-950">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="border-t border-ink-950/70" />
+        <div className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            <Logo size="sm" />
+            <span className="text-[14px] text-ink-500">© {new Date().getFullYear()}</span>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
-            {COLS.map((c) => (
-              <div key={c.title}>
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40">{c.title}</p>
-                <ul className="mt-5 space-y-3">
-                  {c.links.map((l) => (
-                    <li key={l.label}>
-                      {l.to ? (
-                        <Link to={l.to} className={LINK}>
-                          {l.label}
-                        </Link>
-                      ) : (
-                        <a href={l.href} className={LINK}>
-                          {l.label}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+            {MAIN.map((l) => (
+              <L key={l.label} l={l} className="text-[15px] text-ink-800 transition-colors hover:text-brand-600" />
             ))}
-          </div>
+          </nav>
         </div>
-
-        <div className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Botlify. All rights reserved.</p>
-          <p className="inline-flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-            </span>
-            Answering guests 24/7
-          </p>
-        </div>
-
-        <p aria-hidden className="pointer-events-none mt-6 select-none whitespace-nowrap text-center font-geist text-[24vw] font-bold leading-[0.8] tracking-[-0.06em] text-white/[0.06] lg:text-[290px]">
-          botlify<span className="text-brand-500/50">.</span>
-        </p>
+        <nav aria-label="Solutions" className="flex flex-wrap gap-x-5 gap-y-2 border-t border-ink-950/10 py-6 text-[13px]">
+          {FOOTER_SEO_LINKS.map((l) => (
+            <Link key={l.path} to={l.path} className="text-ink-500 transition-colors hover:text-brand-600">
+              {l.label}
+            </Link>
+          ))}
+          <a href="mailto:contactus@botlify.site" className="text-ink-500 hover:text-brand-600 sm:ml-auto">
+            contactus@botlify.site
+          </a>
+        </nav>
       </div>
     </footer>
   );
