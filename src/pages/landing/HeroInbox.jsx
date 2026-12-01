@@ -5,7 +5,7 @@ import { ChannelIcon, CHANNEL_NAME, EASE } from "./shared";
 
 /* ─────────────────────────────────────────────────────────────────────────
  * The hero's live product visual: a unified inbox where messages from
- * Airbnb, Booking.com, WhatsApp and Trip.com arrive and the AI reply types
+ * Airbnb, Booking.com, Expedia and Trip.com arrive and the AI reply types
  * itself in. A handful of timed state changes; opacity/transform only.
  * Pauses while off-screen. Click a thread to jump to it.
  * ──────────────────────────────────────────────────────────────────────── */
@@ -27,11 +27,11 @@ const SCENES = [
     took: "4s",
   },
   {
-    ch: "whatsapp",
+    ch: "expedia",
     name: "Aisha Rahman",
-    meta: "WhatsApp · arriving tonight",
-    guest: "Can you arrange an airport pickup for 2 people tonight?",
-    reply: "Done! Your driver meets you at Arrivals at 9:40pm with your name on a sign. Safe flight, Aisha.",
+    meta: "Expedia · arriving tonight",
+    guest: "Our flight lands at 11pm — is late check-in OK?",
+    reply: "Of course! Reception is open 24/7, so check in whenever you arrive. Safe flight, Aisha.",
     took: "7s",
   },
   {

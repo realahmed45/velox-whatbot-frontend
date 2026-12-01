@@ -16,24 +16,25 @@ import toast from "react-hot-toast";
 import { ArrowRight, Globe2 } from "lucide-react";
 import api from "@/services/api";
 import { WhatsAppMark } from "@/components/ChannelMarks";
+import { FEATURES } from "@/config/features";
 
 const CHANNELS = [
   {
     field: "otaAiEnabled",
     title: "Booking-site AI replies",
     onText:
-      "Answers guests inside their Airbnb, Booking.com and Expedia inboxes.",
+      "Answers guests inside their Booking.com, Airbnb, Trip.com and Expedia inboxes.",
     Icon: Globe2,
     tint: "bg-sunset-soft text-sunset-flame",
   },
-  {
+  FEATURES.whatsapp && {
     field: "whatsappAiEnabled",
     title: "WhatsApp AI replies",
     onText: "Answers guests who message your WhatsApp number.",
     Icon: WhatsAppMark,
     tint: "bg-emerald-50 text-emerald-600",
   },
-];
+].filter(Boolean);
 
 /**
  * @param {object}   props.workspace  the active workspace (aiSettings, settings)

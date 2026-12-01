@@ -52,7 +52,7 @@ import {
   BED_OPTIONS,
   CANCELLATION_OPTIONS,
   GO_LIVE_STEPS,
-  LISTING_SITES,
+  VISIBLE_LISTING_SITES,
   PROPERTY_AMENITIES,
   PROPERTY_TYPES,
   ROOM_AMENITIES,
@@ -509,7 +509,7 @@ function SitesStep({ profile, setProfile, onAssisted }) {
     <div className="space-y-5">
       <Card title="Where do you want to be listed?" sub="Pick the sites. Booking.com and Airbnb bring most bookings in Bali. You can add more later.">
         <div className="grid gap-3 sm:grid-cols-2">
-          {LISTING_SITES.map((s) => {
+          {VISIBLE_LISTING_SITES.map((s) => {
             const on = targets.includes(s.ota);
             return (
               <Spotlight

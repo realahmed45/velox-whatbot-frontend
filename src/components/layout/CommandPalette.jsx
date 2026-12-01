@@ -21,6 +21,7 @@ import {
   FlaskConical,
   Globe,
 } from "lucide-react";
+import { FEATURES } from "@/config/features";
 
 /**
  * Global command palette (⌘K / Ctrl+K).
@@ -44,8 +45,8 @@ const ENTRIES = [
   { label: "Messages", icon: MessageSquare, to: "/dashboard/inbox", group: "Go to" },
   { label: "Guests", icon: Users, to: "/dashboard/guests", group: "Go to" },
   { label: "Train AI", icon: GraduationCap, to: "/dashboard/train", group: "Go to" },
-  { label: "Test AI", icon: FlaskConical, to: "/dashboard/test-ai", group: "Go to" },
-  { label: "Website", icon: Globe, to: "/dashboard/website", group: "Go to" },
+  { label: "Test AI", icon: FlaskConical, to: "/dashboard/train?tab=test", group: "Go to" },
+  ...(FEATURES.website ? [{ label: "Website", icon: Globe, to: "/dashboard/website", group: "Go to" }] : []),
   {
     label: "Settings",
     icon: SettingsIcon,

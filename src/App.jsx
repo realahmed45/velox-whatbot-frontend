@@ -7,6 +7,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import BrandSpinner from "@/components/ui/BrandSpinner";
 import { ConfirmProvider } from "@/components/ui/ConfirmDialog";
 import ConnectChannelGate from "@/components/ConnectChannelGate";
+import { FEATURES } from "@/config/features";
 import RequireOnboarding from "@/components/RequireOnboarding";
 import RequirePermission from "@/components/RequirePermission";
 
@@ -236,11 +237,11 @@ export default function App() {
                 <Route path="train" element={<TrainAiPage />} />
                 <Route path="test-ai" element={<TestAiPage />} />
                 <Route path="property" element={<PropertyPage />} />
-                <Route path="transfers" element={<TransfersPage />} />
+                <Route path="transfers" element={FEATURES.transfers ? <TransfersPage /> : <Navigate to="/dashboard" replace />} />
                 <Route path="channels" element={<ChannelsPage />} />
                 <Route path="get-listed" element={<GetListedPage />} />
                 {/* The hotel's own website — design, content, gallery. */}
-                <Route path="website" element={<ManageWebsitePage />} />
+                <Route path="website" element={FEATURES.website ? <ManageWebsitePage /> : <Navigate to="/dashboard" replace />} />
 
                 {/* Consultant program */}
                 <Route path="consultant" element={<ConsultantDashboardPage />} />

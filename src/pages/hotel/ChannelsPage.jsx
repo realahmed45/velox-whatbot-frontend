@@ -49,6 +49,7 @@ import {
   MessengerMark,
   TelegramMark,
 } from "@/components/ChannelMarks";
+import { FEATURES } from "@/config/features";
 
 const spring = { type: "spring", stiffness: 420, damping: 30 };
 
@@ -460,7 +461,7 @@ export default function ChannelsPage({ hideHeader = false }) {
           Onboarding deliberately doesn't ask for these; this is where a hotel
           comes to switch them on. */}
       <div className="grid gap-12 xl:grid-cols-12 xl:gap-8">
-      <div className="relative min-w-0 xl:col-span-8">
+      <div className={`relative min-w-0 ${FEATURES.whatsapp ? "xl:col-span-8" : "xl:col-span-12"}`}>
         <Reveal>
           <div className="mb-1 flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
@@ -515,7 +516,8 @@ export default function ChannelsPage({ hideHeader = false }) {
         </p>
       </div>
 
-      {/* WhatsApp — the direct messaging channel */}
+      {/* WhatsApp — the direct messaging channel (hidden unless VITE_FEATURE_WHATSAPP) */}
+      {FEATURES.whatsapp && (
       <div className="relative min-w-0 pt-10 xl:col-span-4 xl:pt-0">
         <div className="divider absolute inset-x-0 top-0 xl:hidden" />
         <Reveal>
@@ -655,6 +657,7 @@ export default function ChannelsPage({ hideHeader = false }) {
         and books rooms, 24/7.
       </p>
       </div>
+      )}
       </div>
 
       {/* WhatsApp connect — WasenderAPI QR scan (or paste an API key). The

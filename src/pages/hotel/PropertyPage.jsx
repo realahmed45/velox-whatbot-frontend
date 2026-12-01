@@ -30,6 +30,7 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { usePropertyStore } from "@/store/propertyStore";
+import { FEATURES } from "@/config/features";
 
 const input = "input";
 const label = "label";
@@ -759,7 +760,7 @@ function PropertyEditor({ property, onChanged }) {
       <RoomsSection property={property} />
 
       {/* Transfers settings */}
-      <TransfersSettingsCard property={property} onChanged={onChanged} />
+      {FEATURES.transfers && <TransfersSettingsCard property={property} onChanged={onChanged} />}
     </div>
   );
 }
@@ -1223,7 +1224,7 @@ function RoomModal({ open, room, property, onClose, onSaved }) {
           hint={
             photoRequired
               ? "Add at least one photo of the room — guests book what they can see."
-              : "Add photos of this room — they show on your website and booking page."
+              : "Add photos of this room — they show on your booking page and booking sites."
           }
           error={
             photoRequired && triedSave && !hasPhoto

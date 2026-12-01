@@ -5,7 +5,7 @@ import { useAuthStore } from "@/store/authStore";
 import HeroInbox from "./HeroInbox";
 import { BTN_GHOST_DARK, BTN_ORANGE, ChannelIcon, EASE, WRAP } from "./shared";
 
-const TRUST = ["0% OTA commission", "Answers 24/7", "10-minute setup"];
+const TRUST = ["No booking fees", "Answers 24/7", "10-minute setup"];
 
 export default function Hero() {
   const isAuthed = !!useAuthStore((s) => s.token);
@@ -66,9 +66,9 @@ export default function Hero() {
             {...rise(0.14)}
             className="mt-7 max-w-xl text-[17px] leading-relaxed text-white/65 sm:text-[19px]"
           >
-            The AI channel manager that keeps rooms, rates and availability in sync across Airbnb,
-            Booking.com, Expedia and Trip.com — and answers every guest message in those inboxes and on
-            WhatsApp, 24/7.
+            The AI channel manager that keeps rooms, rates and availability in sync across Booking.com,
+            Airbnb, Trip.com and Expedia — and answers every guest message right inside those inboxes,
+            24/7.
           </motion.p>
 
           <motion.div {...rise(0.22)} className="mt-9 flex flex-col gap-3 sm:flex-row">

@@ -15,12 +15,12 @@ import {
   HandCoins,
   MessageSquare,
   GraduationCap,
-  FlaskConical,
 } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { useWorkspaceStore } from "@/store/workspaceStore";
 import { usePermissions } from "@/hooks/usePermissions";
 import api from "@/services/api";
+import { FEATURES } from "@/config/features";
 
 // `priority`: lower = stays in the bar longer when space is tight.
 export const NAV_ITEMS = [
@@ -30,8 +30,8 @@ export const NAV_ITEMS = [
   { to: "/dashboard/calendar", icon: CalendarDays, label: "Calendar", priority: 3, key: "calendar" },
   { to: "/dashboard/guests", icon: Users, label: "Guests", priority: 5, key: "guests" },
   { to: "/dashboard/train", icon: GraduationCap, label: "Train AI", priority: 6, key: "train" },
-  { to: "/dashboard/test-ai", icon: FlaskConical, label: "Test AI", priority: 7, key: "test" },
-  { to: "/dashboard/website", icon: Globe, label: "Website", priority: 8, key: "website" },
+  // "Test AI" now lives as a tab inside Train AI (the /dashboard/test-ai route still works).
+  ...(FEATURES.website ? [{ to: "/dashboard/website", icon: Globe, label: "Website", priority: 8, key: "website" }] : []),
   { to: "/dashboard/settings", icon: SettingsIcon, label: "Settings", perm: "settings", priority: 4, key: "settings" },
 ];
 

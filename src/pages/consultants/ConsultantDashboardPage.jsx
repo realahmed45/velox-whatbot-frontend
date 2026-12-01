@@ -170,7 +170,7 @@ function ApplicationForm({ onApplied }) {
           {[
             "Apply below — we approve consultants within a day or two.",
             "You get a personal referral code.",
-            "Hotels enter your code when they sign up — you earn 20% of what Botlify makes from them for 12 months, paid automatically to your bank or e-wallet every month.",
+            "Hotels enter your code when they sign up (or use your link) — you earn 20% of what Botlify makes from them for 12 months. The Botlify team pays you by bank transfer every month.",
           ].map((t, i) => (
             <li key={i} className="flex gap-2.5">
               <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sunset text-[11px] font-bold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
@@ -569,7 +569,7 @@ function PayoutEditor({ consultant, onChanged }) {
         Payout details
       </p>
       <p className="text-sm text-ink-500 -mt-2 mb-4">
-        Your commission is paid automatically every month to this account.
+        The Botlify team transfers your commission to this account every month.
       </p>
       <div className="grid sm:grid-cols-3 gap-3">
         <div>

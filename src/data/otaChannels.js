@@ -92,9 +92,9 @@ export const OTA_CHANNELS = [
  * The wider list stays for marketing pages, where it is a roadmap claim
  * rather than something the hotelier is about to click.
  */
-export const LIVE_OTA_KEYS = ["booking", "airbnb", "expedia"];
+export const LIVE_OTA_KEYS = ["booking", "airbnb", "trip", "expedia"];
 
-/** The three live channels, in display order. */
+/** The four live channels, in display order. */
 export const LIVE_OTA_CHANNELS = LIVE_OTA_KEYS.map((k) =>
   OTA_CHANNELS.find((c) => c.key === k),
 ).filter(Boolean);

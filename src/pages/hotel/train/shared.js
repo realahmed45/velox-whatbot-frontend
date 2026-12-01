@@ -18,7 +18,7 @@ export const OTHER = "__other";
 export const PHONE_RE = /^\+?[0-9 ()-]{6,20}$/;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const TRAIN_PATH = "/dashboard/train";
-export const TEST_PATH = "/dashboard/test-ai";
+export const TEST_PATH = "/dashboard/train?tab=test"; // Test is a tab of Train AI
 
 export const spring = { type: "spring", stiffness: 420, damping: 30 };
 export const ease = [0.16, 1, 0.3, 1];

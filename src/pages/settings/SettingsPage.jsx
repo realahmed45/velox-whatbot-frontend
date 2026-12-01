@@ -48,6 +48,7 @@ import { checkPassword } from "@/utils/passwordPolicy";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { usePermissions } from "@/hooks/usePermissions";
 import ExtrasSettings from "@/pages/settings/ExtrasSettings";
+import { FEATURES } from "@/config/features";
 
 // Heavy, self-contained screens that used to own a sidebar entry. Lazy so the
 // Settings bundle doesn't pull all of them in at once.
@@ -126,7 +127,7 @@ export default function SettingsPage() {
           subtitle:
             "Rooms, rates, photos, address and the booking sites your rooms sell on.",
         },
-        {
+        ...(FEATURES.extras ? [{
           id: "services",
           label: "Services",
           icon: Sparkles,
@@ -139,13 +140,13 @@ export default function SettingsPage() {
           icon: PackagePlus,
           subtitle:
             "Add-ons guests can buy — breakfast, late check-out, tours and more.",
-        },
-        {
+        }] : []),
+        ...(FEATURES.transfers ? [{
           id: "transfers",
           label: "Airport transfers",
           icon: Car,
           subtitle: "Taxi and pick-up prices your AI can offer and book.",
-        },
+        }] : []),
       ],
     },
     {
@@ -156,7 +157,7 @@ export default function SettingsPage() {
           label: "Channels",
           icon: MessageCircle,
           subtitle:
-            "Connect Airbnb, Booking.com, Expedia and WhatsApp, and set when your AI answers.",
+            "Connect Booking.com, Airbnb, Trip.com and Expedia, and set when your AI answers.",
         },
         {
           id: "assistant",
@@ -178,13 +179,13 @@ export default function SettingsPage() {
                 icon: Users,
                 subtitle: "Invite staff and choose what they can see.",
               },
-              {
+              ...(FEATURES.guestPayments ? [{
                 id: "payments",
                 label: "Guest payments",
                 icon: Wallet,
                 subtitle:
                   "Let guests pay online when your AI books — money goes straight to your account.",
-              },
+              }] : []),
               {
                 id: "billing",
                 label: "Billing & plan",
@@ -218,7 +219,7 @@ export default function SettingsPage() {
             Settings<span className="text-[#FF5A1F]">.</span>
           </h1>
           <p className="text-[14px] sm:text-[15px] text-neutral-500 mt-1">
-            Your hotel, channels, AI assistant and account — all in one place.
+            Your hotel, booking sites, AI assistant and plan, all in one place.
           </p>
         </header>
 

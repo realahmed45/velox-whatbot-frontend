@@ -97,6 +97,7 @@ const ID_HINT = {
   booking: "The number in your Booking.com extranet URL",
   airbnb: "The number at the end of your listing's web address",
   expedia: "From Expedia Partner Central",
+  trip: "Your Trip.com hotel ID, from the Trip.com eBooking portal",
 };
 
 /**
@@ -115,15 +116,18 @@ const SCREENS = [
   { id: "location", phase: 1 },
   { id: "phase2", phase: 2, intro: true },
   { id: "rooms", phase: 2 },
-  { id: "pickup", phase: 2 },
   { id: "phase3", phase: 3, intro: true },
   { id: "photos", phase: 3 },
-  { id: "services", phase: 3 },
-  { id: "whatsapp", phase: 3 },
-  { id: "template", phase: 3 }, // last — picking a design makes the site live
-  { id: "sitelive", phase: 3 },
-  { id: "messaging", phase: 3 },
+  { id: "referral", phase: 3 },
   { id: "done", phase: 3 },
+  // Hidden for now (Dec 2026 focus: OTA channel manager + AI messaging). The
+  // screens' code stays below so they can be switched back on.
+  { id: "pickup", phase: 2, hidden: true },
+  { id: "services", phase: 3, hidden: true },
+  { id: "whatsapp", phase: 3, hidden: true },
+  { id: "template", phase: 3, hidden: true },
+  { id: "sitelive", phase: 3, hidden: true },
+  { id: "messaging", phase: 3, hidden: true },
 ];
 const indexOf = (id) => SCREENS.findIndex((x) => x.id === id);
 
@@ -139,15 +143,10 @@ function nextOf(s) {
     case "name": return "location";
     case "location": return "phase2";
     case "phase2": return "rooms";
-    case "rooms": return "pickup";
-    case "pickup": return "phase3";
+    case "rooms": return "phase3";
     case "phase3": return "photos";
-    case "photos": return "services";
-    case "services": return "whatsapp";
-    case "whatsapp": return "template";
-    case "template": return "sitelive";
-    case "sitelive": return "messaging";
-    case "messaging": return "done";
+    case "photos": return "referral";
+    case "referral": return "done";
     default: return "done";
   }
 }
@@ -183,6 +182,8 @@ const initial = () => ({
   whatsapp: "",
   photos: [], // the hotel's own photos for the website gallery
   services: [], // [{ key, name, description, price, priceUnit, icon, enabled }]
+  refCode: "", // consultant referral code (prefilled from a ?ref= link)
+  refApplied: false,
 });
 
 function load() {
@@ -224,6 +225,9 @@ export default function HotelOnboarding() {
   const [previewSite, setPreviewSite] = useState(null); // draft for template previews
   const [liveSite, setLiveSite] = useState(null); // the generated site
   const [choosing, setChoosing] = useState(null); // template being generated
+  // Consultant referral
+  const [refName, setRefName] = useState("");
+  const [refState, setRefState] = useState("idle"); // idle | checking | ok | bad
 
   const set = (fields) =>
     setS((cur) => {
@@ -272,6 +276,37 @@ export default function HotelOnboarding() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // A consultant's ?ref= link (saved at signup) prefills the referral code.
+  useEffect(() => {
+    if (s.refCode) return;
+    try {
+      const saved = localStorage.getItem("botlify.ref");
+      if (saved) set({ refCode: saved });
+    } catch {
+      /* ignore */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const code = String(s.refCode || "").trim();
+    if (s.screen !== "referral" || code.length < 4) {
+      setRefState("idle");
+      return;
+    }
+    setRefState("checking");
+    const t = setTimeout(() => {
+      api
+        .get(`/consultants/validate/${encodeURIComponent(code)}`)
+        .then(({ data }) => {
+          setRefName(data.consultantName || "");
+          setRefState(data.valid === false ? "bad" : "ok");
+        })
+        .catch(() => setRefState("bad"));
+    }, 350);
+    return () => clearTimeout(t);
+  }, [s.refCode, s.screen]);
 
   // Has WhatsApp been connected (possibly in an OAuth round trip)?
   useEffect(() => {
@@ -522,6 +557,35 @@ export default function HotelOnboarding() {
     return res.site;
   };
 
+  // Property photos → the property itself (the website is hidden for now).
+  const savePropertyPhotos = async () => {
+    const own = (s.photos || []).filter((p) => p.url);
+    if (!own.length || !s.propertyId) return;
+    await api.put(`/hotel/properties/${s.propertyId}`, {
+      photos: own.map((p, i) => ({ url: p.url, caption: p.caption || "", position: i })),
+    });
+  };
+
+  // Credit the consultant who signed this hotel (best-effort, never blocks).
+  const applyReferral = async () => {
+    const code = String(s.refCode || "").trim().toUpperCase();
+    if (!code || s.refApplied) return;
+    try {
+      await api.post("/consultants/attribute", { code });
+      set({ refApplied: true });
+      try {
+        localStorage.removeItem("botlify.ref");
+      } catch {
+        /* ignore */
+      }
+      toast.success(`Thanks — ${refName || "your consultant"} has been credited`);
+    } catch (e) {
+      const msg = e?.response?.data?.message || "";
+      if (/already attributed/i.test(msg)) set({ refApplied: true });
+      else throw new Error(msg || "That code didn't work — check it with your consultant, or skip.");
+    }
+  };
+
   const finish = async () => {
     try {
       sessionStorage.removeItem(KEY);
@@ -529,8 +593,11 @@ export default function HotelOnboarding() {
       /* ignore */
     }
     if (activeWorkspace) await fetchWorkspace(activeWorkspace, { force: true });
-    // New to booking sites → straight into the "Get listed" wizard.
-    navigate(s.path === "manual" && !s.imported ? "/dashboard/get-listed" : "/dashboard", { replace: true });
+    // New to booking sites → "Get listed". Already listed → connect the sites.
+    navigate(
+      s.path === "manual" && !s.imported ? "/dashboard/get-listed" : "/dashboard/settings?tab=channels",
+      { replace: true },
+    );
   };
 
   // Next, with whatever saving this screen needs first.
@@ -553,8 +620,10 @@ export default function HotelOnboarding() {
       if (s.screen === "whatsapp" && s.siteSlug) await saveWhatsapp();
       if (s.screen === "photos") {
         await saveRooms(); // the extra room photos
+        await savePropertyPhotos();
         if (s.siteSlug) await savePhotos();
       }
+      if (s.screen === "referral") await applyReferral();
       if (s.screen === "services") await saveServices();
       if (s.screen === "done") return finish();
       next();
@@ -594,6 +663,8 @@ export default function HotelOnboarding() {
         return s.ownTaxi === false || (s.ownTaxi === true && s.driver.name.trim() && s.driver.phone.trim());
       case "photos":
         return roomsPhotosOk;
+      case "referral":
+        return !String(s.refCode || "").trim() || s.refApplied || refState === "ok";
       case "template":
         return !!s.templateId && !!s.siteSlug;
       case "whatsapp":
@@ -601,7 +672,7 @@ export default function HotelOnboarding() {
       default:
         return true;
     }
-  }, [s, roomsOk, roomsPhotosOk, importChoices]);
+  }, [s, roomsOk, roomsPhotosOk, importChoices, refState]);
 
   // Which way the flow is moving — screens slide in from the right going
   // forward and from the left going back.
@@ -634,7 +705,7 @@ export default function HotelOnboarding() {
     s.screen === "welcome"
       ? "Get started"
       : s.screen === "done"
-        ? "Go to my dashboard"
+        ? s.path === "manual" && !s.imported ? "Get listed" : "Connect my booking sites"
         : s.screen === "import"
           ? "Import my listing"
           : s.screen === "review"
@@ -642,7 +713,9 @@ export default function HotelOnboarding() {
             : s.screen === "template"
               ? s.templateId ? "Continue" : "Pick a design above"
               : s.screen === "photos"
-                ? ownPhotos ? "Use these photos" : "Skip — use stock photos for now"
+                ? ownPhotos ? "Use these photos" : "Skip for now"
+              : s.screen === "referral"
+                ? String(s.refCode || "").trim() && !s.refApplied ? "Apply code" : s.refApplied ? "Next" : "Skip"
                 : s.screen === "services"
                   ? cleanServices(s.services).length ? "Next" : "Skip for now"
                 : s.screen === "sitelive"
@@ -670,7 +743,7 @@ export default function HotelOnboarding() {
 
         {screen.id === "start" && (
           <Question
-            title="Are you already on Airbnb, Booking.com or Expedia?"
+            title="Are you already on Booking.com, Airbnb, Trip.com or Expedia?"
             sub="If you are, we'll bring your hotel, rooms and prices across for you — no retyping."
           >
             <div className="grid sm:grid-cols-2 gap-3">
@@ -998,11 +1071,11 @@ export default function HotelOnboarding() {
         {screen.id === "photos" && (
           <Question
             title="Add photos of your place"
-            sub="Add as many as you like — select several at once or drag them in, then reorder or remove. Short on gallery photos? Skip — we'll use beautiful stock photos for now, and you can swap them any time in Manage your website."
+            sub="Add as many as you like — select several at once or drag them in, then reorder or remove. You can add more any time in Settings."
           >
-            <p className="font-display font-semibold text-ink-950">Your place — website gallery</p>
+            <p className="font-display font-semibold text-ink-950">Your place</p>
             <p className="text-sm text-ink-600 mt-1 mb-3">
-              The pool, the lobby, the view. The first one is the big photo at the top of your website.
+              The pool, the lobby, the view. Put your best photo first.
             </p>
             {/* The gallery manager sits on a light card. */}
             <div className="card rounded-3xl p-3 sm:p-5 text-ink-900">
@@ -1013,7 +1086,7 @@ export default function HotelOnboarding() {
               <>
                 <p className="mt-10 font-display font-semibold text-ink-950">Your rooms</p>
                 <p className="text-sm text-ink-600 mt-1 mb-3">
-                  More photos per room help guests choose — they show on each room on your website.
+                  More photos per room help guests choose.
                 </p>
                 <div className="space-y-3">
                   {s.rooms.map((r, i) => (
@@ -1104,6 +1177,35 @@ export default function HotelOnboarding() {
           </Question>
         )}
 
+        {screen.id === "referral" && (
+          <Question
+            title="Did a Botlify consultant help you?"
+            sub="If someone from Botlify signed you up, enter their code so they get the credit. Otherwise just skip."
+          >
+            <Field label="Consultant code">
+              <input
+                className="input font-mono uppercase tracking-wider"
+                value={s.refCode || ""}
+                disabled={s.refApplied}
+                onChange={(e) => set({ refCode: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) })}
+                placeholder="CON-XXXXXX"
+                autoFocus
+              />
+            </Field>
+            <p className="mt-2 min-h-[20px] text-sm">
+              {s.refApplied ? (
+                <span className="text-emerald-700">✓ Credited{refName ? ` to ${refName}` : ""}</span>
+              ) : refState === "checking" ? (
+                <span className="text-ink-500">Checking…</span>
+              ) : refState === "ok" ? (
+                <span className="text-emerald-700">✓ {refName || "Botlify consultant"}</span>
+              ) : refState === "bad" ? (
+                <span className="text-rose-600">This code doesn't look right — check it with your consultant, or clear it to skip.</span>
+              ) : null}
+            </p>
+          </Question>
+        )}
+
         {screen.id === "done" && (
           <div className="text-center pt-6">
             <motion.div
@@ -1122,17 +1224,17 @@ export default function HotelOnboarding() {
               <span className="font-serif italic font-normal text-sunset pr-1">ready</span>
             </h1>
             <p className="text-base sm:text-lg text-ink-600 mt-4 max-w-md mx-auto">
-              Your calendar and website are live, and your AI knows your rooms and prices.
+              Your calendar is ready and your AI knows your rooms and prices.
               {s.path === "manual" && !s.imported
                 ? " Next, we'll get you listed on Booking.com and Airbnb."
-                : " Everything else can be fine-tuned in Settings."}
+                : " Next, connect your booking sites so rooms and guest messages sync."}
             </p>
             <div className="mt-9 grid sm:grid-cols-3 gap-3 text-left">
               <Summary i={0} label="Rooms" value={`${s.rooms.reduce((n, r) => n + (Number(r.units) || 0), 0)} across ${s.rooms.length} type${s.rooms.length === 1 ? "" : "s"}`} />
               <Summary
                 i={1}
-                label="Website"
-                value={s.siteSlug ? `${SITE_HOST}/${s.siteSlug}` : "Not set up yet"}
+                label="Photos"
+                value={`${(s.photos || []).filter((p) => p.url).length} of your place`}
               />
               <Summary
                 i={2}
@@ -1291,15 +1393,15 @@ function Welcome() {
 const PHASES = {
   1: {
     title: "Tell us about your hotel",
-    body: "If you're already on Airbnb, Booking.com or Expedia we'll import everything. If not, a few quick questions: what kind of place it is and where.",
+    body: "If you're already on Booking.com, Airbnb, Trip.com or Expedia we'll import everything. If not, a few quick questions: what kind of place it is and where.",
   },
   2: {
     title: "Make it stand out",
     body: "Now your rooms — the price per night and a photo of each. Your AI quotes these and your calendar is built from them.",
   },
   3: {
-    title: "Your website & AI",
-    body: "Add your photos and the services you offer, then pick a design — your hotel gets its own website, filled in for you, with a WhatsApp booking button. Then switch your AI on.",
+    title: "Photos & finish",
+    body: "Add a few photos of your place and rooms. Then you're ready to connect your booking sites and let your AI answer guests.",
   },
 };
 
@@ -1699,7 +1801,7 @@ function Summary({ label, value, i = 0 }) {
 function ProgressBar({ screenIndex }) {
   const segments = [1, 2, 3].map((phase) => {
     const screens = SCREENS.map((sc, i) => ({ ...sc, i })).filter(
-      (sc) => sc.phase === phase,
+      (sc) => sc.phase === phase && !sc.hidden,
     );
     const first = screens[0].i;
     const last = screens[screens.length - 1].i;

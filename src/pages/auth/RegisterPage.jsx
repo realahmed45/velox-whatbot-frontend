@@ -40,7 +40,20 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const refCode = searchParams.get("ref");
   const channelHint = searchParams.get("channel"); // legacy marketing hint (unused)
-  const planHint = searchParams.get("plan"); // wa_starter | ig_starter | bundle_pro | bundle_business
+  const planHint = searchParams.get("plan"); // hotel_starter | hotel_pro | hotel_business
+  const cycleHint = searchParams.get("cycle") === "annual" ? "annual" : "monthly";
+  // Where to go after signup: the plan picker, carrying a plan chosen on /pricing.
+  const afterSignup =
+    next ||
+    (planHint ? `/onboarding/pricing?plan=${encodeURIComponent(planHint)}&cycle=${cycleHint}` : "/onboarding/pricing");
+  // A consultant's ?ref= link: remember the code so onboarding can credit them.
+  if (refCode) {
+    try {
+      localStorage.setItem("botlify.ref", String(refCode).toUpperCase().slice(0, 16));
+    } catch {
+      /* private mode */
+    }
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -94,9 +107,9 @@ export default function RegisterPage() {
       // (Only when REQUIRE_EMAIL_VERIFICATION is on — otherwise straight on to
       // plan selection + onboarding, exactly where a verified user would land.)
       if (REQUIRE_EMAIL_VERIFICATION) {
-        navigate("/verify-email", { state: { email: form.email, next } });
+        navigate("/verify-email", { state: { email: form.email, next: afterSignup } });
       } else {
-        navigate(next || "/onboarding/pricing", { replace: true });
+        navigate(afterSignup, { replace: true });
       }
     } catch (err) {
       toast.error(err.response?.data?.message || "Registration failed");

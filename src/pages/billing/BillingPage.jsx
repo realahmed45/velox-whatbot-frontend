@@ -31,6 +31,22 @@ export default function BillingPage() {
   const [loading, setLoading] = useState(true);
   const [portalLoading, setPortalLoading] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [addonLoading, setAddonLoading] = useState(false);
+
+  const buyChannel = async () => {
+    setAddonLoading(true);
+    try {
+      const { data: d } = await api.post("/billing/creem/addon", { addon: "extra_channel" });
+      if (d?.url) {
+        window.location.href = d.url;
+        return;
+      }
+      throw new Error("No checkout URL");
+    } catch (e) {
+      toast.error(e.response?.data?.message || "Couldn't start checkout.");
+      setAddonLoading(false);
+    }
+  };
   const [searchParams, setSearchParams] = useSearchParams();
 
   const load = () =>
@@ -42,6 +58,15 @@ export default function BillingPage() {
 
   useEffect(() => {
     load();
+  }, []);
+
+  // Back from the extra-channel checkout: the webhook lands a moment later.
+  useEffect(() => {
+    if (searchParams.get("addon") !== "success") return;
+    toast.success("Extra channel added — it's ready in a few seconds.");
+    const t = setTimeout(load, 4000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Returning from checkout. Activation is async (provider webhook), so POLL the
@@ -145,8 +170,9 @@ export default function BillingPage() {
   }
 
   const sub = data?.subscription;
-  const usage = data?.usage || {};
   const limits = data?.planLimits || {};
+  const allowance = data?.allowance || {};
+  const used = data?.used || {};
   const planId = sub?.plan || limits.planId || "free";
   const status = sub?.status || "trialing";
   // Lifetime / comped account — always active, never billed, never expires.
@@ -163,6 +189,9 @@ export default function BillingPage() {
     ) &&
     planId !== "free";
   const cancelPending = !isLifetime && sub?.cancelAtPeriodEnd;
+  // Starter can add up to 2 extra channels ($10/mo each).
+  const canBuyChannel =
+    !isLifetime && planId === "hotel_starter" && ["active", "trialing"].includes(status) && (allowance.extraChannels || 0) < 2;
 
   const tone = isLifetime ? "brand" : isTrial ? "amber" : "emerald";
   const actionTile =
@@ -173,7 +202,7 @@ export default function BillingPage() {
       <PageHeader
         icon={CreditCard}
         title="Billing & plan"
-        subtitle="Manage your subscription and monitor usage"
+        subtitle="Your plan, what it includes, and your invoices"
       />
 
       {/* Status banner */}
@@ -380,31 +409,26 @@ export default function BillingPage() {
               <TrendingUp className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <h3 className="font-display text-base font-semibold tracking-[-0.01em] text-ink-900">
-              This month's usage
+              Your plan
             </h3>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <UsageBar
-              label="Messages sent"
-              used={usage.messagesThisMonth || 0}
-              limit={limits.messages}
-            />
-            <UsageBar
-              label="Contacts"
-              used={usage.contactsCount || 0}
-              limit={limits.contacts}
-            />
-            <UsageBar
-              label="Active flows"
-              used={usage.activeFlows || 0}
-              limit={limits.flows}
-            />
-            <UsageBar
-              label="Team seats"
-              used={usage.teamMembers || 1}
-              limit={limits.teamSeats}
-            />
+          <div className="grid gap-5 sm:grid-cols-3">
+            <UsageBar label="Rooms" used={used.rooms || 0} limit={allowance.rooms} />
+            <UsageBar label="Booking channels" used={used.otaChannels || 0} limit={allowance.otaChannels} />
+            <UsageBar label="Staff logins" used={used.teamSeats || 1} limit={allowance.teamSeats} />
           </div>
+          {canBuyChannel && (
+            <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-sunset-soft p-4 sm:flex-row sm:items-center">
+              <p className="flex-1 text-[13px] text-ink-800">
+                <b>Need another booking channel?</b> Add one to Starter for $10/month
+                {allowance.extraChannels ? ` (you have ${allowance.extraChannels} extra)` : ""}. Or upgrade to Pro for all 4
+                channels, 30 rooms and 3 logins.
+              </p>
+              <button className="btn-primary shrink-0" disabled={addonLoading} onClick={buyChannel}>
+                {addonLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Add a channel · $10/mo
+              </button>
+            </div>
+          )}
         </div>
       </Reveal>
 
@@ -419,8 +443,8 @@ export default function BillingPage() {
             </h3>
             <p className="text-sm text-ink-500 mb-6">
               {isTrial
-                ? "Switch plans anytime. Annual billing saves ~17%."
-                : "Upgrade for more — annual billing saves ~17%. You keep everything you already have."}
+                ? "Choose by the number of rooms. Yearly billing gives you 2 months free."
+                : "Upgrade for more rooms, channels and logins. You keep everything you already have."}
             </p>
             <PricingPage
               embedded
@@ -485,14 +509,16 @@ function UsageBar({ label, used, limit }) {
 function formatPlan(id) {
   const map = {
     free: "Free trial",
-    hotel_free: "Launch (Free)",
-    hotel_pro: "Botlify for Hotels",
+    hotel_free: "Launch (legacy)",
+    hotel_starter: "Starter",
+    hotel_pro: "Pro",
+    hotel_business: "Business",
     ig_starter: "Basic (legacy)",
     ig_pro: "Pro (legacy)",
     starter: "Starter (legacy)",
     growth: "Basic (legacy)",
     scale: "Pro (legacy)",
-    business: "Pro (legacy)",
+    business: "Business (legacy)",
     agency: "Pro (legacy)",
   };
   return map[id] || id;

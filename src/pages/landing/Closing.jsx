@@ -3,25 +3,17 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
+import { FALLBACK_PLANS } from "@/components/billing/PlanGrid";
 import { BTN_BLACK, BTN_GHOST_LIGHT, Eyebrow, Reveal, SectionTitle, WRAP } from "./shared";
 
 /* ═════════════════════════════════════════════════════════════════════════
- * Pricing — one plan, orange.
+ * Pricing — three plans, no per-booking fees. Prices mirror backend
+ * config/plans.js (via PlanGrid's FALLBACK_PLANS).
  * ═════════════════════════════════════════════════════════════════════════ */
-const INCLUDED = [
-  "AI replies inside Airbnb, Booking.com, Expedia & Trip.com inboxes",
-  "WhatsApp AI concierge",
-  "Channel sync — rooms, rates & availability on one calendar",
-  "Human handoff & team inbox",
-  "Replies in every language, 24/7",
-  "Guest profiles across every channel",
-  "0% commission on OTA bookings",
-  "Priority support",
-];
-
 export function Pricing() {
   const [cycle, setCycle] = useState("monthly");
   const yearly = cycle === "yearly";
+  const isAuthed = !!useAuthStore((s) => s.token);
 
   return (
     <section id="pricing" className="scroll-mt-16 bg-[#0A0A0A] py-24 text-white sm:py-32">
@@ -29,11 +21,10 @@ export function Pricing() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <Eyebrow dark>Pricing</Eyebrow>
           <SectionTitle dark className="mt-5">
-            One plan. <span className="text-[#FF5A1F]">Flat price.</span>
+            Three plans. <span className="text-[#FF5A1F]">No booking fees.</span>
           </SectionTitle>
           <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-white/60">
-            Not per room, not per channel. 0% commission on OTA bookings — 10% only on bookings the AI
-            closes for you in chat.
+            Pick by the number of rooms. Every plan syncs your booking sites and lets your AI answer guests in their inbox.
           </p>
         </Reveal>
 
@@ -65,84 +56,72 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <Reveal className="mx-auto mt-10 max-w-5xl">
-          <div className="grid overflow-hidden rounded-[32px] bg-white text-[#0A0A0A] shadow-[0_40px_100px_-40px_rgba(255,90,31,0.55)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-            {/* Price side — orange */}
-            <div className="relative flex flex-col bg-[#FF5A1F] p-7 sm:p-10">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[15px] font-bold tracking-[-0.01em]">Botlify for Hotels</p>
-                <span className="rounded-full bg-[#0A0A0A] px-3 py-1 text-[11.5px] font-bold text-white">
-                  3-day free trial
-                </span>
-              </div>
-              <div className="mt-8 flex items-end gap-2">
-                <motion.span
-                  key={cycle}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-[84px] font-semibold leading-[0.85] tracking-[-0.06em] tabular-nums sm:text-[104px]"
+        <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-3">
+          {FALLBACK_PLANS.map((p, i) => {
+            const featured = p.recommended;
+            const price = yearly ? p.annualPrice : p.monthlyPrice;
+            return (
+              <Reveal key={p.key} delay={i * 0.06}>
+                <div
+                  className={`relative flex h-full flex-col rounded-[28px] p-7 ${
+                    featured ? "bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_40px_100px_-40px_rgba(255,90,31,0.7)]" : "bg-white text-[#0A0A0A]"
+                  }`}
                 >
-                  {yearly ? "$490" : "$49"}
-                </motion.span>
-                <span className="pb-2 text-[16px] font-semibold">/{yearly ? "year" : "month"}</span>
-              </div>
-              <p className="mt-4 text-[14.5px] font-medium text-[#0A0A0A]/75">
-                {yearly ? "About $40.83 a month — two months free." : "Billed monthly. Switch to yearly for 2 months free."}
-              </p>
-              <div className="mt-auto pt-10">
-                <PlanCta />
-                <p className="mt-3 text-center text-[12.5px] font-medium text-[#0A0A0A]/70">
-                  Cancel anytime · set up in ~10 minutes
-                </p>
-              </div>
-            </div>
-
-            {/* Included side — white */}
-            <div className="p-7 sm:p-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Everything included</p>
-              <ul className="mt-6 space-y-3.5">
-                {INCLUDED.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-[15px] leading-snug">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0A0A0A]">
-                      <Check className="h-3 w-3 text-[#FF5A1F]" strokeWidth={3.5} />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 grid grid-cols-2 gap-3 border-t border-neutral-200 pt-6">
-                <div>
-                  <p className="text-[32px] font-semibold leading-none tracking-[-0.05em]">0%</p>
-                  <p className="mt-1.5 text-[12.5px] text-neutral-600">on OTA bookings</p>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-[17px] font-bold tracking-[-0.01em]">{p.name}</p>
+                    {featured && (
+                      <span className="rounded-full bg-[#0A0A0A] px-3 py-1 text-[11.5px] font-bold text-white">Most popular</span>
+                    )}
+                  </div>
+                  <p className={`mt-1 text-[13.5px] ${featured ? "text-[#0A0A0A]/75" : "text-neutral-500"}`}>{p.tagline}</p>
+                  <div className="mt-6 flex items-end gap-1.5">
+                    <motion.span
+                      key={cycle + p.key}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-[56px] font-semibold leading-[0.85] tracking-[-0.06em] tabular-nums"
+                    >
+                      ${price.toLocaleString("en-US")}
+                    </motion.span>
+                    <span className="pb-1 text-[15px] font-semibold">/{yearly ? "year" : "month"}</span>
+                  </div>
+                  <p className={`mt-3 text-[13px] font-semibold ${featured ? "text-[#0A0A0A]" : "text-[#FF5A1F]"}`}>{p.roomsLabel}</p>
+                  <ul className="mt-5 flex-1 space-y-2.5">
+                    {p.highlights.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-[14px] leading-snug">
+                        <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${featured ? "bg-white" : "bg-[#0A0A0A]"}`}>
+                          <Check className={`h-3 w-3 ${featured ? "text-[#FF5A1F]" : "text-[#FF5A1F]"}`} strokeWidth={3.5} />
+                        </span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={isAuthed ? "/dashboard/settings?tab=billing" : `/register?plan=${p.key}&cycle=${yearly ? "annual" : "monthly"}`}
+                    className={`${featured ? BTN_BLACK : BTN_GHOST_LIGHT} mt-7 w-full`}
+                  >
+                    {isAuthed ? "Choose plan" : "Start 3-day free trial"}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
                 </div>
-                <div>
-                  <p className="text-[32px] font-semibold leading-none tracking-[-0.05em]">10%</p>
-                  <p className="mt-1.5 text-[12.5px] text-neutral-600">only on bookings the AI closes in chat</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+              </Reveal>
+            );
+          })}
+        </div>
 
-        <p className="mt-8 text-center text-[14px] text-white/55">
-          Questions about billing?{" "}
+        <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] text-white/60">
+          Starter needs a 3rd channel? Add one for $10/month. 60+ rooms or several properties?{" "}
+          <a href="mailto:contactus@botlify.site" className="font-semibold text-white underline decoration-[#FF5A1F] decoration-2 underline-offset-4">
+            Contact us
+          </a>
+          .{" "}
           <Link to="/pricing" className="font-semibold text-white underline decoration-[#FF5A1F] decoration-2 underline-offset-4 hover:text-[#FF5A1F]">
-            Full pricing details
+            Compare plans
           </Link>
         </p>
       </div>
     </section>
-  );
-}
-
-function PlanCta() {
-  const isAuthed = !!useAuthStore((s) => s.token);
-  return (
-    <Link to={isAuthed ? "/dashboard" : "/register"} className={`${BTN_BLACK} w-full`}>
-      {isAuthed ? "Open dashboard" : "Start free trial"}
-      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-    </Link>
   );
 }
 
@@ -152,7 +131,7 @@ function PlanCta() {
 const FAQS = [
   {
     q: "What exactly is Botlify?",
-    a: "An AI channel manager for hotels. It syncs your rooms, rates and availability across Airbnb, Booking.com, Expedia and Trip.com on one calendar, and its AI answers your guests inside those booking-site inboxes and on WhatsApp, 24/7 — so nobody on your team has to answer messages by hand.",
+    a: "An AI channel manager for hotels. It syncs your rooms, rates and availability across Airbnb, Booking.com, Expedia and Trip.com on one calendar, and its AI answers your guests inside those booking-site inboxes, 24/7 — so nobody on your team has to answer messages by hand.",
   },
   {
     q: "Does the AI really reply inside Airbnb and Booking.com?",
@@ -164,7 +143,7 @@ const FAQS = [
   },
   {
     q: "Which channels do you connect?",
-    a: "Airbnb, Booking.com, Expedia and Trip.com, plus WhatsApp.",
+    a: "Booking.com, Airbnb, Trip.com and Expedia.",
   },
   {
     q: "Do I still need a separate channel manager?",
@@ -172,11 +151,11 @@ const FAQS = [
   },
   {
     q: "What does it cost?",
-    a: "Botlify for Hotels is $49 a month or $490 a year (2 months free) — flat, not per room and not per channel — with a 3-day free trial. 0% commission on OTA bookings; 10% only on bookings the AI closes for you in chat.",
+    a: "Three plans, chosen by number of rooms: Starter $49/month (up to 10 rooms, 2 channels), Pro $89/month (up to 30 rooms, all 4 channels) and Business $139/month (up to 60 rooms). Yearly billing gives 2 months free. 3-day free trial, and no per-booking fees.",
   },
   {
     q: "How long does setup take?",
-    a: "About 10 minutes: connect your booking sites and WhatsApp, answer a few questions about your hotel, and the AI starts replying.",
+    a: "About 10 minutes: connect your booking sites, answer a few questions about your hotel, and the AI starts replying.",
   },
   {
     q: "Can I cancel anytime?",
@@ -279,7 +258,7 @@ export function FinalCTA() {
             </Link>
           </div>
           <p className="mt-8 text-[14px] font-semibold">
-            3-day free trial · 10-minute setup · 0% OTA commission
+            3-day free trial · 10-minute setup · no booking fees
           </p>
         </Reveal>
       </div>

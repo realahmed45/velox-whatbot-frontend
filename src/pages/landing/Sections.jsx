@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { WhatsAppMark } from "@/components/ChannelMarks";
 import { BTN_BLACK, ChannelIcon, Eyebrow, Reveal, SectionTitle, WRAP } from "./shared";
 
 /* ═════════════════════════════════════════════════════════════════════════
@@ -20,7 +19,6 @@ const STRIP = [
   { ch: "booking", label: "Booking.com" },
   { ch: "expedia", label: "Expedia" },
   { ch: "trip", label: "Trip.com" },
-  { ch: "whatsapp", label: "WhatsApp" },
   { label: "One calendar" },
   { label: "Every language" },
   { label: "24/7 replies" },
@@ -54,7 +52,7 @@ export function ChannelMarquee() {
   return (
     <section
       id="channels"
-      aria-label="Works with Airbnb, Booking.com, Expedia, Trip.com and WhatsApp"
+      aria-label="Works with Booking.com, Airbnb, Trip.com and Expedia"
       className="relative overflow-hidden border-y-2 border-[#0A0A0A] bg-[#FF5A1F] py-5 text-[#0A0A0A] sm:py-6"
     >
       <div className="flex w-max animate-marquee will-change-transform motion-reduce:animate-none">
@@ -71,7 +69,7 @@ export function ChannelMarquee() {
 function VisualConnect() {
   return (
     <div className="space-y-2">
-      {["airbnb", "booking", "expedia", "trip", "whatsapp"].map((c, i) => (
+      {["booking", "airbnb", "trip", "expedia"].map((c, i) => (
         <div key={c} className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2 ring-1 ring-neutral-200">
           <ChannelIcon channel={c} size={22} />
           <span className="flex-1 text-[12.5px] font-medium">
@@ -141,7 +139,7 @@ const STEPS = [
   {
     n: "01",
     title: "Connect your channels",
-    body: "Link Airbnb, Booking.com, Expedia, Trip.com and your WhatsApp number in a few clicks.",
+    body: "Link Booking.com, Airbnb, Trip.com and Expedia in a few clicks — just your hotel ID.",
     Visual: VisualConnect,
   },
   {
@@ -204,8 +202,8 @@ export function HowItWorks() {
  * ═════════════════════════════════════════════════════════════════════════ */
 const NUMBERS = [
   { big: "24/7", label: "Every guest message answered — nights, weekends, holidays." },
-  { big: "5", label: "Inboxes in one: Airbnb, Booking.com, Expedia, Trip.com, WhatsApp." },
-  { big: "0%", label: "Commission on OTA bookings. Flat monthly price." },
+  { big: "4", label: "Inboxes in one: Booking.com, Airbnb, Trip.com, Expedia." },
+  { big: "$0", label: "Booking fees. Just a flat monthly plan." },
   { big: "10", unit: "min", label: "From sign-up to the AI answering your first guest." },
 ];
 
@@ -304,7 +302,7 @@ const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const CAL = [
   { room: "Deluxe", bars: [[0, 3, "airbnb"], [4, 3, "booking"]] },
   { room: "Twin", bars: [[1, 2, "trip"], [3, 4, "expedia"]] },
-  { room: "Suite", bars: [[0, 2, "booking"], [2, 3, "whatsapp"]] },
+  { room: "Suite", bars: [[0, 2, "booking"], [2, 3, "airbnb"]] },
 ];
 
 function MiniCalendar() {
@@ -365,7 +363,7 @@ export function Features() {
                 ["airbnb", "Early check-in?", "Yes — from 12pm, on us."],
                 ["booking", "Is there a lift?", "Yes, to every floor."],
                 ["expedia", "Late checkout?", "Until 1pm is free."],
-                ["trip", "Airport far?", "25 min — want a taxi?"],
+                ["trip", "Airport far?", "About 25 min by car."],
               ].map(([ch, q, a]) => (
                 <div key={ch} className="flex items-center gap-3 rounded-2xl bg-[#0A0A0A] p-3 text-white">
                   <ChannelIcon channel={ch} size={28} />
@@ -378,22 +376,22 @@ export function Features() {
             </div>
           </Reveal>
 
-          {/* WhatsApp concierge — black */}
+          {/* Every language — black */}
           <Reveal delay={0.05} className="lg:col-span-2" inner={`flex flex-col rounded-[28px] bg-[#0A0A0A] p-7 text-white sm:p-9 ${CARD_HOVER}`}>
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#25D366] text-white">
-              <WhatsAppMark className="h-6 w-6" />
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FF5A1F] text-[#0A0A0A]">
+              <Globe2 className="h-6 w-6" strokeWidth={1.8} />
             </span>
-            <h3 className="mt-6 text-[24px] font-semibold leading-[1.1] tracking-[-0.035em]">WhatsApp concierge</h3>
+            <h3 className="mt-6 text-[24px] font-semibold leading-[1.1] tracking-[-0.035em]">Every guest, every language</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-              Guests text your number before, during and after the stay. Directions, pickups, requests —
-              handled.
+              Questions before, during and after the stay, answered in the guest's own language, inside the booking
+              site's inbox. Your team only steps in when it matters.
             </p>
             <div className="mt-auto space-y-2 pt-8">
               <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white/10 px-3.5 py-2.5 text-[13px]">
-                Where do we park?
+                ¿Dónde aparcamos?
               </div>
               <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-[#FF5A1F] px-3.5 py-2.5 text-[13px] font-medium text-[#0A0A0A]">
-                Right under the hotel — free. Entrance on Marina St.
+                Justo debajo del hotel, gratis. Entrada por Marina St.
               </div>
             </div>
           </Reveal>

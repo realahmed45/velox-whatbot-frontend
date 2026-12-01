@@ -36,6 +36,17 @@ export const LISTING_SITES = [
     connect: "auto",
   },
   {
+    ota: "trip_com",
+    name: "Trip.com",
+    tint: "bg-[#287DFA] text-white",
+    blurb: "Trip.com (Ctrip) — strong with travellers from China, Korea and South-East Asia.",
+    signupUrl: "https://ebooking.trip.com/",
+    review: "Trip.com usually reviews new properties in 2–5 working days.",
+    idHint: "Your Trip.com hotel ID is shown in the eBooking portal.",
+    connect: "auto", // WuBook: our team switches it on within a working day
+  },
+  {
+    hidden: true, // Agoda isn't one of the four channels we connect today
     ota: "agoda",
     name: "Agoda",
     tint: "bg-[#5C2D91] text-white",
@@ -48,6 +59,8 @@ export const LISTING_SITES = [
 ];
 
 export const siteByOta = (ota) => LISTING_SITES.find((s) => s.ota === ota);
+/** Sites offered in the wizard (hidden ones only render for old saved rows). */
+export const VISIBLE_LISTING_SITES = LISTING_SITES.filter((s) => !s.hidden);
 
 /** The steps on each site's own signup, with the pack fields to paste at each one. */
 export const GO_LIVE_STEPS = {
@@ -76,6 +89,13 @@ export const GO_LIVE_STEPS = {
     { title: "Rooms, rates and policies", body: "Add your room types and prices, then your policies.", copy: ["rooms", "policies"] },
     { title: "Photos and description", body: "Upload photos and paste the description.", copy: ["description", "amenities"] },
     { title: "Submit for review", body: "Accept the agreement and submit. Expedia will contact you to activate." },
+  ],
+  trip_com: [
+    { title: "Join Trip.com eBooking", body: "Open ebooking.trip.com and register your property with the hotel email.", copy: ["contactEmail", "ownerName", "contactPhone"] },
+    { title: "Property details", body: "Paste the name, address, legal name and description.", copy: ["name", "address", "legalName", "description"] },
+    { title: "Rooms and rates", body: "Add your room types and prices.", copy: ["rooms"] },
+    { title: "Photos, facilities and policies", body: "Upload photos, tick your facilities and set your policies.", copy: ["amenities", "policies"] },
+    { title: "Submit", body: "Accept the agreement and submit. Trip.com will contact you to activate." },
   ],
   agoda: [
     { title: "Sign up on Agoda YCS", body: "Open ycs.agoda.com and register with the hotel email.", copy: ["contactEmail", "ownerName", "contactPhone"] },

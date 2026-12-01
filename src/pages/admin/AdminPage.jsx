@@ -21,6 +21,7 @@ import DriversPanel from "@/components/DriversPanel";
 import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
 import AdminListings from "./AdminListings";
+import AdminBillingStatus from "./AdminBillingStatus";
 import {
   Loader2,
   LogOut,
@@ -421,6 +422,7 @@ function AdminDashboard({ onLogout }) {
             {/* ── OVERVIEW ── */}
             {tab === "overview" && (
               <>
+            <AdminBillingStatus client={adminApi} />
             {/* stat cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-5">
               <StatCard
