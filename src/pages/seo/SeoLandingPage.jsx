@@ -106,32 +106,59 @@ export default function SeoLandingPage({ path }) {
     <div className="bg-white text-ink-950">
       <Seo title={page.title} description={page.description} path={page.path} jsonLd={jsonLd} />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-brand-500/10 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:px-8">
+      {/* Hero — dot grid lit by the cursor, aurora, shimmering headline */}
+      <section
+        className="relative overflow-hidden [--mx:70%] [--my:20%]"
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+        }}
+      >
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgba(10,10,10,0.12)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_80%_70%_at_30%_10%,black,transparent)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgba(255,90,31,0.9)_1.2px,transparent_1.2px)] bg-[size:22px_22px] opacity-60 [mask-image:radial-gradient(220px_circle_at_var(--mx)_var(--my),black,transparent)] motion-reduce:hidden" />
+        <div aria-hidden className="pointer-events-none absolute -top-48 right-[-10%] h-[620px] w-[720px] rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.22),rgba(255,160,64,0.08)_50%,transparent)]" />
+        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28 lg:px-8">
           <FadeUp>
-            <nav aria-label="Breadcrumb" className="text-[13px] text-ink-500">
-              <Link to="/" className="hover:text-ink-950">Botlify</Link> <span aria-hidden>/</span> <span>{page.kicker}</span>
+            <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white/80 px-3 py-1.5 text-[12.5px] text-ink-500 backdrop-blur">
+              <Link to="/" className="hover:text-ink-950">Botlify</Link> <span aria-hidden>/</span> <span className="font-semibold text-brand-600">{page.kicker}</span>
             </nav>
           </FadeUp>
-          <FadeUp delay={0.05}>
-            <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">{page.kicker}</p>
-          </FadeUp>
           <FadeUp delay={0.1}>
-            <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">{page.h1}</h1>
+            <h1 className="mt-7 max-w-4xl text-[42px] font-semibold leading-[0.98] tracking-[-0.055em] sm:text-[72px]">
+              {page.h1.split(" ").map((w, i, arr) =>
+                i === arr.length - 1 ? (
+                  <span key={i} className="bg-[linear-gradient(110deg,#FF5A1F_20%,#FFB547_40%,#FF5A1F_60%,#C4260A_90%)] bg-[length:250%_100%] bg-clip-text text-transparent motion-safe:animate-[shine_5s_linear_infinite]">
+                    {w}
+                  </span>
+                ) : (
+                  <span key={i}>{w} </span>
+                ),
+              )}
+            </h1>
+            <style>{`@keyframes shine{to{background-position:-250% 0}}`}</style>
           </FadeUp>
           <FadeUp delay={0.15}>
-            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-600 sm:text-lg">{page.intro}</p>
+            <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-ink-600">{page.intro}</p>
           </FadeUp>
           <FadeUp delay={0.2}>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/register" className="btn-primary min-h-[48px] px-6 text-[15px]">
-                Start 3-day free trial <ArrowRight className="h-4 w-4" />
+              <Link to="/register" className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_14px_34px_-12px_rgba(255,90,31,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
+                <span aria-hidden className="absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/40 transition-transform duration-700 group-hover:translate-x-[420%]" />
+                <span className="relative">Start 3-day free trial</span> <ArrowRight className="relative h-4 w-4" />
               </Link>
-              <Link to="/pricing" className="btn-secondary min-h-[48px] px-6 text-[15px]">
+              <Link to="/pricing" className="inline-flex h-12 items-center rounded-[10px] border border-ink-200 bg-white/80 px-6 text-[15px] font-semibold text-ink-950 backdrop-blur transition-[transform,border-color] hover:-translate-y-0.5 hover:border-ink-400 active:scale-[0.98]">
                 See pricing
               </Link>
+            </div>
+          </FadeUp>
+          <FadeUp delay={0.25}>
+            <div className="mt-10 flex flex-wrap gap-2">
+              {["Booking.com", "Airbnb", "Trip.com", "Expedia"].map((n) => (
+                <span key={n} className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-ink-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" /> {n}
+                </span>
+              ))}
             </div>
           </FadeUp>
         </div>
@@ -143,7 +170,7 @@ export default function SeoLandingPage({ path }) {
           {page.sections.map((s, i) => (
             <FadeUp key={s.title} delay={Math.min(i, 5) * 0.06}>
               <SpotlightCard>
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-[15px] font-bold text-brand-600">{i + 1}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-ink-950 font-mono text-[13px] font-bold text-brand-400 shadow-[0_8px_20px_-10px_rgba(10,10,10,0.6)]">0{i + 1}</span>
                 <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em]">{s.title}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{s.body}</p>
                 {s.bullets && (

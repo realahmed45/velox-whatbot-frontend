@@ -74,6 +74,7 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
   return (
     <div className="relative isolate overflow-hidden bg-white px-4 py-20 text-ink-950 sm:py-28">
       <div aria-hidden className="absolute left-1/2 top-[-260px] -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.18),transparent)]" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(rgba(10,10,10,0.12)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_70%_80%_at_50%_0%,black,transparent)]" />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center">
           <Reveal>

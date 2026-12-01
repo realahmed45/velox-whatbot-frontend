@@ -10,7 +10,7 @@ import PublicHeader from "@/components/layout/PublicHeader";
 import Footer from "@/components/layout/Footer";
 import SupportChat from "@/components/SupportChat";
 import HomeHero from "@/pages/landing/HomeHero";
-import { AiDemo, Bento, ChannelMarquee, FAQ, Facts, FinalCTA, HowItWorks, Pricing } from "@/pages/landing/HomeSections";
+import { AiDemo, Bento, ChannelMarquee, FAQ, Facts, FinalCTA, HowItWorks, Pricing, SyncBeams } from "@/pages/landing/HomeSections";
 
 export default function LandingPage() {
   return (
@@ -19,6 +19,7 @@ export default function LandingPage() {
       <main>
         <HomeHero />
         <ChannelMarquee />
+        <SyncBeams />
         <Bento />
         <HowItWorks />
         <AiDemo />

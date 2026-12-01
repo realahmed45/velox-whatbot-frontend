@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Bot, CalendarDays, Check, ChevronDown, GraduationCap, Hand, Languages, RefreshCw, Sparkles } from "lucide-react";
 import OtaLogo from "@/components/OtaLogo";
+import BotlifyMark from "@/components/BotlifyMark";
 import { FALLBACK_PLANS } from "@/components/billing/PlanGrid";
 
 const WRAP = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -274,7 +275,7 @@ export function Bento() {
 const STEPS = [
   ["Pick your plan", "Choose Starter, Pro or Business by your number of rooms. 3-day free trial."],
   ["Set up your hotel", "Rooms, prices and photos, or import them from a site you're already on."],
-  ["Connect your booking sites", "Enter your hotel ID for Booking.com, Airbnb, Trip.com or Expedia. New to them? We'll help you get listed."],
+  ["Connect your booking sites", "Enter your hotel ID for Booking.com, Airbnb, Trip.com or Expedia and approve the connection. Botlify does the rest."],
   ["Let the AI answer", "Teach it about your hotel in a few minutes. From then on, every guest gets an answer in seconds."],
 ];
 export function HowItWorks() {
@@ -528,7 +529,7 @@ const FAQS = [
   ["Which booking sites does Botlify connect?", "Booking.com, Airbnb, Trip.com and Expedia. Rooms, rates and availability stay in sync, and your AI answers guests inside each site's inbox."],
   ["Does Botlify take a cut of my bookings?", "No. You pay a flat monthly plan: Starter $49, Pro $89 or Business $139. The booking sites charge their own commission as usual, and Botlify adds nothing on top."],
   ["Will the AI say something wrong?", "It only answers from what you've taught it about your hotel. Anything it isn't sure about is handed to you, and you can take over any conversation in one tap."],
-  ["I'm not on Booking.com or Airbnb yet. Can you help?", "Yes. Botlify walks you through getting listed step by step, writes your listing text with AI, or our team can do the setup with you."],
+  ["How long does connecting a booking site take?", "Entering your hotel ID takes a minute. The booking site then asks you to approve the connection in its extranet, and Botlify finishes the rest automatically, usually within a day."],
   ["What languages does it speak?", "Every major language. It replies in the language the guest writes in."],
   ["What happens after the free trial?", "Your card is charged for the plan you picked. Cancel any time before the 3 days end and you pay nothing."],
 ];
@@ -575,27 +576,100 @@ export function FAQ() {
   );
 }
 
-/* ── Final CTA ───────────────────────────────────────────────────────── */
-export function FinalCTA() {
+/* ── Sync beams: four sites → Botlify core → guests answered ───────────── */
+const BEAM_SITES = [
+  ["booking", "Booking.com", 40],
+  ["airbnb", "Airbnb", 120],
+  ["trip", "Trip.com", 200],
+  ["expedia", "Expedia", 280],
+];
+export function SyncBeams() {
+  const reduce = useReducedMotion();
   return (
-    <section className="pb-24">
+    <section className="relative overflow-hidden py-24 sm:py-32">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(10,10,10,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,10,10,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" />
       <div className={WRAP}>
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-brand-200 bg-brand-50 px-8 py-16 text-center sm:px-16">
-            <div aria-hidden className="absolute -top-24 left-1/2 h-64 w-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.25),transparent)]" />
-            <h2 className="relative mx-auto max-w-2xl text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] text-ink-950 sm:text-[48px]">Give every guest an instant answer, starting tonight.</h2>
-            <p className="relative mx-auto mt-4 max-w-lg text-[17px] text-ink-700">Set up in about ten minutes. 3-day free trial. No booking fees.</p>
-            <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-              <Link to="/register" className="group inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_12px_30px_-12px_rgba(255,90,31,0.9)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
-                Start free trial <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link to="/contact" className="inline-flex h-12 items-center rounded-[10px] border border-ink-300 bg-white px-6 text-[15px] font-semibold text-ink-950 transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
-                Book a demo
-              </Link>
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Kicker>One connection</Kicker>
+          <Title>Every booking site flows into one brain.</Title>
+          <p className="mt-4 text-[17px] text-ink-600">Reservations, availability and guest messages from all four sites meet in Botlify. The AI answers, the calendar updates, everything stays in sync.</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="relative mx-auto mt-14 max-w-4xl">
+            <svg viewBox="0 0 800 320" className="h-auto w-full" aria-hidden>
+              <defs>
+                <linearGradient id="beam" x1="0" x2="1">
+                  <stop offset="0" stopColor="#FF5A1F" stopOpacity="0" />
+                  <stop offset="0.5" stopColor="#FF5A1F" />
+                  <stop offset="1" stopColor="#FFB547" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {BEAM_SITES.map(([k, , y]) => (
+                <g key={k}>
+                  <path d={`M150 ${y} C 280 ${y}, 290 160, 400 160`} stroke="rgba(10,10,10,0.1)" strokeWidth="2" fill="none" />
+                  <motion.path
+                    d={`M150 ${y} C 280 ${y}, 290 160, 400 160`}
+                    stroke="url(#beam)"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    fill="none"
+                    strokeDasharray="60 400"
+                    initial={{ strokeDashoffset: 460 }}
+                    animate={reduce ? undefined : { strokeDashoffset: [460, 0] }}
+                    transition={{ repeat: Infinity, duration: 2.4, delay: (y / 80) * 0.35, ease: "linear" }}
+                  />
+                </g>
+              ))}
+              <path d="M400 160 L 650 160" stroke="rgba(10,10,10,0.1)" strokeWidth="2" />
+              <motion.path d="M400 160 L 650 160" stroke="url(#beam)" strokeWidth="3" strokeLinecap="round" strokeDasharray="60 300" initial={{ strokeDashoffset: 360 }} animate={reduce ? undefined : { strokeDashoffset: [360, 0] }} transition={{ repeat: Infinity, duration: 1.6, ease: "linear" }} />
+            </svg>
+            {BEAM_SITES.map(([k, n, y]) => (
+              <div key={k} className="absolute left-0 flex -translate-y-1/2 items-center gap-2.5 rounded-xl border border-ink-200 bg-white px-3 py-2 text-[13px] font-semibold text-ink-900 shadow-sm" style={{ top: `${(y / 320) * 100}%` }}>
+                <OtaLogo channelKey={k} size={26} />
+                <span className="max-sm:hidden">{n}</span>
+              </div>
+            ))}
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <span aria-hidden className="absolute inset-0 -z-10 animate-ping rounded-[22px] bg-brand-500/30 motion-reduce:hidden" />
+              <div className="grid h-20 w-20 place-items-center rounded-[22px] bg-ink-950 shadow-[0_20px_50px_-15px_rgba(255,90,31,0.8)] ring-1 ring-white/10 sm:h-24 sm:w-24">
+                <BotlifyMark size={52} />
+              </div>
+            </div>
+            <div className="absolute right-0 top-1/2 flex -translate-y-1/2 items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[13px] font-semibold text-emerald-800 shadow-sm">
+              <Check className="h-4 w-4" /> <span className="max-sm:hidden">Guest answered</span>
             </div>
           </div>
         </Reveal>
       </div>
+    </section>
+  );
+}
+
+/* ── Final CTA (the second near-black band) ──────────────────────────── */
+export function FinalCTA() {
+  return (
+    <section className="px-4 pb-24 sm:px-6 lg:px-8">
+      <Reveal>
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-ink-950 px-8 py-20 text-center sm:px-16">
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_100%,black,transparent)]" />
+          <div aria-hidden className="absolute -bottom-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.45),transparent)]" />
+          <div className="relative mx-auto mb-8 w-fit">
+            <BotlifyMark size={64} className="drop-shadow-[0_16px_40px_rgba(255,90,31,0.7)]" />
+          </div>
+          <h2 className="relative mx-auto max-w-3xl text-[38px] font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-[60px]">
+            Give every guest an instant answer. <span className="text-brand-400">Starting tonight.</span>
+          </h2>
+          <p className="relative mx-auto mt-5 max-w-lg text-[17px] text-white/65">Live in about ten minutes. 3-day free trial. No booking fees.</p>
+          <div className="relative mt-9 flex flex-wrap justify-center gap-3">
+            <Link to="/register" className="group inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_14px_34px_-10px_rgba(255,90,31,0.95)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
+              Start free trial <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link to="/contact" className="inline-flex h-12 items-center rounded-[10px] border border-white/20 px-6 text-[15px] font-semibold text-white transition-[transform,border-color] hover:-translate-y-0.5 hover:border-white/50 active:scale-[0.98]">
+              Book a demo
+            </Link>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
