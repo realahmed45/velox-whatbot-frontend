@@ -6,33 +6,21 @@ import { useAuthStore } from "@/store/authStore";
 import Logo from "@/components/Logo";
 
 /**
- * Shared public header — the landing page and every marketing page draw it.
- *
- * tone="dark"  → for the black homepage hero: transparent at the top, a black
- *                bar (the only backdrop-blur on the site) once you scroll.
- * tone="light" → default for white marketing pages: white bar on scroll.
- *
- * Primary action is always orange with black text (AA). On "/" the section
- * links are in-page anchors; elsewhere they point back at "/#section".
+ * Public header — every marketing page. White, sticky; once you scroll it
+ * shrinks (72 → 60px) and turns into frosted glass with a hairline. The mobile
+ * menu drops down with a spring and staggered links. Primary action: orange
+ * with near-black text (AA). `tone` is accepted for old call sites.
  */
-const HOME_NAV = [
-  { label: "How it works", href: "#how" },
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Guide", to: "/guide" },
-];
-
-const SITE_NAV = [
-  { label: "Features", href: "/#features" },
+const NAV = [
+  { label: "Product", href: "/#features" },
+  { label: "How it works", href: "/#how" },
   { label: "Pricing", to: "/pricing" },
-  { label: "Guide", to: "/guide" },
+  { label: "Channel manager", to: "/channel-manager" },
   { label: "Consultants", to: "/consultants" },
-  { label: "Help", to: "/help" },
 ];
 
 const CTA =
-  "inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-500 px-4 text-[14px] font-semibold text-ink-950 transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-brand-400 active:translate-y-0 active:scale-[0.97]";
+  "inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-brand-500 px-4 text-[14px] font-semibold text-onbrand shadow-[0_8px_20px_-10px_rgba(255,90,31,0.8)] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-brand-400 active:scale-[0.98]";
 
 function NavItem({ l, className, onClick, active }) {
   return l.to ? (
@@ -46,12 +34,11 @@ function NavItem({ l, className, onClick, active }) {
   );
 }
 
-export default function PublicHeader({ tone = "light" }) {
+export default function PublicHeader() {
   const isAuthed = !!useAuthStore((s) => s.token);
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const dark = tone === "dark";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -59,130 +46,103 @@ export default function PublicHeader({ tone = "light" }) {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-
-  // Close the mobile sheet on navigation.
   useEffect(() => setOpen(false), [pathname]);
 
-  const links = pathname === "/" ? HOME_NAV : SITE_NAV;
-  const solid = scrolled || open;
-
-  const bar = dark
-    ? solid
-      ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-md"
-      : "border-b border-transparent bg-transparent"
-    : solid
-      ? "border-b border-neutral-200 bg-white"
-      : "border-b border-transparent bg-transparent";
-
-  const linkIdle = dark ? "text-white/65 hover:text-white" : "text-neutral-600 hover:text-ink-950";
-  const linkActive = dark ? "text-white" : "text-ink-950";
-
   return (
-    <header className={`sticky top-0 z-50 font-geist transition-[background-color,border-color] duration-200 ${bar}`}>
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-8">
-          <Link to="/" aria-label="Botlify home" className="shrink-0">
-            <Logo size="sm" dark={dark} />
-          </Link>
-          <div className="hidden items-center gap-1 md:flex">
-            {links.map((l) => {
-              const active = l.to && l.to === pathname;
-              return (
-                <NavItem
-                  key={l.label}
-                  l={l}
-                  active={active}
-                  className={`group relative rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors ${
-                    active ? linkActive : linkIdle
-                  }`}
-                />
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
+    <header
+      className={`sticky top-0 z-50 w-full font-geist transition-[background-color,box-shadow,height] duration-300 ${
+        scrolled || open
+          ? "bg-white/80 shadow-[0_1px_0_rgba(10,10,10,0.06),0_8px_24px_-16px_rgba(10,10,10,0.18)] backdrop-blur-xl"
+          : "bg-white/0"
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-7xl items-center gap-6 px-4 transition-[height] duration-300 sm:px-6 lg:px-8 ${
+          scrolled ? "h-[60px]" : "h-[72px]"
+        }`}
+      >
+        <Link to="/" aria-label="Botlify home" className="shrink-0">
+          <Logo size="sm" />
+        </Link>
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 md:flex">
+          {NAV.map((l) => (
+            <NavItem
+              key={l.label}
+              l={l}
+              active={l.to === pathname}
+              className="rounded-lg px-3 py-2 text-[14px] font-medium text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-950 aria-[current=page]:text-ink-950"
+            />
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
           {isAuthed ? (
             <Link to="/dashboard" className={`${CTA} hidden sm:inline-flex`}>
               Open dashboard <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           ) : (
             <>
-              <Link
-                to="/login"
-                className={`hidden h-9 items-center rounded-full px-3.5 text-[14px] font-medium transition-colors sm:inline-flex ${linkIdle}`}
-              >
-                Sign in
+              <Link to="/login" className="hidden rounded-lg px-3 py-2 text-[14px] font-medium text-ink-700 hover:text-ink-950 sm:inline-flex">
+                Log in
               </Link>
-              <Link to="/register" className={CTA}>
+              <Link to="/register" className={`${CTA} hidden sm:inline-flex`}>
                 Start free trial
               </Link>
             </>
           )}
           <button
-            className={`grid h-9 w-9 place-items-center rounded-full transition-colors md:hidden ${
-              dark ? "text-white ring-1 ring-white/20 hover:bg-white/10" : "text-ink-950 ring-1 ring-neutral-300 hover:bg-neutral-100"
-            }`}
-            onClick={() => setOpen((v) => !v)}
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="grid h-10 w-10 place-items-center rounded-[10px] text-ink-950 transition-colors hover:bg-ink-100 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
-            {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={open ? "x" : "m"}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.18 }}
+              >
+                {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
-      </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className={`absolute inset-x-0 top-full px-4 pb-5 pt-2 md:hidden ${
-              dark
-                ? "border-b border-white/10 bg-ink-950"
-                : "border-b border-neutral-200 bg-white shadow-[0_16px_32px_-16px_rgb(var(--ink-950)/0.18)]"
-            }`}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ type: "spring", stiffness: 420, damping: 34 }}
+            className="border-t border-ink-200 bg-white px-4 pb-6 pt-3 md:hidden"
           >
-            {links.map((l) => (
-              <NavItem
-                key={l.label}
-                l={l}
-                onClick={() => setOpen(false)}
-                className={`block border-b py-3.5 text-[16px] font-medium last:border-0 ${
-                  dark ? "border-white/10 text-white" : "border-neutral-100 text-ink-950"
-                }`}
-              />
+            {NAV.map((l, i) => (
+              <motion.div key={l.label} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.03 * i }}>
+                <NavItem l={l} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-[16px] font-medium text-ink-900 hover:bg-ink-100" />
+              </motion.div>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="mt-3 grid gap-2">
               {isAuthed ? (
-                <Link
-                  to="/dashboard"
-                  className="col-span-2 inline-flex h-12 items-center justify-center rounded-full bg-brand-500 text-[15px] font-semibold text-ink-950"
-                >
+                <Link to="/dashboard" className={`${CTA} justify-center`}>
                   Open dashboard
                 </Link>
               ) : (
                 <>
-                  <Link
-                    to="/login"
-                    className={`inline-flex h-12 items-center justify-center rounded-full text-[15px] font-semibold ring-1 ${
-                      dark ? "text-white ring-white/25" : "text-ink-950 ring-neutral-300"
-                    }`}
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    to="/register"
-                    className="inline-flex h-12 items-center justify-center rounded-full bg-brand-500 text-[15px] font-semibold text-ink-950"
-                  >
+                  <Link to="/register" className={`${CTA} h-12 justify-center`}>
                     Start free trial
+                  </Link>
+                  <Link to="/login" className="inline-flex h-12 items-center justify-center rounded-[10px] border border-ink-200 text-[15px] font-semibold text-ink-950">
+                    Log in
                   </Link>
                 </>
               )}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

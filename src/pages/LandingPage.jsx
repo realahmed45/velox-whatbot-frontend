@@ -1,36 +1,28 @@
 /**
- * Botlify — public homepage (Nov 2026 redesign).
+ * Botlify — public homepage (Dec 2026 redesign).
  *
- * Orange rgb(var(--brand-500)), black rgb(var(--ink-950)), white. Sections alternate black / white with
- * orange bands for rhythm:
- *   Hero (black) → channel marquee (orange) → how it works (white) →
- *   replaces the human work (black) → features (white) → pricing (black) →
- *   FAQ (white) → final CTA (orange) → footer (black).
- *
- * Performance: only opacity/transform animate; one CSS-transform marquee;
- * the hero inbox pauses while off-screen; no blur filters.
+ * White-first, orange brand, near-black used once (the AI demo band) and in
+ * the footer. Hero (live inbox demo) → channel marquee → bento features →
+ * how it works (scroll-drawn line) → AI demo (black) → facts → pricing →
+ * FAQ → final CTA → footer.
  */
-import { useEffect } from "react";
 import PublicHeader from "@/components/layout/PublicHeader";
 import Footer from "@/components/layout/Footer";
 import SupportChat from "@/components/SupportChat";
-import Hero from "@/pages/landing/Hero";
-import { ChannelMarquee, Features, HowItWorks, Replaces } from "@/pages/landing/Sections";
-import { FAQ, FinalCTA, Pricing } from "@/pages/landing/Closing";
+import HomeHero from "@/pages/landing/HomeHero";
+import { AiDemo, Bento, ChannelMarquee, FAQ, Facts, FinalCTA, HowItWorks, Pricing } from "@/pages/landing/HomeSections";
 
 export default function LandingPage() {
-  useEffect(() => {
-    document.title = "Botlify — The AI channel manager for hotels";
-  }, []);
   return (
-    <div className="min-h-screen overflow-x-clip bg-white font-geist text-ink-950 antialiased selection:bg-brand-500 selection:text-ink-950">
-      <PublicHeader tone="dark" />
+    <div className="min-h-screen overflow-x-clip bg-white font-geist text-ink-950 antialiased selection:bg-brand-200 selection:text-ink-950">
+      <PublicHeader />
       <main>
-        <Hero />
+        <HomeHero />
         <ChannelMarquee />
+        <Bento />
         <HowItWorks />
-        <Replaces />
-        <Features />
+        <AiDemo />
+        <Facts />
         <Pricing />
         <FAQ />
         <FinalCTA />
