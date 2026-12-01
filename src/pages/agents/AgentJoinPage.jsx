@@ -1,0 +1,306 @@
+/**
+ * /agents/join — free agent signup, deliberately nothing like hotel onboarding.
+ * Three short steps on a key-tag style card:
+ *   1. About you   (name, email, password, phone, country, city, company)
+ *   2. Your market (languages, how many hotels you can reach, how you heard)
+ *   3. Payouts     (bank, account holder, account number / IBAN, notes; skippable)
+ * → POST /consultants/signup → session → /agent (code issued instantly).
+ * Already logged in? The same form (minus email/password) joins via /consultants/apply.
+ */
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import toast from "react-hot-toast";
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Loader2 } from "lucide-react";
+import api from "@/services/api";
+import Logo from "@/components/Logo";
+import TurnstileWidget, { turnstileEnabled } from "@/components/auth/TurnstileWidget";
+import { useAuthStore } from "@/store/authStore";
+import { HEARD_FROM, LANGUAGES, REACH, countries } from "./agentShared";
+
+const INPUT =
+  "block h-12 w-full rounded-xl border border-ink-950/80 bg-white px-4 text-[15px] text-ink-950 placeholder:text-ink-400 transition-[border-color,box-shadow] focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
+const LABEL = "mb-1.5 block text-[13px] font-semibold text-ink-800";
+
+const STEPS = ["About you", "Your market", "Payouts"];
+
+function Field({ label, hint, children, className = "" }) {
+  return (
+    <label className={`block ${className}`}>
+      <span className={LABEL}>{label}</span>
+      {children}
+      {hint && <span className="mt-1 block text-[12px] text-ink-500">{hint}</span>}
+    </label>
+  );
+}
+
+export default function AgentJoinPage() {
+  const navigate = useNavigate();
+  const { token, user, login } = useAuthStore();
+  const loggedIn = !!token;
+  const [step, setStep] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
+  const [captcha, setCaptcha] = useState("");
+  const [f, setF] = useState({
+    fullName: user?.name || "",
+    email: "",
+    password: "",
+    phone: "",
+    country: "ID",
+    city: "",
+    companyName: "",
+    languages: ["English"],
+    expectedHotels: 15,
+    heardFrom: "",
+    payout: { bankName: "", accountName: "", accountNumber: "", iban: "", notes: "" },
+  });
+  const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
+  const setP = (k, v) => setF((x) => ({ ...x, payout: { ...x.payout, [k]: v } }));
+
+  const step1Ok =
+    f.fullName.trim().length > 1 &&
+    f.phone.trim().length >= 6 &&
+    f.country &&
+    f.city.trim() &&
+    (loggedIn || (/\S+@\S+\.\S+/.test(f.email) && f.password.length >= 8));
+  const step2Ok = f.languages.length > 0 && f.expectedHotels > 0;
+
+  const submit = async () => {
+    if (!loggedIn && turnstileEnabled && !captcha) {
+      toast.error("Please complete the human check");
+      return;
+    }
+    setBusy(true);
+    try {
+      const body = { ...f, "cf-turnstile-token": captcha };
+      if (loggedIn) {
+        await api.post("/consultants/apply", body);
+      } else {
+        const { data } = await api.post("/consultants/signup", body);
+        login(data.user, data.token, data.refreshToken);
+      }
+      toast.success("Welcome to the Botlify agent program!");
+      navigate("/agent", { replace: true });
+    } catch (e) {
+      toast.error(e?.response?.data?.message || "Couldn't create your agent account.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const next = () => {
+    if (step === 0 && !step1Ok) return toast.error("Fill in the required fields first.");
+    if (step === 1 && !step2Ok) return toast.error("Pick at least one language.");
+    if (step < 2) setStep(step + 1);
+    else submit();
+  };
+
+  return (
+    <div className="min-h-screen bg-cream font-sans text-ink-950">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+        <Link to="/" aria-label="Botlify home">
+          <Logo size="sm" />
+        </Link>
+        <Link to={loggedIn ? "/agent" : "/login"} className="text-[14px] font-semibold text-ink-700 hover:text-ink-950">
+          {loggedIn ? "Agent dashboard" : "Log in"}
+        </Link>
+      </header>
+
+      <main className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-4 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:pt-10">
+        {/* Pitch */}
+        <section className="lg:pt-6">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600">Agent program · free to join</p>
+          <h1 className="mt-4 font-display text-[44px] font-extrabold leading-[0.95] tracking-[-0.05em] sm:text-[64px]">
+            Sell Botlify. <span className="text-brand-500">Earn every month.</span>
+          </h1>
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-ink-600">
+            Sign up in two minutes and get your own agent code straight away. Every hotel that joins with your code earns you
+            20% of what Botlify makes from it, for 12 months.
+          </p>
+          <ul className="mt-8 space-y-3 text-[15px] text-ink-800">
+            {["Free forever, no plan needed", "Your unique code the moment you sign up", "Paid monthly by bank transfer", "Track every hotel you bring in"].map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-500 text-onbrand">
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Form card */}
+        <section className="relative">
+          <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-[24px] bg-brand-500" />
+          <div className="relative rounded-[24px] border border-ink-950 bg-white p-5 sm:p-8">
+            {/* stepper */}
+            <ol className="mb-7 grid grid-cols-3 gap-2">
+              {STEPS.map((s, i) => (
+                <li key={s}>
+                  <div className={`h-1.5 rounded-full transition-colors ${i <= step ? "bg-brand-500" : "bg-ink-200"}`} />
+                  <p className={`mt-2 text-[12px] font-semibold ${i === step ? "text-ink-950" : "text-ink-400"}`}>
+                    {i + 1}. {s}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <AnimatePresence mode="wait">
+              <motion.div key={step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+                {step === 0 && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Full name *" className="sm:col-span-2">
+                      <input className={INPUT} value={f.fullName} onChange={(e) => set("fullName", e.target.value)} autoComplete="name" />
+                    </Field>
+                    {!loggedIn && (
+                      <>
+                        <Field label="Email *">
+                          <input className={INPUT} type="email" value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" />
+                        </Field>
+                        <Field label="Password *" hint="At least 8 characters, with letters and numbers.">
+                          <div className="relative">
+                            <input className={`${INPUT} pr-12`} type={show ? "text" : "password"} value={f.password} onChange={(e) => set("password", e.target.value)} autoComplete="new-password" />
+                            <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-1 top-1 grid h-10 w-10 place-items-center rounded-lg text-ink-500 hover:text-ink-950" aria-label={show ? "Hide password" : "Show password"}>
+                              {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            </button>
+                          </div>
+                        </Field>
+                      </>
+                    )}
+                    <Field label="Phone *">
+                      <input className={INPUT} type="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+62 812 …" autoComplete="tel" />
+                    </Field>
+                    <Field label="Country *">
+                      <select className={INPUT} value={f.country} onChange={(e) => set("country", e.target.value)}>
+                        {countries().map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field label="City *">
+                      <input className={INPUT} value={f.city} onChange={(e) => set("city", e.target.value)} placeholder="Denpasar" autoComplete="address-level2" />
+                    </Field>
+                    <Field label="Company / agency" hint="Optional">
+                      <input className={INPUT} value={f.companyName} onChange={(e) => set("companyName", e.target.value)} autoComplete="organization" />
+                    </Field>
+                  </div>
+                )}
+
+                {step === 1 && (
+                  <div className="space-y-6">
+                    <div>
+                      <span className={LABEL}>Languages you speak *</span>
+                      <div className="flex flex-wrap gap-2">
+                        {LANGUAGES.map((l) => {
+                          const on = f.languages.includes(l);
+                          return (
+                            <button
+                              key={l}
+                              type="button"
+                              onClick={() => set("languages", on ? f.languages.filter((x) => x !== l) : [...f.languages, l])}
+                              className={`h-10 rounded-full border px-4 text-[13.5px] font-medium transition-colors ${on ? "border-brand-500 bg-brand-500 text-onbrand" : "border-ink-950 bg-white text-ink-950 hover:bg-peach"}`}
+                              aria-pressed={on}
+                            >
+                              {l}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div>
+                      <span className={LABEL}>How many hotels can you reach? *</span>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {REACH.map((r) => (
+                          <button
+                            key={r.value}
+                            type="button"
+                            onClick={() => set("expectedHotels", r.value)}
+                            className={`h-12 rounded-xl border text-[14px] font-semibold transition-colors ${f.expectedHotels === r.value ? "border-ink-950 bg-ink-950 text-white" : "border-ink-950 bg-white hover:bg-peach"}`}
+                            aria-pressed={f.expectedHotels === r.value}
+                          >
+                            {r.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <Field label="How did you hear about Botlify?">
+                      <select className={INPUT} value={f.heardFrom} onChange={(e) => set("heardFrom", e.target.value)}>
+                        <option value="">Choose one</option>
+                        {HEARD_FROM.map((h) => (
+                          <option key={h}>{h}</option>
+                        ))}
+                      </select>
+                    </Field>
+                  </div>
+                )}
+
+                {step === 2 && (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <p className="rounded-xl bg-peach px-4 py-3 text-[13.5px] text-ink-800 sm:col-span-2">
+                      Where we send your commission each month. You can skip this and add it later from your dashboard.
+                    </p>
+                    <Field label="Bank name">
+                      <input className={INPUT} value={f.payout.bankName} onChange={(e) => setP("bankName", e.target.value)} placeholder="BCA" />
+                    </Field>
+                    <Field label="Account holder">
+                      <input className={INPUT} value={f.payout.accountName} onChange={(e) => setP("accountName", e.target.value)} />
+                    </Field>
+                    <Field label="Account number">
+                      <input className={INPUT} inputMode="numeric" value={f.payout.accountNumber} onChange={(e) => setP("accountNumber", e.target.value)} />
+                    </Field>
+                    <Field label="IBAN / SWIFT" hint="For international transfers">
+                      <input className={`${INPUT} uppercase`} value={f.payout.iban} onChange={(e) => setP("iban", e.target.value)} />
+                    </Field>
+                    <Field label="Notes" className="sm:col-span-2">
+                      <input className={INPUT} value={f.payout.notes} onChange={(e) => setP("notes", e.target.value)} placeholder="Anything we should know about paying you" />
+                    </Field>
+                    {!loggedIn && turnstileEnabled && (
+                      <div className="sm:col-span-2">
+                        <TurnstileWidget onToken={setCaptcha} />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+              {step > 0 ? (
+                <button type="button" onClick={() => setStep(step - 1)} className="inline-flex h-12 items-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-ink-700 hover:text-ink-950">
+                  <ArrowLeft className="h-4 w-4" /> Back
+                </button>
+              ) : (
+                <span className="text-[13px] text-ink-500">
+                  Hotel owner? <Link to="/register" className="font-semibold text-brand-600 hover:underline">Start a free trial</Link>
+                </span>
+              )}
+              <div className="flex gap-2">
+                {step === 2 && (
+                  <button type="button" disabled={busy} onClick={submit} className="h-12 rounded-full border-[1.5px] border-ink-950 px-5 text-[14px] font-semibold hover:bg-ink-950 hover:text-white">
+                    Skip for now
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={busy || (step === 0 && !step1Ok) || (step === 1 && !step2Ok)}
+                  onClick={next}
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-500 px-6 text-[15px] font-semibold text-onbrand transition-transform hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0"
+                >
+                  {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {step < 2 ? "Continue" : "Create my agent account"}
+                  {!busy && <ArrowRight className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+          </div>
+          <p className="mt-6 text-center text-[12.5px] text-ink-500">
+            By joining you agree to our <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy Policy</Link>.
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+}

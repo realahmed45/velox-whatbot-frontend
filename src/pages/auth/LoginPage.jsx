@@ -58,6 +58,11 @@ export default function LoginPage() {
       // One identity, many accounts → always land on the account picker, which
       // fetches the full list and lets them choose which account to enter (or
       // routes straight through / to onboarding when there's only one / none).
+      // Agents (no hotel of their own) go straight to their agent dashboard.
+      if (data.user?.role === "consultant" && !(data.user?.workspaces || []).length && !data.user?.activeWorkspace) {
+        navigate("/agent", { replace: true });
+        return;
+      }
       navigate("/accounts", { replace: true });
     } catch (err) {
       toast.error(err.response?.data?.message || "Login failed");

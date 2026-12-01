@@ -84,9 +84,12 @@ const ManageWebsitePage = lazyWithRetry(
 const ConsultantsLandingPage = lazyWithRetry(
   () => import("@/pages/consultants/ConsultantsLandingPage"),
 );
-const ConsultantDashboardPage = lazyWithRetry(
-  () => import("@/pages/consultants/ConsultantDashboardPage"),
-);
+const AgentJoinPage = lazyWithRetry(() => import("@/pages/agents/AgentJoinPage"));
+const AgentLayout = lazyWithRetry(() => import("@/layouts/AgentLayout"));
+const AgentOverview = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentOverview })));
+const AgentHotels = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentHotels })));
+const AgentEarnings = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentEarnings })));
+const AgentProfile = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentProfile })));
 
 // Onboarding
 const ChooseChannelPage = lazyWithRetry(
@@ -164,6 +167,21 @@ export default function App() {
           <Suspense fallback={<BrandSpinner />}>
             <Routes>
               {/* Public marketing */}
+              {/* Agent program: free signup + its own dashboard (no hotel plan) */}
+              <Route path="/agents/join" element={<AgentJoinPage />} />
+              <Route
+                path="/agent"
+                element={
+                  <ProtectedRoute>
+                    <AgentLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<AgentOverview />} />
+                <Route path="hotels" element={<AgentHotels />} />
+                <Route path="earnings" element={<AgentEarnings />} />
+                <Route path="profile" element={<AgentProfile />} />
+              </Route>
               <Route path="/" element={<WithSeo path="/" jsonLd={HOME_JSONLD}><LandingPage /></WithSeo>} />
               {/* Admin panel — self-contained auth, no user session */}
               <Route path="/admin" element={<AdminPage />} />
@@ -256,8 +274,8 @@ export default function App() {
                 <Route path="website" element={FEATURES.website ? <ManageWebsitePage /> : <Navigate to="/dashboard" replace />} />
 
                 {/* Consultant program */}
-                <Route path="agent" element={<ConsultantDashboardPage />} />
-                <Route path="consultant" element={<Navigate to="/dashboard/agent" replace />} />
+                <Route path="agent" element={<Navigate to="/agent" replace />} />
+                <Route path="consultant" element={<Navigate to="/agent" replace />} />
                 <Route
                   path="automation"
                   element={

@@ -75,6 +75,8 @@ export default function RequireOnboarding({ children }) {
   // Exception: the consultant dashboard — consultants aren't hotels and don't
   // need a workspace to apply / see their referral code.
   if (!activeWorkspace) {
+    // Agents have no hotel: their home is the separate agent dashboard (/agent).
+    if (user?.role === "consultant") return <Navigate to="/agent" replace />;
     if (location.pathname.startsWith("/dashboard/consultant") || location.pathname.startsWith("/dashboard/agent")) return children;
     return <Navigate to="/onboarding/hotel" replace />;
   }

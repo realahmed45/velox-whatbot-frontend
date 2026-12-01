@@ -36,7 +36,7 @@ export const NAV_ITEMS = [
 ];
 
 export const CONSULTANT_ITEM = {
-  to: "/dashboard/agent",
+  to: "/agent",
   icon: HandCoins,
   label: "Agent",
   priority: 9,
