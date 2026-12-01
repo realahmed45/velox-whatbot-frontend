@@ -13,7 +13,8 @@
  *  currentCycle          "monthly" | "annual"
  *  ctaLabel(plan)        optional custom button label
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useReducedMotion } from "framer-motion";
 import { Check, Loader2, Mail, Sparkles } from "lucide-react";
 import { clsx } from "clsx";
 import api from "@/services/api";
@@ -76,6 +77,23 @@ export const FALLBACK_PLANS = [
 const ORDER = { hotel_starter: 1, hotel_pro: 2, hotel_business: 3 };
 const fmt = (n) => `$${Number(n).toLocaleString("en-US")}`;
 
+/** A price that counts smoothly to its new value when the period changes. */
+export function AnimatedPrice({ value }) {
+  const reduce = useReducedMotion();
+  const [v, setV] = useState(value);
+  const prev = useRef(value);
+  useEffect(() => {
+    if (reduce) {
+      setV(value);
+      return undefined;
+    }
+    const c = animate(prev.current, value, { duration: 0.45, ease: [0.16, 1, 0.3, 1], onUpdate: (x) => setV(Math.round(x)) });
+    prev.current = value;
+    return () => c.stop();
+  }, [value, reduce]);
+  return <span className="tabular-nums">{fmt(v)}</span>;
+}
+
 /** Load plans once; returns { plans, sandbox }. */
 export function usePlans() {
   const [state, setState] = useState({ plans: FALLBACK_PLANS, sandbox: false, loaded: false });
@@ -109,7 +127,7 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
 
       {/* Cycle toggle */}
       <div className="mb-8 flex justify-center">
-        <div className="inline-flex rounded-full bg-ink-900/[0.05] p-1 ring-1 ring-ink-900/[0.06]">
+        <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-ink-200 bg-white p-1">
           {[
             ["monthly", "Monthly"],
             ["annual", "Yearly · 2 months free"],
@@ -117,13 +135,18 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
             <button
               key={v}
               type="button"
+              role="radio"
+              aria-checked={cycle === v}
               onClick={() => setCycle(v)}
               className={clsx(
-                "min-h-[38px] rounded-full px-4 text-[13px] font-semibold transition-all duration-300",
-                cycle === v ? "bg-white text-ink-950 shadow-sm" : "text-ink-600 hover:text-ink-900",
+                "relative min-h-[40px] rounded-full px-5 text-[14px] font-semibold transition-colors",
+                cycle === v ? "text-onbrand" : "text-ink-600 hover:text-ink-950",
               )}
             >
-              {l}
+              {cycle === v && (
+                <motion.span layoutId="plangrid-pill" className="absolute inset-0 rounded-full bg-brand-500" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+              )}
+              <span className="relative">{l}</span>
             </button>
           ))}
         </div>
@@ -137,38 +160,37 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
           const isCurrent = currentPlan === key && (currentCycle || "monthly") === cycle;
           const isDowngrade = curTier && tier < curTier;
           const featured = p.recommended;
-          return (
+          const body = (
             <div
-              key={key}
               className={clsx(
-                "relative flex flex-col rounded-3xl bg-white p-6 ring-1 transition-all duration-300",
-                featured
-                  ? "ring-2 ring-sunset-flame shadow-[0_30px_60px_-30px_rgb(var(--brand-500)/0.45)] md:-translate-y-2"
-                  : "ring-ink-900/[0.08] shadow-[0_20px_40px_-30px_rgb(var(--ink-950)/0.25)]",
+                "relative flex h-full flex-col rounded-2xl bg-white p-6 transition-[transform,box-shadow] duration-300",
+                featured ? "" : "border border-ink-200 hover:-translate-y-1 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)]",
               )}
             >
               {featured && (
-                <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-sunset px-3 py-1 text-[11px] font-semibold text-onbrand shadow">
+                <span className="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full bg-brand-500 px-2.5 py-1 text-[11px] font-semibold text-onbrand">
                   <Sparkles className="h-3 w-3" /> Most popular
                 </span>
               )}
               <div className="font-display text-xl font-semibold tracking-[-0.02em] text-ink-950">{p.name}</div>
               <p className="mt-1 text-[13px] text-ink-500">{p.tagline}</p>
               <div className="mt-5 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-semibold tracking-[-0.04em] text-ink-950 tabular-nums">{fmt(price)}</span>
+                <span className="font-display text-4xl font-semibold tracking-[-0.04em] text-ink-950">
+                  <AnimatedPrice value={price} />
+                </span>
                 <span className="text-sm text-ink-500">/{cycle === "annual" ? "year" : "month"}</span>
               </div>
               <p className="mt-1 min-h-[18px] text-[12px] text-ink-500">
                 {cycle === "annual" ? `${fmt(Math.round(p.annualPrice / 12))}/mo billed yearly` : `or ${fmt(p.annualPrice)}/year (2 months free)`}
               </p>
-              <div className="mt-3 inline-flex self-start rounded-full bg-sunset-soft px-2.5 py-1 text-[12px] font-semibold text-brand-600">
+              <div className="mt-3 inline-flex self-start rounded-full bg-brand-50 px-2.5 py-1 text-[12px] font-semibold text-brand-600">
                 {p.roomsLabel}
               </div>
 
               <ul className="mt-5 flex-1 space-y-2.5">
                 {(p.highlights || []).map((h) => (
                   <li key={h} className="flex items-start gap-2 text-[13.5px] text-ink-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" strokeWidth={2.4} />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.4} />
                     {h}
                   </li>
                 ))}
@@ -191,16 +213,30 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
               </button>
             </div>
           );
+          // The popular plan gets a slowly turning orange border glow.
+          return featured ? (
+            <div key={key} className="relative overflow-hidden rounded-2xl p-[1.5px] shadow-[0_30px_60px_-30px_rgba(255,90,31,0.55)] md:-translate-y-2">
+              <motion.div
+                aria-hidden
+                className="absolute inset-[-60%] bg-[conic-gradient(from_0deg,#FF5A1F,#FFA040,#FFE6D5,#FF5A1F,#C44012,#FF5A1F)] motion-reduce:hidden"
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
+              />
+              <div className="relative h-full">{body}</div>
+            </div>
+          ) : (
+            <div key={key}>{body}</div>
+          );
         })}
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl bg-white/70 p-4 text-[13px] text-ink-700 ring-1 ring-ink-900/[0.06]">
+        <div className="rounded-2xl border border-ink-200 bg-white p-4 text-[13px] text-ink-700">
           <b className="text-ink-900">Need a 3rd or 4th channel on Starter?</b> Add an extra channel for $10/month, no need to upgrade.
         </div>
         <a
           href="mailto:contactus@botlify.site?subject=Botlify%20custom%20pricing%20(60%2B%20rooms)"
-          className="group flex items-center gap-3 rounded-2xl bg-white/70 p-4 text-[13px] text-ink-700 ring-1 ring-ink-900/[0.06] transition-transform duration-300 hover:-translate-y-0.5"
+          className="group flex items-center gap-3 rounded-2xl border border-ink-200 bg-white p-4 text-[13px] text-ink-700 transition-transform duration-300 hover:-translate-y-0.5"
         >
           <Mail className="h-5 w-5 shrink-0 text-brand-600" />
           <span>

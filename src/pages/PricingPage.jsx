@@ -15,7 +15,7 @@ import toast from "react-hot-toast";
 import { Check, Hotel, Minus } from "lucide-react";
 import api from "@/services/api";
 import { useAuthStore } from "@/store/authStore";
-import { Aurora, Reveal } from "@/components/fx";
+import { Reveal } from "@/components/fx";
 import PlanGrid from "@/components/billing/PlanGrid";
 
 const normCycle = (c) => (c === "annual" || c === "yearly" ? "annual" : "monthly");
@@ -72,19 +72,18 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
   if (embedded) return grid;
 
   return (
-    <div className="relative isolate overflow-hidden bg-canvas px-4 py-20 text-ink-950 sm:py-28">
-      <Aurora />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-dot-grid mask-fade-b opacity-50" />
+    <div className="relative isolate overflow-hidden bg-white px-4 py-20 text-ink-950 sm:py-28">
+      <div aria-hidden className="absolute left-1/2 top-[-260px] -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.18),transparent)]" />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center">
           <Reveal>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-sm ring-1 ring-ink-900/[0.08]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-sm">
               <Hotel className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> The AI channel manager for hotels
             </span>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-ink-950 sm:text-6xl">
-              Simple, honest <span className="pr-1 font-serif font-normal italic tracking-[-0.02em] text-sunset">pricing</span>
+            <h1 className="mt-6 text-[44px] font-semibold leading-[1] tracking-[-0.045em] text-ink-950 sm:text-[64px]">
+              Simple, honest <span className="text-brand-500">pricing</span>
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
@@ -100,14 +99,14 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
         {/* Comparison */}
         <div className="mt-20">
           <h2 className="text-center font-display text-3xl font-semibold tracking-[-0.03em] text-ink-950">Compare plans</h2>
-          <div className="mt-8 overflow-x-auto rounded-3xl bg-white ring-1 ring-ink-900/[0.08]">
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-ink-200 bg-white">
             <table className="w-full min-w-[640px] text-left text-[13.5px]">
               <thead>
                 <tr className="border-b border-ink-900/[0.06] text-ink-500">
                   <th className="p-4 font-medium" />
                   <th className="p-4 font-semibold text-ink-900">Starter</th>
                   <th className="p-4 font-semibold text-ink-900">
-                    Pro <span className="ml-1 rounded-full bg-sunset-soft px-2 py-0.5 text-[11px] text-brand-600">Most popular</span>
+                    Pro <span className="ml-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] text-brand-600">Most popular</span>
                   </th>
                   <th className="p-4 font-semibold text-ink-900">Business</th>
                 </tr>
@@ -133,7 +132,7 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
           <h2 className="text-center font-display text-3xl font-semibold tracking-[-0.03em] text-ink-950">Questions</h2>
           <div className="mt-8 space-y-3">
             {FAQ.map(([q, a]) => (
-              <details key={q} className="group rounded-2xl bg-white p-5 ring-1 ring-ink-900/[0.07]">
+              <details key={q} className="group rounded-2xl border border-ink-200 bg-white p-5">
                 <summary className="cursor-pointer list-none font-semibold text-ink-900">{q}</summary>
                 <p className="mt-2 text-[14px] text-ink-600">{a}</p>
               </details>
