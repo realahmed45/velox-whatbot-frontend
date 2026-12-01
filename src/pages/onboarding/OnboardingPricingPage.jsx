@@ -80,10 +80,10 @@ export default function OnboardingPricingPage() {
         </button>
 
         <Reveal className="mb-10 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-ink-900/[0.04] px-3.5 py-1.5 text-xs font-semibold text-ink-800 ring-1 ring-ink-900/[0.08]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink-900/[0.04] px-3.5 py-1.5 text-xs font-semibold text-ink-800 border border-ink-950">
             <Sparkles className="h-3.5 w-3.5 text-brand-600" /> Choose your plan
           </span>
-          <h1 className="mt-5 font-display text-[34px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink-950 sm:text-6xl">
+          <h1 className="mt-5 font-display text-[34px] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink-950 sm:text-6xl">
             Pick the plan that <span className="pr-1 font-serif font-normal italic text-sunset">fits</span> your hotel
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[15px] text-ink-600">

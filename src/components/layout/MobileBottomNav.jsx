@@ -37,7 +37,7 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
         style={{ bottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}
         aria-label="Primary"
       >
-        <div className="relative mx-auto flex h-[60px] max-w-md items-stretch justify-around rounded-[22px] bg-white px-1 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_18px_40px_-14px_rgb(var(--ink-950)/0.35)]">
+        <div className="relative mx-auto flex h-[62px] max-w-md items-stretch justify-around rounded-full border border-ink-950 bg-cream px-1.5 shadow-[0_14px_30px_-16px_rgb(var(--ink-950)/0.45)]">
           {dock.map((item) => {
             const active = isItemActive(item, location);
             return (
@@ -55,13 +55,13 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
                 {active && (
                   <motion.span
                     layoutId="mobile-dock-pill"
-                    className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-brand-500 shadow-[0_8px_20px_-10px_rgb(var(--brand-500)/0.9)]"
+                    className="absolute inset-x-0.5 inset-y-1.5 rounded-full bg-brand-500"
                     transition={{ type: "spring", stiffness: 520, damping: 38 }}
                   />
                 )}
                 <span className="relative">
                   <item.icon
-                    className={clsx("h-[20px] w-[20px]", active && "text-brand-600")}
+                    className={clsx("h-[20px] w-[20px]", active && "text-onbrand")}
                     strokeWidth={active ? 2.2 : 1.9}
                   />
                   {badges[item.key] > 0 && (
@@ -91,12 +91,12 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
             {restActive && (
               <motion.span
                 layoutId="mobile-dock-pill"
-                className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-brand-500 shadow-[0_8px_20px_-10px_rgb(var(--brand-500)/0.9)]"
+                className="absolute inset-x-0.5 inset-y-1.5 rounded-full bg-brand-500"
                 transition={{ type: "spring", stiffness: 520, damping: 38 }}
               />
             )}
             <span className="relative">
-              <LayoutGrid className={clsx("h-[20px] w-[20px]", restActive && "text-brand-600")} strokeWidth={1.9} />
+              <LayoutGrid className={clsx("h-[20px] w-[20px]", restActive && "text-onbrand")} strokeWidth={1.9} />
               {restBadge > 0 && <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-white" />}
             </span>
             <span className="relative">More</span>
@@ -130,7 +130,7 @@ function MoreSheet({ open, onClose, items, badges }) {
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <motion.div
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 bg-ink-950/40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -145,14 +145,14 @@ function MoreSheet({ open, onClose, items, badges }) {
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[28px] bg-[#FAFAFA] px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2"
+            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[28px] border-t border-ink-950 bg-cream px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2"
           >
-            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-neutral-300" />
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-ink-950/25" />
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-geist text-lg font-semibold tracking-[-0.02em] text-neutral-950">More</h2>
+              <h2 className="font-display text-2xl font-extrabold tracking-[-0.04em] text-ink-950">More</h2>
               <button
                 onClick={onClose}
-                className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 ring-1 ring-ink-200 transition active:scale-90"
+                className="grid h-11 w-11 place-items-center rounded-full border border-ink-950 text-ink-950 transition active:scale-90"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />
@@ -176,14 +176,14 @@ function MoreSheet({ open, onClose, items, badges }) {
                     className={clsx(
                       "relative flex flex-col items-center gap-2 rounded-2xl px-2 py-3.5 text-[12px] font-semibold transition active:scale-95",
                       active
-                        ? "bg-ink-950 text-white"
-                        : "bg-white text-neutral-800 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.07)]",
+                        ? "border border-ink-950 bg-ink-950 text-white"
+                        : "border border-ink-950 bg-white text-ink-900",
                     )}
                   >
                     <span
                       className={clsx(
                         "grid h-10 w-10 place-items-center rounded-xl",
-                        active ? "bg-brand-500 text-onbrand" : "bg-brand-50 text-brand-600",
+                        active ? "bg-brand-500 text-onbrand" : "bg-peach text-brand-700",
                       )}
                     >
                       <item.icon className="h-5 w-5" strokeWidth={1.9} />

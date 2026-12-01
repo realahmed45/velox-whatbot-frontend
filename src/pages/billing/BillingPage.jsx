@@ -209,33 +209,22 @@ export default function BillingPage() {
       <Reveal y={16}>
         <Spotlight
           className={clsx(
-            "group card p-5 mb-6 flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-4 overflow-hidden ring-1",
+            "group card p-5 mb-6 flex flex-wrap sm:flex-nowrap items-start gap-3 sm:gap-4 overflow-hidden",
             tone === "brand"
-              ? "ring-sunset-flame/25"
+              ? "bg-peach shadow-[8px_8px_0_0_rgb(var(--brand-500))]"
               : tone === "amber"
-                ? "ring-amber-500/25"
-                : "ring-emerald-500/25",
+                ? "bg-amber-50 shadow-[8px_8px_0_0_rgb(245_158_11)]"
+                : "bg-emerald-50 shadow-[8px_8px_0_0_rgb(16_185_129)]",
           )}
         >
-          <span
-            aria-hidden
-            className={clsx(
-              "pointer-events-none absolute -left-12 -top-12 h-40 w-40 rounded-full blur-3xl",
-              tone === "brand"
-                ? "bg-sunset opacity-25"
-                : tone === "amber"
-                  ? "bg-amber-400/25"
-                  : "bg-emerald-400/25",
-            )}
-          />
           <span
             className={clsx(
               "relative grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]",
               tone === "brand"
-                ? "bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]"
+                ? "border border-ink-950 bg-brand-500 text-onbrand"
                 : tone === "amber"
-                  ? "bg-amber-50 text-amber-600 ring-1 ring-amber-500/15"
-                  : "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/15",
+                  ? "border border-ink-950 bg-white text-amber-600"
+                  : "border border-ink-950 bg-white text-emerald-600",
             )}
           >
             {isLifetime ? (
@@ -341,7 +330,7 @@ export default function BillingPage() {
                   "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgb(var(--brand-500)/0.45)]",
                 )}
               >
-                <div className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                <div className="w-10 h-10 rounded-xl bg-peach text-brand-600 flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                   {portalLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
@@ -364,7 +353,7 @@ export default function BillingPage() {
                   "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgb(var(--brand-500)/0.45)]",
                 )}
               >
-                <div className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[8deg]">
+                <div className="w-10 h-10 rounded-xl bg-peach text-brand-600 flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[8deg]">
                   <FileText className="w-4 h-4" strokeWidth={1.8} />
                 </div>
                 <p className="font-semibold text-sm text-ink-900">Invoices</p>
@@ -405,7 +394,7 @@ export default function BillingPage() {
       <Reveal y={16} delay={0.08}>
         <div className="card p-5 sm:p-6 mb-6">
           <div className="flex items-center gap-2.5 mb-5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-peach text-brand-600">
               <TrendingUp className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <h3 className="font-display text-base font-semibold tracking-[-0.01em] text-ink-900">
@@ -418,7 +407,7 @@ export default function BillingPage() {
             <UsageBar label="Staff logins" used={used.teamSeats || 1} limit={allowance.teamSeats} />
           </div>
           {canBuyChannel && (
-            <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-sunset-soft p-4 sm:flex-row sm:items-center">
+            <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-peach p-4 sm:flex-row sm:items-center">
               <p className="flex-1 text-[13px] text-ink-800">
                 <b>Need another booking channel?</b> Add one to Starter for $10/month
                 {allowance.extraChannels ? ` (you have ${allowance.extraChannels} extra)` : ""}. Or upgrade to Pro for all 4
@@ -491,10 +480,10 @@ function UsageBar({ label, used, limit }) {
           className={clsx(
             "h-full rounded-full",
             unlimited
-              ? "bg-sunset opacity-30"
+              ? "bg-brand-500 opacity-30"
               : near
                 ? "bg-gradient-to-r from-rose-400 to-rose-600"
-                : "bg-sunset",
+                : "bg-brand-500",
           )}
           initial={{ width: 0 }}
           whileInView={{ width: unlimited ? "100%" : `${pct}%` }}

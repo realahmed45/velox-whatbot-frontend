@@ -40,7 +40,7 @@ export default function StatHero({
   return (
     <Spotlight
       className={clsx(
-        "group relative z-10 mb-6 rounded-2xl bg-white px-5 py-4 text-ink-950 ring-1 ring-ink-200 shadow-[0_20px_40px_-32px_rgb(var(--ink-950)/0.35)] sm:px-6 sm:py-5",
+        "group relative z-10 mb-6 rounded-2xl bg-white px-5 py-4 text-ink-950 ring-1 ring-ink-950 shadow-[0_20px_40px_-32px_rgb(var(--ink-950)/0.35)] sm:px-6 sm:py-5",
         className,
       )}
     >
@@ -56,7 +56,7 @@ export default function StatHero({
         {/* left: icon + title */}
         <div className="flex min-w-0 items-center gap-3.5">
           {Icon && (
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgb(var(--brand-500)/0.8)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand border border-ink-950 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Icon className="h-5 w-5" strokeWidth={1.8} />
             </div>
           )}
@@ -66,7 +66,7 @@ export default function StatHero({
                 {eyebrow}
               </span>
             )}
-            <h1 className="truncate font-display text-[22px] font-semibold leading-tight tracking-[-0.04em] sm:text-[28px]">
+            <h1 className="font-display font-extrabold tracking-[-0.045em] truncate font-display text-[22px] leading-tight sm:text-[28px]">
               {title}
             </h1>
             {subtitle && <p className="mt-0.5 max-w-md truncate text-[13px] text-ink-500">{subtitle}</p>}
@@ -110,7 +110,7 @@ export default function StatHero({
           {stats.map((s) => (
             <div
               key={s.label}
-              className="shrink-0 rounded-xl bg-ink-50 px-3 py-1.5 ring-1 ring-inset ring-ink-200"
+              className="shrink-0 rounded-xl bg-offwhite px-3 py-1.5 ring-1 ring-inset ring-ink-200"
             >
               <span className={clsx("text-sm font-semibold tabular-nums", s.accent ? "text-brand-600" : "text-ink-950")}>
                 <StatValue value={s.value} />
@@ -181,7 +181,7 @@ function HeroHelp({ title = "How this works", tips = [], footer }) {
               ))}
             </ul>
             {footer && (
-              <div className="mt-3 border-t border-ink-900/[0.06] pt-3 text-[12px] text-ink-500">{footer}</div>
+              <div className="mt-3 border-t border-ink-950/20 pt-3 text-[12px] text-ink-500">{footer}</div>
             )}
           </motion.div>
         )}

@@ -37,7 +37,7 @@ export default function Tabs({ value, onChange, items, className }) {
               {active && (
                 <motion.span
                   layoutId={pillId}
-                  className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_2px_6px_-1px_rgb(var(--ink-950)/0.12)]"
+                  className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)),0_2px_6px_-1px_rgb(var(--ink-950)/0.12)]"
                   transition={{ type: "spring", stiffness: 520, damping: 38 }}
                 />
               )}

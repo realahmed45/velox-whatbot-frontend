@@ -137,7 +137,7 @@ export default function ChannelWall({
         >
           <span
             className={`grid h-7 w-7 place-items-center rounded-lg ${
-              dark ? "bg-white/[0.08] text-sunset-gold" : "bg-sunset-soft text-brand-600"
+              dark ? "bg-white/[0.08] text-sunset-gold" : "bg-peach text-brand-600"
             }`}
           >
             <Icon className="h-4 w-4" strokeWidth={1.8} />

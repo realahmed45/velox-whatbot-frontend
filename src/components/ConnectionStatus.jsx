@@ -150,7 +150,7 @@ function present(conn) {
 }
 
 const TONES = {
-  brand: { chip: "bg-sunset-soft text-brand-600 ring-sunset-flame/15", glow: "bg-sunset", edge: "bg-sunset" },
+  brand: { chip: "bg-peach text-brand-600 ring-sunset-flame/15", glow: "bg-brand-500", edge: "bg-brand-500" },
   emerald: { chip: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/15", glow: "bg-emerald-400", edge: "bg-emerald-500" },
   amber: { chip: "bg-amber-500/10 text-amber-600 ring-amber-500/15", glow: "bg-amber-400", edge: "bg-amber-500" },
   rose: { chip: "bg-rose-500/10 text-rose-600 ring-rose-500/15", glow: "bg-rose-400", edge: "bg-rose-500" },
@@ -202,7 +202,7 @@ function Blockers({ blockers, fixHref }) {
   return (
     <div className="mt-4 rounded-2xl bg-white/60 p-4 ring-1 ring-inset ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff]">
       <p className="flex items-center gap-2 text-sm font-semibold text-ink-900">
-        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sunset-soft">
+        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-peach">
           <ShieldCheck className="h-3.5 w-3.5 text-brand-600" strokeWidth={2} />
         </span>
         We're holding the switch-over until these are set
@@ -219,7 +219,7 @@ function Blockers({ blockers, fixHref }) {
               to={fixHref}
               className="group flex items-start gap-2 rounded-lg px-1 py-0.5 text-sm text-ink-700 transition hover:text-ink-900"
             >
-              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-sunset" />
+              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
               <span className="underline decoration-ink-300 underline-offset-2 transition-colors group-hover:decoration-sunset-flame">
                 {b}
               </span>
@@ -404,7 +404,7 @@ export default function ConnectionStatus({
               about a named channel — an empty list says nothing rather than
               implying everything is fine. */}
           {otaRows.length > 0 && (
-            <ul className="mt-3 divide-y divide-ink-900/[0.06] border-t border-ink-900/[0.06]">
+            <ul className="mt-3 divide-y divide-ink-950/20 border-t border-ink-950/20">
               {otaRows.map((o) => (
                 <OtaRow key={o.ota} entry={o} />
               ))}

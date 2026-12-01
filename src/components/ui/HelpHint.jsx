@@ -79,7 +79,7 @@ export default function HelpHint({ title = "How this works", tips = [], footer, 
               ))}
             </ul>
             {footer && (
-              <div className="mt-3 border-t border-ink-900/[0.06] pt-3 text-[12px] text-ink-500">{footer}</div>
+              <div className="mt-3 border-t border-ink-950/20 pt-3 text-[12px] text-ink-500">{footer}</div>
             )}
           </motion.div>
         )}

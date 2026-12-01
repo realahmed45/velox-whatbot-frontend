@@ -69,7 +69,7 @@ function DirectBookingLink({ property }) {
           href={url}
           target="_blank"
           rel="noreferrer"
-          className="flex-1 min-w-[200px] rounded-md border border-ink-200 bg-ink-50 px-3 py-2.5 text-sm text-ink-700 truncate hover:border-brand-300 hover:text-brand-700 transition"
+          className="flex-1 min-w-[200px] rounded-md border border-ink-950 bg-offwhite px-3 py-2.5 text-sm text-ink-700 truncate hover:border-brand-300 hover:text-brand-700 transition"
         >
           {url}
         </a>

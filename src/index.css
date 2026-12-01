@@ -22,41 +22,42 @@
     --out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     /* Brand tokens (light) for the first paint — src/theme/themes.js is the
        source of truth and swaps them for the app's dark mode. */
-    --brand-50: 255 244 237;
-    --ink-50: 250 250 249;
-    --brand-100: 255 230 213;
-    --ink-100: 245 245 244;
-    --brand-200: 255 201 168;
-    --ink-200: 231 229 228;
-    --brand-300: 255 165 113;
-    --ink-300: 214 211 209;
-    --brand-400: 255 125 62;
-    --ink-400: 168 162 158;
-    --brand-500: 255 90 31;
-    --ink-500: 112 106 101;
-    --brand-600: 196 64 18;
-    --ink-600: 87 83 78;
-    --brand-700: 160 51 14;
-    --ink-700: 68 64 60;
-    --brand-800: 128 42 13;
-    --ink-800: 41 37 36;
-    --brand-900: 102 36 13;
-    --ink-900: 28 25 23;
-    --brand-950: 58 17 5;
-    --ink-950: 10 10 10;
+    --brand-50: 255 247 237;
+    --ink-50: 250 249 247;
+    --brand-100: 255 237 213;
+    --ink-100: 244 242 238;
+    --brand-200: 254 215 170;
+    --ink-200: 232 228 222;
+    --brand-300: 253 186 116;
+    --ink-300: 212 207 200;
+    --brand-400: 251 146 60;
+    --ink-400: 165 159 151;
+    --brand-500: 249 115 22;
+    --ink-500: 107 101 94;
+    --brand-600: 194 65 12;
+    --ink-600: 84 79 73;
+    --brand-700: 154 52 18;
+    --ink-700: 64 60 56;
+    --brand-800: 124 45 18;
+    --ink-800: 40 38 36;
+    --brand-900: 100 38 16;
+    --ink-900: 28 27 26;
+    --brand-950: 67 20 7;
+    --ink-950: 17 17 17;
     --night-600: 58 56 54;
     --night-700: 38 36 35;
-    --night-800: 23 22 21;
-    --night-900: 15 15 15;
-    --night-950: 10 10 10;
-    --fire-1: 255 160 64;
-    --fire-2: 255 90 31;
-    --fire-3: 232 67 15;
+    --night-800: 28 27 26;
+    --night-900: 17 17 17;
+    --night-950: 17 17 17;
+    --fire-1: 251 146 60;
+    --fire-2: 249 115 22;
+    --fire-3: 234 88 12;
     --white: 255 255 255;
-    --canvas: #FFFFFF;
-    --canvas-rgb: 255 255 255;
-    --offwhite: 250 250 249;
-    --deep: 10 10 10;
+    --canvas: #FFFCF7;
+    --canvas-rgb: 255 252 247;
+    --offwhite: 255 243 232;
+    --peach: 255 232 214;
+    --deep: 17 17 17;
   }
   html {
     scroll-behavior: smooth;
@@ -73,7 +74,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight;
+    @apply font-display tracking-[-0.035em];
   }
   /* The old "serif italic accent" words: now upright Geist in brand orange. */
   .font-serif {
@@ -92,183 +93,147 @@
 }
 
 @layer components {
-  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  /* ── Buttons: PILLS (the landing design) ─────────────────────────────── */
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+    @apply relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
       select-none whitespace-nowrap isolate
       focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none;
     transition:
-      transform 0.35s var(--spring),
-      box-shadow 0.35s var(--out-expo),
-      background-color 0.25s ease,
-      border-color 0.25s ease,
+      transform 0.25s var(--out-expo),
+      box-shadow 0.25s var(--out-expo),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
       color 0.2s ease;
   }
   .btn:active {
-    transform: scale(0.96);
-    transition-duration: 0.12s;
+    transform: scale(0.98);
+    transition-duration: 0.1s;
   }
   .btn:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(var(--brand-500)/0.55);
+    box-shadow: 0 0 0 3px rgb(var(--canvas-rgb)), 0 0 0 5px rgb(var(--brand-500)/0.6);
   }
 
-  /* Primary: the sunset. Specular edge on top, a light sweep on hover. */
+  /* Primary: solid orange pill, near-black text (AA). */
   .btn-primary {
-    @apply btn text-onbrand overflow-hidden;
+    @apply btn text-onbrand;
     background: rgb(var(--brand-500));
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-      0 1px 2px rgb(var(--ink-950)/0.12),
-      0 8px 20px -10px rgb(var(--brand-500)/0.7);
-  }
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.9s var(--out-expo);
-    pointer-events: none;
+    box-shadow: 0 10px 24px -14px rgb(var(--brand-500)/0.9);
   }
   .btn-primary:hover {
-    background: rgb(var(--brand-600));
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-      0 2px 4px rgb(var(--ink-950)/0.12),
-      0 14px 28px -12px rgb(var(--brand-500)/0.75);
-  }
-  .btn-primary:hover::after {
-    transform: translateX(120%);
+    background: rgb(var(--brand-400));
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -14px rgb(var(--brand-500)/0.95);
   }
 
-  /* Secondary: frosted glass chip. */
+  /* Secondary: outlined pill with a dark hairline; fills ink on hover. */
   .btn-secondary {
-    @apply btn text-ink-800;
-    background: rgb(var(--white)/0.72);
-    backdrop-filter: blur(14px) saturate(180%);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-      0 0 0 1px rgb(var(--ink-950)/0.08),
-      0 2px 6px -2px rgb(var(--ink-950)/0.08);
+    @apply btn text-ink-950;
+    background: transparent;
+    border: 1.5px solid rgb(var(--ink-950));
   }
   .btn-secondary:hover {
-    background: rgb(var(--white)/0.95);
+    background: rgb(var(--ink-950));
+    color: rgb(var(--white));
     transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 0 #fff,
-      0 0 0 1px rgb(var(--brand-500)/0.28),
-      0 10px 24px -10px rgb(var(--brand-500)/0.35);
   }
 
   .btn-ghost {
-    @apply btn text-ink-600;
+    @apply btn text-ink-700;
   }
   .btn-ghost:hover {
-    @apply text-ink-900;
-    background: rgb(var(--ink-950)/0.05);
+    @apply text-ink-950;
+    background: rgb(var(--ink-950)/0.06);
   }
 
   .btn-danger {
     @apply btn text-white;
-    background: linear-gradient(115deg, #ff5d6c, #e11d48);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
-      0 6px 18px -6px rgba(225, 29, 72, 0.55);
+    background: #e11d48;
+    border: 1.5px solid #e11d48;
   }
   .btn-danger:hover {
+    background: #be123c;
     transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
-      0 14px 30px -10px rgba(225, 29, 72, 0.6);
   }
 
   .btn-premium {
     @apply btn-primary;
   }
 
-  /* Dark glass button — for use on night/marketing surfaces. */
+  /* Pill on dark surfaces. */
   .btn-glass-dark {
     @apply btn text-white;
-    background: rgb(var(--white)/0.06);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      0 0 0 1px rgba(255, 255, 255, 0.1);
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
   }
   .btn-glass-dark:hover {
-    background: rgb(var(--white)/0.12);
+    background: #ffffff;
+    color: #111111;
     transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.2),
-      0 12px 30px -12px rgb(var(--brand-500)/0.5);
   }
 
-  /* ── Inputs ──────────────────────────────────────────────────────────── */
+  /* ── Inputs: white, dark hairline, orange focus ──────────────────────── */
   .input {
-    @apply block w-full rounded-xl px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none;
-    background: rgb(var(--white)/0.78);
-    border: 1px solid rgb(var(--ink-950)/0.1);
-    box-shadow: inset 0 1px 2px rgb(var(--ink-950)/0.04);
+    @apply block w-full min-h-[44px] rounded-xl px-4 py-2.5 text-sm text-ink-950 placeholder:text-ink-400 focus:outline-none;
+    background: rgb(var(--white));
+    border: 1px solid rgb(var(--ink-950)/0.75);
     transition:
       border-color 0.2s ease,
-      box-shadow 0.3s var(--out-expo),
-      background-color 0.2s ease;
+      box-shadow 0.25s var(--out-expo);
   }
   .input:hover {
-    border-color: rgb(var(--ink-950)/0.18);
+    border-color: rgb(var(--ink-950));
   }
   .input:focus {
-    background: rgb(var(--white));
-    border-color: rgb(var(--brand-500)/0.65);
-    box-shadow:
-      0 0 0 4px rgb(var(--brand-500)/0.12),
-      0 6px 20px -10px rgb(var(--brand-500)/0.4);
+    border-color: rgb(var(--brand-500));
+    box-shadow: 0 0 0 4px rgb(var(--brand-500)/0.16);
   }
   .textarea {
     @apply input resize-none;
   }
   .label {
-    @apply block text-[13px] font-medium text-ink-700 mb-1.5;
+    @apply block text-[13px] font-semibold text-ink-800 mb-1.5;
   }
 
-  /* ── Cards: liquid glass ─────────────────────────────────────────────── */
-  /* No backdrop-filter on cards: dozens of blurred cards on one screen made
-     scrolling stutter. A near-opaque fill reads as glass on the soft canvas. */
+  /* ── Cards: white with a thin DARK outline (the signature) ───────────── */
   .card {
-    @apply relative rounded-2xl;
-    background: rgb(var(--white)/0.9);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-      0 0 0 1px rgb(var(--ink-950)/0.06),
-      0 1px 2px rgb(var(--ink-950)/0.04),
-      0 8px 24px -12px rgb(var(--ink-950)/0.1);
+    @apply relative rounded-[20px];
+    background: rgb(var(--white));
+    border: 1px solid rgb(var(--ink-950));
   }
   .card-hover {
     @apply card;
     transition:
-      transform 0.45s var(--spring),
-      box-shadow 0.45s var(--out-expo);
+      transform 0.3s var(--out-expo),
+      box-shadow 0.3s var(--out-expo);
   }
   .card-hover:hover {
     transform: translateY(-3px);
-    box-shadow:
-      inset 0 1px 0 0 #fff,
-      0 0 0 1px rgb(var(--brand-500)/0.22),
-      0 18px 40px -16px rgb(var(--brand-500)/0.35);
+    box-shadow: 6px 6px 0 0 rgb(var(--brand-500));
   }
-  /* Dark liquid glass — sidebar, marketing surfaces. */
+  /* Featured: an orange block offset behind the card. */
+  .card-featured {
+    @apply card;
+    box-shadow: 10px 10px 0 0 rgb(var(--brand-500));
+  }
+  .card-peach {
+    @apply card;
+    background: rgb(var(--peach));
+  }
+  .card-orange {
+    @apply card text-onbrand;
+    background: rgb(var(--brand-500));
+  }
+  /* Ink card — the one dark accent in a set. */
   .card-dark {
-    @apply relative rounded-2xl text-white;
-    background: linear-gradient(180deg, rgb(var(--night-800)), rgb(var(--night-900)));
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-      0 0 0 1px rgba(255, 255, 255, 0.07),
-      0 24px 60px -24px rgba(0, 0, 0, 0.6);
+    @apply relative rounded-[20px] text-white;
+    background: rgb(var(--ink-950));
+    border: 1px solid rgb(var(--ink-950));
+  }
+  .kicker {
+    @apply text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600;
+  }
+  .display-title {
+    @apply font-display font-extrabold tracking-[-0.045em] leading-[0.95] text-ink-950;
   }
 
   /* Pages lifted into Settings tabs carry their old outer padding; the
@@ -296,36 +261,35 @@
 
   /* ── Chips + badges ──────────────────────────────────────────────────── */
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
-    transition: transform 0.3s var(--spring);
+    @apply inline-flex items-center gap-1 rounded-full border border-ink-950 bg-white px-3 py-1 text-xs font-semibold text-ink-900;
+    transition: transform 0.25s var(--out-expo), background-color 0.2s ease;
   }
   .chip:hover {
     transform: translateY(-1px);
   }
   .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset;
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold;
   }
   .badge-green {
-    @apply badge bg-emerald-50 text-emerald-700 ring-emerald-600/15;
+    @apply badge border-emerald-700/40 bg-emerald-50 text-emerald-800;
   }
   .badge-yellow {
-    @apply badge bg-amber-50 text-amber-700 ring-amber-600/20;
+    @apply badge border-amber-700/40 bg-amber-50 text-amber-800;
   }
   .badge-red {
-    @apply badge bg-rose-50 text-rose-700 ring-rose-600/15;
+    @apply badge border-rose-700/40 bg-rose-50 text-rose-800;
   }
   .badge-blue {
-    @apply badge bg-sky-50 text-sky-700 ring-sky-600/15;
+    @apply badge border-sky-700/40 bg-sky-50 text-sky-800;
   }
   .badge-gray {
-    @apply badge bg-ink-100/80 text-ink-600 ring-ink-500/10;
+    @apply badge border-ink-950/25 bg-ink-100 text-ink-700;
   }
   .badge-brand {
-    @apply badge bg-orange-50 text-orange-700 ring-orange-600/15;
+    @apply badge border-brand-600/40 bg-brand-50 text-brand-700;
   }
   .badge-premium {
-    @apply badge text-violet-700 ring-violet-600/15;
-    background: linear-gradient(115deg, rgb(var(--fire-1)/0.18), rgb(var(--brand-500)/0.12), rgba(232, 74, 18, 0.16));
+    @apply badge border-ink-950 bg-ink-950 text-white;
   }
 
   .gradient-text,
@@ -336,11 +300,11 @@
     color: transparent;
   }
   .section-heading {
-    @apply font-display text-lg font-semibold text-ink-900 tracking-tight;
+    @apply font-display text-xl font-extrabold text-ink-950 tracking-[-0.03em];
   }
   .divider {
     @apply h-px my-4;
-    background: linear-gradient(90deg, transparent, rgb(var(--ink-950)/0.1), transparent);
+    background: rgb(var(--ink-950)/0.7);
   }
 
   /* ── Toggle: springy knob that stretches while pressed (Jitter-style) ── */
@@ -352,8 +316,8 @@
   }
   .toggle .slider {
     @apply absolute inset-0 rounded-full;
-    background: rgb(var(--ink-950)/0.14);
-    box-shadow: inset 0 1px 2px rgb(var(--ink-950)/0.12);
+    background: rgb(var(--ink-950)/0.12);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink-950)/0.8);
     transition:
       background 0.3s ease,
       box-shadow 0.3s ease;
@@ -372,10 +336,8 @@
     width: 1.6rem;
   }
   .toggle input:checked + .slider {
-    background: var(--sunset);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 4px 14px -4px rgb(var(--brand-500)/0.55);
+    background: rgb(var(--brand-500));
+    box-shadow: inset 0 0 0 1px rgb(var(--ink-950));
   }
   .toggle input:checked + .slider::before {
     transform: translateX(20px);
@@ -459,22 +421,16 @@
 
   /* ── Glass surfaces ─────────────────────────────────────── */
   .glass {
-    background: rgb(var(--white)/0.6);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    box-shadow:
-      0 8px 32px 0 rgb(var(--ink-950)/0.08),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    background: rgb(var(--white)/0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--ink-950)/0.85);
   }
+  /* Modals, drawers, dropdowns: solid white with the dark hairline. */
   .glass-strong {
-    background: rgb(var(--white)/0.82);
-    backdrop-filter: blur(28px) saturate(200%);
-    -webkit-backdrop-filter: blur(28px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    box-shadow:
-      0 20px 60px -10px rgb(var(--ink-950)/0.18),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    background: rgb(var(--white));
+    border: 1px solid rgb(var(--ink-950));
+    box-shadow: 0 24px 60px -24px rgb(var(--ink-950)/0.35);
   }
   .glass-dark {
     background: rgba(14, 12, 22, 0.6);
@@ -763,24 +719,18 @@
   /* Plain white surface with a crisp hairline — readable all day. */
   .surface {
     background: rgb(var(--white));
-    border-radius: 1rem;
-    box-shadow:
-      0 0 0 1px var(--hairline),
-      0 1px 2px rgb(var(--ink-950)/0.04),
-      0 8px 24px -16px rgb(var(--ink-950)/0.14);
+    border-radius: 20px;
+    border: 1px solid rgb(var(--ink-950));
   }
   /* Floating menus/popovers in the shell. Solid — no backdrop blur. */
   .popover {
     background: rgb(var(--white));
-    border-radius: 1rem;
-    box-shadow:
-      0 0 0 1px var(--hairline),
-      0 4px 8px -2px rgb(var(--ink-950)/0.06),
-      0 24px 56px -20px rgb(var(--ink-950)/0.28);
+    border-radius: 18px;
+    border: 1px solid rgb(var(--ink-950));
+    box-shadow: 6px 6px 0 0 rgb(var(--brand-500));
   }
   .kbd {
-    @apply inline-flex min-w-[20px] items-center justify-center rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-500;
-    box-shadow: inset 0 -1px 0 rgb(var(--ink-950)/0.08), 0 0 0 1px rgb(var(--ink-950)/0.08);
+    @apply inline-flex min-w-[20px] items-center justify-center rounded-md border border-ink-950/60 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-700;
   }
 }
 

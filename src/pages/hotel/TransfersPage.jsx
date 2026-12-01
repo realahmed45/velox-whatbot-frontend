@@ -135,15 +135,15 @@ export default function TransfersPage() {
   }, [upcoming, transfers]);
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       <Reveal>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div className="group flex items-center gap-3.5 min-w-0">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand border border-ink-950 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Car className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
+              <h1 className="font-display font-extrabold tracking-[-0.045em] text-[30px] leading-[1.02] text-ink-950 sm:text-[42px]">
                 Transfers
               </h1>
               <p className="text-sm text-ink-500">
@@ -155,7 +155,7 @@ export default function TransfersPage() {
           <Magnetic strength={0.25}>
             <button
               onClick={() => setShowNew(true)}
-              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
+              className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
             >
               <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" />{" "}
               Add transfer
@@ -176,12 +176,12 @@ export default function TransfersPage() {
             <div
               className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                 k.hero
-                  ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
-                  : "bg-white ring-1 ring-ink-200 hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
+                  ? "bg-brand-500 text-onbrand border border-ink-950"
+                  : "bg-white ring-1 ring-ink-950 hover:shadow-[6px_6px_0_0_rgb(var(--brand-500))] hover:ring-brand-500/25"
               }`}
             >
               {k.hero && (
-                <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-500 opacity-30 blur-2xl" />
+                <div aria-hidden className="hidden" />
               )}
               <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
               <div className="relative flex items-start justify-between gap-2">
@@ -190,13 +190,13 @@ export default function TransfersPage() {
                 </p>
                 <span
                   className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                    k.hero ? "bg-[#FFFFFF]/30 text-onbrand" : "bg-brand-50 text-brand-600"
+                    k.hero ? "bg-white/30 text-onbrand" : "bg-brand-50 text-brand-600"
                   }`}
                 >
                   <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                 </span>
               </div>
-              <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
+              <p className={`relative mt-3 text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
                 {loading ? "—" : <NumberTicker value={k.value} />}
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function TransfersPage() {
       {loading ? (
         <div className="space-y-2.5">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink-200">
+            <div key={i} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink-950">
               <div className="h-11 w-11 rounded-xl bg-ink-900/[0.06] animate-pulse" />
               <div className="flex-1 space-y-2">
                 <div className="h-4 w-48 max-w-full rounded bg-ink-900/[0.06] animate-pulse" />
@@ -247,7 +247,7 @@ export default function TransfersPage() {
           action={
             <button
               onClick={() => setShowNew(true)}
-              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
+              className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
             >
               <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add a transfer
             </button>
@@ -472,7 +472,7 @@ function NewTransferModal({ open, onClose, onCreated }) {
           <button
             onClick={submit}
             disabled={saving}
-            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] disabled:opacity-60"
+            className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] disabled:opacity-60"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Add transfer
@@ -496,7 +496,7 @@ function NewTransferModal({ open, onClose, onCreated }) {
               className={`group flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-[background-color,box-shadow,color] ${
                 form.direction === val
                   ? "bg-brand-50 text-ink-950 shadow-[0_0_0_1.5px_rgb(var(--brand-500)),0_10px_24px_-12px_rgb(var(--brand-500)/0.45)]"
-                  : "bg-white/60 text-ink-600 ring-1 ring-ink-900/[0.08] hover:bg-white"
+                  : "bg-white/60 text-ink-600 ring-1 ring-ink-950/80 hover:bg-white"
               }`}
             >
               <Icon

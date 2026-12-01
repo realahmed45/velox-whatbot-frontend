@@ -115,7 +115,7 @@ export default function PropertyPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-[1400px] px-4 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8" aria-busy="true">
+      <div className="mx-auto max-w-[1400px] px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8" aria-busy="true">
         <div className="flex items-center gap-3.5 mb-8">
           <div className="h-11 w-11 rounded-xl bg-ink-900/[0.06] animate-pulse" />
           <div className="space-y-2">
@@ -135,14 +135,14 @@ export default function PropertyPage() {
   const property = properties.find((p) => p._id === activeId) || null;
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="group flex items-center gap-3.5 min-w-0">
-          <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)] ${hop}`}>
+          <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand border border-ink-950 ${hop}`}>
             <Hotel className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
+            <h1 className="font-display font-extrabold tracking-[-0.045em] text-[30px] leading-[1.02] text-ink-950 sm:text-[42px]">
               Property &amp; <span className="text-brand-600">Rooms</span>
             </h1>
             <p className="text-sm text-ink-500">
@@ -324,7 +324,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
   };
 
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <p className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">Import from your OTAs</p>
         <button
@@ -344,7 +344,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
       ) : unavailable ? (
         <div className="text-center py-8">
           <div className="relative mx-auto mb-4 grid h-14 w-14 place-items-center">
-            <span aria-hidden className="absolute inset-0 rounded-full bg-brand-500 opacity-20 blur-2xl" />
+            <span aria-hidden className="hidden" />
             <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-amber-50 text-amber-500 ring-1 ring-amber-500/20">
               <CloudDownload className="w-6 h-6" strokeWidth={1.8} />
             </span>
@@ -356,7 +356,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
           </p>
           <button
             onClick={onManual}
-            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group mt-5 min-h-[44px]"
+            className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group mt-5 min-h-[44px]"
           >
             <Building2 className={`w-4 h-4 ${hop}`} /> Set up manually
           </button>
@@ -373,7 +373,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...spring, delay: i * 0.05 }}
-              className="flex flex-wrap items-center gap-3 rounded-xl bg-white/60 p-4 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff] transition-[transform,background-color] duration-500 ease-spring hover:-translate-y-0.5 hover:bg-white/90"
+              className="flex flex-wrap items-center gap-3 rounded-xl bg-white/60 p-4 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] transition-[transform,background-color] duration-500 ease-spring hover:-translate-y-0.5 hover:bg-white/90"
             >
               <div className="flex-1 min-w-[180px]">
                 <p className="font-geist font-semibold text-ink-900">{p.name}</p>
@@ -390,7 +390,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
                 <button
                   onClick={() => doImport(p)}
                   disabled={!!importing}
-                  className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] px-3.5 py-2 text-xs disabled:opacity-60"
+                  className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] px-3.5 py-2 text-xs disabled:opacity-60"
                 >
                   {importing === p.channexId ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -553,7 +553,7 @@ function ManualCreateForm({ onBack, onDone }) {
           <p className="text-sm text-amber-800 mt-1">{limitError}</p>
           <Link
             to="/dashboard/billing"
-            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-3 min-h-[40px] px-3.5 py-2 text-xs"
+            className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-3 min-h-[40px] px-3.5 py-2 text-xs"
           >
             See upgrade options
           </Link>
@@ -564,7 +564,7 @@ function ManualCreateForm({ onBack, onDone }) {
       <button
         onClick={submit}
         disabled={saving || !!limitError}
-        className="mt-5 btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
+        className="mt-5 btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
       >
         {saving ? (
           <Loader2 className="w-4 h-4 animate-spin" />
@@ -640,7 +640,7 @@ function PropertyEditor({ property, onChanged }) {
 
       {/* Details */}
       <Reveal>
-      <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+      <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
         <div className="mb-5"><div className="group flex items-center gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Building2 className="h-5 w-5" strokeWidth={1.8} />
@@ -740,7 +740,7 @@ function PropertyEditor({ property, onChanged }) {
           <button
             onClick={saveDetails}
             disabled={saving}
-            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
+            className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
           >
             {saving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -826,7 +826,7 @@ function PhotosCard({ property, onChanged }) {
 
   return (
     <Reveal>
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="group flex items-center gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
@@ -879,7 +879,7 @@ function PhotosCard({ property, onChanged }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={spring}
-              className="relative group aspect-square rounded-xl overflow-hidden ring-1 ring-ink-900/[0.07] shadow-[0_6px_16px_-10px_rgb(var(--ink-950)/0.35)]"
+              className="relative group aspect-square rounded-xl overflow-hidden ring-1 ring-ink-950/80 shadow-[0_6px_16px_-10px_rgb(var(--ink-950)/0.35)]"
             >
               <img
                 src={p.url}
@@ -947,7 +947,7 @@ function RoomsSection({ property }) {
 
   return (
     <Reveal>
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="group flex items-center gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
@@ -957,7 +957,7 @@ function RoomsSection({ property }) {
         </div>
         <button
           onClick={() => setEditing({})}
-          className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] px-3.5 py-2 text-xs"
+          className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] px-3.5 py-2 text-xs"
         >
           <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add room
         </button>
@@ -972,7 +972,7 @@ function RoomsSection({ property }) {
       ) : rooms.length === 0 ? (
         <div className="text-center py-10 rounded-xl border-2 border-dashed border-ink-900/10 bg-white/40">
           <div className="relative mx-auto mb-3 grid h-14 w-14 place-items-center">
-            <span aria-hidden className="absolute inset-0 rounded-full bg-brand-500 opacity-20 blur-2xl" />
+            <span aria-hidden className="hidden" />
             <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600">
               <BedDouble className="w-6 h-6" strokeWidth={1.8} />
             </span>
@@ -990,7 +990,7 @@ function RoomsSection({ property }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ ...spring, delay: Math.min(i, 8) * 0.05 }}
-              className={`group rounded-xl p-4 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff] transition-[transform,background-color,box-shadow] duration-500 ease-spring ${r.active === false ? "bg-ink-900/[0.02] opacity-60" : "bg-white/60 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[inset_0_1px_0_#fff,0_14px_30px_-18px_rgb(var(--brand-500)/0.35)]"}`}
+              className={`group rounded-xl p-4 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] transition-[transform,background-color,box-shadow] duration-500 ease-spring ${r.active === false ? "bg-ink-900/[0.02] opacity-60" : "bg-white/60 hover:-translate-y-0.5 hover:bg-white/90 hover:border border-ink-950"}`}
             >
               <div className="flex flex-wrap items-start gap-3">
                 <div className="flex-1 min-w-[200px]">
@@ -1305,7 +1305,7 @@ function RoomModal({ open, room, property, onClose, onSaved }) {
           </div>
         </div>
         {isEdit && (
-          <label className="flex items-center justify-between rounded-xl bg-white/60 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff] px-4 py-3">
+          <label className="flex items-center justify-between rounded-xl bg-white/60 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] px-4 py-3">
             <span className="text-sm text-ink-700 font-medium">
               Active — the AI can offer and book this room
             </span>
@@ -1342,7 +1342,7 @@ function TransfersSettingsCard({ property, onChanged }) {
 
   return (
     <Reveal>
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="group flex items-center gap-3 mb-5">
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 ${hop}`}>
           <Plane className="h-5 w-5" strokeWidth={1.8} />
@@ -1356,7 +1356,7 @@ function TransfersSettingsCard({ property, onChanged }) {
       </div>
 
       <div className="space-y-3">
-        <div className="rounded-xl bg-white/60 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff] px-4 py-3">
+        <div className="rounded-xl bg-white/60 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-ink-800">
@@ -1408,7 +1408,7 @@ function TransfersSettingsCard({ property, onChanged }) {
           </AnimatePresence>
         </div>
 
-        <div className="rounded-xl bg-white/60 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff] px-4 py-3 flex items-center justify-between gap-3">
+        <div className="rounded-xl bg-white/60 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] px-4 py-3 flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-ink-800">
               Offer partner transfer service
@@ -1439,7 +1439,7 @@ function TransfersSettingsCard({ property, onChanged }) {
         <button
           onClick={save}
           disabled={saving}
-          className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
+          className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
         >
           {saving ? (
             <Loader2 className="w-4 h-4 animate-spin" />

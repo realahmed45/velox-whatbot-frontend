@@ -158,7 +158,7 @@ export default function PhotoUploader({
           "group w-full rounded-2xl border-2 border-dashed text-center transition-all duration-500 ease-spring",
           compact ? "px-4 py-5" : "px-5 py-7",
           dragging
-            ? "scale-[1.01] border-sunset-flame/60 bg-sunset-soft shadow-[0_18px_40px_-20px_rgb(var(--brand-600)/0.5)]"
+            ? "scale-[1.01] border-sunset-flame/60 bg-peach shadow-[0_18px_40px_-20px_rgb(var(--brand-600)/0.5)]"
             : "border-ink-900/15 bg-white/50 hover:border-sunset-flame/40 hover:bg-white/80",
           (uploading || full) && "opacity-60 cursor-not-allowed",
         )}
@@ -172,7 +172,7 @@ export default function PhotoUploader({
           </>
         ) : (
           <>
-            <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.14),0_8px_20px_-8px_rgb(var(--brand-600)/0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-8deg]">
+            <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-white border border-ink-950 transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-8deg]">
               <ImagePlus className="w-5 h-5 text-brand-600" />
             </span>
             <p className="mt-2.5 text-sm font-semibold text-ink-800">
@@ -217,7 +217,7 @@ export default function PhotoUploader({
           {photos.map((p, i) => (
             <div
               key={`${p.url}-${i}`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-ink-900/[0.06] ring-1 ring-ink-900/[0.08] transition-transform duration-500 ease-spring hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgb(var(--ink-950)/0.4)]"
+              className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-ink-900/[0.06] ring-1 ring-ink-950/80 transition-transform duration-500 ease-spring hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgb(var(--ink-950)/0.4)]"
             >
               <img
                 src={p.url}
@@ -228,7 +228,7 @@ export default function PhotoUploader({
 
               {/* The first photo is the one guests see first — say so. */}
               {i === 0 && (
-                <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-sunset px-2 py-0.5 text-[10px] font-semibold text-onbrand shadow-[0_4px_10px_-4px_rgb(var(--brand-600)/0.7)]">
+                <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-semibold text-onbrand shadow-[0_4px_10px_-4px_rgb(var(--brand-600)/0.7)]">
                   <Star className="w-2.5 h-2.5 fill-current" />
                   Cover
                 </span>

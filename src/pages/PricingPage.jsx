@@ -72,25 +72,22 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
   if (embedded) return grid;
 
   return (
-    <div className="relative isolate overflow-hidden bg-white px-4 py-20 text-ink-950 sm:py-28">
-      <div aria-hidden className="absolute left-1/2 top-[-260px] -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.18),transparent)]" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[620px] bg-[radial-gradient(rgba(10,10,10,0.12)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_70%_80%_at_50%_0%,black,transparent)]" />
+    <div className="relative isolate overflow-hidden bg-cream px-4 py-16 text-ink-950 sm:py-24">
       <div className="relative mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
+        <div className="mb-10">
           <Reveal>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-sm">
-              <Hotel className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> The AI channel manager for hotels
-            </span>
+            <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600">
+              <Hotel className="h-3.5 w-3.5" strokeWidth={2} /> Pricing
+            </p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="mt-6 text-[44px] font-semibold leading-[1] tracking-[-0.045em] text-ink-950 sm:text-[64px]">
-              Simple, honest <span className="text-brand-500">pricing</span>
+            <h1 className="font-display mt-3 text-[44px] font-extrabold leading-[0.95] tracking-[-0.05em] text-ink-950 sm:text-[72px]">
+              Pick your room <span className="text-brand-500">key.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink-600 sm:text-base">
-              Sync Booking.com, Airbnb, Trip.com and Expedia, and let your AI answer every guest in their inbox. One flat monthly
-              price. No per-booking fees.
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-700 sm:text-[17px]">
+              Three plans by number of rooms. Channel sync and AI messaging in every one. No booking fees, ever.
             </p>
           </Reveal>
         </div>
@@ -99,26 +96,26 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
 
         {/* Comparison */}
         <div className="mt-20">
-          <h2 className="text-center font-display text-3xl font-semibold tracking-[-0.03em] text-ink-950">Compare plans</h2>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-ink-200 bg-white">
+          <h2 className="font-display text-[34px] font-extrabold tracking-[-0.045em] text-ink-950 sm:text-[44px]">Compare plans.</h2>
+          <div className="mt-8 overflow-x-auto rounded-[20px] border border-ink-950 bg-white">
             <table className="w-full min-w-[640px] text-left text-[13.5px]">
               <thead>
-                <tr className="border-b border-ink-900/[0.06] text-ink-500">
+                <tr className="border-b border-ink-950 bg-offwhite text-ink-600">
                   <th className="p-4 font-medium" />
                   <th className="p-4 font-semibold text-ink-900">Starter</th>
                   <th className="p-4 font-semibold text-ink-900">
-                    Pro <span className="ml-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] text-brand-600">Most popular</span>
+                    Pro <span className="ml-1 rounded-full border border-ink-950 bg-brand-500 px-2 py-0.5 text-[11px] text-onbrand">Most popular</span>
                   </th>
                   <th className="p-4 font-semibold text-ink-900">Business</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink-900/[0.05]">
+              <tbody className="divide-y divide-ink-950/15">
                 {COMPARE.map(([label, ...cells]) => (
                   <tr key={label}>
                     <td className="p-4 font-medium text-ink-600">{label}</td>
                     {cells.map((c, i) => (
                       <td key={i} className="p-4 text-ink-900">
-                        {c === "✓" ? <Check className="h-4 w-4 text-emerald-600" /> : c === "-" ? <Minus className="h-4 w-4 text-ink-300" /> : c}
+                        {c === "✓" ? <Check className="h-4 w-4 text-brand-600" /> : c === "-" ? <Minus className="h-4 w-4 text-ink-300" /> : c}
                       </td>
                     ))}
                   </tr>
@@ -130,12 +127,15 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
 
         {/* FAQ */}
         <div className="mx-auto mt-20 max-w-3xl">
-          <h2 className="text-center font-display text-3xl font-semibold tracking-[-0.03em] text-ink-950">Questions</h2>
-          <div className="mt-8 space-y-3">
+          <h2 className="font-display text-[34px] font-extrabold tracking-[-0.045em] text-ink-950 sm:text-[44px]">Questions hoteliers ask.</h2>
+          <div className="mt-8 border-t border-ink-950/70">
             {FAQ.map(([q, a]) => (
-              <details key={q} className="group rounded-2xl border border-ink-200 bg-white p-5">
-                <summary className="cursor-pointer list-none font-semibold text-ink-900">{q}</summary>
-                <p className="mt-2 text-[14px] text-ink-600">{a}</p>
+              <details key={q} className="group border-b border-ink-950/70 py-5">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-950">
+                  {q}
+                  <span aria-hidden className="text-[20px] font-semibold text-brand-600 transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2 pr-8 text-[15px] leading-relaxed text-ink-700">{a}</p>
               </details>
             ))}
           </div>

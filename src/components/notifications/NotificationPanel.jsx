@@ -168,7 +168,7 @@ export default function NotificationPanel({ onClose }) {
                 <button
                   onClick={loadMore}
                   disabled={loadingMore}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-neutral-600 ring-1 ring-ink-200 transition hover:bg-neutral-50 hover:text-neutral-950 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-neutral-600 ring-1 ring-ink-950 transition hover:bg-offwhite hover:text-neutral-950 disabled:opacity-60"
                 >
                   {loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   {loadingMore ? "Loading…" : "Load more"}
@@ -200,7 +200,7 @@ function Row({ n, now, onOpen, onDelete, onRead }) {
         onClick={onOpen}
         className={clsx(
           "flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 pr-9 text-left transition-colors",
-          unread ? "bg-brand-50/60 hover:bg-brand-50" : "hover:bg-neutral-50",
+          unread ? "bg-brand-50/60 hover:bg-brand-50" : "hover:bg-offwhite",
         )}
       >
         <NotificationIcon notification={n} />
@@ -280,7 +280,7 @@ function Empty({ unreadOnly }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
       <div className="relative mb-4">
-        <div aria-hidden className="absolute -inset-4 rounded-full bg-brand-500/15 blur-xl" />
+        <div aria-hidden className="hidden" />
         <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-600 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_10px_24px_-10px_rgb(var(--brand-500)/0.5)]">
           <BellRing className="h-6 w-6" strokeWidth={1.8} />
         </div>

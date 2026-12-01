@@ -25,7 +25,7 @@ const CHANNELS = [
     onText:
       "Answers guests inside their Booking.com, Airbnb, Trip.com and Expedia inboxes.",
     Icon: Globe2,
-    tint: "bg-sunset-soft text-brand-600",
+    tint: "bg-peach text-brand-600",
   },
   FEATURES.whatsapp && {
     field: "whatsappAiEnabled",
@@ -51,7 +51,7 @@ export default function AiChannelToggles({
   masterOn = true,
 }) {
   return (
-    <div className="divide-y divide-ink-900/[0.06]">
+    <div className="divide-y divide-ink-950/20">
       {CHANNELS.map((c) => (
         <AiChannelToggle
           key={c.field}
@@ -117,7 +117,7 @@ function AiChannelToggle({
   return (
     <div className="group flex items-start gap-3 py-3.5 first:pt-0 last:pb-0">
       <span
-        className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1 ring-ink-900/[0.05] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${tint}`}
+        className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ring-1 ring-ink-950/80 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${tint}`}
       >
         <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </span>

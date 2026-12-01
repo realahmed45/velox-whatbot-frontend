@@ -142,7 +142,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
 
   return (
     <div>
-      <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-neutral-50 px-3.5 py-3 text-[13px] text-neutral-600">
+      <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-offwhite px-3.5 py-3 text-[13px] text-neutral-600">
         <Lock className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" />
         <p>
           <span className="font-semibold text-ink-950">Private numbers stay private.</span> Your AI only gives a
@@ -151,7 +151,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
         </p>
       </div>
 
-      <div className={`${panel} divide-y divide-neutral-100 overflow-hidden`}>
+      <div className={`${panel} divide-y divide-ink-950/20 overflow-hidden`}>
         {roles.map((role) => {
           const meta = ROLE_META[role.key] || { icon: UserRound, help: "" };
           const Icon = meta.icon;
@@ -171,7 +171,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
                 type="button"
                 onClick={() => toggle(role.key)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-neutral-50/80 sm:px-5"
+                className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-offwhite/80 sm:px-5"
               >
                 <span
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
@@ -278,7 +278,7 @@ function ContactFields({ row, errors, onChange, removable, clearable, onRemove, 
   );
 
   return (
-    <div id={`row-${row._k}`} className={index ? "rounded-xl border border-neutral-200 p-3.5" : ""}>
+    <div id={`row-${row._k}`} className={index ? "rounded-xl border border-ink-950 p-3.5" : ""}>
       {(index > 0 || removable || clearable) && (
         <div className="mb-2 flex min-h-[24px] items-center justify-between">
           <span className="text-[12px] font-semibold text-neutral-400">{index ? `#${index}` : ""}</span>
@@ -317,7 +317,7 @@ function ContactFields({ row, errors, onChange, removable, clearable, onRemove, 
         </button>
       )}
 
-      <div className="mt-3 flex items-center gap-3 rounded-xl bg-neutral-50 px-3.5 py-3">
+      <div className="mt-3 flex items-center gap-3 rounded-xl bg-offwhite px-3.5 py-3">
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5 text-[14px] font-semibold text-ink-950">
             {row.shareWithGuests ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}

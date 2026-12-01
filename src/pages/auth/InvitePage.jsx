@@ -13,7 +13,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Aurora } from "@/components/fx";
 import BotlifyMark from "@/components/BotlifyMark";
 import api from "@/services/api";
 import { useAuthStore } from "@/store/authStore";
@@ -221,7 +220,7 @@ export default function InvitePage() {
 
   return (
     <div className="relative isolate min-h-screen flex flex-col items-center justify-center bg-canvas text-ink-950 p-4 overflow-hidden">
-      <Aurora />
+      
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-dot-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
@@ -239,7 +238,7 @@ export default function InvitePage() {
         initial={{ opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 26 }}
-        className="card w-full max-w-sm p-6 sm:p-8"
+        className="rounded-[20px] border border-ink-950 bg-white w-full max-w-sm p-6 sm:p-8"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -302,7 +301,7 @@ export default function InvitePage() {
                 <p className="text-sm text-ink-600 mt-1.5">{message}</p>
                 <Link
                   to="/dashboard"
-                  className="btn-secondary mt-5 group"
+                  className="btn-secondary !rounded-full !border-[1.5px] !border-ink-950 !bg-transparent !shadow-none hover:!bg-ink-950 hover:!text-white mt-5 group"
                 >
                   <Users className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]" />{" "}
                   Go to dashboard
@@ -319,7 +318,7 @@ export default function InvitePage() {
                       <Users className="w-6 h-6" strokeWidth={1.8} />
                     </div>
                   </div>
-                  <h1 className="font-display font-semibold tracking-[-0.03em] text-ink-950 text-2xl leading-tight">
+                  <h1 className="font-display font-extrabold tracking-[-0.03em] text-ink-950 text-2xl leading-tight">
                     Join{" "}
                     <span className="font-serif italic font-normal">
                       {info.workspaceName}
@@ -349,14 +348,14 @@ export default function InvitePage() {
                     <p className="text-sm text-ink-600 text-center">
                       You already have a Botlify account. Sign in to accept.
                     </p>
-                    <button onClick={goSignIn} className="btn-primary w-full h-11 group">
+                    <button onClick={goSignIn} className="btn-primary !rounded-full border border-ink-950 w-full h-11 group">
                       <span className="truncate">Sign in as {info.email}</span>
                       <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-500 ease-spring group-hover:translate-x-1" />
                     </button>
                   </div>
                 ) : (
                   <div className="space-y-3.5">
-                    <div className="flex justify-center rounded-xl overflow-hidden ring-1 ring-ink-900/[0.08] transition-transform duration-500 ease-spring hover:-translate-y-0.5">
+                    <div className="flex justify-center rounded-xl overflow-hidden border border-ink-950 transition-transform duration-500 ease-spring hover:-translate-y-0.5">
                       <GoogleLogin
                         onSuccess={handleGoogle}
                         onError={() => toast.error("Google sign-in was cancelled")}
@@ -385,7 +384,7 @@ export default function InvitePage() {
                         <input
                           readOnly
                           value={info.email}
-                          className="w-full rounded-xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] pl-9 pr-3 py-2.5 text-sm text-ink-500 cursor-not-allowed outline-none"
+                          className="w-full rounded-xl bg-ink-900/[0.04] border border-ink-950 pl-9 pr-3 py-2.5 text-sm text-ink-500 cursor-not-allowed outline-none"
                         />
                       </div>
                     </div>
@@ -444,7 +443,7 @@ export default function InvitePage() {
                     <button
                       onClick={createAndJoin}
                       disabled={submitting}
-                      className="btn-primary w-full h-11 group"
+                      className="btn-primary !rounded-full border border-ink-950 w-full h-11 group"
                     >
                       {submitting ? (
                         <>

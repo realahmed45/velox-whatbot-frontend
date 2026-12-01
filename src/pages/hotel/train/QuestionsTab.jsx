@@ -155,7 +155,7 @@ export default function QuestionsTab({
               onReset={onReset}
             />
           ) : (
-            <div className={`${panel} divide-y divide-neutral-100 overflow-hidden`}>
+            <div className={`${panel} divide-y divide-ink-950/20 overflow-hidden`}>
               {shown.map((f) => (
                 <QuestionCard
                   key={f._id}

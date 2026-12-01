@@ -12,7 +12,7 @@ export default function BrandSpinner({ fullScreen = true, label = "Loading" }) {
     <div className="flex flex-col items-center gap-5" role="status" aria-live="polite">
       <div className="relative h-16 w-16">
         {/* halo */}
-        <div aria-hidden className="absolute -inset-4 rounded-full bg-brand-500 opacity-20 blur-2xl" />
+        <div aria-hidden className="hidden" />
         {/* conic sunset ring, masked to a thin band */}
         <div
           aria-hidden
@@ -24,7 +24,7 @@ export default function BrandSpinner({ fullScreen = true, label = "Loading" }) {
           }}
         />
         {/* glass core */}
-        <div className="absolute inset-[5px] grid place-items-center rounded-full bg-white/80 shadow-[inset_0_1px_0_#fff,0_4px_14px_-6px_rgb(var(--brand-600)/0.45)] backdrop-blur">
+        <div className="absolute inset-[5px] grid place-items-center rounded-full bg-white/80 border border-ink-950 backdrop-blur">
           <BotlifyMark size={26} className="animate-pulse" />
         </div>
       </div>

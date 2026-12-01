@@ -269,16 +269,12 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
   return (
     <Reveal>
       <Spotlight className="card relative mt-5 overflow-hidden p-4 sm:p-6">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-sunset opacity-[0.12] blur-3xl"
-        />
         <div className="relative flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sunset text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-ink-950 bg-brand-500 text-onbrand">
             <Link2 className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink-900">
+            <h3 className="font-display text-[22px] font-extrabold tracking-[-0.035em] text-ink-950">
               {liveSites.length ? "Your booking sites" : "Connect your booking sites"}
             </h3>
             <p className="mt-0.5 text-[13px] text-ink-500">
@@ -369,14 +365,18 @@ function SiteRow({
 
   return (
     <li
-      className={`rounded-2xl bg-white p-3 transition-shadow duration-300 sm:p-3.5 ${
-        state === "live"
-          ? "shadow-[0_0_0_1px_rgb(16_185_129/0.45),0_0_0_5px_rgb(16_185_129/0.08),0_14px_30px_-18px_rgb(16_185_129/0.7)]"
-          : "shadow-[0_0_0_1px_rgb(var(--ink-200)),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_0_0_1px_rgb(var(--ink-300)),0_12px_28px_-18px_rgb(var(--ink-950)/0.3)]"
+      className={`relative overflow-hidden rounded-[18px] border border-ink-950 bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 ${
+        state === "live" ? "shadow-[6px_6px_0_0_rgb(16_185_129)]" : "hover:shadow-[6px_6px_0_0_rgb(var(--brand-500))]"
       }`}
     >
+      <div className="flex items-stretch">
+        {/* ticket stub with a dashed perforation */}
+        <div className={`flex w-[74px] shrink-0 flex-col items-center justify-center gap-1 border-r border-dashed border-ink-950 py-3 ${state === "live" ? "bg-emerald-50" : "bg-peach"}`}>
+          <OtaLogo channelKey={site.logo} name={site.name} size={32} />
+          <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-ink-700">{state === "live" ? "Live" : "Site"}</span>
+        </div>
+        <div className="min-w-0 flex-1 p-3 sm:p-3.5">
       <div className="flex items-center gap-3">
-        <OtaLogo channelKey={site.logo} name={site.name} size={36} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[14px] font-semibold text-ink-900">{site.name}</p>
           <span
@@ -519,6 +519,8 @@ function SiteRow({
           </button>
         </div>
       )}
+        </div>
+      </div>
     </li>
   );
 }

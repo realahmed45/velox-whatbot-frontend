@@ -8,7 +8,7 @@ import SupportChat from "@/components/SupportChat";
  */
 export default function MarketingLayout() {
   return (
-    <div className="relative isolate flex min-h-screen flex-col bg-white font-geist text-ink-950">
+    <div className="relative isolate flex min-h-screen flex-col bg-cream font-sans text-ink-950">
       <PublicHeader />
       <main className="flex-1">
         <Outlet />

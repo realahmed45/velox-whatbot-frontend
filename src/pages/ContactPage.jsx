@@ -22,7 +22,7 @@ function Reveal({ children, delay = 0, className = "" }) {
 }
 
 const CARD =
-  "group block h-full rounded-2xl border border-ink-200 bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)] active:scale-[0.99]";
+  "group block h-full rounded-[20px] border border-ink-950 bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)] active:scale-[0.99]";
 
 const FAQ = [
   ["How quickly will I get a reply?", "We usually reply within one working day, Monday to Friday."],
@@ -33,12 +33,12 @@ const FAQ = [
 export default function ContactPage() {
   return (
     <div className="bg-white font-geist text-ink-950">
-      <section className="relative overflow-hidden border-b border-ink-200 bg-offwhite">
+      <section className="relative overflow-hidden border-b border-ink-950/70 bg-offwhite">
         <div aria-hidden className="absolute left-1/2 top-[-240px] h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.16),transparent)]" />
         <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24">
           <Reveal>
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">Contact</p>
-            <h1 className="mt-3 text-[44px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[64px]">Talk to a human.</h1>
+            <h1 className="font-display mt-3 text-[44px] font-extrabold leading-[1] tracking-[-0.045em] sm:text-[64px]">Talk to a human.</h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-600">
               Questions about plans, connecting Booking.com, Airbnb, Trip.com or Expedia, or setting up your AI? We're
               happy to help.
@@ -51,7 +51,7 @@ export default function ContactPage() {
         <div className="grid gap-5 md:grid-cols-2">
           <Reveal>
             <a href="mailto:contactus@botlify.site" className={CARD}>
-              <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-brand-500 text-onbrand transition-transform duration-300 group-hover:-rotate-6">
+              <span className="grid h-11 w-11 place-items-center rounded-full border border-ink-950 bg-brand-500 text-onbrand transition-transform duration-300 group-hover:-rotate-6">
                 <Mail className="h-5 w-5" strokeWidth={1.9} />
               </span>
               <h2 className="mt-5 text-[19px] font-semibold tracking-[-0.02em]">Email us</h2>
@@ -77,8 +77,8 @@ export default function ContactPage() {
         </div>
 
         <Reveal className="mt-14">
-          <h2 className="text-[30px] font-semibold tracking-[-0.04em]">Common questions</h2>
-          <div className="mt-6 divide-y divide-ink-200 border-y border-ink-200">
+          <h2 className="font-display text-[30px] font-extrabold tracking-[-0.04em]">Common questions</h2>
+          <div className="mt-6 divide-y divide-ink-950/70 border-y border-ink-950/70">
             {FAQ.map(([q, a]) => (
               <div key={q} className="py-5">
                 <h3 className="text-[16px] font-semibold">{q}</h3>
@@ -91,13 +91,13 @@ export default function ContactPage() {
 
       <section className="mx-auto max-w-4xl px-4 pb-20 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-8 py-12 text-center text-white">
-            <div aria-hidden className="absolute -top-24 left-1/2 h-60 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.35),transparent)]" />
-            <h2 className="relative text-[30px] font-semibold tracking-[-0.04em]">Let your AI answer guests tonight.</h2>
-            <p className="relative mt-2 text-white/65">3-day free trial. No booking fees.</p>
+          <div className="relative overflow-hidden rounded-3xl border border-ink-950 bg-brand-500 shadow-[10px_10px_0_0_rgb(var(--ink-950))] px-8 py-12 text-center text-ink-950">
+
+            <h2 className="font-display relative text-[30px] font-extrabold tracking-[-0.04em]">Let your AI answer guests tonight.</h2>
+            <p className="relative mt-2 text-ink-950/75">3-day free trial. No booking fees.</p>
             <Link
               to="/register"
-              className="relative mt-7 inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
+              className="relative mt-7 inline-flex h-12 items-center gap-2 rounded-full border border-ink-950 bg-ink-950 px-6 text-[15px] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ink-800 active:scale-[0.98]"
             >
               Start free trial <ArrowRight className="h-4 w-4" />
             </Link>

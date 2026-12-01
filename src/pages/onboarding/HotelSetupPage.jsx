@@ -171,7 +171,7 @@ export default function HotelSetupPage() {
           <div className="mx-auto mb-4 h-14 w-14 rounded-2xl bg-ink-900/[0.04] animate-pulse" />
           <div className="mx-auto mb-2 h-7 w-64 max-w-full rounded-lg bg-ink-900/[0.04] animate-pulse" />
           <div className="mx-auto mb-6 h-4 w-72 max-w-full rounded-lg bg-ink-900/[0.04] animate-pulse" />
-          <div className="h-80 rounded-2xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] animate-pulse" />
+          <div className="h-80 rounded-2xl bg-ink-900/[0.04] border border-ink-950 animate-pulse" />
           <span className="sr-only">
             <Loader2 className="w-7 h-7 animate-spin" />
             Loading
@@ -193,9 +193,9 @@ export default function HotelSetupPage() {
               <Hotel className="w-7 h-7 text-white" strokeWidth={1.8} />
             </div>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink-950">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink-950">
             What's your hotel{" "}
-            <span className="font-serif italic font-normal text-sunset">called?</span>
+            <span className="text-brand-500">called?</span>
           </h1>
           <p className="text-sm text-ink-600 mt-2">
             That's all we need. You can add rooms and channels in a minute.
@@ -203,7 +203,7 @@ export default function HotelSetupPage() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <form onSubmit={submit} className="card p-6 sm:p-7 space-y-4">
+          <form onSubmit={submit} className="rounded-[20px] border border-ink-950 bg-white p-6 sm:p-7 space-y-4">
             <div>
               <label className={LABEL} htmlFor="hotelName">
                 Hotel name
@@ -291,7 +291,7 @@ export default function HotelSetupPage() {
               <button
                 type="submit"
                 disabled={saving || !name.trim()}
-                className="btn-primary w-full h-11 group"
+                className="btn-primary !rounded-full border border-ink-950 w-full h-11 group"
               >
                 {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                 Continue

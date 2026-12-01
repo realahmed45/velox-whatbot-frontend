@@ -177,11 +177,11 @@ function AdminLogin({ onSuccess }) {
         className="card-dark w-full max-w-sm p-7"
       >
         <div className="flex items-center gap-3 mb-6">
-          <span className="w-10 h-10 rounded-xl bg-sunset flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.8)]">
+          <span className="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.8)]">
             <ShieldCheck className="w-5 h-5 text-white" strokeWidth={1.8} />
           </span>
           <div>
-            <h1 className="font-display font-semibold tracking-[-0.02em] text-lg text-white leading-none">
+            <h1 className="font-display font-extrabold tracking-[-0.045em] font-display text-lg text-white leading-none">
               Botlify Admin
             </h1>
             <p className="text-xs text-white/45 mt-1">Founder access only</p>
@@ -234,7 +234,7 @@ const STAGE_META = {
   paying: { label: "Paying", cls: "bg-emerald-100 text-emerald-700" },
   canceling: { label: "Canceling", cls: "bg-orange-100 text-orange-700" },
   cancelled: { label: "Cancelled", cls: "bg-red-100 text-red-700" },
-  lifetime: { label: "Lifetime", cls: "bg-sunset-soft text-brand-600" },
+  lifetime: { label: "Lifetime", cls: "bg-peach text-brand-600" },
 };
 function StageBadge({ stage }) {
   const m = STAGE_META[stage] || STAGE_META.signed_up;
@@ -340,7 +340,7 @@ function AdminDashboard({ onLogout }) {
       <div className="sticky top-0 z-40 bg-night-950/85 backdrop-blur-xl text-white shadow-[inset_0_-1px_0_rgba(255,255,255,0.06)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-lg bg-sunset flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+            <span className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
               <ShieldCheck className="w-4 h-4 text-white" strokeWidth={1.8} />
             </span>
             <span className="font-display font-semibold tracking-[-0.02em]">
@@ -529,7 +529,7 @@ function AdminDashboard({ onLogout }) {
                 <div className="card overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/70 backdrop-blur sticky top-0 z-[1]">
+                      <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/70 backdrop-blur sticky top-0 z-[1]">
                         <th className="px-3 py-2.5">#</th>
                         <th className="px-3 py-2.5">User</th>
                         <th className="px-3 py-2.5">Stage</th>
@@ -545,7 +545,7 @@ function AdminDashboard({ onLogout }) {
                       {rows.map((r) => (
                         <tr
                           key={r.userId}
-                          className="border-b border-ink-900/[0.05] hover:bg-white/80 transition-colors"
+                          className="border-b border-ink-950/20 hover:bg-white/80 transition-colors"
                         >
                           <td className="px-3 py-2.5 text-ink-400 font-mono text-xs">
                             {r.signupNumber ?? "—"}
@@ -627,7 +627,7 @@ function AdminDashboard({ onLogout }) {
 
             {/* ── TIMELINE ── */}
             {tab === "timeline" && (
-              <div className="card divide-y divide-ink-900/[0.05]">
+              <div className="card divide-y divide-ink-950/20">
                 {events.map((e) => {
                   const Icon = EVENT_ICON[e.type] || Activity;
                   return (
@@ -635,7 +635,7 @@ function AdminDashboard({ onLogout }) {
                       key={e._id}
                       className="flex items-start gap-3 px-4 py-3"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-sunset-soft text-brand-600 flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-lg bg-peach text-brand-600 flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </span>
                       <div className="flex-1 min-w-0">
@@ -687,7 +687,7 @@ function AdminDashboard({ onLogout }) {
               <div className="card overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/70 backdrop-blur sticky top-0 z-[1]">
+                    <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/70 backdrop-blur sticky top-0 z-[1]">
                       <th className="px-3 py-2.5">Workspace</th>
                       <th className="px-3 py-2.5">Plan</th>
                       <th className="px-3 py-2.5">Status</th>
@@ -699,7 +699,7 @@ function AdminDashboard({ onLogout }) {
                     {subs.map((s) => (
                       <tr
                         key={s.id}
-                        className="border-b border-ink-900/[0.05] hover:bg-white/80 transition-colors"
+                        className="border-b border-ink-950/20 hover:bg-white/80 transition-colors"
                       >
                         <td className="px-3 py-2.5 font-medium text-ink-900">
                           {s.name}
@@ -786,7 +786,7 @@ function HotelPlatformStats({ stats }) {
               No bookings this month yet.
             </p>
           ) : (
-            <div className="divide-y divide-ink-900/[0.05]">
+            <div className="divide-y divide-ink-950/20">
               {stats.topHotels.map((t, i) => (
                 <div
                   key={t.workspaceId}
@@ -834,7 +834,7 @@ function HotelPlatformStats({ stats }) {
                   className={`rounded-xl px-3 py-2 ${
                     s.isOta
                       ? "bg-ink-100 text-ink-700"
-                      : "bg-sunset-soft text-brand-600"
+                      : "bg-peach text-brand-600"
                   }`}
                 >
                   <div className="font-display text-lg font-semibold leading-none tabular-nums">
@@ -905,7 +905,7 @@ function HotelPlatformStats({ stats }) {
 
 function KV({ label, value }) {
   return (
-    <div className="rounded-xl bg-ink-50 px-3 py-2">
+    <div className="rounded-xl bg-offwhite px-3 py-2">
       <div className="text-[10px] font-bold uppercase tracking-wide text-ink-400">
         {label}
       </div>
@@ -1001,7 +1001,7 @@ function HotelsAdmin() {
       <div className="card overflow-x-auto">
         <table className="w-full text-sm min-w-[1100px]">
           <thead>
-            <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/70 backdrop-blur sticky top-0 z-[1]">
+            <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/70 backdrop-blur sticky top-0 z-[1]">
               <th className="px-3 py-2.5">Hotel</th>
               <th className="px-3 py-2.5">Owner</th>
               <th className="px-3 py-2.5">Plan</th>
@@ -1027,7 +1027,7 @@ function HotelsAdmin() {
                 <tr
                   key={h.workspaceId}
                   onClick={() => setSelected(h.workspaceId)}
-                  className="border-b border-ink-900/[0.05] hover:bg-white/80 transition-colors cursor-pointer"
+                  className="border-b border-ink-950/20 hover:bg-white/80 transition-colors cursor-pointer"
                 >
                   <td className="px-3 py-2.5">
                     <div className="font-semibold text-ink-900 flex items-center gap-1.5">
@@ -1236,7 +1236,7 @@ function Drawer({ title, subtitle, onClose, children }) {
 function Section({ icon: Icon, title, right, children }) {
   return (
     <div className="card overflow-hidden">
-      <div className="px-4 py-3 border-b border-ink-900/[0.06] flex items-center gap-2">
+      <div className="px-4 py-3 border-b border-ink-950/20 flex items-center gap-2">
         {Icon && <Icon className="w-4 h-4 text-brand-600" strokeWidth={1.8} />}
         <span className="font-display font-semibold tracking-[-0.01em] text-ink-900 text-sm">{title}</span>
         {right && <span className="ml-auto text-xs text-ink-400">{right}</span>}
@@ -1513,7 +1513,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs min-w-[620px]">
                   <thead>
-                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/60">
+                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/60">
                       <th className="px-2 py-1.5">Room</th>
                       <th className="px-2 py-1.5">Units</th>
                       <th className="px-2 py-1.5">Occupancy</th>
@@ -1525,7 +1525,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                   </thead>
                   <tbody>
                     {d.roomTypes.map((r) => (
-                      <tr key={r.id} className="border-b border-ink-900/[0.05]">
+                      <tr key={r.id} className="border-b border-ink-950/20">
                         <td className="px-2 py-1.5">
                           <div className="font-semibold text-ink-900">
                             {r.name}
@@ -1660,7 +1660,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs min-w-[720px]">
                   <thead>
-                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/60">
+                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/60">
                       <th className="px-2 py-1.5">Code</th>
                       <th className="px-2 py-1.5">Guest</th>
                       <th className="px-2 py-1.5">Stay</th>
@@ -1673,7 +1673,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                   </thead>
                   <tbody>
                     {d.bookings.recent.map((b) => (
-                      <tr key={b.id} className="border-b border-ink-900/[0.05]">
+                      <tr key={b.id} className="border-b border-ink-950/20">
                         <td className="px-2 py-1.5 font-mono text-ink-700">
                           {b.code}
                         </td>
@@ -1699,7 +1699,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                             cls={
                               b.isOta
                                 ? "bg-ink-100 text-ink-600"
-                                : "bg-sunset-soft text-brand-600"
+                                : "bg-peach text-brand-600"
                             }
                           >
                             {prettify(b.source)}
@@ -1748,7 +1748,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                     className={`rounded-xl px-3 py-2 min-w-[120px] ${
                       s.isOta
                         ? "bg-ink-100 text-ink-700"
-                        : "bg-sunset-soft text-brand-600"
+                        : "bg-peach text-brand-600"
                     }`}
                   >
                     <div className="font-display text-lg font-semibold leading-none tabular-nums">
@@ -1799,7 +1799,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs min-w-[560px]">
                   <thead>
-                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/60">
+                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/60">
                       <th className="px-2 py-1.5">Period</th>
                       <th className="px-2 py-1.5">Kind</th>
                       <th className="px-2 py-1.5">Type</th>
@@ -1810,7 +1810,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                   </thead>
                   <tbody>
                     {d.commissions.ledger.map((e) => (
-                      <tr key={e.id} className="border-b border-ink-900/[0.05]">
+                      <tr key={e.id} className="border-b border-ink-950/20">
                         <td className="px-2 py-1.5 font-mono">
                           {e.period || "—"}
                         </td>
@@ -2032,7 +2032,7 @@ function ConsultantsAdmin() {
 
   return (
     <div className="card overflow-hidden">
-      <div className="px-4 py-3 border-b border-ink-900/[0.06] flex items-center gap-2">
+      <div className="px-4 py-3 border-b border-ink-950/20 flex items-center gap-2">
         <HandCoins className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
         <span className="font-bold text-ink-900 text-sm">
           Agents ({consultants.length})
@@ -2046,7 +2046,7 @@ function ConsultantsAdmin() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/70 backdrop-blur sticky top-0 z-[1]">
+              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/70 backdrop-blur sticky top-0 z-[1]">
                 <th className="px-3 py-2.5 w-8" />
                 <th className="px-3 py-2.5">Name</th>
                 <th className="px-3 py-2.5">Code</th>
@@ -2105,7 +2105,7 @@ function ConsultantRow({
     0;
   return (
     <>
-      <tr className="border-b border-ink-900/[0.05] hover:bg-white/80 transition-colors">
+      <tr className="border-b border-ink-950/20 hover:bg-white/80 transition-colors">
         <td className="px-3 py-2.5">
           <button onClick={onToggle} className="text-ink-400 hover:text-ink-700">
             {expanded ? (
@@ -2175,7 +2175,7 @@ function ConsultantRow({
         </td>
       </tr>
       {expanded && (
-        <tr className="border-b border-ink-900/[0.05]">
+        <tr className="border-b border-ink-950/20">
           <td colSpan={9} className="px-3 py-3 bg-ink-50/50">
             {hotels.length > 0 && (
               <div className="mb-3 flex flex-wrap gap-1.5">
@@ -2281,6 +2281,10 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
               <KV label="Code" value={c?.code} />
               <KV label="Phone" value={c?.phone} />
               <KV label="Email" value={c?.user?.email} />
+              <KV label="Company" value={c?.companyName} />
+              <KV label="Languages" value={(c?.languages || []).join(", ")} />
+              <KV label="Hotels they can reach" value={c?.expectedHotels ? String(c.expectedHotels) : ""} />
+              <KV label="Heard about us" value={c?.heardFrom} />
               <KV
                 label="Location"
                 value={[c?.city, c?.country].filter(Boolean).join(", ")}
@@ -2305,6 +2309,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
               <KV label="Bank" value={c?.payout?.bankName} />
               <KV label="Account name" value={c?.payout?.accountName} />
               <KV label="Account number" value={c?.payout?.accountNumber} />
+              <KV label="IBAN" value={c?.payout?.iban} />
               <KV label="Notes" value={c?.payout?.notes} />
             </div>
           </Section>
@@ -2320,7 +2325,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs min-w-[680px]">
                   <thead>
-                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/60">
+                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/60">
                       <th className="px-2 py-1.5">Hotel</th>
                       <th className="px-2 py-1.5">Owner</th>
                       <th className="px-2 py-1.5">Plan</th>
@@ -2334,7 +2339,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
                   </thead>
                   <tbody>
                     {d.hotels.map((h) => (
-                      <tr key={h.workspaceId} className="border-b border-ink-900/[0.05]">
+                      <tr key={h.workspaceId} className="border-b border-ink-950/20">
                         <td className="px-2 py-1.5">
                           <div className="font-semibold text-ink-900">
                             {h.propertyName || h.workspaceName}
@@ -2394,7 +2399,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs min-w-[680px]">
                   <thead>
-                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/60">
+                    <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/60">
                       <th className="px-2 py-1.5">Period</th>
                       <th className="px-2 py-1.5">Hotel</th>
                       <th className="px-2 py-1.5">Type</th>
@@ -2406,7 +2411,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
                   </thead>
                   <tbody>
                     {d.ledger.map((e) => (
-                      <tr key={e.id} className="border-b border-ink-900/[0.05]">
+                      <tr key={e.id} className="border-b border-ink-950/20">
                         <td className="px-2 py-1.5 font-mono">
                           {e.period || "—"}
                         </td>
@@ -2535,7 +2540,7 @@ function ConsultantLedger({ consultantId }) {
   };
 
   return (
-    <div className="rounded-xl border border-ink-100 bg-white p-3">
+    <div className="rounded-xl border border-ink-950/30 bg-white p-3">
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <span className="text-xs font-bold uppercase tracking-wide text-ink-400">
           Commission ledger
@@ -2575,7 +2580,7 @@ function ConsultantLedger({ consultantId }) {
       ) : (
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06] bg-white/60">
+            <tr className="text-left text-[10px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20 bg-white/60">
               <th className="px-2 py-1.5">Period</th>
               <th className="px-2 py-1.5">Hotel</th>
               <th className="px-2 py-1.5">Type</th>
@@ -2586,7 +2591,7 @@ function ConsultantLedger({ consultantId }) {
           </thead>
           <tbody>
             {entries.map((e) => (
-              <tr key={e._id} className="border-b border-ink-900/[0.05]">
+              <tr key={e._id} className="border-b border-ink-950/20">
                 <td className="px-2 py-1.5 font-mono">{e.period || "—"}</td>
                 <td className="px-2 py-1.5 text-ink-700">
                   {e.workspaceName || e.workspace?.name || e.workspaceId?.name || "—"}
@@ -2640,7 +2645,7 @@ function StatCard({ icon: Icon, label, value, sub }) {
     <Spotlight className="card group p-4 sm:p-5">
       <div className="flex items-start justify-between gap-2 mb-2">
         <span className="text-[13px] text-ink-500">{label}</span>
-        <span className="h-8 w-8 shrink-0 rounded-xl grid place-items-center bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+        <span className="h-8 w-8 shrink-0 rounded-xl grid place-items-center bg-peach text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
           <Icon className="w-4 h-4" strokeWidth={1.8} />
         </span>
       </div>

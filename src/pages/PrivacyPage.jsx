@@ -106,7 +106,7 @@ function Reveal({ children, delay = 0, className = "", as = "div" }) {
 export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
   return (
     <div className="bg-white font-geist text-ink-950">
-      <section className="relative overflow-hidden border-b border-ink-200 bg-offwhite">
+      <section className="relative overflow-hidden border-b border-ink-950/70 bg-offwhite">
         <div aria-hidden className="absolute left-1/2 top-[-240px] h-[440px] w-[800px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.14),transparent)]" />
         <div className="relative mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
           <Reveal>
@@ -114,7 +114,7 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
               <Icon className="h-6 w-6" strokeWidth={1.8} />
             </span>
             <p className="mt-5 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">{eyebrow}</p>
-            <h1 className="mt-3 text-[40px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[56px]">{title}</h1>
+            <h1 className="font-display mt-3 text-[40px] font-extrabold leading-[1] tracking-[-0.045em] sm:text-[56px]">{title}</h1>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3 py-1 text-xs text-ink-500">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-500" /> Last updated {updated}
             </p>
@@ -125,7 +125,7 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
         <div className="space-y-10">
           {sections.map((s, i) => (
-            <Reveal as="section" key={s.h} className={i > 0 ? "border-t border-ink-200 pt-10" : ""}>
+            <Reveal as="section" key={s.h} className={i > 0 ? "border-t border-ink-950/70 pt-10" : ""}>
               <h2 className="flex items-baseline gap-3 text-[20px] font-semibold tracking-[-0.025em]">
                 <span className="font-mono text-[12px] font-medium tabular-nums text-brand-600">{String(i + 1).padStart(2, "0")}</span>
                 {s.h}
@@ -146,11 +146,11 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
             </Reveal>
           ))}
 
-          <section className="border-t border-ink-200 pt-10">
+          <section className="border-t border-ink-950/70 pt-10">
             <h2 className="text-[20px] font-semibold tracking-[-0.025em]">Contact</h2>
             <a
               href="mailto:contactus@botlify.site"
-              className="group mt-4 inline-flex max-w-full items-center gap-3 rounded-2xl border border-ink-200 bg-white px-4 py-3 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-brand-200"
+              className="group mt-4 inline-flex max-w-full items-center gap-3 rounded-[20px] border border-ink-950 bg-white px-4 py-3 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-brand-200"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-brand-50 text-brand-600">
                 <Mail className="h-4 w-4" strokeWidth={1.9} />

@@ -122,7 +122,7 @@ function Block({ b }) {
     );
   if (b.table)
     return (
-      <div className="my-3 overflow-x-auto rounded-2xl border border-ink-200 bg-white">
+      <div className="my-3 overflow-x-auto rounded-[20px] border border-ink-950 bg-white">
         <table className="w-full text-sm border-collapse">
           <thead>
             <tr className="bg-ink-900/[0.03] text-left">
@@ -243,13 +243,13 @@ export default function DocsPage() {
   return (
     <div className="bg-white font-geist text-ink-900">
       {/* Header band */}
-      <div className="relative isolate overflow-hidden border-b border-ink-200 bg-offwhite">
+      <div className="relative isolate overflow-hidden border-b border-ink-950/70 bg-offwhite">
         <div aria-hidden className="absolute left-1/2 top-[-260px] -z-10 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.16),transparent)]" />
         <Reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12 sm:pt-24 sm:pb-16">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 bg-white border border-ink-200 shadow-sm px-3 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} /> Documentation
           </span>
-          <h1 className="mt-5 text-[40px] sm:text-[60px] font-semibold tracking-[-0.045em] leading-[1] text-ink-950">
+          <h1 className="font-display mt-5 text-[40px] sm:text-[60px] font-extrabold tracking-[-0.045em] leading-[1] text-ink-950">
             Everything you need to <span className="text-brand-500">run</span> Botlify.
           </h1>
           <p className="mt-4 text-ink-600 max-w-2xl sm:text-lg">
@@ -341,7 +341,7 @@ export default function DocsPage() {
               className="scroll-mt-24 mb-14 pb-14 border-b border-ink-900/[0.06] last:border-0"
             >
               <Reveal y={16}>
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.035em] text-ink-950">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.035em] text-ink-950">
                   {s.title}
                 </h2>
                 {s.summary && (
@@ -359,18 +359,18 @@ export default function DocsPage() {
           {/* CTA footer */}
           {!q && (
             <Reveal>
-              <div className="relative overflow-hidden rounded-2xl bg-ink-950 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.35),transparent)]" aria-hidden />
+              <div className="relative overflow-hidden rounded-2xl border border-ink-950 bg-brand-500 shadow-[10px_10px_0_0_rgb(var(--ink-950))] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+
                 <div className="relative">
-                  <p className="font-semibold text-xl tracking-[-0.03em] text-white">
+                  <p className="font-semibold text-xl tracking-[-0.03em] text-ink-950">
                     Ready to stop answering guests by hand?
                   </p>
-                  <p className="text-white/65 text-sm">
+                  <p className="text-ink-950/75 text-sm">
                     Start your 3-day free trial. Live in about ten minutes.
                   </p>
                 </div>
                 <Magnetic className="relative shrink-0">
-                  <Link to="/register" className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-brand-500 px-5 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
+                  <Link to="/register" className="inline-flex h-11 items-center gap-2 rounded-full border border-ink-950 bg-ink-950 px-5 text-[15px] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ink-800 active:scale-[0.98]">
                     Start free trial <ArrowRight className="w-4 h-4" />
                   </Link>
                 </Magnetic>

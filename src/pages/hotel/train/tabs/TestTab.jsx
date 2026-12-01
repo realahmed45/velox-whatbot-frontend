@@ -32,7 +32,7 @@ export default function TestTab({ onTeach }) {
       <p className="mb-3 flex items-center gap-2 text-[13px] text-neutral-500">
         <ShieldCheck className="h-4 w-4 text-emerald-600" /> Write like a guest. Nothing is sent to anyone.
       </p>
-      <TestChat messages={messages} setMessages={setMessages} onTeach={onTeach} className="h-[calc(100vh-320px)] min-h-[460px]" />
+      <TestChat messages={messages} setMessages={setMessages} onTeach={onTeach} className="h-[calc(100dvh-320px)] min-h-[380px]" />
     </div>
   );
 }

@@ -41,7 +41,7 @@ function PermissionGrid({ catalogue, selected, onToggle, onToggleAll }) {
         <button
           type="button"
           onClick={onToggleAll}
-          className="rounded-lg px-2 py-1 text-[11px] font-semibold text-brand-600 transition-all duration-300 ease-spring hover:bg-sunset-soft active:scale-95"
+          className="rounded-lg px-2 py-1 text-[11px] font-semibold text-brand-600 transition-all duration-300 ease-spring hover:bg-peach active:scale-95"
         >
           {allOn ? "Clear all" : "Select all"}
         </button>
@@ -56,14 +56,14 @@ function PermissionGrid({ catalogue, selected, onToggle, onToggleAll }) {
               onClick={() => onToggle(p.key)}
               className={`group w-full flex items-start gap-3 text-left rounded-xl p-3 ring-1 transition-all duration-300 ease-spring active:scale-[0.98] ${
                 on
-                  ? "bg-white ring-sunset-flame/35 shadow-[0_8px_20px_-12px_rgb(var(--brand-500)/0.5),inset_0_1px_0_#fff]"
-                  : "bg-white/60 ring-ink-900/[0.08] hover:bg-white hover:ring-sunset-flame/20 hover:-translate-y-px"
+                  ? "bg-white ring-sunset-flame/35 border border-ink-950"
+                  : "bg-white/60 ring-ink-900/[0.08] hover:bg-white hover:ring-ink-950/30 hover:-translate-y-px"
               }`}
             >
               <span
                 className={`mt-0.5 rounded-md flex items-center justify-center shrink-0 transition-all duration-300 ease-spring ${
                   on
-                    ? "bg-sunset text-onbrand scale-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                    ? "bg-brand-500 text-onbrand scale-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                     : "ring-1 ring-ink-900/20 bg-white group-hover:scale-110"
                 }`}
                 style={{ width: 18, height: 18 }}
@@ -304,17 +304,17 @@ export default function TeamPage() {
       {/* Members */}
       <Reveal y={16}>
       <section className="card overflow-hidden">
-        <div className="px-4 sm:px-5 py-3 border-b border-ink-900/[0.06] bg-white/60 backdrop-blur flex items-center gap-2">
+        <div className="px-4 sm:px-5 py-3 border-b border-ink-950/20 bg-white/60 backdrop-blur flex items-center gap-2">
           <Users className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
           <h2 className="font-display text-sm font-semibold tracking-[-0.01em] text-ink-900">Staff</h2>
         </div>
 
-        <div className="divide-y divide-ink-900/[0.06]">
+        <div className="divide-y divide-ink-950/20">
         {owner && (
           <div className="group flex items-center gap-3 px-4 sm:px-5 py-3.5">
             <div className="relative w-10 h-10 shrink-0">
-              <span aria-hidden className="absolute inset-0 rounded-full bg-sunset opacity-40 blur-md" />
-              <div className="relative w-10 h-10 rounded-full bg-sunset flex items-center justify-center text-onbrand font-bold ring-2 ring-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-6">
+              <span aria-hidden className="absolute inset-0 rounded-full bg-brand-500 opacity-40 blur-md" />
+              <div className="relative w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-onbrand font-bold ring-2 ring-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-6">
                 {seat(owner.name, owner.email)}
               </div>
             </div>
@@ -363,7 +363,7 @@ export default function TeamPage() {
                       {m.permissions.map((k) => (
                         <span
                           key={k}
-                          className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-ink-600 ring-1 ring-ink-900/[0.08]"
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 text-ink-600 ring-1 ring-ink-950/80"
                         >
                           {permissionLabel(k)}
                         </span>
@@ -378,7 +378,7 @@ export default function TeamPage() {
               {m.role === "agent" && (
                 <button
                   onClick={() => openEdit(m)}
-                  className="group/ic grid h-10 w-10 sm:h-9 sm:w-9 place-items-center -mt-1 rounded-xl text-ink-400 hover:text-brand-600 hover:bg-sunset-soft transition-all duration-300 ease-spring active:scale-90 shrink-0"
+                  className="group/ic grid h-10 w-10 sm:h-9 sm:w-9 place-items-center -mt-1 rounded-xl text-ink-400 hover:text-brand-600 hover:bg-peach transition-all duration-300 ease-spring active:scale-90 shrink-0"
                   title="Edit access"
                 >
                   <SlidersHorizontal className="w-4 h-4 transition-transform duration-500 ease-spring group-hover/ic:rotate-90" />
@@ -400,8 +400,8 @@ export default function TeamPage() {
         {members.length === 0 && !owner && (
           <div className="flex flex-col items-center text-center px-6 py-12">
             <div className="relative mb-4">
-              <span aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-              <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-sunset-soft text-brand-600">
+              <span aria-hidden className="hidden" />
+              <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-peach text-brand-600">
                 <Users className="w-5 h-5" strokeWidth={1.8} />
               </span>
             </div>
@@ -417,13 +417,13 @@ export default function TeamPage() {
       {invites.length > 0 && (
         <Reveal y={16} delay={0.05}>
         <section className="card overflow-hidden">
-          <div className="px-4 sm:px-5 py-3 border-b border-ink-900/[0.06] bg-white/60 backdrop-blur flex items-center gap-2">
+          <div className="px-4 sm:px-5 py-3 border-b border-ink-950/20 bg-white/60 backdrop-blur flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-500" strokeWidth={1.8} />
             <h2 className="font-display text-sm font-semibold tracking-[-0.01em] text-ink-900">
               Pending invites ({invites.length})
             </h2>
           </div>
-          <div className="divide-y divide-ink-900/[0.06]">
+          <div className="divide-y divide-ink-950/20">
           <AnimatePresence initial={false}>
           {invites.map((i) => (
             <motion.div
@@ -450,7 +450,7 @@ export default function TeamPage() {
               </div>
               <button
                 onClick={() => revokeInvite(i.email)}
-                className="shrink-0 text-xs font-semibold px-3 py-2 rounded-xl bg-white/80 ring-1 ring-ink-900/[0.08] text-ink-600 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:ring-rose-500/30 hover:text-rose-600 hover:bg-rose-50 active:scale-95"
+                className="shrink-0 text-xs font-semibold px-3 py-2 rounded-xl bg-white/80 ring-1 ring-ink-950/80 text-ink-600 transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:ring-rose-500/30 hover:text-rose-600 hover:bg-rose-50 active:scale-95"
               >
                 Revoke
               </button>
@@ -497,9 +497,9 @@ export default function TeamPage() {
               onClick={(e) => e.stopPropagation()}
               className="glass-strong w-full max-w-md rounded-3xl flex flex-col max-h-[90vh] overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-ink-900/[0.06] shrink-0">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-ink-950/20 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-sunset text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
+                  <div className="w-9 h-9 rounded-xl bg-brand-500 text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
                     <UserPlus className="w-4 h-4" />
                   </div>
                   <h2 className="font-display font-semibold tracking-[-0.02em] text-ink-900">Invite a staff member</h2>
@@ -543,7 +543,7 @@ export default function TeamPage() {
                   </p>
                 </div>
               </div>
-              <div className="px-5 py-4 border-t border-ink-900/[0.06] flex justify-end gap-2 shrink-0 bg-white/40">
+              <div className="px-5 py-4 border-t border-ink-950/20 flex justify-end gap-2 shrink-0 bg-white/40">
                 <button
                   onClick={() => setShowModal(false)}
                   className="btn-secondary"
@@ -586,9 +586,9 @@ export default function TeamPage() {
               onClick={(e) => e.stopPropagation()}
               className="glass-strong w-full max-w-md rounded-3xl flex flex-col max-h-[90vh] overflow-hidden"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-ink-900/[0.06] shrink-0">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-ink-950/20 shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-sunset text-onbrand flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
+                  <div className="w-9 h-9 rounded-xl bg-brand-500 text-onbrand flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
                     <SlidersHorizontal className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -619,7 +619,7 @@ export default function TeamPage() {
                   you tick next time they load Botlify.
                 </p>
               </div>
-              <div className="px-5 py-4 border-t border-ink-900/[0.06] flex justify-end gap-2 shrink-0 bg-white/40">
+              <div className="px-5 py-4 border-t border-ink-950/20 flex justify-end gap-2 shrink-0 bg-white/40">
                 <button
                   onClick={() => setEditMember(null)}
                   className="btn-secondary"

@@ -89,7 +89,7 @@ export default function HelpWidget() {
             <p className="mb-2.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-400">
               <Keyboard className="h-3.5 w-3.5" /> Keyboard shortcuts
             </p>
-            <div className="card divide-y divide-ink-900/[0.06] overflow-hidden">
+            <div className="card divide-y divide-ink-950/20 overflow-hidden">
               {SHORTCUTS.map((s) => (
                 <div key={s.label} className="flex items-center justify-between px-3.5 py-2.5">
                   <span className="text-sm text-ink-700">{s.label}</span>
@@ -97,7 +97,7 @@ export default function HelpWidget() {
                     {s.keys.map((k, ki) => (
                       <kbd
                         key={ki}
-                        className="min-w-[22px] rounded-md bg-white px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold text-ink-600 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.1)] ring-1 ring-ink-900/[0.08]"
+                        className="min-w-[22px] rounded-md bg-white px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold text-ink-600 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.1)] ring-1 ring-ink-950/80"
                       >
                         {k}
                       </kbd>

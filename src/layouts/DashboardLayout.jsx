@@ -14,7 +14,6 @@ import { useNavItems } from "@/components/layout/navConfig";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { enterApp, leaveApp } from "@/theme/themes";
 import TrainingReminder from "@/components/TrainingReminder";
-import { GridBackdrop } from "@/components/ui/Digital";
 import {
   useNotificationsLive,
   useNotificationStore,
@@ -30,6 +29,7 @@ const ROUTE_TITLES = {
   "/dashboard/test-ai": "Test your AI",
   "/dashboard/website": "Your website",
   "/dashboard/consultant": "Agent",
+  "/dashboard/agent": "Agent",
   "/dashboard/inbox": "Messages",
   "/dashboard/contacts": "Contacts",
   "/dashboard/automation": "Automations",
@@ -137,11 +137,7 @@ export default function DashboardLayout() {
   }, [navigate]);
 
   return (
-    <div className="relative isolate flex h-screen flex-col overflow-hidden bg-[var(--canvas)]">
-      {/* Static digital canvas: line grid fading from the top + soft orange aurora. Painted once. */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <GridBackdrop />
-      </div>
+    <div className="relative isolate flex h-[100dvh] flex-col overflow-hidden bg-cream">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-ink-950 focus:px-3 focus:py-1.5 focus:text-sm focus:text-white"
@@ -156,7 +152,7 @@ export default function DashboardLayout() {
         onShortcuts={() => setHelpOpen(true)}
       />
 
-      <main id="main-content" className="flex-1 overflow-auto pb-24 lg:pb-0" tabIndex={-1}>
+      <main id="main-content" className="flex-1 overflow-y-auto overflow-x-hidden pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-0" tabIndex={-1}>
         <TrainingReminder />
         <ErrorBoundary>
           <AnimatePresence mode="wait" initial={false}>

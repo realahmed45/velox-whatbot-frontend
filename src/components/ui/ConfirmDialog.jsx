@@ -59,7 +59,7 @@ export function ConfirmProvider({ children }) {
             onClick={() => close(false)}
           >
             <motion.div
-              className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-6 text-center shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] sm:p-7"
+              className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-6 text-center shadow-[0_0_0_1px_rgb(var(--ink-950)),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] sm:p-7"
               initial={{ opacity: 0, scale: 0.94, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 6 }}
@@ -88,7 +88,7 @@ export function ConfirmProvider({ children }) {
                 <AlertTriangle className="h-7 w-7" strokeWidth={1.8} />
               </motion.div>
 
-              <h3 className="relative font-geist text-lg font-semibold tracking-[-0.02em] text-neutral-950">
+              <h3 className="relative text-lg font-semibold tracking-[-0.02em] text-neutral-950">
                 {state.title || "Are you sure?"}
               </h3>
               {state.description && (

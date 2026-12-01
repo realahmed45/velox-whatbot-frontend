@@ -107,7 +107,7 @@ export default function CommandPalette({ open, onClose }) {
   }, {});
 
   const kbd =
-    "rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-500 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.08)] ring-1 ring-ink-900/[0.08]";
+    "rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-500 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.08)] ring-1 ring-ink-950/80";
 
   return (
     <AnimatePresence>
@@ -132,7 +132,7 @@ export default function CommandPalette({ open, onClose }) {
           >
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             <Command label="Command palette" className="relative w-full">
-              <div className="flex items-center gap-2 border-b border-ink-900/[0.06] px-4">
+              <div className="flex items-center gap-2 border-b border-ink-950/20 px-4">
                 <Search className="h-4 w-4 shrink-0 text-brand-600" strokeWidth={2} />
                 <Command.Input
                   autoFocus
@@ -172,7 +172,7 @@ export default function CommandPalette({ open, onClose }) {
                   </Command.Group>
                 ))}
               </Command.List>
-              <div className="flex items-center justify-between border-t border-ink-900/[0.06] bg-neutral-50 px-4 py-2.5 text-[11px] text-ink-400">
+              <div className="flex items-center justify-between border-t border-ink-950/20 bg-offwhite px-4 py-2.5 text-[11px] text-ink-400">
                 <span>
                   Tip: Press <kbd className={kbd}>↑↓</kbd> to navigate, <kbd className={kbd}>Enter</kbd> to select
                 </span>

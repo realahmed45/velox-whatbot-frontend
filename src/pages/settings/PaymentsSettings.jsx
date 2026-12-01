@@ -77,7 +77,7 @@ export default function PaymentsSettings() {
 
   return (
     <div className="max-w-3xl space-y-6 font-geist">
-      <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-ink-950 bg-white p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-neutral-100">
             <Wallet className="h-5 w-5 text-ink-950" />
@@ -92,7 +92,7 @@ export default function PaymentsSettings() {
         </div>
 
         {!s.available && (
-          <p className="mt-4 rounded-xl bg-neutral-50 px-4 py-3 text-[14px] text-neutral-600">
+          <p className="mt-4 rounded-xl bg-offwhite px-4 py-3 text-[14px] text-neutral-600">
             Online payments are being switched on for your region. Until then guests pay at the property.
           </p>
         )}
@@ -106,7 +106,7 @@ export default function PaymentsSettings() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="finance@yourhotel.com"
-                className="h-11 flex-1 rounded-xl border border-neutral-200 px-3.5 text-[14px] outline-none focus:border-neutral-400"
+                className="h-11 flex-1 rounded-xl border border-ink-950 px-3.5 text-[14px] outline-none focus:border-neutral-400"
               />
               <button
                 onClick={() =>
@@ -158,7 +158,7 @@ export default function PaymentsSettings() {
       </div>
 
       {s.connected && (
-        <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6 space-y-5">
+        <div className="rounded-2xl border border-ink-950 bg-white p-5 sm:p-6 space-y-5">
           <h3 className="text-[16px] font-semibold text-ink-950">How guests pay</h3>
           <label className="flex items-center justify-between gap-4">
             <span>
@@ -198,7 +198,7 @@ export default function PaymentsSettings() {
               ))}
             </div>
           </div>
-          <div className="rounded-xl bg-neutral-50 px-4 py-3 text-[13px] text-neutral-600 space-y-0.5">
+          <div className="rounded-xl bg-offwhite px-4 py-3 text-[13px] text-neutral-600 space-y-0.5">
             <p className="font-medium text-neutral-700">Botlify's fee (taken off automatically)</p>
             <p>Rooms booked by your AI: {pct(s.feeRates?.stays)} · Airport pickups by your drivers: {pct(s.feeRates?.pickups)} · Links you send yourself: {pct(s.feeRates?.links)}</p>
             <p>Bookings from Booking.com, Airbnb and other booking sites are never charged.</p>
@@ -207,7 +207,7 @@ export default function PaymentsSettings() {
       )}
 
       {s.live && (
-        <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6 space-y-3">
+        <div className="rounded-2xl border border-ink-950 bg-white p-5 sm:p-6 space-y-3">
           <h3 className="text-[16px] font-semibold text-ink-950 flex items-center gap-2">
             <Link2 className="h-4 w-4" /> Send a payment link
           </h3>
@@ -218,13 +218,13 @@ export default function PaymentsSettings() {
               value={link.amount}
               onChange={(e) => setLink({ ...link, amount: e.target.value })}
               placeholder="Amount (IDR)"
-              className="h-11 sm:w-40 rounded-xl border border-neutral-200 px-3.5 text-[14px] outline-none focus:border-neutral-400"
+              className="h-11 sm:w-40 rounded-xl border border-ink-950 px-3.5 text-[14px] outline-none focus:border-neutral-400"
             />
             <input
               value={link.description}
               onChange={(e) => setLink({ ...link, description: e.target.value })}
               placeholder="What it's for — e.g. Late check-out"
-              className="h-11 flex-1 rounded-xl border border-neutral-200 px-3.5 text-[14px] outline-none focus:border-neutral-400"
+              className="h-11 flex-1 rounded-xl border border-ink-950 px-3.5 text-[14px] outline-none focus:border-neutral-400"
             />
             <button
               onClick={() =>
@@ -246,7 +246,7 @@ export default function PaymentsSettings() {
             </button>
           </div>
           {lastLink && (
-            <div className="flex items-center gap-2 rounded-xl bg-neutral-50 px-3 py-2">
+            <div className="flex items-center gap-2 rounded-xl bg-offwhite px-3 py-2">
               <span className="truncate text-[13px] text-neutral-700 flex-1">{lastLink}</span>
               <button
                 onClick={() => {

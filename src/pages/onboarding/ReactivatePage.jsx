@@ -9,7 +9,7 @@ import { ShieldCheck, Lock, Database, LogOut } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import { useWorkspaceStore } from "@/store/workspaceStore";
 import PricingPage from "../PricingPage";
-import { Aurora, Reveal } from "@/components/fx";
+import { Reveal } from "@/components/fx";
 
 export default function ReactivatePage() {
   const { user, logout } = useAuthStore();
@@ -30,7 +30,7 @@ export default function ReactivatePage() {
 
   return (
     <div className="relative isolate min-h-screen bg-canvas text-ink-950 overflow-hidden">
-      <Aurora />
+      
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         {/* Header */}
         <Reveal className="text-center mb-8">
@@ -40,7 +40,7 @@ export default function ReactivatePage() {
               <Lock className="w-7 h-7" strokeWidth={1.8} />
             </div>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink-950">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink-950">
             {headline}
           </h1>
           <p className="mt-3 text-ink-600 text-[15px] max-w-md mx-auto">{subtext}</p>
@@ -55,7 +55,7 @@ export default function ReactivatePage() {
           ].map(({ icon: Icon, label }, i) => (
             <Reveal key={label} delay={0.08 + i * 0.06}>
               <div className="group card h-full p-3 text-center">
-                <span className="mx-auto mb-2 h-9 w-9 rounded-xl grid place-items-center bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                <span className="mx-auto mb-2 h-9 w-9 rounded-xl grid place-items-center bg-peach text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                   <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
                 </span>
                 <p className="text-[11px] font-medium text-ink-700 leading-tight">
@@ -68,7 +68,7 @@ export default function ReactivatePage() {
 
         {/* Plan picker → Creem checkout, on a light card. */}
         <Reveal delay={0.2}>
-          <div className="card rounded-3xl p-4 sm:p-8 text-ink-900">
+          <div className="rounded-[20px] border border-ink-950 bg-white rounded-3xl p-4 sm:p-8 text-ink-900">
             <PricingPage embedded />
           </div>
         </Reveal>
@@ -80,7 +80,7 @@ export default function ReactivatePage() {
               logout();
               window.location.href = "/login";
             }}
-            className="btn-secondary group text-xs max-w-full"
+            className="btn-secondary !rounded-full !border-[1.5px] !border-ink-950 !bg-transparent !shadow-none hover:!bg-ink-950 hover:!text-white group text-xs max-w-full"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-x-0.5" />
             <span className="truncate">

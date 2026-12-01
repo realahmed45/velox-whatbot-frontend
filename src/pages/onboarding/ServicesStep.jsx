@@ -115,7 +115,7 @@ export default function ServicesStep({ services = [], onChange, currency }) {
                 className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                   active
                     ? "bg-sunset text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]"
-                    : "bg-sunset-soft text-brand-600"
+                    : "bg-peach text-brand-600"
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -162,10 +162,10 @@ export default function ServicesStep({ services = [], onChange, currency }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.97 }}
                     transition={SPRING}
-                    className="card p-3.5 sm:p-4"
+                    className="rounded-[20px] border border-ink-950 bg-white p-3.5 sm:p-4"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="h-9 w-9 shrink-0 rounded-xl grid place-items-center bg-sunset-soft text-brand-600">
+                      <span className="h-9 w-9 shrink-0 rounded-xl grid place-items-center bg-peach text-brand-600">
                         <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
                       </span>
                       {custom ? (
@@ -197,11 +197,11 @@ export default function ServicesStep({ services = [], onChange, currency }) {
                         onChange={(e) => update(x.key, { description: e.target.value })}
                         placeholder="One line about it (optional)"
                         maxLength={160}
-                        className="mt-2 w-full rounded-xl px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 bg-white ring-1 ring-ink-900/10 outline-none focus:ring-2 focus:ring-sunset-flame/60 transition"
+                        className="mt-2 w-full rounded-xl px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 bg-white border border-ink-950 outline-none focus:ring-2 focus:ring-sunset-flame/60 transition"
                       />
                     )}
                     <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                      <div className="flex items-center rounded-xl px-3 py-1.5 bg-white ring-1 ring-ink-900/10 focus-within:ring-2 focus-within:ring-sunset-flame/60 transition">
+                      <div className="flex items-center rounded-xl px-3 py-1.5 bg-white border border-ink-950 focus-within:ring-2 focus-within:ring-sunset-flame/60 transition">
                         <span className="text-xs font-semibold text-ink-400 mr-1.5">{currency}</span>
                         <input
                           inputMode="decimal"
@@ -220,7 +220,7 @@ export default function ServicesStep({ services = [], onChange, currency }) {
                         placeholder="per person"
                         aria-label={`${x.name || "Service"} price unit`}
                         maxLength={30}
-                        className="flex-1 min-w-[110px] rounded-xl px-3 py-1.5 text-sm text-ink-900 placeholder:text-ink-400 bg-white ring-1 ring-ink-900/10 outline-none focus:ring-2 focus:ring-sunset-flame/60 transition"
+                        className="flex-1 min-w-[110px] rounded-xl px-3 py-1.5 text-sm text-ink-900 placeholder:text-ink-400 bg-white border border-ink-950 outline-none focus:ring-2 focus:ring-sunset-flame/60 transition"
                       />
                     </div>
                   </motion.div>

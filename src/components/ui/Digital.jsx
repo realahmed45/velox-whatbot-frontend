@@ -1,9 +1,10 @@
 /**
- * Digital UI kit — the shared "premium, digital" pieces used across the app,
- * auth and onboarding screens. White-first, orange brand, tokens only (they
- * flip for dark mode), transform/opacity motion, reduced-motion safe.
+ * UI kit in the Botlify landing language — cream canvas, white cards with a
+ * thin DARK outline, orange hard offset shadow on featured/hover, Bricolage
+ * headlines, pill controls. Tokens only (dark mode flips), reduced-motion safe.
  *
- *   GlowCard       card with a gradient hairline border + cursor spotlight
+ *   GlowCard       dark-outline card; tone white|peach|orange|ink; lifts with
+ *                  an orange offset shadow on hover
  *   GridBackdrop   faint line grid with a radial fade + optional orange aurora
  *   Shimmer        skeleton block with a moving sheen
  *   AnimatedNumber count-up for KPIs (once, when visible)
@@ -16,43 +17,32 @@ import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { clsx } from "clsx";
 
 /* ── GlowCard ─────────────────────────────────────────────────────────── */
-export function GlowCard({ as: Tag = "div", className = "", innerClassName = "", glow = true, hover = true, children, ...rest }) {
-  const ref = useRef(null);
-  const onMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--gx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--gy", `${e.clientY - r.top}px`);
-  };
+const TONES = {
+  white: "bg-white text-ink-950",
+  peach: "bg-peach text-ink-950",
+  orange: "bg-brand-500 text-onbrand",
+  ink: "bg-ink-950 text-white",
+};
+export function GlowCard({ as: Tag = "div", className = "", innerClassName = "", tone = "white", featured = false, hover = true, glow, children, ...rest }) {
+  void glow;
   return (
     <Tag
-      ref={ref}
-      onPointerMove={glow ? onMove : undefined}
       className={clsx(
-        "group/glow relative rounded-2xl p-px",
-        "bg-[linear-gradient(140deg,rgb(var(--ink-200)),rgb(var(--ink-200)/0.6)_40%,rgb(var(--brand-500)/0.35)_100%)]",
-        hover && "transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.35)]",
+        "relative overflow-hidden rounded-[20px] border border-ink-950",
+        TONES[tone] || TONES.white,
+        featured && "shadow-[10px_10px_0_0_rgb(var(--brand-500))]",
+        hover && "transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgb(var(--brand-500))]",
         className,
       )}
       {...rest}
     >
-      <div className={clsx("relative h-full overflow-hidden rounded-[15px] bg-white", innerClassName)}>
-        {glow && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/glow:opacity-100"
-            style={{ background: "radial-gradient(320px circle at var(--gx) var(--gy), rgb(var(--brand-500) / 0.09), transparent 60%)" }}
-          />
-        )}
-        <div className="relative h-full">{children}</div>
-      </div>
+      <div className={clsx("relative h-full", innerClassName)}>{children}</div>
     </Tag>
   );
 }
 
 /* ── GridBackdrop ─────────────────────────────────────────────────────── */
-export function GridBackdrop({ className = "", aurora = true, dense = false }) {
+export function GridBackdrop({ className = "", aurora = false, dense = false }) {
   const size = dense ? "32px 32px" : "48px 48px";
   return (
     <div aria-hidden className={clsx("pointer-events-none absolute inset-0 overflow-hidden", className)}>
@@ -60,7 +50,7 @@ export function GridBackdrop({ className = "", aurora = true, dense = false }) {
         className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,black,transparent)]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgb(var(--ink-950) / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--ink-950) / 0.05) 1px, transparent 1px)",
+            "linear-gradient(to right, rgb(var(--ink-950) / 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--ink-950) / 0.035) 1px, transparent 1px)",
           backgroundSize: size,
         }}
       />
@@ -74,7 +64,7 @@ export function GridBackdrop({ className = "", aurora = true, dense = false }) {
 /* ── Shimmer ──────────────────────────────────────────────────────────── */
 export function Shimmer({ className = "" }) {
   return (
-    <div className={clsx("relative overflow-hidden rounded-xl bg-ink-100", className)}>
+    <div className={clsx("relative overflow-hidden rounded-xl bg-peach/70", className)}>
       <div className="absolute inset-0 -translate-x-full animate-[blf-shimmer_1.4s_ease-in-out_infinite] bg-[linear-gradient(90deg,transparent,rgb(var(--white)/0.7),transparent)] motion-reduce:hidden" />
       <style>{`@keyframes blf-shimmer{to{transform:translateX(100%)}}`}</style>
     </div>
@@ -127,15 +117,13 @@ export function StatusPulse({ tone = "live", className = "" }) {
 }
 
 /* ── GlowIcon ─────────────────────────────────────────────────────────── */
-export function GlowIcon({ icon: Icon, className = "", size = "md" }) {
-  const s = size === "lg" ? "h-14 w-14" : size === "sm" ? "h-9 w-9" : "h-11 w-11";
+export function GlowIcon({ icon: Icon, className = "", size = "md", tone = "orange" }) {
+  const s = size === "lg" ? "h-14 w-14 rounded-2xl" : size === "sm" ? "h-9 w-9 rounded-[10px]" : "h-11 w-11 rounded-xl";
   const i = size === "lg" ? "h-6 w-6" : size === "sm" ? "h-4 w-4" : "h-5 w-5";
+  const t = tone === "ink" ? "bg-ink-950 text-brand-400" : tone === "peach" ? "bg-peach text-brand-700" : "bg-brand-500 text-onbrand";
   return (
-    <span className={clsx("relative inline-grid shrink-0 place-items-center", s, className)}>
-      <span aria-hidden className="absolute -inset-3 rounded-full bg-[radial-gradient(closest-side,rgb(var(--brand-500)/0.28),transparent)]" />
-      <span className={clsx("relative grid place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-500)/0.9)]", s)}>
-        {Icon && <Icon className={i} strokeWidth={2} />}
-      </span>
+    <span className={clsx("relative inline-grid shrink-0 place-items-center border border-ink-950", s, t, className)}>
+      {Icon && <Icon className={i} strokeWidth={2} />}
     </span>
   );
 }
@@ -151,11 +139,11 @@ export function SectionHeader({ kicker, title, subtitle, icon, children, classNa
       className={clsx("mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}
     >
       <div className="flex min-w-0 items-start gap-4">
-        {icon && <GlowIcon icon={icon} />}
+        {icon && <GlowIcon icon={icon} className="mt-1 max-sm:hidden" />}
         <div className="min-w-0">
-          {kicker && <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-600">{kicker}</p>}
-          <h1 className="mt-1 text-[28px] font-semibold leading-[1.05] tracking-[-0.04em] text-ink-950 sm:text-[34px]">{title}</h1>
-          {subtitle && <p className="mt-1.5 max-w-2xl text-[14.5px] text-ink-500">{subtitle}</p>}
+          {kicker && <p className="kicker">{kicker}</p>}
+          <h1 className="mt-1.5 font-display text-[30px] font-extrabold leading-[0.98] tracking-[-0.045em] text-ink-950 sm:text-[40px]">{title}</h1>
+          {subtitle && <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">{subtitle}</p>}
         </div>
       </div>
       {children && <div className="flex shrink-0 flex-wrap items-center gap-2">{children}</div>}

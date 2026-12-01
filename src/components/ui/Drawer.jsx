@@ -48,7 +48,7 @@ export default function Drawer({
             exit={{ x: fromRight ? "104%" : "-104%", transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
             transition={{ type: "spring", stiffness: 420, damping: 40, mass: 0.9 }}
             className={clsx(
-              "absolute bottom-0 top-0 flex flex-col overflow-hidden bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] sm:bottom-2 sm:top-2",
+              "absolute bottom-0 top-0 flex flex-col overflow-hidden bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] sm:bottom-2 sm:top-2",
               fromRight ? "right-0 rounded-l-3xl sm:right-2 sm:rounded-3xl" : "left-0 rounded-r-3xl sm:left-2 sm:rounded-3xl",
               width,
             )}
@@ -70,7 +70,7 @@ export default function Drawer({
             )}
             <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
             {footer && (
-              <div className="flex items-center justify-end gap-2 border-t border-ink-200 bg-neutral-50/80 px-5 py-4">
+              <div className="flex items-center justify-end gap-2 border-t border-ink-200 bg-offwhite/80 px-5 py-4">
                 {footer}
               </div>
             )}

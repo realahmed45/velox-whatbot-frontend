@@ -104,7 +104,7 @@ export default function Modal({
             className={clsx(
               // Flex column capped at 90vh so tall content never pushes the
               // header/footer off-screen — the body scrolls instead.
-              "relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] focus:outline-none sm:max-h-[90vh] sm:rounded-3xl",
+              "relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] focus:outline-none sm:max-h-[90vh] sm:rounded-3xl",
               sizes[size] || sizes.md,
             )}
             role="dialog"
@@ -138,7 +138,7 @@ export default function Modal({
             )}
             <div className="relative flex-1 overflow-y-auto px-6 py-5">{children}</div>
             {footer && (
-              <div className="relative flex shrink-0 items-center justify-end gap-2 border-t border-ink-200 bg-neutral-50/80 px-6 py-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4">
+              <div className="relative flex shrink-0 items-center justify-end gap-2 border-t border-ink-200 bg-offwhite/80 px-6 py-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4">
                 {footer}
               </div>
             )}

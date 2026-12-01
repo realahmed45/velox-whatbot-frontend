@@ -19,7 +19,7 @@ export default function EmptyState({
   return (
     <div
       className={clsx(
-        "group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink-200 bg-white px-6 py-16 text-center",
+        "group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink-950 bg-white px-6 py-16 text-center",
         className,
       )}
     >
@@ -30,7 +30,7 @@ export default function EmptyState({
         </div>
       )}
       {title && (
-        <h3 className="relative mb-1.5 font-geist text-[20px] font-semibold tracking-[-0.03em] text-ink-950">{title}</h3>
+        <h3 className="relative mb-1.5 text-[20px] font-semibold tracking-[-0.03em] text-ink-950">{title}</h3>
       )}
       {description && <p className="relative mb-6 max-w-md text-[14.5px] leading-relaxed text-ink-500">{description}</p>}
       <div className="relative flex flex-wrap items-center justify-center gap-3">

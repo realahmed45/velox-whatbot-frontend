@@ -44,7 +44,7 @@ export default function TestAiPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 font-geist text-ink-950 sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 text-ink-950 sm:px-6 sm:pt-8 lg:px-8">
       <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <h1 className={pageTitle}>
@@ -65,7 +65,7 @@ export default function TestAiPage() {
           messages={messages}
           setMessages={setMessages}
           onTeach={teach}
-          className="h-[calc(100vh-220px)] min-h-[520px]"
+          className="h-[calc(100dvh-220px)] min-h-[400px]"
         />
 
         <aside className="space-y-3 lg:sticky lg:top-4">

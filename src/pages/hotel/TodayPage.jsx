@@ -177,27 +177,27 @@ function AgentChat({ onActionDone }) {
       {/* soft sunset halo behind the panel */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 rounded-[2.5rem] bg-brand-500 opacity-[0.12] blur-3xl"
+        className="hidden"
       />
-      <div className="relative overflow-hidden rounded-3xl bg-white ring-1 ring-ink-200 shadow-[0_30px_60px_-40px_rgb(var(--ink-950)/0.45)]">
+      <div className="relative overflow-hidden rounded-[22px] border border-ink-950 bg-white shadow-[10px_10px_0_0_rgb(var(--brand-500))]">
         {/* specular sunset hairline */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/60 to-transparent"
+          className="hidden"
         />
         {/* header */}
-        <div className="relative flex items-center gap-3 border-b border-ink-200 bg-brand-50 px-4 py-4 sm:px-6">
+        <div className="relative flex items-center gap-3 border-b border-ink-950 bg-peach px-4 py-4 sm:px-6">
           <div className="group relative flex-shrink-0">
             <div
               aria-hidden
-              className="absolute inset-0 rounded-xl bg-brand-500 opacity-50 blur-md transition-opacity duration-500 group-hover:opacity-80"
+              className="hidden"
             />
             <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Sparkles className="h-[18px] w-[18px]" strokeWidth={1.8} />
             </div>
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="flex items-center gap-2 font-geist text-[15px] font-semibold leading-tight tracking-[-0.02em] text-ink-950">
+            <h2 className="flex items-center gap-2 font-display text-[18px] font-extrabold leading-tight tracking-[-0.03em] text-ink-950">
               Botlify Agent
               <PulseDot color="bg-emerald-500" />
             </h2>
@@ -228,7 +228,7 @@ function AgentChat({ onActionDone }) {
                     transition={{ ...spring, delay: 0.08 * i }}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.96 }}
-                    className="group inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-medium text-ink-600 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff,0_1px_2px_rgb(var(--ink-950)/0.04)] transition-[color,box-shadow] duration-300 hover:text-ink-900 hover:ring-brand-500/30 hover:shadow-[inset_0_1px_0_#fff,0_10px_22px_-12px_rgb(var(--brand-500)/0.5)]"
+                    className="group inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-medium text-ink-600 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff,0_1px_2px_rgb(var(--ink-950)/0.04)] transition-[color,box-shadow] duration-300 hover:text-ink-900 hover:ring-brand-500/30 hover:border border-ink-950"
                   >
                     <Sparkles
                       className="h-3 w-3 text-brand-600 transition-transform duration-500 ease-spring group-hover:rotate-[-14deg] group-hover:scale-125"
@@ -252,7 +252,7 @@ function AgentChat({ onActionDone }) {
                   className={`relative max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                     m.role === "user"
                       ? "rounded-br-md bg-brand-500 text-onbrand shadow-[0_10px_24px_-14px_rgb(var(--brand-500)/0.7)]"
-                      : "rounded-bl-md bg-white text-ink-800 ring-1 ring-ink-200 shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)]"
+                      : "rounded-bl-md bg-white text-ink-800 ring-1 ring-ink-950 shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)]"
                   }`}
                 >
                   {m.content}
@@ -262,7 +262,7 @@ function AgentChat({ onActionDone }) {
 
             {busy && (
               <motion.div key="typing" {...bubbleIn} className="flex justify-start">
-                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white/85 px-4 py-3 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff]">
+                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white/85 px-4 py-3 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff]">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500 [animation-delay:-0.3s]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500 [animation-delay:-0.15s]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand-500" />
@@ -288,7 +288,7 @@ function AgentChat({ onActionDone }) {
                   <button
                     type="button"
                     onClick={confirmAction}
-                    className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] px-3.5 py-2 text-xs"
+                    className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] px-3.5 py-2 text-xs"
                   >
                     <Check className="h-3.5 w-3.5" /> Do it
                   </button>
@@ -311,7 +311,7 @@ function AgentChat({ onActionDone }) {
             e.preventDefault();
             send(input);
           }}
-          className="flex items-center gap-2 border-t border-ink-900/[0.06] bg-white/40 px-3 py-3 sm:px-5"
+          className="flex items-center gap-2 border-t border-ink-950/20 bg-white/40 px-3 py-3 sm:px-5"
         >
           <input
             value={input}
@@ -326,7 +326,7 @@ function AgentChat({ onActionDone }) {
               type="submit"
               disabled={busy || !input.trim()}
               whileTap={{ scale: 0.92 }}
-              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] h-11 w-11 rounded-2xl p-0 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] h-11 w-11 rounded-2xl p-0 disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Send"
             >
               {busy ? (
@@ -380,7 +380,7 @@ function SuggestionCard({ s, onDone }) {
       />
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate font-geist text-[15px] font-semibold tracking-[-0.01em] text-ink-900">
+          <p className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink-900">
             {s.room || "Room"}
           </p>
           <p className="mt-0.5 text-xs text-ink-500">{range}</p>
@@ -398,7 +398,7 @@ function SuggestionCard({ s, onDone }) {
         </div>
       </div>
 
-      <p className="mb-2 flex flex-wrap items-baseline gap-x-1.5 font-geist text-lg font-semibold tabular-nums text-ink-900">
+      <p className="mb-2 flex flex-wrap items-baseline gap-x-1.5 text-lg font-semibold tabular-nums text-ink-900">
         <span className="text-sm font-medium text-ink-400 line-through">
           {money(s.currentRate, s.currency)}
         </span>
@@ -415,7 +415,7 @@ function SuggestionCard({ s, onDone }) {
           type="button"
           onClick={() => act("approve")}
           disabled={!!busy}
-          className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] px-3.5 py-2 text-xs disabled:opacity-60"
+          className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] px-3.5 py-2 text-xs disabled:opacity-60"
         >
           {busy === "approve" ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -473,7 +473,7 @@ function GlanceRow({ booking, kind, onDone }) {
   return (
     <div className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors duration-200 hover:bg-brand-50/60">
       <div
-        className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full font-geist text-sm font-semibold ring-1 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 ${
+        className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full text-sm font-semibold ring-1 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 ${
           done
             ? "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20"
             : "bg-brand-50 text-brand-600 ring-brand-500/15"
@@ -529,12 +529,12 @@ function GlanceRow({ booking, kind, onDone }) {
 
 function GlanceCard({ icon: Icon, title, count, children }) {
   return (
-    <div className="group h-full rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgb(var(--ink-200)),0_1px_2px_rgb(var(--ink-950)/0.04)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgb(var(--ink-300)),0_20px_40px_-28px_rgb(var(--ink-950)/0.35)] sm:p-5">
-      <div className="mb-3 flex items-center gap-2.5 border-b border-ink-100 pb-3">
-        <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+    <div className="group h-full rounded-[20px] border border-ink-950 bg-white p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgb(var(--brand-500))] sm:p-5">
+      <div className="mb-3 flex items-center gap-2.5 border-b border-ink-950/20 pb-3">
+        <div className="grid h-9 w-9 place-items-center rounded-[10px] border border-ink-950 bg-peach text-brand-700">
           <Icon className="h-4 w-4" strokeWidth={1.8} />
         </div>
-        <h3 className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
+        <h3 className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-ink-950">
           {title}
         </h3>
         {count > 0 && (
@@ -548,52 +548,29 @@ function GlanceCard({ icon: Icon, title, count, children }) {
   );
 }
 
-function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
+const KPI_TONE = {
+  white: { card: "bg-white text-ink-950", label: "text-brand-600", icon: "border-ink-950 bg-peach text-brand-700", num: "text-ink-950" },
+  peach: { card: "bg-peach text-ink-950", label: "text-brand-600", icon: "border-ink-950 bg-white text-brand-700", num: "text-ink-950" },
+  orange: { card: "bg-brand-500 text-onbrand", label: "text-onbrand/70", icon: "border-ink-950 bg-white/40 text-onbrand", num: "text-onbrand" },
+  ink: { card: "bg-ink-950 text-white", label: "text-brand-400", icon: "border-white/30 bg-white/10 text-brand-400", num: "text-white" },
+};
+/** A KPI as a hotel key tag: hole punch, dark outline, rotating tones. */
+function KpiCard({ icon: Icon, label, children, footer, hero = false, tone, index = 0 }) {
+  const t = KPI_TONE[tone || (hero ? "orange" : "white")];
   return (
     <div
-      className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
-        hero
-          ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
-          : "bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_0_0_1px_rgb(var(--brand-500)/0.35),0_22px_44px_-26px_rgb(var(--brand-500)/0.6)]"
-      }`}
+      className={`group relative h-full overflow-hidden rounded-t-[20px] rounded-b-[34px] border border-ink-950 p-4 pt-9 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:rotate-[-1deg] hover:shadow-[6px_6px_0_0_rgb(var(--ink-950))] sm:p-5 sm:pt-10 ${t.card}`}
     >
-      {hero && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#FFD26B] opacity-50 blur-2xl"
-        />
-      )}
-      {/* digital texture + orange accent bar that slides in on hover */}
-      {!hero && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_70%)] [background-image:radial-gradient(rgb(var(--ink-950)/0.07)_1px,transparent_1px)] [background-size:12px_12px]" />
-      )}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 ease-out group-hover:scale-x-100"
-      />
+      <span aria-hidden className="absolute left-1/2 top-3 h-4 w-4 -translate-x-1/2 rounded-full border border-ink-950 bg-cream" />
       <div className="relative flex items-start justify-between gap-2">
-        <p
-          className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${
-            hero ? "text-onbrand/70" : "text-ink-500"
-          }`}
-        >
-          {label}
+        <p className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${t.label}`}>
+          No. 0{index + 1} · {label}
         </p>
-        <div
-          className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-            hero
-              ? "bg-[#FFFFFF]/30 text-onbrand"
-              : "bg-brand-50 text-brand-600"
-          }`}
-        >
+        <div className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-[10px] border ${t.icon}`}>
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
         </div>
       </div>
-      <p
-        className={`relative mt-3 truncate font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${
-          hero ? "text-onbrand" : "text-ink-950"
-        }`}
-      >
+      <p className={`relative mt-3 truncate font-display text-[34px] font-extrabold leading-none tracking-[-0.05em] tabular-nums sm:text-[42px] ${t.num}`}>
         {children}
       </p>
       {footer}
@@ -604,7 +581,7 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
 function EmptyRow({ text }) {
   return (
     <div className="flex flex-col items-center justify-center py-7 text-center">
-      <div className="mb-2 grid h-9 w-9 place-items-center rounded-full bg-ink-100 text-ink-400">
+      <div className="mb-2 grid h-9 w-9 place-items-center rounded-full border border-ink-950/30 bg-cream text-ink-500">
         <Check className="h-4 w-4" strokeWidth={1.8} />
       </div>
       <p className="text-sm text-ink-500">{text}</p>
@@ -665,16 +642,11 @@ export default function TodayPage() {
   const greeting = greetingFor(new Date().getHours());
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 sm:px-6 sm:pt-10 lg:px-8">
       {/* ── Page header ─────────────────────────────────────────────── */}
-      <Reveal className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl border border-ink-200 bg-white p-6 shadow-[0_30px_70px_-45px_rgb(var(--ink-950)/0.45)] sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:p-8">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_80%_90%_at_100%_0%,black,transparent)] [background-image:linear-gradient(to_right,rgb(var(--ink-950)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--ink-950)/0.05)_1px,transparent_1px)] [background-size:36px_36px]" />
-          <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--brand-500)/0.28),transparent)]" />
-          <div className="absolute -bottom-32 left-1/3 h-64 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(var(--fire-1)/0.16),transparent)]" />
-        </div>
+      <Reveal className="relative mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="relative min-w-0">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-ink-50 px-3 py-1 text-[12px] font-medium text-ink-600 ring-1 ring-ink-200">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-ink-950 bg-white px-3 py-1 text-[12px] font-semibold text-ink-700">
             <CalendarCheck className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} />
             Today ·{" "}
             {new Date().toLocaleDateString(undefined, {
@@ -683,15 +655,15 @@ export default function TodayPage() {
               month: "long",
             })}
           </p>
-          <h1 className="font-geist text-[32px] font-semibold leading-[1] tracking-[-0.05em] text-ink-950 sm:text-[52px]">
+          <h1 className="font-display font-extrabold tracking-[-0.05em] text-[36px] leading-[0.95] text-ink-950 sm:text-[64px]">
             {greeting},{" "}
-            <span className="bg-gradient-to-r from-brand-500 via-brand-500 to-brand-700 bg-clip-text text-transparent">{firstName || "there"}</span>
+            <span className="text-brand-500">{firstName || "there"}.</span>
           </h1>
-          <p className="mt-2 text-sm text-ink-500 sm:text-[15px]">
+          <p className="mt-3 text-[15px] text-ink-600 sm:text-[17px]">
             Here&apos;s your hotel at a glance — and an agent ready for anything.
           </p>
         </div>
-        <div className="relative flex items-center gap-2 self-start rounded-full bg-white py-1.5 pl-2.5 pr-3.5 text-xs font-semibold text-ink-900 shadow-[0_0_0_1px_rgb(var(--ink-200)),0_8px_20px_-12px_rgb(16_185_129/0.6)] sm:self-auto">
+        <div className="relative flex items-center gap-2 self-start rounded-full border border-ink-950 bg-white py-2 pl-3 pr-4 text-xs font-semibold text-ink-900 sm:self-auto">
           <StatusPulse tone="live" />
           AI online · answering guests
         </div>
@@ -717,17 +689,17 @@ export default function TodayPage() {
         !failed && (
           <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <Reveal delay={0} className="h-full">
-              <KpiCard icon={DoorOpen} label="Arrivals">
+              <KpiCard icon={DoorOpen} label="Arrivals" tone="white" index={0}>
                 <NumberTicker value={arrivals.length} />
               </KpiCard>
             </Reveal>
             <Reveal delay={0.06} className="h-full">
-              <KpiCard icon={LogOut} label="Departures">
+              <KpiCard icon={LogOut} label="Departures" tone="peach" index={1}>
                 <NumberTicker value={departures.length} />
               </KpiCard>
             </Reveal>
             <Reveal delay={0.12} className="h-full">
-              <KpiCard icon={BedDouble} label="In house">
+              <KpiCard icon={BedDouble} label="In house" tone="white" index={2}>
                 <NumberTicker value={data?.inHouse ?? 0} />
               </KpiCard>
             </Reveal>
@@ -736,6 +708,8 @@ export default function TodayPage() {
                 icon={Wallet}
                 label="Revenue (MTD)"
                 hero
+                tone="orange"
+                index={3}
                 footer={
                   topSources.length > 0 && (
                     <>
@@ -746,7 +720,7 @@ export default function TodayPage() {
                           <motion.span
                             key={i}
                             className="h-full"
-                            style={{ background: ["#0A0A0A", "#FFF6D6", "#FFA040", "#7A2E0E"][i % 4] }}
+                            style={{ background: ["rgb(17 17 17)", "rgb(255 252 247)", "rgb(255 232 214)", "rgb(124 45 18)"][i % 4] }}
                             initial={{ width: 0 }}
                             animate={{ width: `${(Number(s.revenue || 0) / total) * 100}%` }}
                             transition={{ duration: 0.8, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -803,7 +777,7 @@ export default function TodayPage() {
                 <button
                   type="button"
                   onClick={() => load()}
-                  className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]"
+                  className="btn-primary"
                 >
                   Try again
                 </button>

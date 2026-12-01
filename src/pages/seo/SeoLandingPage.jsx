@@ -29,7 +29,8 @@ function FadeUp({ children, delay = 0, className = "" }) {
   );
 }
 
-function SpotlightCard({ children }) {
+const CARD_TONES = ["bg-white", "bg-peach", "bg-brand-500 [&_p]:!text-ink-950/85 [&_li]:!text-ink-950 [&_svg]:!text-ink-950", "bg-white"];
+function SpotlightCard({ children, tone = "bg-white" }) {
   const [pos, setPos] = useState({ x: -400, y: -400 });
   return (
     <div
@@ -38,7 +39,7 @@ function SpotlightCard({ children }) {
         setPos({ x: e.clientX - r.left, y: e.clientY - r.top });
       }}
       onPointerLeave={() => setPos({ x: -400, y: -400 })}
-      className="group relative h-full overflow-hidden rounded-2xl border border-ink-200 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_20px_40px_-24px_rgba(255,90,31,0.45)]"
+      className={`group relative h-full overflow-hidden rounded-[20px] border border-ink-950 ${tone} p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgb(var(--ink-950))]`}
     >
       <div
         aria-hidden
@@ -52,7 +53,7 @@ function SpotlightCard({ children }) {
 
 function Faq({ q, a, open, onToggle }) {
   return (
-    <div className="border-b border-ink-200">
+    <div className="border-b border-ink-950/70">
       <button
         type="button"
         onClick={onToggle}
@@ -103,7 +104,7 @@ export default function SeoLandingPage({ path }) {
   ];
 
   return (
-    <div className="bg-white text-ink-950">
+    <div className="bg-cream text-ink-950">
       <Seo title={page.title} description={page.description} path={page.path} jsonLd={jsonLd} />
 
       {/* Hero — dot grid lit by the cursor, aurora, shimmering headline */}
@@ -115,9 +116,6 @@ export default function SeoLandingPage({ path }) {
           e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
         }}
       >
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgba(10,10,10,0.12)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_80%_70%_at_30%_10%,black,transparent)]" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgba(255,90,31,0.9)_1.2px,transparent_1.2px)] bg-[size:22px_22px] opacity-60 [mask-image:radial-gradient(220px_circle_at_var(--mx)_var(--my),black,transparent)] motion-reduce:hidden" />
-        <div aria-hidden className="pointer-events-none absolute -top-48 right-[-10%] h-[620px] w-[720px] rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.22),rgba(255,160,64,0.08)_50%,transparent)]" />
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28 lg:px-8">
           <FadeUp>
             <nav aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white/80 px-3 py-1.5 text-[12.5px] text-ink-500 backdrop-blur">
@@ -125,7 +123,7 @@ export default function SeoLandingPage({ path }) {
             </nav>
           </FadeUp>
           <FadeUp delay={0.1}>
-            <h1 className="mt-7 max-w-4xl text-[42px] font-semibold leading-[0.98] tracking-[-0.055em] sm:text-[72px]">
+            <h1 className="font-display mt-7 max-w-4xl text-[42px] font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-[72px]">
               {page.h1.split(" ").map((w, i, arr) =>
                 i === arr.length - 1 ? (
                   <span key={i} className="bg-[linear-gradient(110deg,#FF5A1F_20%,#FFB547_40%,#FF5A1F_60%,#C4260A_90%)] bg-[length:250%_100%] bg-clip-text text-transparent motion-safe:animate-[shine_5s_linear_infinite]">
@@ -143,11 +141,11 @@ export default function SeoLandingPage({ path }) {
           </FadeUp>
           <FadeUp delay={0.2}>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/register" className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_14px_34px_-12px_rgba(255,90,31,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
+              <Link to="/register" className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full border border-ink-950 bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_14px_34px_-12px_rgba(255,90,31,0.95),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
                 <span aria-hidden className="absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/40 transition-transform duration-700 group-hover:translate-x-[420%]" />
                 <span className="relative">Start 3-day free trial</span> <ArrowRight className="relative h-4 w-4" />
               </Link>
-              <Link to="/pricing" className="inline-flex h-12 items-center rounded-[10px] border border-ink-200 bg-white/80 px-6 text-[15px] font-semibold text-ink-950 backdrop-blur transition-[transform,border-color] hover:-translate-y-0.5 hover:border-ink-400 active:scale-[0.98]">
+              <Link to="/pricing" className="inline-flex h-12 items-center rounded-full border-[1.5px] border-ink-950 bg-white/80 px-6 text-[15px] font-semibold text-ink-950 backdrop-blur transition-[transform,border-color] hover:-translate-y-0.5 hover:border-ink-400 active:scale-[0.98]">
                 See pricing
               </Link>
             </div>
@@ -169,8 +167,8 @@ export default function SeoLandingPage({ path }) {
         <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:px-8">
           {page.sections.map((s, i) => (
             <FadeUp key={s.title} delay={Math.min(i, 5) * 0.06}>
-              <SpotlightCard>
-                <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-ink-950 font-mono text-[13px] font-bold text-brand-400 shadow-[0_8px_20px_-10px_rgba(10,10,10,0.6)]">0{i + 1}</span>
+              <SpotlightCard tone={CARD_TONES[i % CARD_TONES.length]}>
+                <span className="grid h-10 w-10 place-items-center rounded-[10px] border border-ink-950 bg-white font-mono text-[13px] font-bold text-ink-950">0{i + 1}</span>
                 <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em]">{s.title}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{s.body}</p>
                 {s.bullets && (
@@ -192,7 +190,7 @@ export default function SeoLandingPage({ path }) {
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <FadeUp>
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Questions</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">Questions</h2>
           </FadeUp>
           <FadeUp delay={0.05} className="mt-6">
             {page.faqs.map((f, i) => (
@@ -223,19 +221,20 @@ export default function SeoLandingPage({ path }) {
         </section>
       )}
 
-      {/* CTA band — near-black */}
-      <section className="bg-ink-950 py-20 text-white">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <FadeUp>
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">Try Botlify free for 3 days</h2>
-            <p className="mx-auto mt-4 max-w-xl text-[16px] text-white/70">
+      {/* CTA — the orange door-hanger card on a peach band */}
+      <section className="bg-offwhite px-4 py-20 sm:px-6">
+        <FadeUp>
+          <div className="mx-auto max-w-4xl rounded-[28px] border border-ink-950 bg-brand-500 px-6 py-14 text-center text-ink-950 shadow-[10px_10px_0_0_rgb(var(--ink-950))] sm:px-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em]">Please do not disturb</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.045em] sm:text-5xl">Try Botlify free for 3 days</h2>
+            <p className="mx-auto mt-4 max-w-xl text-[16px] text-ink-950/80">
               Plans from $49 a month. No booking fees. Cancel any time before the trial ends and you pay nothing.
             </p>
-            <Link to="/register" className="btn-primary mt-8 min-h-[52px] px-7 text-[16px]">
+            <Link to="/register" className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-ink-950 px-7 text-[16px] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ink-800 active:scale-[0.98]">
               Start free trial <ArrowRight className="h-4 w-4" />
             </Link>
-          </FadeUp>
-        </div>
+          </div>
+        </FadeUp>
       </section>
     </div>
   );

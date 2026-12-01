@@ -95,7 +95,7 @@ function OtaChip({ ota, name, size = "md" }) {
   return (
     <span
       className={`grid shrink-0 place-items-center rounded-xl border font-bold ${dims} ${
-        meta?.tint || "bg-ink-50 text-ink-700 border-ink-100"
+        meta?.tint || "bg-offwhite text-ink-700 border-ink-100"
       }`}
     >
       {label}
@@ -167,10 +167,10 @@ function ZodomusConnectCard({ onConnected }) {
       <Spotlight className="card relative mt-5 overflow-hidden p-5 sm:p-6">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500 opacity-[0.12] blur-3xl"
+          className="hidden"
         />
         <div className="relative flex items-start gap-3">
-          <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-500)/0.6)]">
+          <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand">
             <Link2 className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -205,14 +205,14 @@ function ZodomusConnectCard({ onConnected }) {
                   className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-2xl py-1.5 pl-1.5 pr-3.5 text-sm font-medium transition-colors ${
                     active
                       ? "text-ink-900"
-                      : "bg-white/60 text-ink-600 ring-1 ring-ink-900/[0.07] hover:bg-white hover:text-ink-900"
+                      : "bg-white/60 text-ink-600 ring-1 ring-ink-950/80 hover:bg-white hover:text-ink-900"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="zodomus-ota-pill"
                       transition={spring}
-                      className="absolute inset-0 -z-0 rounded-2xl bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_rgb(var(--brand-500)/0.55),0_10px_24px_-12px_rgb(var(--brand-500)/0.5)]"
+                      className="absolute inset-0 -z-0 rounded-2xl bg-white border border-ink-950"
                     />
                   )}
                   <span className="relative">
@@ -252,7 +252,7 @@ function ZodomusConnectCard({ onConnected }) {
             <button
               type="submit"
               disabled={submitting || !ota || !otaPropertyId.trim()}
-              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] justify-center disabled:pointer-events-none disabled:opacity-50"
+              className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] justify-center disabled:pointer-events-none disabled:opacity-50"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -435,15 +435,15 @@ export default function ChannelsPage({ hideHeader = false }) {
   };
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       {!hideHeader && (
         <Reveal>
           <div className="group mb-8 flex items-center gap-3.5">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand border border-ink-950 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
+              <h1 className="font-display font-extrabold tracking-[-0.045em] text-[30px] leading-[1.02] text-ink-950 sm:text-[42px]">
                 Channels
               </h1>
               <p className="text-sm text-ink-500">
@@ -504,7 +504,7 @@ export default function ChannelsPage({ hideHeader = false }) {
         {wubookConfigured === false && <ZodomusConnectCard onConnected={load} />}
 
         <Reveal delay={0.06}>
-          <div className="mt-5 rounded-2xl bg-white p-4 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)] sm:p-5">
+          <div className="mt-5 rounded-2xl bg-white p-4 ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)] sm:p-5">
             <ChannelWall variant="bare" />
           </div>
         </Reveal>
@@ -570,7 +570,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                   {connected && (
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-emerald-400/20 blur-3xl"
+                      className="hidden"
                     />
                   )}
                   <div className="relative flex items-center justify-between">
@@ -587,14 +587,14 @@ export default function ChannelsPage({ hideHeader = false }) {
                       <span className="badge-gray">Not connected</span>
                     )}
                   </div>
-                  <p className="relative mt-4 font-geist text-[17px] font-semibold tracking-[-0.02em] text-ink-950">
+                  <p className="relative mt-4 text-[17px] font-semibold tracking-[-0.02em] text-ink-950">
                     {ch.name}
                   </p>
                   <p className="relative text-[13px] text-ink-500 mt-1 leading-relaxed flex-1">
                     {ch.desc}
                   </p>
                   {connected && (st.username || st.phoneNumber) && (
-                    <p className="relative mt-3 inline-flex max-w-full items-center gap-1.5 self-start truncate rounded-lg bg-white/70 px-2.5 py-1 font-mono text-xs font-semibold text-ink-700 ring-1 ring-ink-900/[0.06]">
+                    <p className="relative mt-3 inline-flex max-w-full items-center gap-1.5 self-start truncate rounded-lg bg-white/70 px-2.5 py-1 font-mono text-xs font-semibold text-ink-700 ring-1 ring-ink-950/80">
                       <Check className="h-3 w-3 shrink-0 text-emerald-600" />
                       <span className="truncate">
                         {ch.key === "whatsapp" && st.phoneNumber
@@ -634,7 +634,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                       <button
                         onClick={() => connect(ch.key)}
                         disabled={busy === ch.key}
-                        className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group/btn w-full min-h-[44px] justify-center disabled:opacity-60"
+                        className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group/btn w-full min-h-[44px] justify-center disabled:opacity-60"
                       >
                         {busy === ch.key ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -744,7 +744,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                     </p>
                     <button
                       onClick={() => setTg(null)}
-                      className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
+                      className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
                     >
                       Done
                     </button>
@@ -766,7 +766,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                     </p>
                     <button
                       onClick={startTelegramPairing}
-                      className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
+                      className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
                     >
                       Get a new code
                     </button>
@@ -795,7 +795,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                       ))}
                     </ol>
 
-                    <div className="rounded-2xl bg-white/70 p-4 text-center ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff]">
+                    <div className="rounded-2xl bg-white/70 p-4 text-center ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff]">
                       <p className="text-[11px] uppercase tracking-wider font-bold text-ink-500 mb-1">
                         Your code
                       </p>

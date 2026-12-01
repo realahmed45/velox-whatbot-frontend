@@ -85,14 +85,14 @@ export default function UserMenu({ onShortcuts }) {
                 {initial}
               </span>
               <div className="min-w-0">
-                <p className="truncate font-geist text-[14px] font-semibold text-neutral-950">{user?.name || "Account"}</p>
+                <p className="truncate text-[14px] font-semibold text-neutral-950">{user?.name || "Account"}</p>
                 <p className="truncate text-[12px] text-neutral-500">{user?.email}</p>
               </div>
             </div>
 
             {/* Plan & usage */}
             <div className="relative mx-1 mb-1.5 overflow-hidden rounded-xl bg-ink-950 p-3.5 text-white">
-              <div aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-brand-500/40 blur-2xl" />
+              <div aria-hidden className="hidden" />
               <div className="relative mb-2.5 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/85">
                   {usage.isPremium && <Crown className="h-3.5 w-3.5 text-[#FF8A5B]" />}

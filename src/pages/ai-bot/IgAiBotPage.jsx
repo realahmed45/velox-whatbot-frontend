@@ -330,14 +330,14 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
         <Reveal>
           <div className="group flex items-center gap-3.5">
             <div className="relative shrink-0">
-              <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-30 blur-xl" />
-              <div className="relative w-11 h-11 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+              <div aria-hidden className="hidden" />
+              <div className="relative w-11 h-11 rounded-2xl bg-brand-500 text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                 <Bot className="w-5 h-5" strokeWidth={1.8} />
               </div>
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink-900">
+                <h1 className="font-display font-extrabold tracking-[-0.045em] font-display text-2xl sm:text-3xl text-ink-900">
                   AI{" "}
                   <span className="font-serif italic font-normal">assistant</span>
                 </h1>
@@ -476,8 +476,8 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
             ) : !property ? (
               <div className="py-8 text-center">
                 <div className="relative mx-auto w-12 h-12">
-                  <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-                  <div className="relative w-12 h-12 rounded-2xl bg-sunset-soft text-brand-600 grid place-items-center">
+                  <div aria-hidden className="hidden" />
+                  <div className="relative w-12 h-12 rounded-2xl bg-peach text-brand-600 grid place-items-center">
                     <Hotel className="w-6 h-6" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -527,7 +527,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                         {(property.amenities || []).map((a) => (
                           <span
                             key={a}
-                            className="text-[11px] font-normal px-2 py-0.5 rounded-lg bg-white/70 ring-1 ring-ink-900/[0.06] text-ink-600"
+                            className="text-[11px] font-normal px-2 py-0.5 rounded-lg bg-white/70 ring-1 ring-ink-950/80 text-ink-600"
                           >
                             {a}
                           </span>
@@ -562,7 +562,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                       {rooms.map((r) => (
                         <div
                           key={r._id}
-                          className="flex items-start justify-between gap-3 rounded-xl bg-white/60 ring-1 ring-ink-900/[0.06] px-3 py-2 transition-colors hover:bg-white/90"
+                          className="flex items-start justify-between gap-3 rounded-xl bg-white/60 ring-1 ring-ink-950/80 px-3 py-2 transition-colors hover:bg-white/90"
                         >
                           <div className="min-w-0">
                             <p className="text-[13px] font-medium text-ink-900 truncate">
@@ -709,7 +709,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                     onClick={() => set({ brandVoice: on ? "" : v.text })}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-medium ring-1 transition-all duration-300 ease-spring hover:-translate-y-0.5 active:scale-[0.96] ${
                       on
-                        ? "bg-sunset-soft ring-sunset-flame/40 text-ink-900 shadow-[0_8px_20px_-12px_rgb(var(--brand-500)/0.6)]"
+                        ? "bg-peach ring-sunset-flame/40 text-ink-900 shadow-[0_8px_20px_-12px_rgb(var(--brand-500)/0.6)]"
                         : "bg-white/70 ring-ink-900/[0.08] text-ink-600 hover:bg-white hover:ring-sunset-flame/30"
                     }`}
                   >
@@ -761,7 +761,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
             onClick={() => setShowTemplates(true)}
             className="card-hover w-full mb-3 p-3 flex items-center gap-3 text-left group/tpl active:scale-[0.99]"
           >
-            <span className="w-9 h-9 rounded-xl bg-sunset-soft text-brand-600 grid place-items-center shrink-0 transition-transform duration-500 ease-spring group-hover/tpl:-translate-y-0.5 group-hover/tpl:rotate-[-8deg]">
+            <span className="w-9 h-9 rounded-xl bg-peach text-brand-600 grid place-items-center shrink-0 transition-transform duration-500 ease-spring group-hover/tpl:-translate-y-0.5 group-hover/tpl:rotate-[-8deg]">
               <Sparkles className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <span className="min-w-0">
@@ -787,7 +787,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="rounded-xl bg-white/60 ring-1 ring-ink-900/[0.06] p-3 transition-colors hover:bg-white/90"
+                  className="rounded-xl bg-white/60 ring-1 ring-ink-950/80 p-3 transition-colors hover:bg-white/90"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-[13px] font-semibold text-ink-900">
@@ -851,7 +851,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ type: "spring", stiffness: 500, damping: 28 }}
-                className="inline-flex items-center gap-1.5 text-[13px] font-normal pl-2.5 pr-1.5 py-1 rounded-xl bg-white/80 ring-1 ring-ink-900/[0.07] text-ink-700 shadow-[inset_0_1px_0_#fff]"
+                className="inline-flex items-center gap-1.5 text-[13px] font-normal pl-2.5 pr-1.5 py-1 rounded-xl bg-white/80 ring-1 ring-ink-950/80 text-ink-700 shadow-[inset_0_1px_0_#fff]"
               >
                 {k}
                 <button
@@ -982,9 +982,9 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* header */}
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-ink-900/[0.06]">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-ink-950/20">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-sunset text-onbrand grid place-items-center shrink-0">
+            <span className="w-9 h-9 rounded-xl bg-brand-500 text-onbrand grid place-items-center shrink-0">
               <Sparkles className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <div className="min-w-0">
@@ -1007,7 +1007,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
 
         <div className="flex flex-1 min-h-0">
           {/* category rail */}
-          <div className="w-32 sm:w-52 shrink-0 border-r border-ink-900/[0.06] overflow-y-auto p-1.5 sm:p-2 bg-white/30 space-y-0.5">
+          <div className="w-32 sm:w-52 shrink-0 border-r border-ink-950/20 overflow-y-auto p-1.5 sm:p-2 bg-white/30 space-y-0.5">
             {TEMPLATES_BY_CATEGORY.map((c) => (
               <button
                 key={c.key}
@@ -1021,7 +1021,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
                 {c.key === activeCat && (
                   <motion.span
                     layoutId="faq-cat-pill"
-                    className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff] ring-1 ring-sunset-flame/20"
+                    className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff] ring-1 ring-ink-950/30"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   />
                 )}
@@ -1062,14 +1062,14 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
                     onClick={() => onToggle(tpl)}
                     className={`w-full text-left rounded-xl ring-1 p-3 flex items-start gap-3 transition-all duration-300 ease-spring hover:-translate-y-0.5 active:scale-[0.99] ${
                       on
-                        ? "ring-sunset-flame/35 bg-sunset-soft shadow-[0_10px_24px_-16px_rgb(var(--brand-500)/0.6)]"
+                        ? "ring-sunset-flame/35 bg-peach shadow-[0_10px_24px_-16px_rgb(var(--brand-500)/0.6)]"
                         : "ring-ink-900/[0.07] bg-white/70 hover:bg-white hover:ring-ink-900/[0.12]"
                     }`}
                   >
                     <span
                       className={`mt-0.5 w-5 h-5 rounded-md grid place-items-center shrink-0 transition-all duration-300 ease-spring ${
                         on
-                          ? "bg-sunset text-onbrand scale-100"
+                          ? "bg-brand-500 text-onbrand scale-100"
                           : "ring-1 ring-inset ring-ink-300 text-transparent scale-95"
                       }`}
                     >
@@ -1091,7 +1091,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
         </div>
 
         {/* footer */}
-        <div className="px-4 sm:px-5 py-3 border-t border-ink-900/[0.06] flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-3 border-t border-ink-950/20 flex items-center justify-between gap-3">
           <p className="text-xs text-ink-500">
             Remember to <b>Save changes</b> after you've picked your FAQs.
           </p>
@@ -1112,7 +1112,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
  */
 function KnowsCard({ icon: Icon, title, children }) {
   return (
-    <section className="border-t border-ink-900/[0.06] pt-4 first:border-t-0 first:pt-0">
+    <section className="border-t border-ink-950/20 pt-4 first:border-t-0 first:pt-0">
       <div className="flex items-center gap-2 mb-2.5">
         <Icon className="w-3.5 h-3.5 text-brand-600 shrink-0" strokeWidth={1.8} />
         <h4 className="text-[11px] uppercase tracking-wider font-semibold text-ink-400">
@@ -1217,9 +1217,9 @@ function Playground({ workspaceId, enabled }) {
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-ink-900/[0.06]">
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-ink-950/20">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-9 h-9 rounded-xl bg-sunset text-onbrand grid place-items-center shrink-0">
+          <span className="w-9 h-9 rounded-xl bg-brand-500 text-onbrand grid place-items-center shrink-0">
             <MessageSquare className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <div className="min-w-0">
@@ -1249,8 +1249,8 @@ function Playground({ workspaceId, enabled }) {
         {msgs.length === 0 && (
           <div className="h-full flex flex-col items-center justify-center text-center px-6">
             <div className="relative mb-3">
-              <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-              <div className="relative w-12 h-12 rounded-2xl bg-white ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff] grid place-items-center">
+              <div aria-hidden className="hidden" />
+              <div className="relative w-12 h-12 rounded-2xl bg-white ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] grid place-items-center">
                 <Bot className="w-6 h-6 text-brand-600" strokeWidth={1.8} />
               </div>
             </div>
@@ -1275,10 +1275,10 @@ function Playground({ workspaceId, enabled }) {
             <div
               className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm whitespace-pre-wrap ${
                 m.role === "user"
-                  ? "bg-sunset text-onbrand rounded-br-md shadow-[0_8px_20px_-12px_rgb(var(--brand-600)/0.6)]"
+                  ? "bg-brand-500 text-onbrand rounded-br-md shadow-[0_8px_20px_-12px_rgb(var(--brand-600)/0.6)]"
                   : m.error
                     ? "bg-rose-50 text-rose-700 ring-1 ring-rose-200 rounded-bl-md"
-                    : "bg-white/90 text-ink-800 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff] rounded-bl-md"
+                    : "bg-white/90 text-ink-800 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] rounded-bl-md"
               }`}
             >
               {m.escalate && (
@@ -1292,7 +1292,7 @@ function Playground({ workspaceId, enabled }) {
         ))}
         {sending && (
           <div className="flex justify-start">
-            <div className="bg-white/90 ring-1 ring-ink-900/[0.06] rounded-2xl rounded-bl-md px-4 py-3">
+            <div className="bg-white/90 ring-1 ring-ink-950/80 rounded-2xl rounded-bl-md px-4 py-3">
               <span className="flex gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-ink-300 animate-bounce" style={{ animationDelay: "0ms" }} />
                 <span className="w-1.5 h-1.5 rounded-full bg-ink-300 animate-bounce" style={{ animationDelay: "150ms" }} />
@@ -1304,7 +1304,7 @@ function Playground({ workspaceId, enabled }) {
       </div>
 
       {/* input */}
-      <div className="p-3 border-t border-ink-900/[0.06] flex items-center gap-2">
+      <div className="p-3 border-t border-ink-950/20 flex items-center gap-2">
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -1315,7 +1315,7 @@ function Playground({ workspaceId, enabled }) {
         <button
           onClick={send}
           disabled={sending || !input.trim()}
-          className="group w-10 h-10 rounded-xl bg-sunset text-onbrand grid place-items-center shadow-[0_8px_20px_-10px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-300 ease-spring shrink-0"
+          className="group w-10 h-10 rounded-xl bg-brand-500 text-onbrand grid place-items-center shadow-[0_8px_20px_-10px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-300 ease-spring shrink-0"
           aria-label="Send"
         >
           <Send className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -1335,7 +1335,7 @@ function Section({ title, subtitle, icon: Icon, children }) {
   return (
     <div className="card p-4 sm:p-5">
       <div className="flex items-start gap-3 mb-4">
-        <span className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 grid place-items-center shrink-0">
+        <span className="w-10 h-10 rounded-xl bg-peach text-brand-600 grid place-items-center shrink-0">
           <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
         </span>
         <div className="min-w-0">

@@ -50,7 +50,7 @@ export default function ActionCard({
       >
         {Icon && <Icon className="h-5 w-5" strokeWidth={1.8} />}
       </div>
-      <h3 className="mb-1 font-geist font-semibold tracking-[-0.025em] text-neutral-950">{title}</h3>
+      <h3 className="mb-1 font-semibold tracking-[-0.025em] text-neutral-950">{title}</h3>
       {description && <p className="text-sm leading-snug text-neutral-500">{description}</p>}
     </Spotlight>
   );

@@ -252,10 +252,8 @@ export function SlidingTabs({ items, value, onChange, dark = false, className = 
     <div
       role="tablist"
       className={cx(
-        "relative inline-flex items-center gap-1 rounded-2xl p-1",
-        dark
-          ? "bg-white/[0.06] ring-1 ring-white/10"
-          : "bg-ink-900/[0.04] ring-1 ring-ink-900/[0.06]",
+        "relative inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full p-1",
+        dark ? "border border-white/20" : "border border-ink-950 bg-white",
         className,
       )}
     >
@@ -269,12 +267,12 @@ export function SlidingTabs({ items, value, onChange, dark = false, className = 
             aria-selected={active}
             onClick={() => onChange?.(it.value)}
             className={cx(
-              "relative z-10 inline-flex items-center gap-1.5 rounded-xl font-medium transition-colors",
+              "relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full font-semibold transition-colors",
               pad,
               active
                 ? dark
-                  ? "text-white"
-                  : "text-ink-900"
+                  ? "text-ink-950"
+                  : "text-white"
                 : dark
                   ? "text-white/55 hover:text-white"
                   : "text-ink-500 hover:text-ink-800",
@@ -284,10 +282,8 @@ export function SlidingTabs({ items, value, onChange, dark = false, className = 
               <motion.span
                 layoutId={id}
                 className={cx(
-                  "absolute inset-0 -z-10 rounded-xl",
-                  dark
-                    ? "bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
-                    : "bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff]",
+                  "absolute inset-0 -z-10 rounded-full",
+                  dark ? "bg-white" : "bg-ink-950",
                 )}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
               />

@@ -20,7 +20,7 @@ export function NotificationToast({ t, notification, onOpen }) {
         t.visible ? "translate-y-0 opacity-100 sm:translate-x-0" : "-translate-y-2 opacity-0 sm:translate-x-4 sm:translate-y-0",
         high
           ? "bg-ink-950 text-white shadow-[0_24px_48px_-16px_rgb(var(--ink-950)/0.55),0_0_0_1px_rgb(var(--brand-500)/0.45)]"
-          : "bg-white text-neutral-900 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_20px_44px_-18px_rgb(var(--ink-950)/0.3)]",
+          : "bg-white text-neutral-900 shadow-[0_0_0_1px_rgb(var(--ink-950)),0_20px_44px_-18px_rgb(var(--ink-950)/0.3)]",
       )}
       role="status"
       aria-live={high ? "assertive" : "polite"}

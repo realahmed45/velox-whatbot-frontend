@@ -26,7 +26,7 @@ export default function QuestionCard({ faq, topicLabel, onSave, onDelete }) {
   };
 
   return (
-    <div className={`group/q px-4 py-4 sm:px-5 transition-colors ${editing ? "bg-brand-500/[0.03]" : "hover:bg-neutral-50/70"}`}>
+    <div className={`group/q px-4 py-4 sm:px-5 transition-colors ${editing ? "bg-brand-500/[0.03]" : "hover:bg-offwhite/70"}`}>
       <div className="flex items-start gap-3">
         <span
           className={`mt-[3px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full ${

@@ -187,7 +187,7 @@ export function ReadinessModal({ open, readiness, categories = [], onFill, onClo
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             className="relative w-full sm:max-w-md glass-strong rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden"
           >
-            <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-sunset opacity-60" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-brand-500 opacity-60" />
             <button
               onClick={onClose}
               aria-label="Close"
@@ -196,7 +196,7 @@ export function ReadinessModal({ open, readiness, categories = [], onFill, onClo
               <X className="h-4 w-4 transition-transform duration-500 ease-spring group-hover/x:rotate-90" />
             </button>
             <div className="px-6 pt-6 pb-4">
-              <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.7)]">
+              <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.7)]">
                 <Sparkles className="h-6 w-6 text-white" strokeWidth={1.8} />
               </div>
               <h2 id="readiness-title" className="mt-4 text-lg font-display font-semibold tracking-[-0.02em] text-ink-900">
@@ -214,7 +214,7 @@ export function ReadinessModal({ open, readiness, categories = [], onFill, onClo
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-900/[0.06]">
                   <div
-                    className="h-full rounded-full bg-sunset transition-all duration-700 ease-out-expo"
+                    className="h-full rounded-full bg-brand-500 transition-all duration-700 ease-out-expo"
                     style={{ width: `${readiness.percent}%` }}
                   />
                 </div>
@@ -264,7 +264,7 @@ export function ReadinessModal({ open, readiness, categories = [], onFill, onClo
               )}
             </div>
 
-            <div className="flex flex-col-reverse gap-2 border-t border-ink-900/[0.06] bg-white/50 px-6 py-4 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-2 border-t border-ink-950/20 bg-white/50 px-6 py-4 sm:flex-row sm:justify-end">
               <button onClick={onClose} className="btn-ghost">
                 Later
               </button>

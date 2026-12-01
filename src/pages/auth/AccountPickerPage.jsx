@@ -22,7 +22,7 @@ import {
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import BotlifyMark from "@/components/BotlifyMark";
 import { motion } from "framer-motion";
-import { Aurora, Reveal } from "@/components/fx";
+import { Reveal } from "@/components/fx";
 
 export default function AccountPickerPage() {
   const navigate = useNavigate();
@@ -110,11 +110,11 @@ export default function AccountPickerPage() {
   if (accounts === null) {
     return (
       <div className="relative isolate min-h-screen grid place-items-center bg-canvas overflow-hidden">
-        <Aurora />
+        
         <div className="w-full max-w-lg px-4 space-y-3" aria-busy="true">
           <div className="mx-auto mb-8 h-14 w-14 rounded-2xl bg-ink-900/[0.04] animate-pulse" />
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[88px] rounded-2xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] animate-pulse" />
+            <div key={i} className="h-[88px] rounded-2xl bg-ink-900/[0.04] border border-ink-950 animate-pulse" />
           ))}
           <span className="sr-only">
             <Loader2 className="w-8 h-8 animate-spin" />
@@ -127,7 +127,7 @@ export default function AccountPickerPage() {
 
   return (
     <div className="relative isolate min-h-screen bg-canvas text-ink-950 flex flex-col items-center px-4 py-14 overflow-hidden">
-      <Aurora />
+      
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-dot-grid opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
@@ -140,9 +140,9 @@ export default function AccountPickerPage() {
               <BotlifyMark size={56} className="mx-auto" />
             </div>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink-950">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink-950">
             Choose an{" "}
-            <span className="font-serif italic font-normal text-sunset">account</span>
+            <span className="text-brand-500">account</span>
           </h1>
           <p className="text-ink-600 mt-2 text-[15px]">
             Signed in as{" "}
@@ -220,7 +220,7 @@ export default function AccountPickerPage() {
               transition={{ type: "spring", stiffness: 420, damping: 26 }}
               className="group w-full flex items-center gap-3 sm:gap-4 border border-dashed border-ink-900/15 hover:border-sunset-flame/50 hover:bg-ink-900/[0.04] rounded-2xl p-3.5 sm:p-4 transition-colors duration-300 text-left text-ink-950 disabled:opacity-60"
             >
-              <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-dashed border-sunset-flame/40 bg-sunset-soft flex items-center justify-center flex-shrink-0 text-brand-600">
+              <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-dashed border-sunset-flame/40 bg-peach flex items-center justify-center flex-shrink-0 text-brand-600">
                 {entering === "new" ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
@@ -240,7 +240,7 @@ export default function AccountPickerPage() {
         <div className="text-center mt-9">
           <button
             onClick={signOut}
-            className="btn-secondary group text-sm"
+            className="btn-secondary !rounded-full !border-[1.5px] !border-ink-950 !bg-transparent !shadow-none hover:!bg-ink-950 hover:!text-white group text-sm"
           >
             <LogOut className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:-translate-x-0.5" />{" "}
             Sign out

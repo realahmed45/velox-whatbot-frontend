@@ -56,7 +56,7 @@ export default function EmailRelayCard() {
   };
 
   return (
-    <section className="rounded-2xl bg-white ring-1 ring-black/[0.08] p-5 sm:p-6">
+    <section className="rounded-2xl bg-white ring-1 ring-ink-950/80 p-5 sm:p-6">
       <div className="flex items-start gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200">
           <Mail className="h-5 w-5" />
@@ -89,7 +89,7 @@ export default function EmailRelayCard() {
 
       <ol className="mt-5 grid gap-3 sm:grid-cols-2">
         {STEPS.map((s, i) => (
-          <li key={s.key} className="flex gap-3 rounded-xl bg-ink-50 p-4 ring-1 ring-black/[0.05]">
+          <li key={s.key} className="flex gap-3 rounded-xl bg-offwhite p-4 ring-1 ring-ink-950/80">
             <OtaLogo channelKey={s.key} size={28} />
             <div className="min-w-0">
               <p className="text-sm font-semibold text-ink-950">

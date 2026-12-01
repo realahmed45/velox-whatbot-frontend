@@ -100,13 +100,13 @@ export default function AdminMoney({ client }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06]">
+              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20">
                 <th className="px-3 py-2">When</th><th className="px-3 py-2">Who</th><th className="px-3 py-2">Amount</th><th className="px-3 py-2">To</th><th className="px-3 py-2">Status</th>
               </tr>
             </thead>
             <tbody>
               {data.payouts.map((p) => (
-                <tr key={p._id} className="border-b border-ink-900/[0.04]">
+                <tr key={p._id} className="border-b border-ink-950/20">
                   <td className="px-3 py-2 text-ink-500">{when(p.createdAt)}</td>
                   <td className="px-3 py-2">{p.recipientName} <span className="text-ink-400">({p.recipientType})</span></td>
                   <td className="px-3 py-2 tabular-nums">{fmt(p.currency, p.amount)}</td>
@@ -125,13 +125,13 @@ export default function AdminMoney({ client }) {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-900/[0.06]">
+              <tr className="text-left text-[11px] uppercase tracking-wide text-ink-500 border-b border-ink-950/20">
                 <th className="px-3 py-2">When</th><th className="px-3 py-2">Hotel</th><th className="px-3 py-2">For</th><th className="px-3 py-2">Amount</th><th className="px-3 py-2">Botlify</th><th className="px-3 py-2">Status</th>
               </tr>
             </thead>
             <tbody>
               {data.payments.map((p) => (
-                <tr key={p._id} className="border-b border-ink-900/[0.04]">
+                <tr key={p._id} className="border-b border-ink-950/20">
                   <td className="px-3 py-2 text-ink-500">{when(p.createdAt)}</td>
                   <td className="px-3 py-2">{p.workspaceId?.name || "—"}</td>
                   <td className="px-3 py-2 text-ink-600">{p.description}</td>

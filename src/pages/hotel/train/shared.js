@@ -27,13 +27,13 @@ export const hop =
 
 /* Liquid-glass rings (cards use box-shadow rings, not borders). */
 export const ringWarn =
-  "shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_rgb(var(--fire-1)/0.55),0_10px_28px_-16px_rgb(var(--brand-500)/0.45)]";
+  "border border-ink-950";
 export const ringError =
   "shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_rgba(244,63,94,0.5),0_10px_28px_-16px_rgba(244,63,94,0.4)]";
 export const ringFocus =
-  "shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_rgb(var(--brand-500)/0.6),0_18px_40px_-18px_rgb(var(--brand-600)/0.45)]";
+  "border border-ink-950";
 export const mustHave =
-  "inline-flex items-center rounded-full bg-sunset-soft text-brand-600 ring-1 ring-sunset-flame/20 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5";
+  "inline-flex items-center rounded-full bg-peach text-brand-600 ring-1 ring-ink-950/30 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5";
 
 export const errMsg = (e, fallback) => e?.response?.data?.message || fallback;
 export const hasText = (s) => !!String(s || "").trim();

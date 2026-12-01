@@ -140,9 +140,9 @@ export default function BusinessTypePage() {
               <Wand2 className="w-7 h-7 text-white" strokeWidth={1.8} />
             </div>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink-950">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink-950">
             What kind of business are{" "}
-            <span className="font-serif italic font-normal text-sunset">you?</span>
+            <span className="text-brand-500">you?</span>
           </h1>
           <p className="text-sm text-ink-600 mt-2 max-w-md mx-auto">
             We'll tailor your bot, messages and automations to fit — you can
@@ -279,7 +279,7 @@ export default function BusinessTypePage() {
           onClick={apply}
           disabled={!selected || applying}
           whileTap={{ scale: 0.97 }}
-          className="btn-primary group mt-6 w-full h-12 text-sm"
+          className="btn-primary !rounded-full border border-ink-950 group mt-6 w-full h-12 text-sm"
         >
           {applying ? (
             <>

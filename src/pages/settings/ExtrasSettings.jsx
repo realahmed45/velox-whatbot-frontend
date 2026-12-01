@@ -178,7 +178,7 @@ export default function ExtrasSettings() {
         </div>
       ) : (
         <>
-          <div className="divide-y divide-ink-100 mt-4">
+          <div className="divide-y divide-ink-950/20 mt-4">
             {rows.map((r, i) => (
               <div
                 key={i}

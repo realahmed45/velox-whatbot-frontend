@@ -210,10 +210,9 @@ export default function HotelOnboarding() {
 
   const [s, setS] = useState(() => {
     const saved = load();
-    // Returning from the WhatsApp OAuth round trip.
-    const wanted = new URLSearchParams(window.location.search).get("step");
-    if (wanted === "messaging") return { ...saved, screen: "messaging" };
-    return saved;
+    // Hidden screens (WhatsApp, pickup, website…) can never be resumed.
+    const hiddenIds = SCREENS.filter((x) => x.hidden).map((x) => x.id);
+    return hiddenIds.includes(saved.screen) ? { ...saved, screen: "welcome", trail: [] } : saved;
   });
   const [busy, setBusy] = useState(false);
   const [waOpen, setWaOpen] = useState(false);
@@ -687,8 +686,8 @@ export default function HotelOnboarding() {
         <div className="mt-4 h-10 w-4/5 rounded-xl bg-ink-900/[0.04] animate-pulse" />
         <div className="mt-3 h-5 w-3/5 rounded-lg bg-ink-900/[0.04] animate-pulse" />
         <div className="mt-10 grid sm:grid-cols-2 gap-3">
-          <div className="h-32 rounded-2xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] animate-pulse" />
-          <div className="h-32 rounded-2xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] animate-pulse" />
+          <div className="h-32 rounded-2xl bg-ink-900/[0.04] border border-ink-950 animate-pulse" />
+          <div className="h-32 rounded-2xl bg-ink-900/[0.04] border border-ink-950 animate-pulse" />
         </div>
         <span className="sr-only">
           <Loader2 className="w-7 h-7 animate-spin" />
@@ -725,7 +724,7 @@ export default function HotelOnboarding() {
   const wide = s.screen === "template";
 
   return (
-    <div className="pb-40 text-ink-950 overflow-x-hidden">
+    <div className="pb-40 text-ink-950 overflow-x-hidden bg-cream">
       <div className={`${wide ? "max-w-6xl" : "max-w-2xl"} mx-auto px-4 sm:px-6 pt-8 sm:pt-16 transition-[max-width] duration-500`}>
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.div
@@ -888,7 +887,7 @@ export default function HotelOnboarding() {
                   >
                     <span
                       className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                        active ? "bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-500)/0.9)]" : "bg-ink-100 text-ink-800 ring-1 ring-ink-200"
+                        active ? "bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-500)/0.9)]" : "bg-ink-100 text-ink-800 border border-ink-950"
                       }`}
                     >
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -913,7 +912,7 @@ export default function HotelOnboarding() {
               onChange={(e) => set({ name: e.target.value })}
               onKeyDown={(e) => e.key === "Enter" && canNext && onNext()}
               placeholder="e.g. Sunset Beach Resort"
-              className="w-full font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950 placeholder:text-ink-400 bg-white ring-1 ring-ink-900/10 hover:ring-ink-900/20 focus:ring-2 focus:ring-sunset-flame/60 focus:bg-white focus:shadow-[0_0_0_6px_rgb(var(--brand-500)/0.1),0_16px_40px_-18px_rgb(var(--brand-600)/0.35)] rounded-2xl px-5 py-4 outline-none transition-[box-shadow,background-color] duration-300"
+              className="w-full font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950 placeholder:text-ink-400 bg-white border border-ink-950 hover:ring-ink-900/20 focus:ring-2 focus:ring-sunset-flame/60 focus:bg-white focus:shadow-[0_0_0_6px_rgb(var(--brand-500)/0.1),0_16px_40px_-18px_rgb(var(--brand-600)/0.35)] rounded-2xl px-5 py-4 outline-none transition-[box-shadow,background-color] duration-300"
               maxLength={80}
             />
           </Question>
@@ -1029,7 +1028,7 @@ export default function HotelOnboarding() {
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  className="mb-4 flex items-center gap-2 rounded-xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] px-4 py-3 text-sm font-medium text-ink-800"
+                  className="mb-4 flex items-center gap-2 rounded-xl bg-ink-900/[0.04] border border-ink-950 px-4 py-3 text-sm font-medium text-ink-800"
                 >
                   <Loader2 className="h-4 w-4 animate-spin text-brand-600" /> Building your website and putting it live…
                 </motion.div>
@@ -1078,7 +1077,7 @@ export default function HotelOnboarding() {
               The pool, the lobby, the view. Put your best photo first.
             </p>
             {/* The gallery manager sits on a light card. */}
-            <div className="card rounded-3xl p-3 sm:p-5 text-ink-900">
+            <div className="rounded-[22px] border border-ink-950 bg-white p-3 sm:p-5 text-ink-900">
               <GalleryManager photos={s.photos || []} onChange={(photos) => set({ photos })} max={24} />
             </div>
 
@@ -1090,7 +1089,7 @@ export default function HotelOnboarding() {
                 </p>
                 <div className="space-y-3">
                   {s.rooms.map((r, i) => (
-                    <div key={i} className="card rounded-3xl p-4 sm:p-5">
+                    <div key={i} className="rounded-[22px] border border-ink-950 bg-white p-4 sm:p-5">
                       <PhotoUploader
                         label={r.name.trim() || `Room ${i + 1}`}
                         photos={r.photos || []}
@@ -1220,7 +1219,7 @@ export default function HotelOnboarding() {
                 <Check className="w-9 h-9" />
               </div>
             </motion.div>
-            <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-ink-950 mt-7 leading-[1.05] break-words">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-ink-950 mt-7 leading-[1.05] break-words">
               {s.name || "Your hotel"} is{" "}
               <span className="font-serif italic font-normal text-sunset pr-1">ready</span>
             </h1>
@@ -1252,7 +1251,7 @@ export default function HotelOnboarding() {
       </div>
 
       {/* ── Fixed footer: progress, Back, Next ──────────────────────── */}
-      <footer className="fixed bottom-0 left-0 right-0 z-30 bg-white/85 backdrop-blur-md shadow-[0_-1px_0_rgb(var(--ink-950)/0.06),0_-12px_30px_-20px_rgb(var(--ink-950)/0.18)]">
+      <footer className="fixed bottom-0 left-0 right-0 z-30 border-t border-ink-950/80 bg-cream/90 backdrop-blur-md">
         <ProgressBar screenIndex={idx} />
         <div className="max-w-5xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
           {idx > 0 && s.screen !== "done" ? (
@@ -1274,7 +1273,7 @@ export default function HotelOnboarding() {
               disabled={!canNext || busy}
               whileTap={!canNext || busy ? undefined : { scale: 0.95 }}
               transition={{ type: "spring", stiffness: 500, damping: 20 }}
-              className="btn-primary group h-12 px-5 sm:px-7 text-[15px] max-w-[64vw] sm:max-w-none disabled:opacity-40 disabled:saturate-50"
+              className="group inline-flex h-12 max-w-[64vw] items-center justify-center gap-2 rounded-full border border-ink-950 bg-brand-500 px-5 text-[15px] font-semibold text-onbrand transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98] disabled:opacity-40 disabled:hover:translate-y-0 sm:max-w-none sm:px-7"
             >
               {busy && <Loader2 className="w-4 h-4 animate-spin shrink-0" />}
               <span className="truncate">{nextLabel}</span>
@@ -1327,10 +1326,10 @@ const FIELD_INPUT =
 
 /** Choice-card surface: lifts on hover, glows with a sunset edge when picked. */
 const choiceCls = (active) =>
-  ` transition-[background-color,box-shadow] duration-500 ${
+  ` transition-[background-color,box-shadow,transform] duration-300 ${
     active
-      ? "bg-white shadow-[0_0_0_2px_rgb(var(--brand-500)),0_0_0_7px_rgb(var(--brand-500)/0.12),0_22px_44px_-20px_rgb(var(--brand-600)/0.55)]"
-      : "bg-white/90 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgb(var(--ink-950)/0.16),0_8px_20px_-12px_rgb(var(--ink-950)/0.18)]"
+      ? "border border-ink-950 bg-peach shadow-[6px_6px_0_0_rgb(var(--brand-500))] -translate-x-0.5 -translate-y-0.5"
+      : "border border-ink-950 bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_rgb(var(--ink-950))]"
   }`;
 
 function SelectedTick({ show }) {
@@ -1362,19 +1361,19 @@ function Welcome() {
   return (
     <div>
       <Reveal>
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] text-xs font-semibold text-ink-700">
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-ink-950 bg-white text-xs font-semibold text-ink-900">
           <Sparkles className="w-3.5 h-3.5 text-brand-600" /> About 5 minutes
         </span>
-        <h1 className="mt-5 font-display text-[40px] sm:text-6xl font-semibold tracking-[-0.045em] text-ink-950 leading-[0.98]">
+        <h1 className="mt-5 font-display text-[40px] sm:text-6xl font-extrabold tracking-[-0.045em] text-ink-950 leading-[0.98]">
           It's easy to get started on{" "}
-          <span className="font-serif italic font-normal text-sunset pr-1">Botlify</span>
+          <span className="text-brand-500">Botlify</span>
         </h1>
       </Reveal>
       <div className="mt-10 space-y-3">
         {steps.map(([title, body], i) => (
           <Reveal key={title} delay={0.1 + i * 0.08}>
-            <div className="group card flex gap-4 sm:gap-5 p-4 sm:p-5 transition-transform duration-500 ease-spring hover:-translate-y-0.5">
-              <span className="h-10 w-10 shrink-0 rounded-xl grid place-items-center bg-sunset-soft ring-1 ring-ink-900/[0.08] font-display text-lg font-semibold text-brand-600 tabular-nums transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="group flex gap-4 rounded-[20px] border border-ink-950 bg-white p-4 transition-transform duration-300 hover:-translate-y-0.5 sm:gap-5 sm:p-5">
+              <span className="h-10 w-10 shrink-0 rounded-xl grid place-items-center border border-ink-950 bg-brand-500 font-display text-lg font-extrabold text-onbrand tabular-nums transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                 {i + 1}
               </span>
               <div className="min-w-0">
@@ -1417,13 +1416,12 @@ function PhaseIntro({ phase }) {
         transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.08 }}
         className="relative h-14 w-14 mb-6"
       >
-        <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
-        <div className="relative h-14 w-14 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.8)]">
+                <div className="relative h-14 w-14 rounded-2xl border border-ink-950 bg-brand-500 text-onbrand grid place-items-center shadow-[4px_4px_0_0_rgb(var(--ink-950))]">
           <Icon className="w-7 h-7" strokeWidth={1.8} />
         </div>
       </motion.div>
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Step {phase}</p>
-      <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.045em] text-ink-950 mt-3 leading-[0.98]">
+      <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.045em] text-ink-950 mt-3 leading-[0.98]">
         {p.title}
       </h1>
       <p className="text-base sm:text-lg text-ink-600 mt-5 leading-relaxed">{p.body}</p>
@@ -1434,7 +1432,7 @@ function PhaseIntro({ phase }) {
 function Question({ title, sub, children }) {
   return (
     <div>
-      <h1 className="font-display text-[32px] sm:text-[46px] font-semibold tracking-[-0.045em] text-ink-950 leading-[1.02]">
+      <h1 className="font-display text-[32px] sm:text-[46px] font-extrabold tracking-[-0.045em] text-ink-950 leading-[1.02]">
         {title}
       </h1>
       {sub && <p className="text-ink-600 mt-3 text-[15px] sm:text-[17px]">{sub}</p>}
@@ -1445,7 +1443,7 @@ function Question({ title, sub, children }) {
 
 function Field({ label, children }) {
   return (
-    <label className="block px-4 py-3 transition-[background-color,box-shadow] duration-300 hover:bg-ink-50 focus-within:bg-brand-50/60 focus-within:shadow-[inset_2px_0_0_rgb(var(--brand-500))]">
+    <label className="block px-4 py-3 transition-[background-color,box-shadow] duration-300 hover:bg-peach/40 focus-within:bg-peach/60 focus-within:shadow-[inset_3px_0_0_rgb(var(--brand-500))]">
       <span className="block text-xs text-ink-500">{label}</span>
       <div className="mt-0.5 text-[17px]">{children}</div>
     </label>
@@ -1472,7 +1470,7 @@ function Choice({ active, onClick, title, body, icon }) {
           {icon}
         </span>
       )}
-      <p className="font-display font-semibold text-ink-950 text-[17px] pr-7">{title}</p>
+      <p className="font-display font-bold text-ink-950 text-[18px] pr-7">{title}</p>
       <p className="text-sm text-ink-600 mt-1">{body}</p>
       <SelectedTick show={active} />
     </motion.button>
@@ -1504,13 +1502,13 @@ function OtaPicker({ otas, onChange }) {
               }}
               className="group w-full flex items-center gap-3.5 p-4 text-left active:scale-[0.99] transition-transform"
             >
-              <span className="rounded-xl bg-white p-1 shadow-[0_4px_14px_-6px_rgb(var(--ink-950)/0.25)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
+              <span className="rounded-xl border border-ink-950 bg-white p-1 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
                 <OtaLogo channelKey={c.key} name={c.name} size={32} />
               </span>
               <span className="flex-1 min-w-0 font-semibold text-ink-950 text-[17px] truncate">{c.name}</span>
               <span
                 className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ease-spring ${
-                  on ? "bg-sunset scale-110 shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.9)]" : "ring-1 ring-ink-900/15"
+                  on ? "bg-sunset scale-110 shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.9)]" : "border border-ink-950"
                 }`}
               >
                 {on && <Check className="w-4 h-4 text-white" strokeWidth={3} />}
@@ -1531,7 +1529,7 @@ function OtaPicker({ otas, onChange }) {
                       value={otas[c.key]}
                       onChange={(e) => onChange({ ...otas, [c.key]: e.target.value })}
                       placeholder={`Your ${c.name} property ID`}
-                      className="w-full rounded-xl px-3.5 py-2.5 text-ink-950 placeholder:text-ink-400 bg-white ring-1 ring-ink-900/10 outline-none font-mono transition-[box-shadow,background-color] duration-300 focus:bg-white focus:ring-2 focus:ring-sunset-flame/60"
+                      className="w-full rounded-xl px-3.5 py-2.5 text-ink-950 placeholder:text-ink-400 bg-white border border-ink-950 outline-none font-mono transition-[box-shadow,background-color] duration-300 focus:bg-white focus:ring-2 focus:ring-sunset-flame/60"
                     />
                     <p className="text-xs text-ink-500 mt-1.5">{ID_HINT[c.key]}</p>
                   </div>
@@ -1554,7 +1552,7 @@ function RoomsEditor({ s, set }) {
         <select
           value={s.currency}
           onChange={(e) => set({ currency: e.target.value })}
-          className="rounded-xl px-3 py-1.5 text-sm font-semibold text-ink-950 bg-white ring-1 ring-ink-900/10 outline-none focus:ring-2 focus:ring-sunset-flame/60 transition"
+          className="rounded-full border border-ink-950 px-3 py-1.5 text-sm font-semibold text-ink-950 bg-white outline-none focus:ring-4 focus:ring-brand-500/20 transition"
         >
           {[...new Set([s.currency, ...CURRENCIES])].map((c) => (
             <option key={c} className="text-ink-900">{c}</option>
@@ -1575,7 +1573,7 @@ function RoomsEditor({ s, set }) {
                 initial={{ opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={SPRING}
-                className="card p-4 focus-within:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.4),0_20px_50px_-24px_rgb(var(--brand-600)/0.5)] transition-shadow duration-500"
+                className="rounded-[20px] border border-ink-950 bg-white p-4 focus-within:shadow-[6px_6px_0_0_rgb(var(--brand-500))] transition-shadow duration-500"
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -1599,7 +1597,7 @@ function RoomsEditor({ s, set }) {
                 <div className="mt-3 pt-3 border-t border-ink-900/[0.07] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-ink-600">Per night</span>
-                    <div className="flex items-center rounded-xl px-3 py-1.5 bg-white ring-1 ring-ink-900/10 focus-within:ring-2 focus-within:ring-sunset-flame/60 transition">
+                    <div className="flex items-center rounded-xl px-3 py-1.5 bg-white border border-ink-950 focus-within:ring-2 focus-within:ring-sunset-flame/60 transition">
                       <span className="text-xs font-semibold text-ink-400 mr-1.5">{s.currency}</span>
                       <input
                         inputMode="numeric"
@@ -1682,7 +1680,7 @@ function SiteLive({ slug, site, templateId }) {
           <Globe className="w-8 h-8" strokeWidth={1.8} />
         </div>
       </motion.div>
-      <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.04em] text-ink-950 mt-7">
+      <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-ink-950 mt-7">
         Your website is{" "}
         <span className="font-serif italic font-normal text-sunset pr-1">live</span>
       </h1>
@@ -1690,7 +1688,7 @@ function SiteLive({ slug, site, templateId }) {
         Share it anywhere — guests can see your rooms and book with you on WhatsApp.
       </p>
       {slug && (
-        <div className="mt-6 inline-flex max-w-full items-center gap-2 rounded-2xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] pl-4 pr-2 py-2">
+        <div className="mt-6 inline-flex max-w-full items-center gap-2 rounded-2xl bg-ink-900/[0.04] border border-ink-950 pl-4 pr-2 py-2">
           <PulseDot color="bg-emerald-400" />
           <span className="font-semibold font-mono text-ink-950 text-[15px] sm:text-[17px] truncate">{SITE_HOST}/{slug}</span>
           <button
@@ -1712,7 +1710,7 @@ function SiteLive({ slug, site, templateId }) {
             href={url || undefined}
             target="_blank"
             rel="noopener noreferrer"
-            className="block overflow-hidden rounded-2xl bg-white text-left ring-1 ring-ink-900/15 shadow-[0_40px_100px_-40px_rgb(var(--brand-600)/0.35)]"
+            className="block overflow-hidden rounded-2xl bg-white text-left border border-ink-950 shadow-[0_40px_100px_-40px_rgb(var(--brand-600)/0.35)]"
           >
             <div className="flex items-center gap-1.5 border-b border-ink-900/[0.06] bg-white/80 px-3 py-2">
               <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
@@ -1753,7 +1751,7 @@ function Stepper({ value, onChange, min = 1, max = 500 }) {
         type="button"
         onClick={() => onChange(Math.max(min, n - 1))}
         disabled={n <= min}
-        className="w-9 h-9 rounded-full bg-ink-900/[0.04] ring-1 ring-ink-900/15 flex items-center justify-center text-ink-800 hover:bg-ink-900/[0.06] hover:ring-ink-900/20 active:scale-90 transition duration-300 ease-spring disabled:opacity-30 disabled:active:scale-100"
+        className="w-9 h-9 rounded-full border border-ink-950 bg-white flex items-center justify-center text-ink-950 hover:bg-ink-950 hover:text-white active:scale-90 transition duration-300 ease-spring disabled:opacity-30 disabled:active:scale-100"
         aria-label="Fewer"
       >
         <Minus className="w-3.5 h-3.5" />
@@ -1776,7 +1774,7 @@ function Stepper({ value, onChange, min = 1, max = 500 }) {
         type="button"
         onClick={() => onChange(Math.min(max, n + 1))}
         disabled={n >= max}
-        className="w-9 h-9 rounded-full bg-ink-900/[0.04] ring-1 ring-ink-900/15 flex items-center justify-center text-ink-800 hover:bg-ink-900/[0.06] hover:ring-ink-900/20 active:scale-90 transition duration-300 ease-spring disabled:opacity-30 disabled:active:scale-100"
+        className="w-9 h-9 rounded-full border border-ink-950 bg-white flex items-center justify-center text-ink-950 hover:bg-ink-950 hover:text-white active:scale-90 transition duration-300 ease-spring disabled:opacity-30 disabled:active:scale-100"
         aria-label="More"
       >
         <Plus className="w-3.5 h-3.5" />
@@ -1788,7 +1786,7 @@ function Stepper({ value, onChange, min = 1, max = 500 }) {
 function Summary({ label, value, i = 0 }) {
   return (
     <Reveal delay={0.25 + i * 0.07} className="h-full">
-      <Spotlight className="card h-full p-4">
+      <Spotlight className="h-full rounded-[20px] border border-ink-950 bg-white p-4">
         <p className="text-xs font-medium text-ink-500">{label}</p>
         <p className="font-semibold text-ink-950 mt-1 break-words">{value}</p>
       </Spotlight>
@@ -1814,7 +1812,7 @@ function ProgressBar({ screenIndex }) {
     <div className="flex gap-2" aria-label="Setup progress">
       {segments.map((fill, i) => (
         <div key={i} className="min-w-0 flex-1">
-          <div className="relative h-1.5 overflow-hidden rounded-full bg-ink-900/[0.07]">
+          <div className="relative h-2 overflow-hidden rounded-full border border-ink-950/70 bg-white">
             <motion.div
               className="h-full rounded-full bg-brand-500"
               initial={false}

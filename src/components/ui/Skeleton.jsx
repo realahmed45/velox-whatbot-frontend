@@ -29,7 +29,7 @@ export function SkeletonText({ lines = 3, className }) {
 
 export function SkeletonCard({ className }) {
   return (
-    <div className={clsx("space-y-4 rounded-2xl border border-ink-200 bg-white p-5", className)}>
+    <div className={clsx("space-y-4 rounded-2xl border border-ink-950 bg-white p-5", className)}>
       <div className="flex items-center gap-3">
         <Skeleton className="h-10 w-10 rounded-xl" />
         <div className="flex-1 space-y-2">

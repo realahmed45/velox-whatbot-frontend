@@ -81,7 +81,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
         )}
       </div>
 
-      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-neutral-50/60 px-4 py-6 sm:px-6">
+      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-offwhite/60 px-4 py-6 sm:px-6">
         {messages.length === 0 && (
           <div className="mx-auto max-w-lg pt-4 text-center sm:pt-10">
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 text-ink-950 shadow-[0_3px_0_0_rgb(var(--ink-950))]">
@@ -99,7 +99,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: i * 0.04 }}
-                  className="min-h-[40px] rounded-full border border-neutral-200 bg-white px-4 py-2 text-[14px] font-medium text-neutral-700 transition-colors hover:border-brand-500 hover:text-ink-950 active:scale-[0.97]"
+                  className="min-h-[40px] rounded-full border border-ink-950 bg-white px-4 py-2 text-[14px] font-medium text-neutral-700 transition-colors hover:border-brand-500 hover:text-ink-950 active:scale-[0.97]"
                 >
                   {q}
                 </motion.button>
@@ -120,7 +120,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
               <div
                 className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
                   m.role === "user"
-                    ? "rounded-br-md bg-ink-100 text-ink-950 ring-1 ring-ink-200"
+                    ? "rounded-br-md bg-ink-100 text-ink-950 ring-1 ring-ink-950"
                     : m.error
                       ? "rounded-bl-md border border-rose-200 bg-rose-50 text-rose-800"
                       : "rounded-bl-md border border-brand-200 bg-brand-50 text-ink-950 shadow-[0_10px_24px_-18px_rgb(var(--brand-500)/0.7)]"
@@ -163,7 +163,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
 
         {thinking && (
           <div className="flex justify-start">
-            <div className="flex gap-1 rounded-2xl rounded-bl-md border border-neutral-200 bg-white px-4 py-3.5">
+            <div className="flex gap-1 rounded-2xl rounded-bl-md border border-ink-950 bg-white px-4 py-3.5">
               {[0, 1, 2].map((d) => (
                 <motion.span
                   key={d}
@@ -184,7 +184,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
               <button
                 key={q}
                 onClick={() => ask(q)}
-                className="min-h-[34px] shrink-0 whitespace-nowrap rounded-full border border-neutral-200 bg-white px-3 text-[13px] text-neutral-600 transition-colors hover:border-brand-500 hover:text-ink-950"
+                className="min-h-[34px] shrink-0 whitespace-nowrap rounded-full border border-ink-950 bg-white px-3 text-[13px] text-neutral-600 transition-colors hover:border-brand-500 hover:text-ink-950"
               >
                 {q}
               </button>
@@ -196,7 +196,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
             e.preventDefault();
             ask();
           }}
-          className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15"
+          className="flex items-center gap-2 rounded-2xl border border-ink-950 bg-white p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15"
         >
           <input
             ref={inputRef}

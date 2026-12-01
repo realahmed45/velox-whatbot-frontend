@@ -59,10 +59,10 @@ function Reveal({ children, delay = 0, className = "" }) {
 
 function Section({ id, n, title, intro, children }) {
   return (
-    <section id={id} className="scroll-mt-28 border-b border-ink-200 py-14 last:border-0">
+    <section id={id} className="scroll-mt-28 border-b border-ink-950/70 py-14 last:border-0">
       <Reveal>
         <p className="font-mono text-[12px] font-medium text-brand-600">{String(n).padStart(2, "0")}</p>
-        <h2 className="mt-2 text-[30px] font-semibold leading-[1.1] tracking-[-0.04em] text-ink-950 sm:text-[36px]">{title}</h2>
+        <h2 className="font-display mt-2 text-[30px] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink-950 sm:text-[36px]">{title}</h2>
         {intro && <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-ink-600">{intro}</p>}
       </Reveal>
       <div className="mt-8">{children}</div>
@@ -72,7 +72,7 @@ function Section({ id, n, title, intro, children }) {
 
 function Card({ Icon, title, children }) {
   return (
-    <div className="group h-full rounded-2xl border border-ink-200 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)]">
+    <div className="group h-full rounded-[20px] border border-ink-950 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)]">
       {Icon && (
         <span className="grid h-10 w-10 place-items-center rounded-[10px] bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:-rotate-6">
           <Icon className="h-5 w-5" strokeWidth={1.9} />
@@ -89,7 +89,7 @@ function Steps({ items }) {
     <ol className="space-y-4">
       {items.map(([t, b], i) => (
         <Reveal key={t} delay={i * 0.04}>
-          <li className="flex gap-4 rounded-2xl border border-ink-200 bg-white p-5">
+          <li className="flex gap-4 rounded-[20px] border border-ink-950 bg-white p-5">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-500 text-[13px] font-bold text-onbrand">{i + 1}</span>
             <div>
               <h3 className="text-[16px] font-semibold text-ink-950">{t}</h3>
@@ -119,7 +119,7 @@ function Nav() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
     <>
-      <div className="sticky top-16 z-30 -mx-4 border-b border-ink-200 bg-white/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:hidden">
+      <div className="sticky top-16 z-30 -mx-4 border-b border-ink-950/70 bg-white/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:hidden">
         <label htmlFor="guide-jump" className="sr-only">
           Jump to a section
         </label>
@@ -179,12 +179,12 @@ export default function GuidePage() {
   return (
     <div className="bg-white font-geist text-ink-950">
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-ink-200 bg-offwhite">
+      <section className="relative overflow-hidden border-b border-ink-950/70 bg-offwhite">
         <div aria-hidden className="absolute left-1/2 top-[-260px] h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.16),transparent)]" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <Reveal>
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">Guide</p>
-            <h1 className="mt-3 max-w-3xl text-[42px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[60px]">How Botlify works, end to end.</h1>
+            <h1 className="font-display mt-3 max-w-3xl text-[42px] font-extrabold leading-[1] tracking-[-0.045em] sm:text-[60px]">How Botlify works, end to end.</h1>
             <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-ink-600">
               Everything a hotel needs to know: connecting your booking sites, letting the AI answer guests, and what it costs.
               Read it in about ten minutes.
@@ -239,7 +239,7 @@ export default function GuidePage() {
                 ["expedia", "Expedia", "Enter your hotel ID, then choose the connectivity provider in Partner Central."],
               ].map(([k, n, b], i) => (
                 <Reveal key={k} delay={i * 0.04}>
-                  <div className="flex h-full gap-4 rounded-2xl border border-ink-200 bg-white p-5">
+                  <div className="flex h-full gap-4 rounded-[20px] border border-ink-950 bg-white p-5">
                     <OtaLogo channelKey={k} size={36} />
                     <div>
                       <h3 className="text-[16px] font-semibold">{n}</h3>
@@ -278,7 +278,7 @@ export default function GuidePage() {
                 ["AI rules", "How it behaves in tricky moments."],
                 ["Test", "Write like a guest and see the reply. Nothing is sent."],
               ].map(([t, b]) => (
-                <div key={t} className="flex items-start gap-3 rounded-2xl border border-ink-200 bg-white p-4">
+                <div key={t} className="flex items-start gap-3 rounded-[20px] border border-ink-950 bg-white p-4">
                   <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={1.9} />
                   <div>
                     <p className="text-[15px] font-semibold">{t}</p>
@@ -345,7 +345,7 @@ export default function GuidePage() {
           </Section>
 
           <Section id="faq" n={9} title="FAQ">
-            <div className="divide-y divide-ink-200 border-y border-ink-200">
+            <div className="divide-y divide-ink-950/70 border-y border-ink-950/70">
               {FAQS.map(([q, a], i) => {
                 const on = openFaq === i;
                 return (
@@ -371,13 +371,13 @@ export default function GuidePage() {
 
           {!inApp && (
             <Reveal>
-              <div className="relative mt-4 overflow-hidden rounded-3xl bg-ink-950 px-8 py-12 text-white">
-                <div aria-hidden className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.35),transparent)]" />
-                <h2 className="relative text-[28px] font-semibold tracking-[-0.04em]">Ready to try it on your hotel?</h2>
-                <p className="relative mt-2 text-white/65">3-day free trial. Live in about ten minutes.</p>
+              <div className="relative mt-4 overflow-hidden rounded-3xl border border-ink-950 bg-brand-500 shadow-[10px_10px_0_0_rgb(var(--ink-950))] px-8 py-12 text-ink-950">
+
+                <h2 className="font-display relative text-[28px] font-extrabold tracking-[-0.04em]">Ready to try it on your hotel?</h2>
+                <p className="relative mt-2 text-ink-950/75">3-day free trial. Live in about ten minutes.</p>
                 <Link
                   to="/register"
-                  className="relative mt-6 inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
+                  className="relative mt-6 inline-flex h-12 items-center gap-2 rounded-full border border-ink-950 bg-ink-950 px-6 text-[15px] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ink-800 active:scale-[0.98]"
                 >
                   Start free trial <ArrowRight className="h-4 w-4" />
                 </Link>

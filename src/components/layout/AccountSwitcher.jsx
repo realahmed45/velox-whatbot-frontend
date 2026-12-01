@@ -170,7 +170,7 @@ export default function AccountSwitcher({ variant = "chip", className }) {
         title={activeLabel}
         className={clsx(
           "flex h-9 max-w-[200px] items-center gap-2 rounded-full pl-1 pr-2.5 text-[13px] font-medium ring-1 transition active:scale-[0.97]",
-          open ? "bg-neutral-100 ring-black/[0.1]" : "bg-white ring-ink-200 hover:bg-neutral-50 hover:ring-black/[0.14]",
+          open ? "bg-neutral-100 ring-black/[0.1]" : "bg-white ring-ink-200 hover:bg-offwhite hover:ring-black/[0.14]",
         )}
       >
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink-950 text-[11px] font-bold text-white">

@@ -141,7 +141,7 @@ function GuestPanel({ guest, onClose }) {
       {guest && (
         <div className="space-y-5">
           <div className="flex items-center gap-3.5">
-            <div className="grid h-14 w-14 flex-shrink-0 place-items-center rounded-full bg-brand-500 font-geist text-xl font-semibold text-onbrand shadow-[0_10px_22px_-10px_rgb(var(--brand-500)/0.7)]">
+            <div className="grid h-14 w-14 flex-shrink-0 place-items-center rounded-full bg-brand-500 text-xl font-semibold text-onbrand shadow-[0_10px_22px_-10px_rgb(var(--brand-500)/0.7)]">
               {(guest.name?.[0] || "G").toUpperCase()}
             </div>
             <div className="min-w-0">
@@ -158,21 +158,21 @@ function GuestPanel({ guest, onClose }) {
           </div>
 
           <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-2xl bg-white/80 p-3 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff]">
+            <div className="rounded-2xl bg-white/80 p-3 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff]">
               <p className="text-[11px] text-ink-500">Stays</p>
-              <p className="mt-0.5 font-geist text-xl font-semibold tracking-[-0.02em] text-ink-900">
+              <p className="mt-0.5 text-xl font-semibold tracking-[-0.02em] text-ink-900">
                 <NumberTicker value={guest.stays} duration={0.8} />
               </p>
             </div>
-            <div className="rounded-2xl bg-white/80 p-3 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff]">
+            <div className="rounded-2xl bg-white/80 p-3 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff]">
               <p className="text-[11px] text-ink-500">Nights</p>
-              <p className="mt-0.5 font-geist text-xl font-semibold tracking-[-0.02em] text-ink-900">
+              <p className="mt-0.5 text-xl font-semibold tracking-[-0.02em] text-ink-900">
                 <NumberTicker value={guest.nights} duration={0.8} />
               </p>
             </div>
             <div className="rounded-2xl bg-ink-950 p-3">
               <p className="text-[11px] text-white/55">Revenue</p>
-              <p className="mt-1 truncate font-geist text-sm font-semibold tabular-nums text-white sm:text-base">
+              <p className="mt-1 truncate text-sm font-semibold tabular-nums text-white sm:text-base">
                 {money(guest.revenue, guest.currency)}
               </p>
             </div>
@@ -200,7 +200,7 @@ function GuestPanel({ guest, onClose }) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: Math.min(i, 10) * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-start justify-between gap-3 rounded-2xl bg-white/75 p-3.5 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff] transition-colors duration-300 hover:bg-white"
+                  className="flex items-start justify-between gap-3 rounded-2xl bg-white/75 p-3.5 ring-1 ring-ink-950/80 shadow-[inset_0_1px_0_#fff] transition-colors duration-300 hover:bg-white"
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold tabular-nums text-ink-950">
@@ -320,14 +320,14 @@ export default function GuestsPage() {
   );
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)]">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand border border-ink-950">
             <Users className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
+            <h1 className="font-display font-extrabold tracking-[-0.045em] text-[30px] leading-[1.02] text-ink-950 sm:text-[42px]">
               Guests
             </h1>
             <p className="mt-0.5 text-sm text-ink-500">
@@ -362,12 +362,12 @@ export default function GuestsPage() {
               <div
                 className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                   k.hero
-                    ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
-                    : "bg-white ring-1 ring-ink-200 hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
+                    ? "bg-brand-500 text-onbrand border border-ink-950"
+                    : "bg-white ring-1 ring-ink-950 hover:shadow-[6px_6px_0_0_rgb(var(--brand-500))] hover:ring-brand-500/25"
                 }`}
               >
                 {k.hero && (
-                  <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-500 opacity-30 blur-2xl" />
+                  <div aria-hidden className="hidden" />
                 )}
                 <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
                 <div className="relative flex items-start justify-between gap-2">
@@ -376,13 +376,13 @@ export default function GuestsPage() {
                   </p>
                   <span
                     className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                      k.hero ? "bg-[#FFFFFF]/30 text-onbrand" : "bg-brand-50 text-brand-600"
+                      k.hero ? "bg-white/30 text-onbrand" : "bg-brand-50 text-brand-600"
                     }`}
                   >
                     <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                   </span>
                 </div>
-                <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
+                <p className={`relative mt-3 text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
                   <NumberTicker value={k.value} />
                 </p>
               </div>
@@ -392,11 +392,11 @@ export default function GuestsPage() {
       )}
 
       {loading ? (
-        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink-200">
+        <div className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink-950">
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 border-b border-ink-900/[0.05] px-4 py-4 last:border-0"
+              className="flex items-center gap-3 border-b border-ink-950/20 px-4 py-4 last:border-0"
             >
               <Skeleton className="h-10 w-10 rounded-full" />
               <div className="flex-1 space-y-2">
@@ -413,7 +413,7 @@ export default function GuestsPage() {
           title="Couldn't load guests"
           description="We couldn't reach your booking history. Check your connection and try again."
           action={
-            <button type="button" onClick={load} className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
+            <button type="button" onClick={load} className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
               Try again
             </button>
           }
@@ -431,13 +431,13 @@ export default function GuestsPage() {
           description={`No guest matches "${q}". Try a different name or phone number.`}
         />
       ) : (
-        <Reveal y={16} className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)]">
-          <div className="flex items-center justify-between border-b border-ink-200 bg-[#FAFAFA] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-400">
+        <Reveal y={16} className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink-950 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)]">
+          <div className="flex items-center justify-between border-b border-ink-200 bg-offwhite px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-400">
             <span>
               <span className="tabular-nums">{filtered.length}</span> guest{filtered.length === 1 ? "" : "s"}
             </span>
           </div>
-          <div className="divide-y divide-ink-100">
+          <div className="divide-y divide-ink-950/20">
           {filtered.map((g, i) => (
             <Spotlight
               as={motion.button}
@@ -451,7 +451,7 @@ export default function GuestsPage() {
               className="group flex w-full items-center gap-3 px-4 py-3.5 text-left transition-[background-color,box-shadow] duration-200 hover:bg-brand-50/50 hover:shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
             >
               <div className="relative flex-shrink-0">
-                <div className="grid h-11 w-11 place-items-center rounded-full bg-ink-950 font-geist text-sm font-semibold text-onbrand ring-2 ring-white transition-[transform,background-color] group-hover:bg-brand-500 duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-[-6deg]">
+                <div className="grid h-11 w-11 place-items-center rounded-full bg-ink-950 text-sm font-semibold text-onbrand ring-2 ring-white transition-[transform,background-color] group-hover:bg-brand-500 duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-[-6deg]">
                   {(g.name[0] || "G").toUpperCase()}
                 </div>
               </div>

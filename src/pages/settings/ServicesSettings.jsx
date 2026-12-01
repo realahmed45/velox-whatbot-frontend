@@ -248,7 +248,7 @@ export default function ServicesSettings() {
 
   return (
     <div className="font-geist">
-      <div className="mb-5 flex items-start gap-2.5 rounded-xl bg-neutral-50 px-3.5 py-3 text-[13px] text-neutral-600">
+      <div className="mb-5 flex items-start gap-2.5 rounded-xl bg-offwhite px-3.5 py-3 text-[13px] text-neutral-600">
         <Globe className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" />
         <p>
           These appear on your website's <span className="font-semibold text-ink-950">Services</span> section and
@@ -274,7 +274,7 @@ export default function ServicesSettings() {
           </button>
         </div>
       ) : (
-        <div className={`${panel} divide-y divide-neutral-100`}>
+        <div className={`${panel} divide-y divide-ink-950/20`}>
           <AnimatePresence initial={false}>
             {rows.map((r, i) => (
               <motion.div
@@ -328,7 +328,7 @@ export default function ServicesSettings() {
                   <button
                     key={p.key}
                     onClick={() => add(p)}
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-neutral-200 bg-white pl-2 pr-3.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-brand-500 hover:text-ink-950 active:scale-[0.97]"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink-950 bg-white pl-2 pr-3.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-brand-500 hover:text-ink-950 active:scale-[0.97]"
                   >
                     <span className="grid h-7 w-7 place-items-center rounded-full bg-neutral-100 text-neutral-600">
                       <Icon className="h-3.5 w-3.5" strokeWidth={2} />
@@ -391,7 +391,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
   }, [iconsOpen]);
 
   return (
-    <div className={`px-3 py-3.5 sm:px-4 ${row.enabled ? "" : "bg-neutral-50/60"}`}>
+    <div className={`px-3 py-3.5 sm:px-4 ${row.enabled ? "" : "bg-offwhite/60"}`}>
       <div className="flex flex-wrap items-start gap-2 sm:flex-nowrap sm:gap-3">
         {/* Icon (tap to change) */}
         <div ref={iconWrap} className="relative pt-0.5">
@@ -413,7 +413,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="absolute left-0 top-12 z-30 grid w-[212px] grid-cols-5 gap-1 rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_18px_40px_-16px_rgb(var(--ink-950)/0.35)]"
+                className="absolute left-0 top-12 z-30 grid w-[212px] grid-cols-5 gap-1 rounded-2xl border border-ink-950 bg-white p-2 shadow-[0_18px_40px_-16px_rgb(var(--ink-950)/0.35)]"
               >
                 {Object.entries(ICONS).map(([name, I]) => (
                   <button
@@ -457,7 +457,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
             className={`${quiet} text-[14px] text-neutral-600`}
           />
           <div className="mt-1 flex flex-wrap items-center gap-1 px-0.5">
-            <div className="flex items-center rounded-lg border border-neutral-200 bg-white pl-2.5 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15">
+            <div className="flex items-center rounded-lg border border-ink-950 bg-white pl-2.5 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15">
               <span className="text-[12px] font-semibold text-neutral-400">{currency}</span>
               <input
                 inputMode="decimal"
@@ -474,7 +474,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
               maxLength={40}
               placeholder="per person, per hour…"
               aria-label={`${row.name || "Service"} price unit`}
-              className="min-w-0 w-[170px] rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-[14px] text-ink-950 placeholder:text-neutral-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
+              className="min-w-0 w-[170px] rounded-lg border border-ink-950 bg-white px-2.5 py-1.5 text-[14px] text-ink-950 placeholder:text-neutral-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
             />
           </div>
           {nameError && <p className="mt-1 px-2 text-[12px] text-rose-600">Give this service a name.</p>}

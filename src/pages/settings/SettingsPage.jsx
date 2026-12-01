@@ -70,7 +70,7 @@ function TabFallback() {
   return (
     <div className="space-y-4 py-2" aria-busy="true">
       <div className="h-6 w-48 rounded-lg bg-neutral-100 animate-pulse" />
-      <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 space-y-3">
+      <div className="rounded-2xl border border-ink-950 bg-white p-5 space-y-3">
         <div className="h-4 w-1/3 rounded bg-neutral-100 animate-pulse" />
         <div className="h-10 rounded-xl bg-neutral-100 animate-pulse" />
         <div className="h-10 rounded-xl bg-neutral-100 animate-pulse" />
@@ -215,7 +215,7 @@ export default function SettingsPage() {
     <div className="min-h-full">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10">
         <header className="mb-6 lg:mb-8 font-geist">
-          <h1 className="text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
+          <h1 className="font-display font-extrabold tracking-[-0.045em] text-[30px] leading-[1.02] text-ink-950 sm:text-[42px]">
             Settings<span className="text-brand-600">.</span>
           </h1>
           <p className="text-[14px] sm:text-[15px] text-neutral-500 mt-1">
@@ -231,7 +231,7 @@ export default function SettingsPage() {
           >
             {/* Phones/tablets: one scrollable row of chips with a sliding pill. */}
             <div className="lg:hidden -mx-4 px-4 overflow-x-auto no-scrollbar pb-1">
-              <div className="inline-flex gap-1 rounded-2xl bg-neutral-100 p-1">
+              <div className="inline-flex gap-1 rounded-full border border-ink-950 bg-white p-1">
                 {TABS.map((t) => {
                   const Icon = t.icon;
                   const active = tab === t.id;
@@ -240,19 +240,19 @@ export default function SettingsPage() {
                       key={t.id}
                       onClick={() => setTab(t.id)}
                       aria-current={active ? "page" : undefined}
-                      className={`relative shrink-0 inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-[13.5px] font-semibold transition-colors active:scale-[0.97] ${
-                        active ? "text-ink-950" : "text-ink-500 hover:text-ink-950"
+                      className={`relative shrink-0 inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13.5px] font-semibold transition-colors active:scale-[0.97] ${
+                        active ? "text-white" : "text-ink-600 hover:text-ink-950"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-tab-pill-m"
-                          className="absolute inset-0 rounded-xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_6px_16px_-8px_rgb(var(--ink-950)/0.3)]"
+                          className="absolute inset-0 rounded-full bg-ink-950"
                           transition={{ type: "spring", stiffness: 500, damping: 38 }}
                         />
                       )}
                       <Icon
-                        className={`relative h-3.5 w-3.5 ${active ? "text-brand-600" : ""}`}
+                        className={`relative h-3.5 w-3.5 ${active ? "text-brand-400" : ""}`}
                         strokeWidth={2}
                       />
                       <span className="relative">{t.label}</span>
@@ -266,7 +266,7 @@ export default function SettingsPage() {
             <div className="hidden lg:block sticky top-6 space-y-6">
               {GROUPS.filter((g) => g.tabs.length).map((g) => (
                 <div key={g.label}>
-                  <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
+                  <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600">
                     {g.label}
                   </p>
                   <div className="space-y-0.5">
@@ -278,22 +278,22 @@ export default function SettingsPage() {
                           key={t.id}
                           onClick={() => setTab(t.id)}
                           aria-current={active ? "page" : undefined}
-                          className={`relative w-full flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[14px] transition-colors active:scale-[0.98] ${
+                          className={`relative w-full flex min-h-[40px] items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-[14px] transition-colors active:scale-[0.98] ${
                             active
-                              ? "text-ink-950 font-semibold"
-                              : "text-neutral-600 hover:bg-neutral-100 hover:text-ink-950"
+                              ? "text-white font-semibold"
+                              : "text-ink-700 hover:bg-offwhite hover:text-ink-950"
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="settings-tab-pill"
-                              className="absolute inset-0 rounded-xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_8px_20px_-10px_rgb(var(--brand-500)/0.45)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand-500 before:content-['']"
+                              className="absolute inset-0 rounded-full bg-ink-950"
                               transition={{ type: "spring", stiffness: 500, damping: 38 }}
                             />
                           )}
                           <Icon
                             className={`relative h-4 w-4 shrink-0 ${
-                              active ? "text-brand-600" : "text-neutral-400"
+                              active ? "text-brand-400" : "text-ink-500"
                             }`}
                             strokeWidth={2}
                           />
@@ -474,8 +474,8 @@ function SecuritySettings({ onGoToTeam }) {
       {/* Account identity */}
       <div className="group card p-4 flex items-center gap-3">
         <div className="relative w-11 h-11 shrink-0">
-          <span aria-hidden className="absolute inset-0 rounded-xl bg-sunset opacity-30 blur-lg" />
-          <div className="relative w-11 h-11 rounded-xl bg-sunset text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span aria-hidden className="hidden" />
+          <div className="relative w-11 h-11 rounded-xl bg-brand-500 text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Shield className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -500,7 +500,7 @@ function SecuritySettings({ onGoToTeam }) {
       {/* Password */}
       <div className="card p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-peach text-brand-600">
             <KeyRound className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <h3 className="text-sm font-semibold text-ink-900">
@@ -640,7 +640,7 @@ function SecuritySettings({ onGoToTeam }) {
       {/* Support */}
       <div className="group card p-4 sm:p-5">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-14deg]">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-peach text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-14deg]">
             <LifeBuoy className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <h3 className="text-sm font-semibold text-ink-900">Need help?</h3>
@@ -853,7 +853,7 @@ function ReplyTimingSettings({ workspace, onSave }) {
     <div className="card p-4 sm:p-5 space-y-5">
       <div>
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-peach text-brand-600">
             <Clock className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <h3 className="text-sm font-semibold text-ink-900">Reply timing</h3>
@@ -864,7 +864,7 @@ function ReplyTimingSettings({ workspace, onSave }) {
       </div>
 
       {/* Delay range */}
-      <div className="border-t border-ink-900/[0.06] pt-4">
+      <div className="border-t border-ink-950/20 pt-4">
         <label className="label">Reply delay range (minutes)</label>
         <p className="text-xs text-ink-400 mb-3">
           A short random pause before the AI replies, so answers feel like your
