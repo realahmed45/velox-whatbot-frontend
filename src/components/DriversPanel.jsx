@@ -183,7 +183,7 @@ export default function DriversPanel({ scope = "hotel", client, onChange }) {
               <span
                 className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl font-display text-base font-semibold transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                   d.active
-                    ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgb(var(--brand-600)/0.6)]"
+                    ? "bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgb(var(--brand-600)/0.6)]"
                     : "bg-ink-900/[0.05] text-ink-400"
                 }`}
                 aria-hidden

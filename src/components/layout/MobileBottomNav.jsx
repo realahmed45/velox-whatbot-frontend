@@ -61,11 +61,11 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
                 )}
                 <span className="relative">
                   <item.icon
-                    className={clsx("h-[20px] w-[20px]", active && "text-brand-500")}
+                    className={clsx("h-[20px] w-[20px]", active && "text-brand-600")}
                     strokeWidth={active ? 2.2 : 1.9}
                   />
                   {badges[item.key] > 0 && (
-                    <span className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-white">
+                    <span className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9.5px] font-bold leading-none text-onbrand ring-2 ring-white">
                       {badges[item.key] > 99 ? "99+" : badges[item.key]}
                     </span>
                   )}
@@ -96,7 +96,7 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
               />
             )}
             <span className="relative">
-              <LayoutGrid className={clsx("h-[20px] w-[20px]", restActive && "text-brand-500")} strokeWidth={1.9} />
+              <LayoutGrid className={clsx("h-[20px] w-[20px]", restActive && "text-brand-600")} strokeWidth={1.9} />
               {restBadge > 0 && <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-white" />}
             </span>
             <span className="relative">More</span>
@@ -183,14 +183,14 @@ function MoreSheet({ open, onClose, items, badges }) {
                     <span
                       className={clsx(
                         "grid h-10 w-10 place-items-center rounded-xl",
-                        active ? "bg-brand-500 text-white" : "bg-[#FFF1EA] text-brand-500",
+                        active ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600",
                       )}
                     >
                       <item.icon className="h-5 w-5" strokeWidth={1.9} />
                     </span>
                     {item.label}
                     {badges[item.key] > 0 && (
-                      <span className="absolute right-2 top-2 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9.5px] font-bold text-white">
+                      <span className="absolute right-2 top-2 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9.5px] font-bold text-onbrand">
                         {badges[item.key]}
                       </span>
                     )}

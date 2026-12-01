@@ -93,7 +93,7 @@ export default function FlowHelpPanel({ open, onClose, onOpenTemplates }) {
           <div className="space-y-3">
             {STEPS.map((s) => (
               <div key={s.n} className="flex gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-sunset text-white text-[10px] font-semibold tabular-nums grid place-items-center shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-sunset text-onbrand text-[10px] font-semibold tabular-nums grid place-items-center shrink-0 mt-0.5">
                   {s.n}
                 </span>
                 <div>
@@ -119,7 +119,7 @@ export default function FlowHelpPanel({ open, onClose, onOpenTemplates }) {
                 className="rounded-xl ring-1 ring-ink-900/[0.06] p-3 bg-white/70 shadow-[inset_0_1px_0_#fff]"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <Icon className="w-3.5 h-3.5 text-sunset-flame" strokeWidth={1.8} />
+                  <Icon className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} />
                   <p className="text-xs font-semibold text-ink-900">{title}</p>
                 </div>
                 <p className="text-xs text-ink-500 leading-relaxed">{body}</p>

@@ -72,7 +72,7 @@ export default function HolidayModeCard({ workspace, onSave }) {
           <span
             className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
               enabled
-                ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]"
+                ? "bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]"
                 : "bg-ink-900/[0.05] text-ink-500"
             }`}
           >
@@ -119,7 +119,7 @@ export default function HolidayModeCard({ workspace, onSave }) {
         />
         <div className="flex items-center justify-between mt-2">
           <p className="text-[11px] text-ink-400">
-            Use <code className="rounded bg-sunset-soft px-1 font-mono text-sunset-flame">{"{name}"}</code> to insert the
+            Use <code className="rounded bg-sunset-soft px-1 font-mono text-brand-600">{"{name}"}</code> to insert the
             guest's name.
           </p>
           <button

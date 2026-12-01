@@ -14,7 +14,7 @@ function Step({ done, Icon, title, body, action, onClick }) {
       className={`${panel} group flex w-full items-center gap-4 p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgb(var(--ink-950)/0.35)] sm:p-5`}
     >
       <span
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${done ? "bg-emerald-500 text-white" : "bg-brand-500/10 text-brand-500"}`}
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${done ? "bg-emerald-500 text-white" : "bg-brand-500/10 text-brand-600"}`}
       >
         {done ? <Check className="h-5 w-5" strokeWidth={2.5} /> : <Icon className="h-5 w-5" strokeWidth={1.9} />}
       </span>

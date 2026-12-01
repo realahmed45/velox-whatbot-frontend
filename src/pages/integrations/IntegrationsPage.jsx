@@ -179,7 +179,7 @@ export default function IntegrationsPage() {
         {/* How it works strip */}
         {!loading && list.length > 0 && (
           <Reveal className="card mb-5 flex items-start gap-3 px-4 py-3.5">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sunset-soft text-sunset-flame">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sunset-soft text-brand-600">
               <Zap className="h-4 w-4" strokeWidth={1.8} />
             </div>
             <p className="text-[13px] leading-relaxed text-ink-600">
@@ -284,7 +284,7 @@ function WebhookCard({
         <div
           className={`hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
             i.enabled
-              ? "bg-sunset-soft text-sunset-flame"
+              ? "bg-sunset-soft text-brand-600"
               : "bg-ink-900/[0.05] text-ink-400"
           }`}
         >
@@ -318,7 +318,7 @@ function WebhookCard({
               <button
                 onClick={() => onCopy(i.url, urlCopyId)}
                 title="Copy URL"
-                className="shrink-0 rounded-md p-0.5 text-ink-400 transition-all duration-300 ease-spring hover:text-sunset-flame hover:scale-110 active:scale-90"
+                className="shrink-0 rounded-md p-0.5 text-ink-400 transition-all duration-300 ease-spring hover:text-brand-600 hover:scale-110 active:scale-90"
               >
                 {copiedId === urlCopyId ? (
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -367,7 +367,7 @@ function WebhookCard({
               <button
                 onClick={() => onCopy(i.secret, secretCopyId)}
                 title="Copy secret"
-                className="rounded-lg p-1.5 text-ink-400 transition-all duration-300 ease-spring hover:bg-white hover:text-sunset-flame active:scale-90"
+                className="rounded-lg p-1.5 text-ink-400 transition-all duration-300 ease-spring hover:bg-white hover:text-brand-600 active:scale-90"
               >
                 {copiedId === secretCopyId ? (
                   <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -384,7 +384,7 @@ function WebhookCard({
           <button
             onClick={onTest}
             title="Send test event"
-            className={`${actBtn} text-sunset-flame hover:bg-sunset-soft`}
+            className={`${actBtn} text-brand-600 hover:bg-sunset-soft`}
           >
             <Send className="h-4 w-4 transition-transform duration-500 ease-spring group-hover/act:translate-x-0.5 group-hover/act:-translate-y-0.5" />
           </button>
@@ -484,7 +484,7 @@ function CreateModal({ form, setForm, saving, onClose, onSave, onToggleEvent }) 
         {/* sticky header */}
         <div className="flex items-start justify-between gap-4 border-b border-ink-900/[0.06] px-4 sm:px-6 py-5">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]">
               <Plug className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
@@ -557,7 +557,7 @@ function CreateModal({ form, setForm, saving, onClose, onSave, onToggleEvent }) 
                       type="checkbox"
                       checked={checked}
                       onChange={() => onToggleEvent(e.key)}
-                      className="h-4 w-4 rounded border-ink-300 accent-brand-500 text-sunset-flame focus:ring-2 focus:ring-sunset-flame/20"
+                      className="h-4 w-4 rounded border-ink-300 accent-brand-500 text-brand-600 focus:ring-2 focus:ring-sunset-flame/20"
                     />
                     <span className="flex-1 min-w-0 text-sm font-medium text-ink-800">
                       {e.label}

@@ -165,7 +165,7 @@ export default function AccountPickerPage() {
                     isEntering ? "ring-1 ring-sunset-flame/60" : ""
                   }`}
                 >
-                  <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sunset flex items-center justify-center text-white text-lg font-display font-semibold flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-rotate-6 group-hover:scale-105">
+                  <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sunset flex items-center justify-center text-onbrand text-lg font-display font-semibold flex-shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-rotate-6 group-hover:scale-105">
                       {(a.name?.[0] || "A").toUpperCase()}
                   </span>
                   <div className="flex-1 min-w-0">
@@ -186,9 +186,9 @@ export default function AccountPickerPage() {
                     {planBadge(a)}
                   </span>
                   {isEntering ? (
-                    <Loader2 className="w-5 h-5 text-sunset-flame animate-spin flex-shrink-0" />
+                    <Loader2 className="w-5 h-5 text-brand-600 animate-spin flex-shrink-0" />
                   ) : (
-                    <Check className="w-5 h-5 text-ink-400 flex-shrink-0 transition-all duration-500 ease-spring group-hover:text-sunset-flame group-hover:scale-110" />
+                    <Check className="w-5 h-5 text-ink-400 flex-shrink-0 transition-all duration-500 ease-spring group-hover:text-brand-600 group-hover:scale-110" />
                   )}
                   {accounts.length > 1 && (
                     <span
@@ -220,7 +220,7 @@ export default function AccountPickerPage() {
               transition={{ type: "spring", stiffness: 420, damping: 26 }}
               className="group w-full flex items-center gap-3 sm:gap-4 border border-dashed border-ink-900/15 hover:border-sunset-flame/50 hover:bg-ink-900/[0.04] rounded-2xl p-3.5 sm:p-4 transition-colors duration-300 text-left text-ink-950 disabled:opacity-60"
             >
-              <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-dashed border-sunset-flame/40 bg-sunset-soft flex items-center justify-center flex-shrink-0 text-sunset-flame">
+              <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-dashed border-sunset-flame/40 bg-sunset-soft flex items-center justify-center flex-shrink-0 text-brand-600">
                 {entering === "new" ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (

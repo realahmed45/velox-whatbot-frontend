@@ -69,7 +69,7 @@ export function Segmented({ items, value, onChange, id = "seg", className = "" }
                 className="absolute inset-0 rounded-xl bg-ink-950 shadow-[0_4px_12px_-6px_rgb(var(--ink-950)/0.5)]"
               />
             )}
-            {Icon && <Icon className={`relative h-4 w-4 ${active ? "text-brand-500" : ""}`} strokeWidth={2} />}
+            {Icon && <Icon className={`relative h-4 w-4 ${active ? "text-brand-600" : ""}`} strokeWidth={2} />}
             <span className="relative inline-flex items-center gap-1.5">{it.label}</span>
             {it.dot && (
               <span aria-label="Needs attention" className="relative h-1.5 w-1.5 rounded-full bg-brand-500" />

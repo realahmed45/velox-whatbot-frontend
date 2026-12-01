@@ -20,7 +20,7 @@ export default function ActionCard({
   className,
 }) {
   const iconBgMap = {
-    brand: "bg-[#FFF1EA] text-brand-500",
+    brand: "bg-[#FFF1EA] text-brand-600",
     accent: "bg-amber-500/10 text-amber-600",
     emerald: "bg-emerald-500/10 text-emerald-600",
     amber: "bg-amber-500/10 text-amber-600",
@@ -40,7 +40,7 @@ export default function ActionCard({
     >
       <ArrowUpRight
         aria-hidden
-        className="absolute right-4 top-4 h-4 w-4 text-ink-300 opacity-0 transition-all duration-500 ease-spring -translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-brand-500 group-hover:opacity-100"
+        className="absolute right-4 top-4 h-4 w-4 text-ink-300 opacity-0 transition-all duration-500 ease-spring -translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-brand-600 group-hover:opacity-100"
       />
       <div
         className={clsx(

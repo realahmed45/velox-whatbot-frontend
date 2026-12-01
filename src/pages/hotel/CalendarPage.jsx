@@ -187,7 +187,7 @@ function Housekeeping({ propertyId }) {
         <div className="group h-full rounded-2xl bg-white p-4 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-28px_rgb(var(--ink-950)/0.35)] sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="flex min-w-0 items-center gap-2.5 font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
-              <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-[#FFF1EA] text-brand-500 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+              <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-[#FFF1EA] text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                 <BedDouble className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <span className="truncate">{r.roomName}</span>
@@ -261,7 +261,7 @@ function RateEditor({ room, currency, onSaved, onClose }) {
         type="button"
         onClick={save}
         disabled={saving}
-        className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] px-3.5 py-2 text-xs"
+        className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] px-3.5 py-2 text-xs"
       >
         {saving ? (
           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -385,7 +385,7 @@ export default function CalendarPage() {
     <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-6 sm:mb-8">
         <div className="flex items-center gap-3.5">
-          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
             <CalendarDays className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -394,7 +394,7 @@ export default function CalendarPage() {
             </h1>
             <p className="mt-0.5 text-sm text-black/55">
               The next{" "}
-              <span className="font-semibold text-brand-500">30 days</span>, and
+              <span className="font-semibold text-brand-600">30 days</span>, and
               who's cleaning what.
             </p>
           </div>
@@ -412,7 +412,7 @@ export default function CalendarPage() {
           title="Couldn't load the calendar"
           description="We couldn't reach your rooms. Check your connection and try again."
           action={
-            <button type="button" onClick={load} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
+            <button type="button" onClick={load} className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
               Try again
             </button>
           }
@@ -457,7 +457,7 @@ export default function CalendarPage() {
                     </p>
                     <span
                       className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                        k.hero ? "bg-brand-500 text-white" : "bg-[#FFF1EA] text-brand-500"
+                        k.hero ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600"
                       }`}
                     >
                       <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -509,7 +509,7 @@ export default function CalendarPage() {
                             key={d.toISOString()}
                             className={`min-w-[36px] border-b border-ink-900/[0.06] px-1 py-2 text-center text-[10px] font-semibold ${
                               today
-                                ? "bg-[#FFF1EA] text-brand-500"
+                                ? "bg-[#FFF1EA] text-brand-600"
                                 : weekend
                                   ? "bg-[#F5F5F4] text-black/45"
                                   : "bg-[#FAFAFA] text-black/45"
@@ -521,7 +521,7 @@ export default function CalendarPage() {
                             <span
                               className={`mx-auto mt-0.5 grid h-5 w-5 place-items-center rounded-full font-geist text-[11px] font-semibold leading-none tabular-nums ${
                                 today
-                                  ? "bg-brand-500 text-white shadow-[0_4px_10px_-4px_rgb(var(--brand-500)/0.7)]"
+                                  ? "bg-brand-500 text-onbrand shadow-[0_4px_10px_-4px_rgb(var(--brand-500)/0.7)]"
                                   : "text-ink-800"
                               }`}
                             >
@@ -560,7 +560,7 @@ export default function CalendarPage() {
                             >
                               <span
                                 className={`block truncate text-sm font-semibold transition-colors ${
-                                  open ? "text-brand-500" : "text-ink-950 group-hover:text-brand-500"
+                                  open ? "text-brand-600" : "text-ink-950 group-hover:text-brand-600"
                                 }`}
                               >
                                 {room.name}
@@ -629,7 +629,7 @@ export default function CalendarPage() {
           {/* ── Housekeeping ───────────────────────────────────────── */}
           <section>
             <div className="mb-1.5 flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink-950 text-brand-500">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink-950 text-brand-600">
                 <Sparkles className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <h2 className="font-geist text-lg font-semibold tracking-[-0.03em] text-ink-950">

@@ -37,7 +37,7 @@ export default function ReadinessCard({ readiness, onFill }) {
     <div className={`${panel} flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:gap-5 sm:px-5`}>
       <div className="min-w-0 flex-1">
         <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">
-          Your AI knows <span className="tabular-nums text-brand-500">{readiness.percent}%</span>
+          Your AI knows <span className="tabular-nums text-brand-600">{readiness.percent}%</span>
           <span className="font-normal text-neutral-400"> — </span>
           <span className="font-medium text-neutral-600">{left.join(" and ")} left</span>
         </p>

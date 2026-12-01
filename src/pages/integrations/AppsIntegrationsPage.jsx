@@ -288,7 +288,7 @@ function MailchimpCard({ onStatusChange }) {
               href="https://mailchimp.com/help/about-api-keys/"
               target="_blank"
               rel="noreferrer"
-              className="group/k text-xs font-semibold text-sunset-flame hover:text-sunset-magenta flex items-center gap-1 transition-colors"
+              className="group/k text-xs font-semibold text-brand-600 hover:text-brand-600 flex items-center gap-1 transition-colors"
             >
               Get API key <ExternalLink className="w-3 h-3 transition-transform duration-500 ease-spring group-hover/k:-translate-y-0.5 group-hover/k:translate-x-0.5" />
             </a>
@@ -304,7 +304,7 @@ function MailchimpCard({ onStatusChange }) {
 function ComingSoonCard() {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-dashed border-ink-900/[0.12] bg-white/40 backdrop-blur px-4 sm:px-6 py-5">
-      <div className="w-10 h-10 rounded-xl bg-sunset-soft text-sunset-flame grid place-items-center shrink-0">
+      <div className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 grid place-items-center shrink-0">
         <Sparkles className="w-5 h-5" strokeWidth={1.8} />
       </div>
       <div className="min-w-0">

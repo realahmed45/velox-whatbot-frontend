@@ -208,7 +208,7 @@ export default function AppointmentsPage() {
       <Reveal className="group flex items-center gap-3.5 mb-6">
         <div className="relative shrink-0">
           <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-30 blur-xl" />
-          <div className="relative w-11 h-11 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <div className="relative w-11 h-11 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <CalendarCheck className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -260,7 +260,7 @@ export default function AppointmentsPage() {
                 <Spotlight className="card group p-3 sm:p-5 h-full">
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-[12px] sm:text-[13px] text-ink-500 leading-tight">{label}</p>
-                    <span className="hidden sm:grid w-8 h-8 rounded-xl bg-sunset-soft text-sunset-flame place-items-center shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                    <span className="hidden sm:grid w-8 h-8 rounded-xl bg-sunset-soft text-brand-600 place-items-center shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                       <Icon className="w-4 h-4" strokeWidth={1.8} />
                     </span>
                   </div>
@@ -276,7 +276,7 @@ export default function AppointmentsPage() {
             <Reveal className="card text-center py-16 px-6">
               <div className="relative mx-auto w-14 h-14 mb-4">
                 <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-                <div className="relative w-14 h-14 rounded-2xl bg-sunset-soft text-sunset-flame grid place-items-center">
+                <div className="relative w-14 h-14 rounded-2xl bg-sunset-soft text-brand-600 grid place-items-center">
                   <CalendarCheck className="w-7 h-7" strokeWidth={1.8} />
                 </div>
               </div>
@@ -533,7 +533,7 @@ export default function AppointmentsPage() {
           {/* Location */}
           <div className="card p-5 space-y-3">
             <p className="font-display font-semibold tracking-[-0.01em] text-ink-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-sunset-soft text-sunset-flame grid place-items-center">
+              <span className="w-7 h-7 rounded-lg bg-sunset-soft text-brand-600 grid place-items-center">
                 <MapPin className="w-4 h-4" strokeWidth={1.8} />
               </span>
               Location (optional)

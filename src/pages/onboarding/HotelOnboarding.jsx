@@ -888,7 +888,7 @@ export default function HotelOnboarding() {
                   >
                     <span
                       className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                        active ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
+                        active ? "bg-sunset text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
                       }`}
                     >
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -1031,7 +1031,7 @@ export default function HotelOnboarding() {
                   exit={{ opacity: 0, y: -6 }}
                   className="mb-4 flex items-center gap-2 rounded-xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] px-4 py-3 text-sm font-medium text-ink-800"
                 >
-                  <Loader2 className="h-4 w-4 animate-spin text-sunset-flame" /> Building your website and putting it live…
+                  <Loader2 className="h-4 w-4 animate-spin text-brand-600" /> Building your website and putting it live…
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1215,7 +1215,7 @@ export default function HotelOnboarding() {
               className="relative w-16 h-16 mx-auto"
             >
               <div aria-hidden className="absolute -inset-5 rounded-full bg-sunset opacity-20 blur-2xl" />
-              <div className="relative w-16 h-16 rounded-2xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_40px_-12px_rgb(var(--brand-600)/0.8)]">
+              <div className="relative w-16 h-16 rounded-2xl bg-sunset text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_40px_-12px_rgb(var(--brand-600)/0.8)]">
                 <Check className="w-9 h-9" />
               </div>
             </motion.div>
@@ -1364,7 +1364,7 @@ function Welcome() {
     <div>
       <Reveal>
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ink-900/[0.04] ring-1 ring-ink-900/[0.08] text-xs font-semibold text-ink-700">
-          <Sparkles className="w-3.5 h-3.5 text-sunset-flame" /> About 5 minutes
+          <Sparkles className="w-3.5 h-3.5 text-brand-600" /> About 5 minutes
         </span>
         <h1 className="mt-5 font-display text-[40px] sm:text-6xl font-semibold tracking-[-0.045em] text-ink-950 leading-[0.98]">
           It's easy to get started on{" "}
@@ -1375,7 +1375,7 @@ function Welcome() {
         {steps.map(([title, body], i) => (
           <Reveal key={title} delay={0.1 + i * 0.08}>
             <div className="group card flex gap-4 sm:gap-5 p-4 sm:p-5 transition-transform duration-500 ease-spring hover:-translate-y-0.5">
-              <span className="h-10 w-10 shrink-0 rounded-xl grid place-items-center bg-sunset-soft ring-1 ring-ink-900/[0.08] font-display text-lg font-semibold text-sunset-flame tabular-nums transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+              <span className="h-10 w-10 shrink-0 rounded-xl grid place-items-center bg-sunset-soft ring-1 ring-ink-900/[0.08] font-display text-lg font-semibold text-brand-600 tabular-nums transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                 {i + 1}
               </span>
               <div className="min-w-0">
@@ -1419,11 +1419,11 @@ function PhaseIntro({ phase }) {
         className="relative h-14 w-14 mb-6"
       >
         <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
-        <div className="relative h-14 w-14 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.8)]">
+        <div className="relative h-14 w-14 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.8)]">
           <Icon className="w-7 h-7" strokeWidth={1.8} />
         </div>
       </motion.div>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sunset-flame">Step {phase}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Step {phase}</p>
       <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.045em] text-ink-950 mt-3 leading-[0.98]">
         {p.title}
       </h1>
@@ -1467,7 +1467,7 @@ function Choice({ active, onClick, title, body, icon }) {
       {icon && (
         <span
           className={`mb-4 h-11 w-11 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-            active ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
+            active ? "bg-sunset text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
           }`}
         >
           {icon}
@@ -1641,7 +1641,7 @@ function RoomsEditor({ s, set }) {
         transition={SPRING}
         className="group mt-3 w-full rounded-2xl border border-dashed border-ink-900/15 hover:border-sunset-flame/50 hover:bg-ink-900/[0.04] py-3.5 font-semibold text-ink-800 inline-flex items-center justify-center gap-1.5 transition-colors"
       >
-        <Plus className="w-4 h-4 text-sunset-flame transition-transform duration-500 ease-spring group-hover:rotate-90" />
+        <Plus className="w-4 h-4 text-brand-600 transition-transform duration-500 ease-spring group-hover:rotate-90" />
         Add another room
       </motion.button>
     </>

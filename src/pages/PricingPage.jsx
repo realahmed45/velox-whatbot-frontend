@@ -79,7 +79,7 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
         <div className="mb-12 text-center">
           <Reveal>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-sm ring-1 ring-ink-900/[0.08]">
-              <Hotel className="h-3.5 w-3.5 text-sunset-flame" strokeWidth={1.8} /> The AI channel manager for hotels
+              <Hotel className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> The AI channel manager for hotels
             </span>
           </Reveal>
           <Reveal delay={0.06}>
@@ -107,7 +107,7 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
                   <th className="p-4 font-medium" />
                   <th className="p-4 font-semibold text-ink-900">Starter</th>
                   <th className="p-4 font-semibold text-ink-900">
-                    Pro <span className="ml-1 rounded-full bg-sunset-soft px-2 py-0.5 text-[11px] text-sunset-flame">Most popular</span>
+                    Pro <span className="ml-1 rounded-full bg-sunset-soft px-2 py-0.5 text-[11px] text-brand-600">Most popular</span>
                   </th>
                   <th className="p-4 font-semibold text-ink-900">Business</th>
                 </tr>

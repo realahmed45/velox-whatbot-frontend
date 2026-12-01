@@ -160,7 +160,7 @@ export default function BusinessTypePage() {
               exit={{ opacity: 0, y: -8 }}
               className="mb-5 card p-4 flex items-center gap-3 overflow-hidden"
             >
-              <Loader2 className="w-5 h-5 text-sunset-flame animate-spin shrink-0" />
+              <Loader2 className="w-5 h-5 text-brand-600 animate-spin shrink-0" />
               <p className="text-sm text-ink-700">
                 Reading your page to find the best match…
               </p>
@@ -224,7 +224,7 @@ export default function BusinessTypePage() {
                       transition={{ type: "spring", stiffness: 520, damping: 18 }}
                       className="absolute top-3 right-3"
                     >
-                      <CheckCircle2 className="w-5 h-5 text-sunset-flame" />
+                      <CheckCircle2 className="w-5 h-5 text-brand-600" />
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -246,7 +246,7 @@ export default function BusinessTypePage() {
         <Reveal delay={0.1}>
           <div className="mt-5 card p-4">
             <label className="flex items-center gap-1.5 text-xs font-medium text-ink-700 mb-1.5">
-              <Ticket className="w-3.5 h-3.5 text-sunset-flame" />
+              <Ticket className="w-3.5 h-3.5 text-brand-600" />
               Referral code (optional)
             </label>
             <input

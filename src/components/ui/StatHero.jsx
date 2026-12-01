@@ -56,7 +56,7 @@ export default function StatHero({
         {/* left: icon + title */}
         <div className="flex min-w-0 items-center gap-3.5">
           {Icon && (
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgb(var(--brand-500)/0.8)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgb(var(--brand-500)/0.8)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Icon className="h-5 w-5" strokeWidth={1.8} />
             </div>
           )}

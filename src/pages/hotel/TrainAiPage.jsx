@@ -133,7 +133,7 @@ export default function TrainAiPage() {
     <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 font-geist text-ink-950 sm:px-6 sm:pt-8 lg:px-8">
       <header className="mb-5">
         <h1 className={pageTitle}>
-          Train your AI<span className="text-brand-500">.</span>
+          Train your AI<span className="text-brand-600">.</span>
         </h1>
         <p className="mt-1 max-w-xl text-[15px] text-neutral-500">Teach it about your hotel once. It answers guests on every booking site.</p>
       </header>

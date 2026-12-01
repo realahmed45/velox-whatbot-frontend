@@ -37,7 +37,7 @@ export default function PageHeader({
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex min-w-0 items-start gap-4">
             {Icon && (
-              <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-brand-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_24px_-10px_rgb(var(--brand-500)/0.8)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
+              <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_24px_-10px_rgb(var(--brand-500)/0.8)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
                 <Icon className="h-5 w-5" strokeWidth={1.9} />
               </div>
             )}
@@ -66,13 +66,13 @@ export default function PageHeader({
     >
       <div className="flex min-w-0 items-center gap-3.5">
         {Icon && (
-          <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-12px_rgb(var(--ink-950)/0.6)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
+          <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-12px_rgb(var(--ink-950)/0.6)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
             <Icon className="h-5 w-5" strokeWidth={1.9} />
           </div>
         )}
         <div className="min-w-0">
           {eyebrow && (
-            <span className="mb-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-brand-500">
+            <span className="mb-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-brand-600">
               {eyebrow}
             </span>
           )}

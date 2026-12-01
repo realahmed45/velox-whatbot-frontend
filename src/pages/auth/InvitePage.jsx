@@ -251,7 +251,7 @@ export default function InvitePage() {
           >
             {phase === "loading" && (
               <div className="text-center py-4">
-                <Loader2 className="w-7 h-7 text-sunset-flame animate-spin mx-auto mb-3" />
+                <Loader2 className="w-7 h-7 text-brand-600 animate-spin mx-auto mb-3" />
                 <p className="text-sm text-ink-600">Checking your invite…</p>
               </div>
             )}
@@ -315,7 +315,7 @@ export default function InvitePage() {
                 <div className="text-center mb-6">
                   <div className="relative w-12 h-12 mx-auto mb-4">
                     <div aria-hidden className="absolute -inset-3 rounded-full bg-sunset opacity-20 blur-2xl" />
-                    <div className="relative w-12 h-12 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+                    <div className="relative w-12 h-12 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
                       <Users className="w-6 h-6" strokeWidth={1.8} />
                     </div>
                   </div>
@@ -405,7 +405,7 @@ export default function InvitePage() {
                       <div className="relative group">
                         <Lock
                           strokeWidth={1.8}
-                          className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 transition-colors group-focus-within:text-sunset-flame pointer-events-none"
+                          className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 transition-colors group-focus-within:text-brand-600 pointer-events-none"
                         />
                         <input
                           type={showPw ? "text" : "password"}
@@ -462,7 +462,7 @@ export default function InvitePage() {
                       Already have an account?{" "}
                       <button
                         onClick={goSignIn}
-                        className="font-semibold text-sunset-flame hover:underline underline-offset-4"
+                        className="font-semibold text-brand-600 hover:underline underline-offset-4"
                       >
                         Sign in
                       </button>

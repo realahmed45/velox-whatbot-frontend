@@ -76,7 +76,7 @@ export default function HelpPage() {
         {/* Header */}
         <Reveal className="text-center mb-14 sm:mb-20">
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-600 ring-1 ring-ink-900/[0.08] shadow-sm">
-            <LifeBuoy className="h-3.5 w-3.5 text-sunset-flame" strokeWidth={1.8} />
+            <LifeBuoy className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} />
             Help center
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1] mb-5">
@@ -102,7 +102,7 @@ export default function HelpPage() {
               const inner = (
                 <>
                   <div className={`${tile} bg-sunset-soft mb-5`}>
-                    <Icon className="w-5 h-5 text-sunset-flame" strokeWidth={1.8} />
+                    <Icon className="w-5 h-5 text-brand-600" strokeWidth={1.8} />
                   </div>
                   <h3 className="font-display text-lg font-semibold tracking-[-0.02em] mb-2 flex items-center gap-2">
                     {q.title}
@@ -167,7 +167,7 @@ export default function HelpPage() {
               <Spotlight className="card group h-full p-6 sm:p-8">
                 <div className="flex items-start gap-4">
                   <div className={`${tile} bg-sunset-soft`}>
-                    <Zap className="w-5 h-5 text-sunset-flame" strokeWidth={1.8} />
+                    <Zap className="w-5 h-5 text-brand-600" strokeWidth={1.8} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display text-lg font-semibold tracking-[-0.02em] mb-2">

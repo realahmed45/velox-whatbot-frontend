@@ -49,7 +49,7 @@ function GalleryCard({ tab, plan, lifetime, onOpen }) {
       className="card-hover group relative w-full text-left p-5 flex flex-col h-full active:scale-[0.98]"
     >
       <div className="flex items-start justify-between gap-2 mb-3.5">
-        <div className="w-11 h-11 rounded-xl bg-sunset-soft text-sunset-flame grid place-items-center transition-all duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] group-hover:bg-sunset group-hover:text-white">
+        <div className="w-11 h-11 rounded-xl bg-sunset-soft text-brand-600 grid place-items-center transition-all duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] group-hover:bg-sunset group-hover:text-onbrand">
           <Icon className="w-5 h-5" strokeWidth={1.8} />
         </div>
         {locked && (
@@ -62,7 +62,7 @@ function GalleryCard({ tab, plan, lifetime, onOpen }) {
       <p className="text-[13px] text-ink-500 mt-1 flex-1 leading-relaxed">
         {tab.desc}
       </p>
-      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-sunset-flame">
+      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
         {locked ? "Upgrade to use" : "Set up"}
         <ChevronRight className="w-3.5 h-3.5 transition-transform duration-500 ease-spring group-hover:translate-x-1" />
       </span>

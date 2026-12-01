@@ -33,7 +33,7 @@ export default function ConsultantsLandingPage() {
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center">
           <Reveal>
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white ring-1 ring-ink-900/[0.08] shadow-sm text-xs font-semibold text-ink-700">
-              <HandCoins className="w-3.5 h-3.5 text-sunset-flame" strokeWidth={1.8} /> Botlify Consultant Program
+              <HandCoins className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} /> Botlify Consultant Program
             </span>
           </Reveal>
           <Reveal delay={0.06}>
@@ -68,7 +68,7 @@ export default function ConsultantsLandingPage() {
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-500">
               {["No cost to join", "Paid monthly to your bank", "Unlimited hotels"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-sunset-flame" strokeWidth={2.2} /> {t}
+                  <Check className="w-3.5 h-3.5 text-brand-600" strokeWidth={2.2} /> {t}
                 </span>
               ))}
             </div>
@@ -119,7 +119,7 @@ export default function ConsultantsLandingPage() {
               return (
                 <Reveal key={s.title} delay={i * 0.07} className="h-full">
                   <Spotlight className="card group h-full p-6 transition-transform duration-500 ease-spring hover:-translate-y-1">
-                    <div className="w-11 h-11 rounded-xl bg-sunset-soft text-sunset-flame flex items-center justify-center mb-5 transition-all duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-8deg] group-hover:bg-sunset group-hover:text-white">
+                    <div className="w-11 h-11 rounded-xl bg-sunset-soft text-brand-600 flex items-center justify-center mb-5 transition-all duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-8deg] group-hover:bg-sunset group-hover:text-onbrand">
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
                     </div>
                     <p className="font-display font-semibold tracking-[-0.02em] text-ink-950">{s.title}</p>
@@ -180,7 +180,7 @@ export default function ConsultantsLandingPage() {
               <Tilt max={6} className="rounded-2xl">
                 <div className="card p-6 sm:p-7">
                   <div className="flex items-center gap-2 text-ink-500 text-[11px] font-semibold uppercase tracking-[0.12em] mb-5">
-                    <TrendingUp className="w-4 h-4 text-sunset-flame shrink-0" strokeWidth={1.8} /> Example · 10 hotels on the
+                    <TrendingUp className="w-4 h-4 text-brand-600 shrink-0" strokeWidth={1.8} /> Example · 10 hotels on the
                     $49 plan
                   </div>
                   <div className="mb-5">

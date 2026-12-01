@@ -86,7 +86,7 @@ export default function AssignDriver({ transfer, drivers, onAssign }) {
             </option>
           ))}
       </select>
-      {saving && <Loader2 className="h-3.5 w-3.5 animate-spin text-sunset-flame" />}
+      {saving && <Loader2 className="h-3.5 w-3.5 animate-spin text-brand-600" />}
       {changing && (
         <button
           onClick={() => setChanging(false)}

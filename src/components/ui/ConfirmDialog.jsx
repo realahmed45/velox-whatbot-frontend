@@ -82,7 +82,7 @@ export function ConfirmProvider({ children }) {
                 className={`relative mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl ring-1 ring-inset ${
                   state.danger
                     ? "bg-rose-50 text-rose-500 ring-rose-500/15"
-                    : "bg-[#FFF1EA] text-brand-500 ring-brand-500/15"
+                    : "bg-[#FFF1EA] text-brand-600 ring-brand-500/15"
                 }`}
               >
                 <AlertTriangle className="h-7 w-7" strokeWidth={1.8} />

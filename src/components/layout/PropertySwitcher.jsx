@@ -102,7 +102,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
       >
         <span
           className={clsx(
-            "grid shrink-0 place-items-center bg-[#FFF1EA] text-brand-500 transition-transform duration-300 ease-spring group-hover:-rotate-6",
+            "grid shrink-0 place-items-center bg-[#FFF1EA] text-brand-600 transition-transform duration-300 ease-spring group-hover:-rotate-6",
             block ? "h-9 w-9 rounded-xl" : "h-7 w-7 rounded-full",
           )}
         >
@@ -162,7 +162,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
                         </span>
                       )}
                     </span>
-                    {isActive && <Check className="h-4 w-4 shrink-0 text-brand-500" strokeWidth={2.5} />}
+                    {isActive && <Check className="h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.5} />}
                   </button>
                 );
               })}
@@ -174,7 +174,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
                 onClick={addAnother}
                 className="group/add flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950"
               >
-                <Plus className="h-4 w-4 shrink-0 text-brand-500 transition-transform duration-300 ease-spring group-hover/add:rotate-90" />
+                <Plus className="h-4 w-4 shrink-0 text-brand-600 transition-transform duration-300 ease-spring group-hover/add:rotate-90" />
                 <span className="text-[13px] font-semibold">Add another property</span>
               </button>
             </div>

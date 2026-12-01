@@ -40,7 +40,7 @@ export default function ContactPage() {
               className="card group block h-full p-7 sm:p-8 transition-transform duration-500 ease-spring hover:-translate-y-1 active:scale-[0.98]"
             >
               <div className="flex items-start gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
                   <Mail className="w-5 h-5" strokeWidth={1.8} />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -50,7 +50,7 @@ export default function ContactPage() {
                   <p className="text-sm text-ink-600 mb-3">
                     Send us an email and we'll respond within 24 hours.
                   </p>
-                  <p className="inline-flex items-center gap-1 break-all text-sm font-semibold text-sunset-flame">
+                  <p className="inline-flex items-center gap-1 break-all text-sm font-semibold text-brand-600">
                     contactus@botlify.site
                     <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </p>
@@ -67,7 +67,7 @@ export default function ContactPage() {
               className="card group block h-full p-7 sm:p-8 transition-transform duration-500 ease-spring hover:-translate-y-1 active:scale-[0.98]"
             >
               <div className="flex items-start gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset-soft text-sunset-flame transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
                   <MessageSquare className="w-5 h-5" strokeWidth={1.8} />
                 </div>
                 <div className="flex-1 min-w-0">

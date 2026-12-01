@@ -186,7 +186,7 @@ export default function HeroInbox() {
                     <span className="flex items-center justify-between gap-2">
                       <span className="truncate text-[12.5px] font-semibold">{t.name}</span>
                       {done ? (
-                        <CheckCheck className="h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={2.5} />
+                        <CheckCheck className="h-3.5 w-3.5 shrink-0 text-brand-600" strokeWidth={2.5} />
                       ) : active ? (
                         <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" />
                       ) : null}
@@ -231,11 +231,11 @@ export default function HeroInbox() {
             </div>
             {phase < 3 ? (
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF1EA] px-2.5 py-1 text-[11px] font-semibold text-ink-950">
-                <Sparkles className="h-3 w-3 text-brand-500" /> Replying
+                <Sparkles className="h-3 w-3 text-brand-600" /> Replying
               </span>
             ) : (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-2.5 py-1 text-[11px] font-semibold text-white">
-                <Check className="h-3 w-3 text-brand-500" strokeWidth={3} /> Answered
+                <Check className="h-3 w-3 text-brand-600" strokeWidth={3} /> Answered
               </span>
             )}
           </div>
@@ -265,7 +265,7 @@ export default function HeroInbox() {
                     className="ml-auto max-w-[86%] origin-bottom-right"
                   >
                     <p className="mb-1 flex items-center justify-end gap-1.5 text-[10.5px] font-semibold text-neutral-500">
-                      <span className="rounded bg-ink-950 px-1.5 py-px text-[9.5px] font-bold tracking-[0.06em] text-brand-500">
+                      <span className="rounded bg-ink-950 px-1.5 py-px text-[9.5px] font-bold tracking-[0.06em] text-brand-600">
                         AI
                       </span>
                       Botlify
@@ -288,7 +288,7 @@ export default function HeroInbox() {
                         animate={{ opacity: 1 }}
                         className="mt-1.5 flex items-center justify-end gap-1 text-[10.5px] font-medium text-neutral-500"
                       >
-                        <CheckCheck className="h-3 w-3 text-brand-500" strokeWidth={2.5} />
+                        <CheckCheck className="h-3 w-3 text-brand-600" strokeWidth={2.5} />
                         Sent in {s.took}
                         {s.lang ? ` · ${s.lang}` : ""}
                       </motion.p>

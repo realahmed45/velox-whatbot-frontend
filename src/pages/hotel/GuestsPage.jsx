@@ -141,7 +141,7 @@ function GuestPanel({ guest, onClose }) {
       {guest && (
         <div className="space-y-5">
           <div className="flex items-center gap-3.5">
-            <div className="grid h-14 w-14 flex-shrink-0 place-items-center rounded-full bg-brand-500 font-geist text-xl font-semibold text-white shadow-[0_10px_22px_-10px_rgb(var(--brand-500)/0.7)]">
+            <div className="grid h-14 w-14 flex-shrink-0 place-items-center rounded-full bg-brand-500 font-geist text-xl font-semibold text-onbrand shadow-[0_10px_22px_-10px_rgb(var(--brand-500)/0.7)]">
               {(guest.name?.[0] || "G").toUpperCase()}
             </div>
             <div className="min-w-0">
@@ -323,7 +323,7 @@ export default function GuestsPage() {
     <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
             <Users className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -332,13 +332,13 @@ export default function GuestsPage() {
             </h1>
             <p className="mt-0.5 text-sm text-black/55">
               Everyone who has{" "}
-              <span className="font-semibold text-brand-500">stayed</span> with
+              <span className="font-semibold text-brand-600">stayed</span> with
               you.
             </p>
           </div>
         </div>
         <div className="group relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 transition-all duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-500" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 transition-all duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-600" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -376,7 +376,7 @@ export default function GuestsPage() {
                   </p>
                   <span
                     className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                      k.hero ? "bg-brand-500 text-white" : "bg-[#FFF1EA] text-brand-500"
+                      k.hero ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600"
                     }`}
                   >
                     <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -413,7 +413,7 @@ export default function GuestsPage() {
           title="Couldn't load guests"
           description="We couldn't reach your booking history. Check your connection and try again."
           action={
-            <button type="button" onClick={load} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
+            <button type="button" onClick={load} className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
               Try again
             </button>
           }
@@ -451,7 +451,7 @@ export default function GuestsPage() {
               className="group flex w-full items-center gap-3 px-4 py-3.5 text-left transition-[background-color,box-shadow] duration-200 hover:bg-[#FFF1EA]/50 hover:shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
             >
               <div className="relative flex-shrink-0">
-                <div className="grid h-11 w-11 place-items-center rounded-full bg-ink-950 font-geist text-sm font-semibold text-white ring-2 ring-white transition-[transform,background-color] group-hover:bg-brand-500 duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-[-6deg]">
+                <div className="grid h-11 w-11 place-items-center rounded-full bg-ink-950 font-geist text-sm font-semibold text-onbrand ring-2 ring-white transition-[transform,background-color] group-hover:bg-brand-500 duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-[-6deg]">
                   {(g.name[0] || "G").toUpperCase()}
                 </div>
               </div>
@@ -504,7 +504,7 @@ export default function GuestsPage() {
                     {fmtDate(g.lastStay)}
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-ink-300 transition-all duration-500 ease-spring group-hover:translate-x-1 group-hover:text-brand-500" />
+                <ChevronRight className="h-4 w-4 text-ink-300 transition-all duration-500 ease-spring group-hover:translate-x-1 group-hover:text-brand-600" />
               </div>
 
               {/* compact summary on phones */}

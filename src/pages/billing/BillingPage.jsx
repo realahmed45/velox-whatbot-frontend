@@ -232,7 +232,7 @@ export default function BillingPage() {
             className={clsx(
               "relative grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]",
               tone === "brand"
-                ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]"
+                ? "bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]"
                 : tone === "amber"
                   ? "bg-amber-50 text-amber-600 ring-1 ring-amber-500/15"
                   : "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/15",
@@ -341,7 +341,7 @@ export default function BillingPage() {
                   "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgb(var(--brand-500)/0.45)]",
                 )}
               >
-                <div className="w-10 h-10 rounded-xl bg-sunset-soft text-sunset-flame flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                <div className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                   {portalLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
@@ -364,7 +364,7 @@ export default function BillingPage() {
                   "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgb(var(--brand-500)/0.45)]",
                 )}
               >
-                <div className="w-10 h-10 rounded-xl bg-sunset-soft text-sunset-flame flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[8deg]">
+                <div className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[8deg]">
                   <FileText className="w-4 h-4" strokeWidth={1.8} />
                 </div>
                 <p className="font-semibold text-sm text-ink-900">Invoices</p>
@@ -405,7 +405,7 @@ export default function BillingPage() {
       <Reveal y={16} delay={0.08}>
         <div className="card p-5 sm:p-6 mb-6">
           <div className="flex items-center gap-2.5 mb-5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-sunset-flame">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
               <TrendingUp className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <h3 className="font-display text-base font-semibold tracking-[-0.01em] text-ink-900">

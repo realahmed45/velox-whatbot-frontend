@@ -115,7 +115,7 @@ function Badge({ n, active }) {
     <span
       className={clsx(
         "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10.5px] font-bold leading-none tabular-nums",
-        active ? "bg-brand-500 text-white" : "bg-brand-500 text-white",
+        active ? "bg-brand-500 text-onbrand" : "bg-brand-500 text-onbrand",
       )}
     >
       {n > 99 ? "99+" : n}
@@ -141,7 +141,7 @@ function Tab({ item, active, badge }) {
       <Icon
         className={clsx(
           "relative h-[17px] w-[17px] transition-transform duration-300 ease-spring",
-          active ? "text-brand-500" : "group-hover:-translate-y-px",
+          active ? "text-brand-600" : "group-hover:-translate-y-px",
         )}
         strokeWidth={active ? 2.2 : 1.9}
       />
@@ -227,14 +227,14 @@ function MoreMenu({ items, activeKey, badges }) {
                   <span
                     className={clsx(
                       "grid h-8 w-8 place-items-center rounded-lg transition-transform duration-300 ease-spring group-hover:-translate-y-px",
-                      active ? "bg-brand-500 text-white" : "bg-neutral-100 text-neutral-600",
+                      active ? "bg-brand-500 text-onbrand" : "bg-neutral-100 text-neutral-600",
                     )}
                   >
                     <item.icon className="h-4 w-4" strokeWidth={1.9} />
                   </span>
                   <span className="flex-1">{item.label}</span>
                   {badges[item.key] > 0 && <Badge n={badges[item.key]} />}
-                  {active && <Check className="h-4 w-4 text-brand-500" strokeWidth={2.5} />}
+                  {active && <Check className="h-4 w-4 text-brand-600" strokeWidth={2.5} />}
                 </button>
               );
             })}

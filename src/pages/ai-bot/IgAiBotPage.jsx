@@ -331,7 +331,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
           <div className="group flex items-center gap-3.5">
             <div className="relative shrink-0">
               <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-30 blur-xl" />
-              <div className="relative w-11 h-11 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+              <div className="relative w-11 h-11 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                 <Bot className="w-5 h-5" strokeWidth={1.8} />
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
 
             <Link
               to="/dashboard/settings?tab=channels"
-              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-sunset-flame hover:text-sunset-magenta transition-colors"
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-600 transition-colors"
             >
               Reply hours, reply delay and holiday mode are under Channels
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-500 ease-spring group-hover:translate-x-0.5" />
@@ -477,7 +477,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
               <div className="py-8 text-center">
                 <div className="relative mx-auto w-12 h-12">
                   <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-                  <div className="relative w-12 h-12 rounded-2xl bg-sunset-soft text-sunset-flame grid place-items-center">
+                  <div className="relative w-12 h-12 rounded-2xl bg-sunset-soft text-brand-600 grid place-items-center">
                     <Hotel className="w-6 h-6" strokeWidth={1.8} />
                   </div>
                 </div>
@@ -681,7 +681,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
 
                 <a
                   href="/dashboard/settings?tab=property"
-                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-sunset-flame hover:text-sunset-magenta transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-600 transition-colors"
                 >
                   Edit in Property &amp; Rooms
                   <ExternalLink className="w-3.5 h-3.5 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -713,7 +713,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                         : "bg-white/70 ring-ink-900/[0.08] text-ink-600 hover:bg-white hover:ring-sunset-flame/30"
                     }`}
                   >
-                    {on && <Check className="w-3.5 h-3.5 text-sunset-flame" />}
+                    {on && <Check className="w-3.5 h-3.5 text-brand-600" />}
                     {v.label}
                   </button>
                 );
@@ -761,7 +761,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
             onClick={() => setShowTemplates(true)}
             className="card-hover w-full mb-3 p-3 flex items-center gap-3 text-left group/tpl active:scale-[0.99]"
           >
-            <span className="w-9 h-9 rounded-xl bg-sunset-soft text-sunset-flame grid place-items-center shrink-0 transition-transform duration-500 ease-spring group-hover/tpl:-translate-y-0.5 group-hover/tpl:rotate-[-8deg]">
+            <span className="w-9 h-9 rounded-xl bg-sunset-soft text-brand-600 grid place-items-center shrink-0 transition-transform duration-500 ease-spring group-hover/tpl:-translate-y-0.5 group-hover/tpl:rotate-[-8deg]">
               <Sparkles className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <span className="min-w-0">
@@ -773,7 +773,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                 fit your property.
               </span>
             </span>
-            <Plus className="w-4 h-4 text-sunset-flame ml-auto shrink-0 transition-transform duration-500 ease-spring group-hover/tpl:scale-125 group-hover/tpl:rotate-90" />
+            <Plus className="w-4 h-4 text-brand-600 ml-auto shrink-0 transition-transform duration-500 ease-spring group-hover/tpl:scale-125 group-hover/tpl:rotate-90" />
           </button>
 
           {(cfg.faqs?.length || 0) > 0 && (
@@ -984,7 +984,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
         {/* header */}
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-ink-900/[0.06]">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-sunset text-white grid place-items-center shrink-0">
+            <span className="w-9 h-9 rounded-xl bg-sunset text-onbrand grid place-items-center shrink-0">
               <Sparkles className="w-4 h-4" strokeWidth={1.8} />
             </span>
             <div className="min-w-0">
@@ -1069,7 +1069,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
                     <span
                       className={`mt-0.5 w-5 h-5 rounded-md grid place-items-center shrink-0 transition-all duration-300 ease-spring ${
                         on
-                          ? "bg-sunset text-white scale-100"
+                          ? "bg-sunset text-onbrand scale-100"
                           : "ring-1 ring-inset ring-ink-300 text-transparent scale-95"
                       }`}
                     >
@@ -1114,7 +1114,7 @@ function KnowsCard({ icon: Icon, title, children }) {
   return (
     <section className="border-t border-ink-900/[0.06] pt-4 first:border-t-0 first:pt-0">
       <div className="flex items-center gap-2 mb-2.5">
-        <Icon className="w-3.5 h-3.5 text-sunset-flame shrink-0" strokeWidth={1.8} />
+        <Icon className="w-3.5 h-3.5 text-brand-600 shrink-0" strokeWidth={1.8} />
         <h4 className="text-[11px] uppercase tracking-wider font-semibold text-ink-400">
           {title}
         </h4>
@@ -1219,7 +1219,7 @@ function Playground({ workspaceId, enabled }) {
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-ink-900/[0.06]">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-9 h-9 rounded-xl bg-sunset text-white grid place-items-center shrink-0">
+          <span className="w-9 h-9 rounded-xl bg-sunset text-onbrand grid place-items-center shrink-0">
             <MessageSquare className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <div className="min-w-0">
@@ -1251,7 +1251,7 @@ function Playground({ workspaceId, enabled }) {
             <div className="relative mb-3">
               <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
               <div className="relative w-12 h-12 rounded-2xl bg-white ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff] grid place-items-center">
-                <Bot className="w-6 h-6 text-sunset-flame" strokeWidth={1.8} />
+                <Bot className="w-6 h-6 text-brand-600" strokeWidth={1.8} />
               </div>
             </div>
             <p className="font-display text-sm font-semibold text-ink-800">
@@ -1275,7 +1275,7 @@ function Playground({ workspaceId, enabled }) {
             <div
               className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm whitespace-pre-wrap ${
                 m.role === "user"
-                  ? "bg-sunset text-white rounded-br-md shadow-[0_8px_20px_-12px_rgb(var(--brand-600)/0.6)]"
+                  ? "bg-sunset text-onbrand rounded-br-md shadow-[0_8px_20px_-12px_rgb(var(--brand-600)/0.6)]"
                   : m.error
                     ? "bg-rose-50 text-rose-700 ring-1 ring-rose-200 rounded-bl-md"
                     : "bg-white/90 text-ink-800 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff] rounded-bl-md"
@@ -1315,7 +1315,7 @@ function Playground({ workspaceId, enabled }) {
         <button
           onClick={send}
           disabled={sending || !input.trim()}
-          className="group w-10 h-10 rounded-xl bg-sunset text-white grid place-items-center shadow-[0_8px_20px_-10px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-300 ease-spring shrink-0"
+          className="group w-10 h-10 rounded-xl bg-sunset text-onbrand grid place-items-center shadow-[0_8px_20px_-10px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-300 ease-spring shrink-0"
           aria-label="Send"
         >
           <Send className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -1335,7 +1335,7 @@ function Section({ title, subtitle, icon: Icon, children }) {
   return (
     <div className="card p-4 sm:p-5">
       <div className="flex items-start gap-3 mb-4">
-        <span className="w-10 h-10 rounded-xl bg-sunset-soft text-sunset-flame grid place-items-center shrink-0">
+        <span className="w-10 h-10 rounded-xl bg-sunset-soft text-brand-600 grid place-items-center shrink-0">
           <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
         </span>
         <div className="min-w-0">

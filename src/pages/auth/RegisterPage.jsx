@@ -230,7 +230,7 @@ export default function RegisterPage() {
           {["0% OTA commission", "Setup in ~10 minutes", "Cancel anytime"].map((t) => (
             <li key={t} className="inline-flex items-center gap-1.5">
               <span className="grid h-4 w-4 place-items-center rounded-full bg-ink-950">
-                <Check className="h-2.5 w-2.5 text-brand-500" strokeWidth={3.5} />
+                <Check className="h-2.5 w-2.5 text-brand-600" strokeWidth={3.5} />
               </span>{" "}
               {t}
             </li>

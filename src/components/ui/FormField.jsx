@@ -22,7 +22,7 @@ export default function FormField({
       {label && (
         <label htmlFor={htmlFor} className="block text-[13px] font-medium text-ink-700">
           {label}
-          {required && <span className="ml-0.5 text-brand-500">*</span>}
+          {required && <span className="ml-0.5 text-brand-600">*</span>}
         </label>
       )}
       {children}

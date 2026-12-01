@@ -216,7 +216,7 @@ export default function CustomFlowsPage() {
           <Reveal className="card p-10 text-center">
             <div className="relative mx-auto w-14 h-14 mb-4">
               <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-              <div className="relative w-14 h-14 rounded-2xl bg-sunset-soft text-sunset-flame grid place-items-center animate-float">
+              <div className="relative w-14 h-14 rounded-2xl bg-sunset-soft text-brand-600 grid place-items-center animate-float">
                 <Workflow className="w-7 h-7" strokeWidth={1.8} />
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function CustomFlowsPage() {
                     onClick={() =>
                       navigate(`/dashboard/flow-builder/${flow._id}`)
                     }
-                    className={`${iconBtn} hover:text-sunset-flame hover:bg-sunset-soft`}
+                    className={`${iconBtn} hover:text-brand-600 hover:bg-sunset-soft`}
                     title="Edit"
                   >
                     <Pencil className="w-4 h-4 transition-transform duration-500 ease-spring group-hover/ib:rotate-[-12deg]" />
@@ -300,7 +300,7 @@ export default function CustomFlowsPage() {
                   onClick={() =>
                     navigate(`/dashboard/flow-builder/${flow._id}`)
                   }
-                  className="hidden sm:grid w-8 h-8 place-items-center text-ink-300 hover:text-sunset-flame transition-colors flex-shrink-0"
+                  className="hidden sm:grid w-8 h-8 place-items-center text-ink-300 hover:text-brand-600 transition-colors flex-shrink-0"
                   aria-label="Open flow"
                 >
                   <ChevronRight className="w-5 h-5 transition-transform duration-500 ease-spring group-hover:translate-x-0.5" />
@@ -318,7 +318,7 @@ export default function CustomFlowsPage() {
           <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
             <div>
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />
+                <Sparkles className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
                 <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-ink-900">
                   Start from a{" "}
                   <span className="font-serif italic font-normal">template</span>
@@ -363,7 +363,7 @@ export default function CustomFlowsPage() {
                 <p className="text-[13px] text-ink-500 leading-relaxed flex-1 mt-1">
                   {t.description}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-sunset-flame">
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
                   {installing === t.key ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" /> Adding…

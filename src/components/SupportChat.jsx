@@ -45,7 +45,7 @@ function AnswerBody({ text }) {
             <ul key={bi} className="space-y-1">
               {lines.map((line, li) => (
                 <li key={li} className="flex gap-1.5">
-                  <span className="shrink-0 text-sunset-flame">
+                  <span className="shrink-0 text-brand-600">
                     {line.trim().startsWith("•") ? "•" : line.trim().slice(0, 2)}
                   </span>
                   <span>{line.replace(/^\s*(•|\d+\.)\s*/, "")}</span>
@@ -205,7 +205,7 @@ export default function SupportChat() {
             {messages.map((m) =>
               m.from === "user" ? (
                 <div key={m.id} className="flex justify-end">
-                  <div className="max-w-[85%] animate-pop-in origin-bottom-right rounded-2xl rounded-br-md bg-sunset px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgb(var(--brand-600)/0.6)]">
+                  <div className="max-w-[85%] animate-pop-in origin-bottom-right rounded-2xl rounded-br-md bg-sunset px-3.5 py-2.5 text-[13px] leading-relaxed text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgb(var(--brand-600)/0.6)]">
                     {m.text}
                   </div>
                 </div>
@@ -222,7 +222,7 @@ export default function SupportChat() {
                     {m.showContact && (
                       <a
                         href={`mailto:${SUPPORT_EMAIL}`}
-                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#E2541C] transition hover:text-sunset-magenta"
+                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#E2541C] transition hover:text-brand-600"
                       >
                         <Mail className="w-3.5 h-3.5" /> {SUPPORT_EMAIL}
                       </a>
@@ -271,13 +271,13 @@ export default function SupportChat() {
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send question"
-                className="group/send grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgb(var(--brand-600)/0.7)] transition duration-300 ease-spring hover:scale-110 active:scale-90 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-flame focus-visible:ring-offset-2"
+                className="group/send grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgb(var(--brand-600)/0.7)] transition duration-300 ease-spring hover:scale-110 active:scale-90 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-flame focus-visible:ring-offset-2"
               >
                 <Send className="h-4 w-4 transition-transform duration-500 ease-spring group-hover/send:-translate-y-0.5 group-hover/send:translate-x-0.5" />
               </button>
             </div>
             <p className="mt-2 px-1 text-[10.5px] text-ink-400 leading-snug">
-              <Sparkles className="-mt-0.5 mr-0.5 inline h-3 w-3 text-sunset-flame" />
+              <Sparkles className="-mt-0.5 mr-0.5 inline h-3 w-3 text-brand-600" />
               Answers come from our {BOTLIFY_FAQ.length}-topic help library. For
               anything else, email{" "}
               <a

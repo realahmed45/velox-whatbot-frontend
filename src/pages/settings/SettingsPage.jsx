@@ -85,7 +85,7 @@ function SectionHeader({ title, subtitle, icon: Icon }) {
   return (
     <div className="mb-6 flex items-start gap-3.5 border-b border-neutral-200/70 pb-5 font-geist">
       {Icon && (
-        <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500">
+        <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600">
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
         </span>
       )}
@@ -216,7 +216,7 @@ export default function SettingsPage() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10">
         <header className="mb-6 lg:mb-8 font-geist">
           <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] text-ink-950">
-            Settings<span className="text-brand-500">.</span>
+            Settings<span className="text-brand-600">.</span>
           </h1>
           <p className="text-[14px] sm:text-[15px] text-neutral-500 mt-1">
             Your hotel, booking sites, AI assistant and plan, all in one place.
@@ -252,7 +252,7 @@ export default function SettingsPage() {
                         />
                       )}
                       <Icon
-                        className={`relative h-3.5 w-3.5 ${active ? "text-brand-500" : ""}`}
+                        className={`relative h-3.5 w-3.5 ${active ? "text-brand-600" : ""}`}
                         strokeWidth={2}
                       />
                       <span className="relative">{t.label}</span>
@@ -293,7 +293,7 @@ export default function SettingsPage() {
                           )}
                           <Icon
                             className={`relative h-4 w-4 shrink-0 ${
-                              active ? "text-brand-500" : "text-neutral-400"
+                              active ? "text-brand-600" : "text-neutral-400"
                             }`}
                             strokeWidth={2}
                           />
@@ -475,7 +475,7 @@ function SecuritySettings({ onGoToTeam }) {
       <div className="group card p-4 flex items-center gap-3">
         <div className="relative w-11 h-11 shrink-0">
           <span aria-hidden className="absolute inset-0 rounded-xl bg-sunset opacity-30 blur-lg" />
-          <div className="relative w-11 h-11 rounded-xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <div className="relative w-11 h-11 rounded-xl bg-sunset text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Shield className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -500,7 +500,7 @@ function SecuritySettings({ onGoToTeam }) {
       {/* Password */}
       <div className="card p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-sunset-flame">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
             <KeyRound className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <h3 className="text-sm font-semibold text-ink-900">
@@ -640,7 +640,7 @@ function SecuritySettings({ onGoToTeam }) {
       {/* Support */}
       <div className="group card p-4 sm:p-5">
         <div className="flex items-center gap-2 mb-1.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-sunset-flame transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-14deg]">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-14deg]">
             <LifeBuoy className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <h3 className="text-sm font-semibold text-ink-900">Need help?</h3>
@@ -853,7 +853,7 @@ function ReplyTimingSettings({ workspace, onSave }) {
     <div className="card p-4 sm:p-5 space-y-5">
       <div>
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-sunset-flame">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
             <Clock className="w-4 h-4" strokeWidth={1.8} />
           </span>
           <h3 className="text-sm font-semibold text-ink-900">Reply timing</h3>

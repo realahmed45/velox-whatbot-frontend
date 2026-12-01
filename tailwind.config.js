@@ -49,7 +49,12 @@ export default {
         zinc: scale("ink"),
         stone: scale("ink"),
         black: v("ink-950"),
+        // Surfaces: white in light mode, deep grey in the app's dark mode.
+        white: v("white"),
+        offwhite: v("offwhite"),
         canvas: v("canvas-rgb"),
+        // Text on orange: always near-black (6.4:1), in light and dark mode.
+        onbrand: "#0A0A0A",
       },
       // Half-step sizes used by the lean UI pass (w-4.5, h-4.5, translate-x-4.5).
       // Tailwind's default scale jumps 4 → 5, which is a visible 4px step on
@@ -58,14 +63,15 @@ export default {
         4.5: "1.125rem",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        // Headlines: tight, confident, Framer-grade.
-        display: ["'Inter Tight'", "Inter", "system-ui", "sans-serif"],
-        // Editorial accent: one or two italic words per headline, never body.
-        serif: ["'Instrument Serif'", "Georgia", "serif"],
-        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
-        // Public site + sign-in/sign-up (Nov 2026): one modern grotesk, no serif accents.
+        // One modern grotesk everywhere (Geist), Inter as fallback.
+        sans: ["Geist", "Inter", "system-ui", "sans-serif"],
+        display: ["Geist", "Inter", "system-ui", "sans-serif"],
+        // Old editorial-serif call sites now render in Geist (see index.css).
+        serif: ["Geist", "Inter", "system-ui", "sans-serif"],
+        mono: ["'Geist Mono'", "'JetBrains Mono'", "ui-monospace", "monospace"],
         geist: ["Geist", "Inter", "system-ui", "sans-serif"],
+        // The wordmark only: an antique, hotel-crest serif.
+        crest: ["Fraunces", "Georgia", "serif"],
       },
       transitionTimingFunction: {
         spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",

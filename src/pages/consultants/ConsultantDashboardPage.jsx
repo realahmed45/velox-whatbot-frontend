@@ -92,7 +92,7 @@ export default function ConsultantDashboardPage() {
       <Reveal y={14} className="group flex items-start sm:items-center gap-3 mb-6 sm:mb-8">
         <div className="relative shrink-0">
           <span aria-hidden className="absolute inset-0 rounded-xl bg-sunset opacity-40 blur-lg" />
-          <div className={`relative w-11 h-11 rounded-xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ${hop}`}>
+          <div className={`relative w-11 h-11 rounded-xl bg-sunset text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ${hop}`}>
             <HandCoins className="w-5 h-5" strokeWidth={1.8} />
           </div>
         </div>
@@ -173,7 +173,7 @@ function ApplicationForm({ onApplied }) {
             "Hotels enter your code when they sign up (or use your link) — you earn 20% of what Botlify makes from them for 12 months. The Botlify team pays you by bank transfer every month.",
           ].map((t, i) => (
             <li key={i} className="flex gap-2.5">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sunset text-[11px] font-bold text-white tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sunset text-[11px] font-bold text-onbrand tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
                 {i + 1}
               </span>
               <span>{t}</span>
@@ -391,7 +391,7 @@ function ApprovedDashboard({ me, hotels, onChanged }) {
         <Spotlight className="group card p-4 sm:p-5 h-full">
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[13px] text-ink-500">Hotels signed</span>
-            <span className={`grid h-8 w-8 place-items-center rounded-xl bg-sunset-soft text-sunset-flame ${hop}`}>
+            <span className={`grid h-8 w-8 place-items-center rounded-xl bg-sunset-soft text-brand-600 ${hop}`}>
               <Building2 className="w-4 h-4" strokeWidth={1.8} />
             </span>
           </div>
@@ -438,7 +438,7 @@ function ApprovedDashboard({ me, hotels, onChanged }) {
       <Reveal y={16}>
       <div className="card overflow-hidden">
         <div className="px-5 py-4 border-b border-ink-900/[0.06] flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />
+          <Building2 className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
           <p className="font-display font-semibold tracking-[-0.01em] text-ink-900">Your hotels</p>
         </div>
         {hotels.length === 0 ? (
@@ -484,7 +484,7 @@ function ApprovedDashboard({ me, hotels, onChanged }) {
       <Reveal y={16}>
       <div className="card overflow-hidden">
         <div className="px-5 py-4 border-b border-ink-900/[0.06] flex items-center gap-2">
-          <HandCoins className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />
+          <HandCoins className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
           <p className="font-display font-semibold tracking-[-0.01em] text-ink-900">Earnings</p>
         </div>
         {entries.length === 0 ? (
@@ -563,7 +563,7 @@ function PayoutEditor({ consultant, onChanged }) {
     <Reveal y={16}>
     <div className="card p-5">
       <p className="font-display font-semibold tracking-[-0.01em] text-ink-900 mb-4 flex items-center gap-2">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-sunset-flame">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-sunset-soft text-brand-600">
           <Banknote className="w-4 h-4" strokeWidth={1.8} />
         </span>
         Payout details
@@ -630,7 +630,7 @@ function EmptyRow({ icon: Icon, children }) {
     <div className="flex flex-col items-center text-center px-6 py-10">
       <div className="relative mb-3">
         <span aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-sunset-soft text-sunset-flame">
+        <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-sunset-soft text-brand-600">
           <Icon className="w-5 h-5" strokeWidth={1.8} />
         </span>
       </div>

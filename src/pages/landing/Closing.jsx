@@ -21,7 +21,7 @@ export function Pricing() {
         <Reveal className="mx-auto max-w-3xl text-center">
           <Eyebrow dark>Pricing</Eyebrow>
           <SectionTitle dark className="mt-5">
-            Three plans. <span className="text-brand-500">No booking fees.</span>
+            Three plans. <span className="text-brand-600">No booking fees.</span>
           </SectionTitle>
           <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-white/60">
             Pick by the number of rooms. Every plan syncs your booking sites and lets your AI answer guests in their inbox.
@@ -86,12 +86,12 @@ export function Pricing() {
                     </motion.span>
                     <span className="pb-1 text-[15px] font-semibold">/{yearly ? "year" : "month"}</span>
                   </div>
-                  <p className={`mt-3 text-[13px] font-semibold ${featured ? "text-ink-950" : "text-brand-500"}`}>{p.roomsLabel}</p>
+                  <p className={`mt-3 text-[13px] font-semibold ${featured ? "text-ink-950" : "text-brand-600"}`}>{p.roomsLabel}</p>
                   <ul className="mt-5 flex-1 space-y-2.5">
                     {p.highlights.map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-[14px] leading-snug">
                         <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${featured ? "bg-white" : "bg-ink-950"}`}>
-                          <Check className={`h-3 w-3 ${featured ? "text-brand-500" : "text-brand-500"}`} strokeWidth={3.5} />
+                          <Check className={`h-3 w-3 ${featured ? "text-brand-600" : "text-brand-600"}`} strokeWidth={3.5} />
                         </span>
                         {f}
                       </li>
@@ -116,7 +116,7 @@ export function Pricing() {
             Contact us
           </a>
           .{" "}
-          <Link to="/pricing" className="font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-500">
+          <Link to="/pricing" className="font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-600">
             Compare plans
           </Link>
         </p>
@@ -171,7 +171,7 @@ export function FAQ() {
         <Reveal>
           <Eyebrow>FAQ</Eyebrow>
           <SectionTitle className="mt-5">
-            Questions, <span className="text-brand-500">answered.</span>
+            Questions, <span className="text-brand-600">answered.</span>
           </SectionTitle>
           <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-neutral-600">
             Something else on your mind?{" "}

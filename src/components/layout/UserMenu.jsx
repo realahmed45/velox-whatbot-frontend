@@ -49,7 +49,7 @@ export default function UserMenu({ onShortcuts }) {
       <button
         onClick={() => setOpen((v) => !v)}
         className={clsx(
-          "relative grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-[13px] font-bold text-white ring-2 transition-transform duration-300 ease-spring hover:scale-105 active:scale-95",
+          "relative grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-[13px] font-bold text-onbrand ring-2 transition-transform duration-300 ease-spring hover:scale-105 active:scale-95",
           open ? "ring-ink-950" : "ring-white",
         )}
         aria-label="Account menu"
@@ -72,7 +72,7 @@ export default function UserMenu({ onShortcuts }) {
             className="popover absolute right-0 z-50 mt-2.5 w-72 overflow-hidden p-1.5"
           >
             <div className="flex items-center gap-3 px-2.5 pb-3 pt-2">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500 text-sm font-bold text-white">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500 text-sm font-bold text-onbrand">
                 {initial}
               </span>
               <div className="min-w-0">

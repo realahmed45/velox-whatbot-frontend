@@ -260,7 +260,7 @@ function ZernioHealthStrip({ webhookError = false }) {
   if (loading) {
     return (
       <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-400">
-        <Loader2 className="h-3 w-3 animate-spin text-sunset-flame" />
+        <Loader2 className="h-3 w-3 animate-spin text-brand-600" />
         Checking number health…
       </p>
     );

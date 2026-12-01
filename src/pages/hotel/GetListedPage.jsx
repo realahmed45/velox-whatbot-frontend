@@ -303,7 +303,7 @@ export default function GetListedPage() {
                 <span
                   className={clsx(
                     "grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[11px] font-semibold transition-transform duration-500 ease-spring group-hover:-translate-y-0.5",
-                    active ? "bg-sunset text-white" : todo ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700",
+                    active ? "bg-sunset text-onbrand" : todo ? "bg-amber-100 text-amber-700" : "bg-emerald-100 text-emerald-700",
                   )}
                 >
                   {todo || active ? i + 1 : <Check className="h-3.5 w-3.5" />}
@@ -370,7 +370,7 @@ function Header({ readiness }) {
     <Reveal>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="group flex min-w-0 items-center gap-3.5">
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sunset text-white shadow-[0_14px_28px_-14px_rgb(var(--brand-600)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sunset text-onbrand shadow-[0_14px_28px_-14px_rgb(var(--brand-600)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Rocket className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -526,7 +526,7 @@ function SitesStep({ profile, setProfile, onAssisted }) {
                   <span
                     className={clsx(
                       "ml-auto grid h-5 w-5 place-items-center rounded-full transition-all",
-                      on ? "bg-sunset text-white" : "ring-1 ring-ink-900/15",
+                      on ? "bg-sunset text-onbrand" : "ring-1 ring-ink-900/15",
                     )}
                   >
                     {on && <Check className="h-3 w-3" />}
@@ -598,7 +598,7 @@ function ModeCard({ active, onClick, Icon, title, body }) {
         active ? "ring-2 ring-sunset-flame" : "ring-ink-900/[0.08]",
       )}
     >
-      <span className={clsx("grid h-9 w-9 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:rotate-[-8deg]", active ? "bg-sunset text-white" : "bg-sunset-soft text-sunset-flame")}>
+      <span className={clsx("grid h-9 w-9 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:rotate-[-8deg]", active ? "bg-sunset text-onbrand" : "bg-sunset-soft text-brand-600")}>
         <Icon className="h-4.5 w-4.5" strokeWidth={1.8} />
       </span>
       <div className="mt-3 font-semibold text-ink-900">{title}</div>
@@ -735,7 +735,7 @@ function PropertyStep({ p, set, mapInput, setMapInput }) {
 
       <div className="mt-5 rounded-2xl bg-white/70 p-4 ring-1 ring-ink-900/[0.06]">
         <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-900">
-          <MapPin className="h-4 w-4 text-sunset-flame" /> Map pin
+          <MapPin className="h-4 w-4 text-brand-600" /> Map pin
           {hasPin && (
             <span className="badge-green ml-1">
               {p.latitude.toFixed(5)}, {p.longitude.toFixed(5)}
@@ -1264,7 +1264,7 @@ function SiteGuide({ ota, open, onToggle, site, ready, fields, onChange }) {
                 {steps.map((st, i) => (
                   <li key={i} className="rounded-2xl bg-white/70 p-3.5 ring-1 ring-ink-900/[0.05]">
                     <div className="flex items-start gap-3">
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sunset-soft text-[11px] font-semibold text-sunset-flame">{i + 1}</span>
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-sunset-soft text-[11px] font-semibold text-brand-600">{i + 1}</span>
                       <div className="min-w-0 flex-1">
                         <div className="text-[13.5px] font-semibold text-ink-900">{st.title}</div>
                         <p className="mt-0.5 text-[12.5px] text-ink-600">{st.body}</p>

@@ -33,7 +33,7 @@ export const ringError =
 export const ringFocus =
   "shadow-[inset_0_1px_0_#fff,0_0_0_1.5px_rgb(var(--brand-500)/0.6),0_18px_40px_-18px_rgb(var(--brand-600)/0.45)]";
 export const mustHave =
-  "inline-flex items-center rounded-full bg-sunset-soft text-sunset-flame ring-1 ring-sunset-flame/20 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5";
+  "inline-flex items-center rounded-full bg-sunset-soft text-brand-600 ring-1 ring-sunset-flame/20 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5";
 
 export const errMsg = (e, fallback) => e?.response?.data?.message || fallback;
 export const hasText = (s) => !!String(s || "").trim();

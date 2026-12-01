@@ -22,7 +22,6 @@ import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
 import AdminListings from "./AdminListings";
 import AdminBillingStatus from "./AdminBillingStatus";
-import AdminDesign from "./AdminDesign";
 import {
   Loader2,
   LogOut,
@@ -236,7 +235,7 @@ const STAGE_META = {
   paying: { label: "Paying", cls: "bg-emerald-100 text-emerald-700" },
   canceling: { label: "Canceling", cls: "bg-orange-100 text-orange-700" },
   cancelled: { label: "Cancelled", cls: "bg-red-100 text-red-700" },
-  lifetime: { label: "Lifetime", cls: "bg-sunset-soft text-sunset-flame" },
+  lifetime: { label: "Lifetime", cls: "bg-sunset-soft text-brand-600" },
 };
 function StageBadge({ stage }) {
   const m = STAGE_META[stage] || STAGE_META.signed_up;
@@ -410,7 +409,6 @@ function AdminDashboard({ onLogout }) {
                 { value: "drivers", label: "Drivers" },
                 { value: "money", label: "Money" },
                 { value: "listings", label: "Listings" },
-                { value: "design", label: "Design" },
               ]}
               />
             </div>
@@ -639,7 +637,7 @@ function AdminDashboard({ onLogout }) {
                       key={e._id}
                       className="flex items-start gap-3 px-4 py-3"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-sunset-soft text-sunset-flame flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-lg bg-sunset-soft text-brand-600 flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </span>
                       <div className="flex-1 min-w-0">
@@ -688,9 +686,6 @@ function AdminDashboard({ onLogout }) {
 
             {/* ── LISTINGS ── new hotels getting onto Booking.com / Airbnb */}
             {tab === "listings" && <AdminListings client={adminApi} />}
-
-            {/* ── DESIGN ── the look of the whole of Botlify */}
-            {tab === "design" && <AdminDesign client={adminApi} />}
 
             {/* ── SUBS ── */}
             {tab === "subs" && (
@@ -844,7 +839,7 @@ function HotelPlatformStats({ stats }) {
                   className={`rounded-xl px-3 py-2 ${
                     s.isOta
                       ? "bg-ink-100 text-ink-700"
-                      : "bg-sunset-soft text-sunset-flame"
+                      : "bg-sunset-soft text-brand-600"
                   }`}
                 >
                   <div className="font-display text-lg font-semibold leading-none tabular-nums">
@@ -1247,7 +1242,7 @@ function Section({ icon: Icon, title, right, children }) {
   return (
     <div className="card overflow-hidden">
       <div className="px-4 py-3 border-b border-ink-900/[0.06] flex items-center gap-2">
-        {Icon && <Icon className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />}
+        {Icon && <Icon className="w-4 h-4 text-brand-600" strokeWidth={1.8} />}
         <span className="font-display font-semibold tracking-[-0.01em] text-ink-900 text-sm">{title}</span>
         {right && <span className="ml-auto text-xs text-ink-400">{right}</span>}
       </div>
@@ -1305,7 +1300,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
     >
       {loading && (
         <div className="py-20 text-center text-ink-400">
-          <Loader2 className="w-6 h-6 animate-spin inline text-sunset-flame" />
+          <Loader2 className="w-6 h-6 animate-spin inline text-brand-600" />
         </div>
       )}
       {error && !loading && (
@@ -1709,7 +1704,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                             cls={
                               b.isOta
                                 ? "bg-ink-100 text-ink-600"
-                                : "bg-sunset-soft text-sunset-flame"
+                                : "bg-sunset-soft text-brand-600"
                             }
                           >
                             {prettify(b.source)}
@@ -1758,7 +1753,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                     className={`rounded-xl px-3 py-2 min-w-[120px] ${
                       s.isOta
                         ? "bg-ink-100 text-ink-700"
-                        : "bg-sunset-soft text-sunset-flame"
+                        : "bg-sunset-soft text-brand-600"
                     }`}
                   >
                     <div className="font-display text-lg font-semibold leading-none tabular-nums">
@@ -2036,14 +2031,14 @@ function ConsultantsAdmin() {
   if (loading)
     return (
       <div className="py-16 text-center text-ink-400">
-        <Loader2 className="w-6 h-6 animate-spin inline text-sunset-flame" />
+        <Loader2 className="w-6 h-6 animate-spin inline text-brand-600" />
       </div>
     );
 
   return (
     <div className="card overflow-hidden">
       <div className="px-4 py-3 border-b border-ink-900/[0.06] flex items-center gap-2">
-        <HandCoins className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />
+        <HandCoins className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
         <span className="font-bold text-ink-900 text-sm">
           Consultants ({consultants.length})
         </span>
@@ -2128,7 +2123,7 @@ function ConsultantRow({
         <td className="px-3 py-2.5">
           <button
             onClick={onOpenDetail}
-            className="text-left font-semibold text-ink-900 hover:text-sunset-flame transition-colors"
+            className="text-left font-semibold text-ink-900 hover:text-brand-600 transition-colors"
           >
             {c.fullName || c.name || "—"}
           </button>
@@ -2248,7 +2243,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
     >
       {loading && (
         <div className="py-20 text-center text-ink-400">
-          <Loader2 className="w-6 h-6 animate-spin inline text-sunset-flame" />
+          <Loader2 className="w-6 h-6 animate-spin inline text-brand-600" />
         </div>
       )}
       {error && !loading && (
@@ -2650,7 +2645,7 @@ function StatCard({ icon: Icon, label, value, sub }) {
     <Spotlight className="card group p-4 sm:p-5">
       <div className="flex items-start justify-between gap-2 mb-2">
         <span className="text-[13px] text-ink-500">{label}</span>
-        <span className="h-8 w-8 shrink-0 rounded-xl grid place-items-center bg-sunset-soft text-sunset-flame transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+        <span className="h-8 w-8 shrink-0 rounded-xl grid place-items-center bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
           <Icon className="w-4 h-4" strokeWidth={1.8} />
         </span>
       </div>

@@ -78,7 +78,7 @@ export default function NotificationPanel({ onClose }) {
         <div className="flex items-center gap-2">
           <h2 className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-neutral-950">Notifications</h2>
           {unreadCount > 0 && (
-            <span className="rounded-full bg-brand-500 px-1.5 py-0.5 text-[10.5px] font-bold leading-none text-white tabular-nums">
+            <span className="rounded-full bg-brand-500 px-1.5 py-0.5 text-[10.5px] font-bold leading-none text-onbrand tabular-nums">
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
@@ -140,7 +140,7 @@ export default function NotificationPanel({ onClose }) {
         ) : error && items.length === 0 ? (
           <div className="flex flex-col items-center px-6 py-10 text-center">
             <p className="text-sm font-medium text-neutral-800">Couldn't load notifications</p>
-            <button onClick={() => fetch()} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-500 hover:text-brand-600">
+            <button onClick={() => fetch()} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-600 hover:text-brand-600">
               <RefreshCw className="h-3.5 w-3.5" /> Try again
             </button>
           </div>
@@ -267,7 +267,7 @@ function IconBtn({ label, onClick, children, disabled, active, className }) {
       aria-label={label}
       className={clsx(
         "grid h-8 w-8 place-items-center rounded-lg transition active:scale-90 disabled:opacity-35 disabled:pointer-events-none",
-        active ? "text-brand-500 hover:bg-[#FFF1EA]" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900",
+        active ? "text-brand-600 hover:bg-[#FFF1EA]" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900",
         className,
       )}
     >
@@ -281,7 +281,7 @@ function Empty({ unreadOnly }) {
     <div className="flex flex-col items-center px-6 py-12 text-center">
       <div className="relative mb-4">
         <div aria-hidden className="absolute -inset-4 rounded-full bg-brand-500/15 blur-xl" />
-        <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-500 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_10px_24px_-10px_rgb(var(--brand-500)/0.5)]">
+        <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-600 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_10px_24px_-10px_rgb(var(--brand-500)/0.5)]">
           <BellRing className="h-6 w-6" strokeWidth={1.8} />
         </div>
       </div>

@@ -81,7 +81,7 @@ export default function OnboardingPricingPage() {
 
         <Reveal className="mb-10 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-ink-900/[0.04] px-3.5 py-1.5 text-xs font-semibold text-ink-800 ring-1 ring-ink-900/[0.08]">
-            <Sparkles className="h-3.5 w-3.5 text-sunset-flame" /> Choose your plan
+            <Sparkles className="h-3.5 w-3.5 text-brand-600" /> Choose your plan
           </span>
           <h1 className="mt-5 font-display text-[34px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink-950 sm:text-6xl">
             Pick the plan that <span className="pr-1 font-serif font-normal italic text-sunset">fits</span> your hotel

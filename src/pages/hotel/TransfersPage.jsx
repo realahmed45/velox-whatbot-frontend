@@ -139,7 +139,7 @@ export default function TransfersPage() {
       <Reveal>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div className="group flex items-center gap-3.5 min-w-0">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Car className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
@@ -148,14 +148,14 @@ export default function TransfersPage() {
               </h1>
               <p className="text-sm text-black/55">
                 Airport pickups and drop-offs for your{" "}
-                <span className="font-semibold text-brand-500">guests</span>.
+                <span className="font-semibold text-brand-600">guests</span>.
               </p>
             </div>
           </div>
           <Magnetic strength={0.25}>
             <button
               onClick={() => setShowNew(true)}
-              className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
+              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
             >
               <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" />{" "}
               Add transfer
@@ -190,7 +190,7 @@ export default function TransfersPage() {
                 </p>
                 <span
                   className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                    k.hero ? "bg-brand-500 text-white" : "bg-[#FFF1EA] text-brand-500"
+                    k.hero ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600"
                   }`}
                 >
                   <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -247,7 +247,7 @@ export default function TransfersPage() {
           action={
             <button
               onClick={() => setShowNew(true)}
-              className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
+              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
             >
               <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add a transfer
             </button>
@@ -274,7 +274,7 @@ export default function TransfersPage() {
                   className={`grid h-11 w-11 place-items-center rounded-xl shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                     t.direction === "dropoff"
                       ? "bg-sky-50 text-sky-600 ring-1 ring-sky-500/15"
-                      : "bg-[#FFF1EA] text-brand-500"
+                      : "bg-[#FFF1EA] text-brand-600"
                   }`}
                 >
                   <DirIcon className="w-5 h-5" strokeWidth={1.8} />
@@ -472,7 +472,7 @@ function NewTransferModal({ open, onClose, onCreated }) {
           <button
             onClick={submit}
             disabled={saving}
-            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] disabled:opacity-60"
+            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] disabled:opacity-60"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Add transfer
@@ -501,7 +501,7 @@ function NewTransferModal({ open, onClose, onCreated }) {
             >
               <Icon
                 className={`w-4 h-4 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 ${
-                  form.direction === val ? "text-brand-500" : ""
+                  form.direction === val ? "text-brand-600" : ""
                 }`}
               />{" "}
               {l}

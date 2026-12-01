@@ -45,7 +45,7 @@ export default function ShortcutsHelp({ open, onClose }) {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600">
                   <Keyboard className="h-5 w-5" strokeWidth={1.8} />
                 </span>
                 <h2 className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">Keyboard shortcuts</h2>

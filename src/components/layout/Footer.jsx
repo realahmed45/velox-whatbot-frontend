@@ -32,7 +32,7 @@ const COLS = [
   },
 ];
 
-const LINK = "text-[14.5px] text-white/60 transition-colors hover:text-brand-500";
+const LINK = "text-[14.5px] text-white/60 transition-colors hover:text-brand-600";
 
 export default function Footer() {
   return (
@@ -47,7 +47,7 @@ export default function Footer() {
             </p>
             <a
               href="mailto:contactus@botlify.site"
-              className="mt-5 inline-block text-[14.5px] font-medium text-white underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:text-brand-500"
+              className="mt-5 inline-block text-[14.5px] font-medium text-white underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:text-brand-600"
             >
               contactus@botlify.site
             </a>

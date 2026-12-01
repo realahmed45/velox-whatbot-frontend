@@ -43,7 +43,7 @@ export default function IntegrationsTabs() {
                   <Icon
                     className={clsx(
                       "w-4 h-4 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]",
-                      isActive && "text-sunset-flame",
+                      isActive && "text-brand-600",
                     )}
                     strokeWidth={1.8}
                   />

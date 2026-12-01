@@ -61,7 +61,7 @@ export default function RulesSection({ playbook, onSave }) {
   return (
     <div>
       <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-brand-500/[0.06] px-3.5 py-3 text-[13px] text-neutral-600">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
         <p>
           These are <span className="font-semibold text-ink-950">instructions to your AI</span>, not messages to
           guests — what to do in an emergency, with an angry guest or a refund request.
@@ -131,7 +131,7 @@ export default function RulesSection({ playbook, onSave }) {
       )}
 
       <button onClick={add} className={`${btnSecondary} mt-4`} disabled={rules.length >= 60}>
-        <Plus className="h-4 w-4 text-brand-500" />
+        <Plus className="h-4 w-4 text-brand-600" />
         Add a rule
       </button>
 

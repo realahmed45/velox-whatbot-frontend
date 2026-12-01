@@ -342,7 +342,7 @@ export default function ServicesSettings() {
                 onClick={() => add(null)}
                 className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-ink-950 pl-2 pr-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-neutral-800 active:scale-[0.97]"
               >
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-brand-500">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-brand-600">
                   <PenLine className="h-3.5 w-3.5" strokeWidth={2} />
                 </span>
                 Custom service
@@ -353,7 +353,7 @@ export default function ServicesSettings() {
           rows.length > 0 && (
             <motion.div key="add" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
               <button onClick={() => setPicker(true)} className={btnSecondary}>
-                <Plus className="h-4 w-4 text-brand-500" />
+                <Plus className="h-4 w-4 text-brand-600" />
                 Add service
               </button>
             </motion.div>
@@ -401,7 +401,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
             aria-label="Change icon"
             aria-expanded={iconsOpen}
             className={`grid h-11 w-11 place-items-center rounded-xl transition-colors ${
-              row.enabled ? "bg-ink-950 text-brand-500 hover:bg-neutral-800" : "bg-neutral-200 text-neutral-500"
+              row.enabled ? "bg-ink-950 text-brand-600 hover:bg-neutral-800" : "bg-neutral-200 text-neutral-500"
             }`}
           >
             <Icon className="h-5 w-5" strokeWidth={1.9} />

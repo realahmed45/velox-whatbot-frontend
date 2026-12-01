@@ -41,7 +41,7 @@ function PermissionGrid({ catalogue, selected, onToggle, onToggleAll }) {
         <button
           type="button"
           onClick={onToggleAll}
-          className="rounded-lg px-2 py-1 text-[11px] font-semibold text-sunset-flame transition-all duration-300 ease-spring hover:bg-sunset-soft active:scale-95"
+          className="rounded-lg px-2 py-1 text-[11px] font-semibold text-brand-600 transition-all duration-300 ease-spring hover:bg-sunset-soft active:scale-95"
         >
           {allOn ? "Clear all" : "Select all"}
         </button>
@@ -63,7 +63,7 @@ function PermissionGrid({ catalogue, selected, onToggle, onToggleAll }) {
               <span
                 className={`mt-0.5 rounded-md flex items-center justify-center shrink-0 transition-all duration-300 ease-spring ${
                   on
-                    ? "bg-sunset text-white scale-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
+                    ? "bg-sunset text-onbrand scale-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
                     : "ring-1 ring-ink-900/20 bg-white group-hover:scale-110"
                 }`}
                 style={{ width: 18, height: 18 }}
@@ -305,7 +305,7 @@ export default function TeamPage() {
       <Reveal y={16}>
       <section className="card overflow-hidden">
         <div className="px-4 sm:px-5 py-3 border-b border-ink-900/[0.06] bg-white/60 backdrop-blur flex items-center gap-2">
-          <Users className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />
+          <Users className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
           <h2 className="font-display text-sm font-semibold tracking-[-0.01em] text-ink-900">Staff</h2>
         </div>
 
@@ -314,7 +314,7 @@ export default function TeamPage() {
           <div className="group flex items-center gap-3 px-4 sm:px-5 py-3.5">
             <div className="relative w-10 h-10 shrink-0">
               <span aria-hidden className="absolute inset-0 rounded-full bg-sunset opacity-40 blur-md" />
-              <div className="relative w-10 h-10 rounded-full bg-sunset flex items-center justify-center text-white font-bold ring-2 ring-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-6">
+              <div className="relative w-10 h-10 rounded-full bg-sunset flex items-center justify-center text-onbrand font-bold ring-2 ring-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-6">
                 {seat(owner.name, owner.email)}
               </div>
             </div>
@@ -378,7 +378,7 @@ export default function TeamPage() {
               {m.role === "agent" && (
                 <button
                   onClick={() => openEdit(m)}
-                  className="group/ic grid h-10 w-10 sm:h-9 sm:w-9 place-items-center -mt-1 rounded-xl text-ink-400 hover:text-sunset-flame hover:bg-sunset-soft transition-all duration-300 ease-spring active:scale-90 shrink-0"
+                  className="group/ic grid h-10 w-10 sm:h-9 sm:w-9 place-items-center -mt-1 rounded-xl text-ink-400 hover:text-brand-600 hover:bg-sunset-soft transition-all duration-300 ease-spring active:scale-90 shrink-0"
                   title="Edit access"
                 >
                   <SlidersHorizontal className="w-4 h-4 transition-transform duration-500 ease-spring group-hover/ic:rotate-90" />
@@ -401,7 +401,7 @@ export default function TeamPage() {
           <div className="flex flex-col items-center text-center px-6 py-12">
             <div className="relative mb-4">
               <span aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-20 blur-2xl" />
-              <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-sunset-soft text-sunset-flame">
+              <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-sunset-soft text-brand-600">
                 <Users className="w-5 h-5" strokeWidth={1.8} />
               </span>
             </div>
@@ -467,7 +467,7 @@ export default function TeamPage() {
       <Spotlight className="card p-5 text-sm text-ink-600 leading-relaxed">
         <p className="font-display font-semibold tracking-[-0.01em] text-ink-900 mb-1.5">Roles</p>
         <p>
-          <span className="font-semibold text-sunset-flame">Owner</span> — that's
+          <span className="font-semibold text-brand-600">Owner</span> — that's
           you. Everything, always: every booking, the calendar and rates, the
           channel manager, the AI assistant, your team and billing. There's
           nothing to tick.
@@ -499,7 +499,7 @@ export default function TeamPage() {
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-ink-900/[0.06] shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
+                  <div className="w-9 h-9 rounded-xl bg-sunset text-onbrand flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
                     <UserPlus className="w-4 h-4" />
                   </div>
                   <h2 className="font-display font-semibold tracking-[-0.02em] text-ink-900">Invite a staff member</h2>
@@ -588,7 +588,7 @@ export default function TeamPage() {
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-ink-900/[0.06] shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-sunset text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
+                  <div className="w-9 h-9 rounded-xl bg-sunset text-onbrand flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
                     <SlidersHorizontal className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">

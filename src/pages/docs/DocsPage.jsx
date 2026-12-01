@@ -48,7 +48,7 @@ function RichText({ text }) {
       nodes.push(
         <code
           key={key++}
-          className="text-[0.85em] font-mono bg-ink-900/[0.06] text-sunset-flame rounded-md px-1.5 py-0.5"
+          className="text-[0.85em] font-mono bg-ink-900/[0.06] text-brand-600 rounded-md px-1.5 py-0.5"
         >
           {tok.slice(1, -1)}
         </code>,
@@ -96,7 +96,7 @@ function Block({ b }) {
       <ol className="space-y-2.5 my-1">
         {b.steps.map((st, i) => (
           <li key={i} className="flex gap-3 text-ink-600 leading-relaxed">
-            <span className="shrink-0 w-6 h-6 rounded-full bg-sunset text-white text-xs font-bold grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] tabular-nums">
+            <span className="shrink-0 w-6 h-6 rounded-full bg-sunset text-onbrand text-xs font-bold grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] tabular-nums">
               {i + 1}
             </span>
             <span className="pt-0.5">
@@ -248,7 +248,7 @@ export default function DocsPage() {
         <div className="absolute inset-0 -z-10 bg-dot-grid mask-fade-b opacity-60" aria-hidden />
         <Reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12 sm:pt-24 sm:pb-16">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-600 bg-white ring-1 ring-ink-900/[0.08] shadow-sm px-3 py-1 rounded-full">
-            <BookOpen className="w-3.5 h-3.5 text-sunset-flame" strokeWidth={1.8} /> Documentation
+            <BookOpen className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} /> Documentation
           </span>
           <h1 className="mt-5 font-display text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1] text-ink-950">
             Everything you need to{" "}
@@ -261,7 +261,7 @@ export default function DocsPage() {
             answers your guests — step by step. Search below or browse the sidebar.
           </p>
           <div className="group mt-7 relative max-w-lg">
-            <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 z-10 -translate-y-1/2 transition-transform duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-sunset-flame" />
+            <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 z-10 -translate-y-1/2 transition-transform duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-600" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -286,7 +286,7 @@ export default function DocsPage() {
         {/* Mobile nav toggle */}
         <button
           onClick={() => setNavOpen((v) => !v)}
-          className="lg:hidden fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-8px_rgb(var(--brand-600)/0.6)] grid place-items-center transition-transform duration-300 ease-spring hover:scale-110 active:scale-95"
+          className="lg:hidden fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-8px_rgb(var(--brand-600)/0.6)] grid place-items-center transition-transform duration-300 ease-spring hover:scale-110 active:scale-95"
           aria-label="Table of contents"
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -331,7 +331,7 @@ export default function DocsPage() {
               <div className="relative mx-auto mb-5 h-14 w-14">
                 <div className="absolute inset-0 rounded-full bg-sunset opacity-20 blur-2xl" />
                 <div className="relative h-14 w-14 rounded-2xl grid place-items-center bg-white ring-1 ring-ink-900/[0.08]">
-                  <Search className="h-6 w-6 text-sunset-flame" strokeWidth={1.8} />
+                  <Search className="h-6 w-6 text-brand-600" strokeWidth={1.8} />
                 </div>
               </div>
               <p className="font-display text-xl font-semibold text-ink-950">No results</p>
@@ -349,7 +349,7 @@ export default function DocsPage() {
                   {s.title}
                 </h2>
                 {s.summary && (
-                  <p className="mt-1.5 text-sunset-flame font-medium">{s.summary}</p>
+                  <p className="mt-1.5 text-brand-600 font-medium">{s.summary}</p>
                 )}
                 <div className="mt-5 space-y-3">
                   {s.blocks.map((b, i) => (

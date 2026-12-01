@@ -44,7 +44,7 @@ export default function HelpHint({ title = "How this works", tips = [], footer, 
         aria-label="Help"
         aria-expanded={open}
       >
-        <HelpCircle className="h-3.5 w-3.5 text-brand-500 transition-transform duration-500 ease-spring group-hover:rotate-[-12deg] group-hover:scale-110" />
+        <HelpCircle className="h-3.5 w-3.5 text-brand-600 transition-transform duration-500 ease-spring group-hover:rotate-[-12deg] group-hover:scale-110" />
         Help
       </button>
 

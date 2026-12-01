@@ -1,212 +1,134 @@
 /**
- * Botlify designs (themes). Every colour in the app is a CSS variable holding
- * an RGB triplet ("255 79 18"); Tailwind's brand / ink / neutral / night /
- * sunset / black colours read those variables (tailwind.config.js). Picking a
- * design rewrites the variables on <html>, so the WHOLE product (marketing,
- * auth, onboarding, dashboard, admin) changes at once with no reload.
+ * Botlify brand tokens — ORANGE, WHITE, BLACK (white-first, black sparingly).
  *
- * Each design is defined by a handful of base colours; the full 50–950 scales
- * are derived here. No design uses black: the "darkest" colour (`deep`) is a
- * rich, warm tone, used for headings, dark bands and the sidebar.
+ * Every colour in the app is a CSS variable holding an RGB triplet
+ * ("255 90 31"); Tailwind's brand / ink / neutral / night / sunset / black /
+ * white colours read them (tailwind.config.js), so opacity modifiers work.
  *
- * The chosen design is set in /admin → Design (stored on the server, see
- * GET /api/public/theme) and cached in localStorage so pages paint in the right
- * colours before the network answers. `?theme=<id>` previews any design.
+ *  - brand  : the logo orange #FF5A1F and its 50–950 scale. brand-600 (#C44012)
+ *             is the "still orange" step that passes WCAG AA as text on white
+ *             (5.1:1) — use it for orange text. Orange buttons carry
+ *             near-black text (6.4:1), never white (3.1:1).
+ *  - ink    : warm greys ending in near-black #0A0A0A (main text, footer,
+ *             one or two contrast bands).
+ *  - white  : surfaces. In dark mode `white` and `ink` swap, so the same
+ *             classes render a polished dark app.
+ *
+ * Marketing pages are always light. The app (DashboardLayout) can switch to
+ * dark (user preference in localStorage) via setAppMode().
  */
 
-export const THEMES = [
-  {
-    id: "ember",
-    name: "Ember",
-    tagline: "Fiery orange-red, warm cream canvas. Bold and energetic.",
-    brand: "#FF4F12",
-    fire: ["#FFC93C", "#FF6B1A", "#E8261C"],
-    deep: "#5E1A08",
-    canvas: "#FFF8F2",
+const LIGHT = {
+  brand: {
+    50: "255 244 237",
+    100: "255 230 213",
+    200: "255 201 168",
+    300: "255 165 113",
+    400: "255 125 62",
+    500: "255 90 31", // #FF5A1F — the logo orange
+    600: "196 64 18", // #C44012 — orange text on white (AA)
+    700: "160 51 14",
+    800: "128 42 13",
+    900: "102 36 13",
+    950: "58 17 5",
   },
-  {
-    id: "inferno",
-    name: "Inferno",
-    tagline: "Crimson into magenta. Dramatic, premium, nightlife energy.",
-    brand: "#E8283F",
-    fire: ["#FFB03A", "#F2384A", "#B5135F"],
-    deep: "#5E1030",
-    canvas: "#FFF6F7",
+  ink: {
+    50: "250 250 249",
+    100: "245 245 244",
+    200: "231 229 228",
+    300: "214 211 209",
+    400: "168 162 158",
+    500: "112 106 101", // secondary text, 5.3:1 on white
+    600: "87 83 78",
+    700: "68 64 60",
+    800: "41 37 36",
+    900: "28 25 23",
+    950: "10 10 10", // #0A0A0A near-black
   },
-  {
-    id: "saffron",
-    name: "Saffron",
-    tagline: "Golden sunrise yellows and amber. Bright, friendly, tropical.",
-    brand: "#E57A00",
-    fire: ["#FFE36E", "#FFAE1F", "#F06A0F"],
-    deep: "#5A3206",
-    canvas: "#FFFBF0",
-  },
-  {
-    id: "coral",
-    name: "Coral Sunrise",
-    tagline: "Soft coral and peach. Calm, hospitable, boutique-hotel feel.",
-    brand: "#FF5A55",
-    fire: ["#FFD08A", "#FF8A5C", "#FF4F6D"],
-    deep: "#6A2840",
-    canvas: "#FFF7F4",
-  },
-  {
-    id: "copper",
-    name: "Copper",
-    tagline: "Terracotta and burnt copper. Earthy, crafted, villa luxury.",
-    brand: "#C9502A",
-    fire: ["#F5B160", "#DE6A2E", "#A93A1C"],
-    deep: "#5E3220",
-    canvas: "#FBF6F1",
-  },
-];
-
-export const DEFAULT_THEME = "ember";
-export const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
-
-// ── Colour math ────────────────────────────────────────────────────────────
-const hex = (h) => {
-  const s = h.replace("#", "");
-  return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16));
+  night: { 600: "58 56 54", 700: "38 36 35", 800: "23 22 21", 900: "15 15 15", 950: "10 10 10" },
+  fire: ["255 160 64", "255 90 31", "232 67 15"],
+  white: "255 255 255",
+  canvas: "#FFFFFF",
+  canvasRgb: "255 255 255",
+  offwhite: "250 250 249",
 };
-const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)); // t=0 → a, t=1 → b
-const WHITE = [255, 255, 255];
-const trip = (rgb) => rgb.join(" ");
+
+// Dark mode: same classes, inverted neutrals. Orange stays orange.
+const DARK = {
+  ...LIGHT,
+  brand: { ...LIGHT.brand, 600: "255 125 62", 50: "52 22 10", 100: "70 30 14" },
+  ink: {
+    50: "23 23 22",
+    100: "31 30 29",
+    200: "46 44 42",
+    300: "68 64 60",
+    400: "120 113 108",
+    500: "168 162 158",
+    600: "199 195 191",
+    700: "222 219 216",
+    800: "236 234 232",
+    900: "244 243 242",
+    950: "250 250 249",
+  },
+  night: { 600: "68 64 60", 700: "46 44 42", 800: "31 30 29", 900: "23 23 22", 950: "15 15 15" },
+  white: "20 20 19",
+  canvas: "#0E0E0D",
+  canvasRgb: "14 14 13",
+  offwhite: "18 18 17",
+};
 
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
-/** Brand scale: lighter steps mix toward white, darker steps toward `deep`. */
-function brandScale(brand, deep) {
-  const b = hex(brand);
-  const d = hex(deep);
-  const w = { 50: 0.93, 100: 0.86, 200: 0.72, 300: 0.52, 400: 0.26 };
-  const k = { 600: 0.14, 700: 0.32, 800: 0.5, 900: 0.66, 950: 0.82 };
-  const out = {};
-  for (const s of STEPS) out[s] = trip(s < 500 ? mix(b, WHITE, w[s]) : s === 500 ? b : mix(b, d, k[s]));
-  return out;
-}
-
-/**
- * Neutral ("ink") scale, tinted by `deep` instead of grey. 500 stays ≥ 4.5:1 on
- * white (secondary text), 400 ≥ 3:1 (hints).
- */
-function inkScale(deep) {
-  const d = hex(deep);
-  const w = { 50: 0.965, 100: 0.93, 200: 0.86, 300: 0.74, 400: 0.45, 500: 0.3, 600: 0.21, 700: 0.16, 800: 0.09, 900: 0.04, 950: 0 };
-  const out = {};
-  for (const s of STEPS) out[s] = trip(mix(d, WHITE, w[s]));
-  return out;
-}
-
-/** The "night" surfaces (sidebar, dark glass): deep tones, never black. */
-function nightScale(deep) {
-  const d = hex(deep);
-  return {
-    600: trip(mix(d, WHITE, 0.22)),
-    700: trip(mix(d, WHITE, 0.12)),
-    800: trip(mix(d, WHITE, 0.05)),
-    900: trip(d),
-    950: trip(mix(d, WHITE, 0.0)), // never darker than `deep`: no black
-  };
-}
-
-/** Every CSS variable a design sets. */
-export function themeVars(theme) {
-  const t = typeof theme === "string" ? themeById(theme) : theme;
-  const vars = {};
-  const b = brandScale(t.brand, t.deep);
-  const i = inkScale(t.deep);
-  const n = nightScale(t.deep);
+export function tokenVars(mode = "light") {
+  const t = mode === "dark" ? DARK : LIGHT;
+  const v = {};
   for (const s of STEPS) {
-    vars[`--brand-${s}`] = b[s];
-    vars[`--ink-${s}`] = i[s];
+    v[`--brand-${s}`] = t.brand[s];
+    v[`--ink-${s}`] = t.ink[s];
   }
-  for (const [s, v] of Object.entries(n)) vars[`--night-${s}`] = v;
-  t.fire.forEach((c, k) => (vars[`--fire-${k + 1}`] = trip(hex(c))));
-  vars["--canvas-rgb"] = trip(hex(t.canvas));
-  vars["--canvas"] = t.canvas;
-  vars["--deep"] = trip(hex(t.deep));
-  return vars;
+  for (const [s, x] of Object.entries(t.night)) v[`--night-${s}`] = x;
+  t.fire.forEach((x, i) => (v[`--fire-${i + 1}`] = x));
+  v["--white"] = t.white;
+  v["--canvas"] = t.canvas;
+  v["--canvas-rgb"] = t.canvasRgb;
+  v["--offwhite"] = t.offwhite;
+  v["--deep"] = t.ink[950];
+  return v;
 }
 
-/** Apply a design to an element (defaults to <html>). */
-export function applyTheme(id, el = typeof document !== "undefined" ? document.documentElement : null) {
-  if (!el) return;
-  const t = themeById(id);
-  for (const [k, v] of Object.entries(themeVars(t))) el.style.setProperty(k, v);
-  if (el === document.documentElement) {
-    el.dataset.theme = t.id;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t.fire[1]);
+function apply(mode) {
+  const el = document.documentElement;
+  for (const [k, x] of Object.entries(tokenVars(mode))) el.style.setProperty(k, x);
+  el.dataset.mode = mode;
+  el.style.colorScheme = mode;
+}
+
+const KEY = "botlify.appMode";
+
+/** The app's saved preference ("light" | "dark"). */
+export function getAppMode() {
+  try {
+    return localStorage.getItem(KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
   }
 }
 
-/** Inline style object for previewing a design inside one element. */
-export const themeStyle = (id) => themeVars(themeById(id));
-
-// ── Boot ───────────────────────────────────────────────────────────────────
-const CACHE = "botlify.theme";
-
-/**
- * Called once before React renders: paint the cached design immediately, then
- * ask the server which design is live (and remember it). `?theme=` previews.
- */
-export function bootTheme(apiBase) {
-  let preview = null;
+/** Switch the app between light and dark and remember it. */
+export function setAppMode(mode) {
   try {
-    preview = new URLSearchParams(window.location.search).get("theme");
+    localStorage.setItem(KEY, mode);
   } catch {
     /* ignore */
   }
-  if (preview && THEMES.some((t) => t.id === preview)) {
-    applyTheme(preview);
-    try {
-      sessionStorage.setItem("botlify.themePreview", preview);
-    } catch {
-      /* ignore */
-    }
-    return;
-  }
-  let sessionPreview = null;
-  try {
-    sessionPreview = sessionStorage.getItem("botlify.themePreview");
-  } catch {
-    /* ignore */
-  }
-  if (sessionPreview && THEMES.some((t) => t.id === sessionPreview)) {
-    applyTheme(sessionPreview);
-    return;
-  }
-  let cached = DEFAULT_THEME;
-  try {
-    cached = localStorage.getItem(CACHE) || DEFAULT_THEME;
-  } catch {
-    /* ignore */
-  }
-  applyTheme(cached);
-  fetch(`${apiBase}/public/theme`)
-    .then((r) => r.json())
-    .then((d) => {
-      if (d?.theme && d.theme !== cached) {
-        applyTheme(d.theme);
-        try {
-          localStorage.setItem(CACHE, d.theme);
-        } catch {
-          /* ignore */
-        }
-      }
-    })
-    .catch(() => {});
+  apply(mode);
 }
 
-/** After an admin picks a design: apply + cache it locally right away. */
-export function rememberTheme(id) {
-  applyTheme(id);
-  try {
-    localStorage.setItem(CACHE, id);
-    sessionStorage.removeItem("botlify.themePreview");
-  } catch {
-    /* ignore */
-  }
+/** Enter the app: apply the saved mode. Leave the app: back to light. */
+export const enterApp = () => apply(getAppMode());
+export const leaveApp = () => apply("light");
+
+/** Before React renders: marketing is always light. */
+export function bootTheme() {
+  apply("light");
 }

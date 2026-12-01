@@ -50,7 +50,7 @@ dayjs.extend(relativeTime);
 const STATUS = {
   bot_active: {
     label: "AI handled",
-    cls: "bg-[#FFF1EA] text-brand-500 ring-1 ring-inset ring-brand-500/20",
+    cls: "bg-[#FFF1EA] text-brand-600 ring-1 ring-inset ring-brand-500/20",
   },
   open: {
     label: "Open",
@@ -119,7 +119,7 @@ function PlatformLogo({ channelKey, size = 32, round = false }) {
   if (channelKey === "all") {
     return (
       <span
-        className="inline-grid flex-shrink-0 place-items-center bg-brand-500 text-white"
+        className="inline-grid flex-shrink-0 place-items-center bg-brand-500 text-onbrand"
         style={{ width: size, height: size, borderRadius: radius }}
       >
         <InboxIcon style={{ width: size * 0.5, height: size * 0.5 }} strokeWidth={2} />
@@ -182,7 +182,7 @@ function Avatar({ initial, avatar, size = "w-10 h-10", text = "text-sm" }) {
       className={clsx(
         size,
         text,
-        "rounded-full bg-brand-500 flex items-center justify-center font-geist font-semibold text-white ring-2 ring-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_-8px_rgb(var(--brand-500)/0.6)] flex-shrink-0",
+        "rounded-full bg-brand-500 flex items-center justify-center font-geist font-semibold text-onbrand ring-2 ring-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_6px_14px_-8px_rgb(var(--brand-500)/0.6)] flex-shrink-0",
       )}
     >
       {initial}
@@ -576,7 +576,7 @@ export default function GuestInboxPage() {
           </nav>
           <div className="border-t border-black/[0.06] p-4">
             <div className="flex items-center gap-2 rounded-xl bg-[#FFF1EA] px-3 py-2.5 text-[12px] font-medium text-ink-950">
-              <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-brand-500" strokeWidth={1.8} />
+              <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-brand-600" strokeWidth={1.8} />
               AI replies on every platform, 24/7
             </div>
           </div>
@@ -594,7 +594,7 @@ export default function GuestInboxPage() {
         <div className="relative px-4 pb-3 pt-4">
           <div className="relative mb-3.5 flex items-center gap-2.5">
             {channel === "all" ? (
-              <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500 shadow-[0_10px_22px_-12px_rgb(var(--ink-950)/0.7)]">
+              <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 shadow-[0_10px_22px_-12px_rgb(var(--ink-950)/0.7)]">
                 <MessagesSquare className="h-[18px] w-[18px]" strokeWidth={1.8} />
               </span>
             ) : (
@@ -615,7 +615,7 @@ export default function GuestInboxPage() {
             </span>
           </div>
           <div className="group relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/35 transition-all duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-500" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/35 transition-all duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-600" />
             <input
               className="input rounded-xl bg-[#F5F5F4] py-2.5 pl-10 text-sm"
               placeholder="Search guests by name or phone"
@@ -696,7 +696,7 @@ export default function GuestInboxPage() {
                 <div className="absolute inset-0 rounded-2xl bg-brand-500 opacity-20 blur-xl" />
                 <div className="relative grid h-16 w-16 place-items-center rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_12px_28px_-16px_rgb(var(--brand-500)/0.6)]">
                   {channel === "all" ? (
-                    <InboxIcon className="h-7 w-7 text-brand-500" strokeWidth={1.8} />
+                    <InboxIcon className="h-7 w-7 text-brand-600" strokeWidth={1.8} />
                   ) : (
                     <PlatformLogo channelKey={channel} size={36} />
                   )}
@@ -769,7 +769,7 @@ export default function GuestInboxPage() {
                       <span
                         className={clsx(
                           "flex-shrink-0 whitespace-nowrap text-[10px] tabular-nums",
-                          unread > 0 ? "font-semibold text-brand-500" : "text-black/40",
+                          unread > 0 ? "font-semibold text-brand-600" : "text-black/40",
                         )}
                       >
                         {dayjs(conv.lastMessageAt || conv.updatedAt).fromNow(
@@ -800,7 +800,7 @@ export default function GuestInboxPage() {
                         )}
                       </p>
                       {unread > 0 && (
-                        <span className="grid h-[18px] min-w-[18px] flex-shrink-0 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold tabular-nums text-white">
+                        <span className="grid h-[18px] min-w-[18px] flex-shrink-0 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold tabular-nums text-onbrand">
                           {unread}
                         </span>
                       )}
@@ -942,7 +942,7 @@ export default function GuestInboxPage() {
                 {active.status !== "human_active" && (
                   <button
                     onClick={takeover}
-                    className="btn group min-h-[38px] gap-1 rounded-xl bg-brand-500 px-3 py-1.5 text-[12px] text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:-translate-y-0.5 hover:bg-brand-600 active:scale-[0.97]"
+                    className="btn group min-h-[38px] gap-1 rounded-xl bg-brand-500 px-3 py-1.5 text-[12px] text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:-translate-y-0.5 hover:bg-brand-600 active:scale-[0.97]"
                   >
                     <UserCheck className="h-3.5 w-3.5 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]" /> Take over
                   </button>
@@ -986,7 +986,7 @@ export default function GuestInboxPage() {
                 ))}
               </AnimatePresence>
               <div className="group relative">
-                <Plus className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-black/35 transition-transform duration-500 ease-spring group-focus-within:rotate-90 group-focus-within:text-brand-500" />
+                <Plus className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-black/35 transition-transform duration-500 ease-spring group-focus-within:rotate-90 group-focus-within:text-brand-600" />
                 <input
                   className="h-7 w-28 rounded-full bg-[#F5F5F4] pl-6 pr-2 text-[11px] text-ink-950 outline-none ring-1 ring-inset ring-black/[0.06] transition-all duration-300 placeholder:text-black/35 focus:w-36 focus:bg-white focus:ring-brand-500/40"
                   placeholder="add tag…"
@@ -1061,7 +1061,7 @@ export default function GuestInboxPage() {
                   animate={{ scale: replyText.trim() ? 1 : 0.94 }}
                   transition={{ type: "spring", stiffness: 500, damping: 22 }}
                   aria-label="Send"
-                  className="group relative grid h-10 w-10 flex-shrink-0 place-items-center overflow-hidden rounded-xl bg-brand-500 text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-500)/0.7)] transition-[opacity,background-color] hover:bg-brand-600 disabled:opacity-40 disabled:shadow-none"
+                  className="group relative grid h-10 w-10 flex-shrink-0 place-items-center overflow-hidden rounded-xl bg-brand-500 text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-500)/0.7)] transition-[opacity,background-color] hover:bg-brand-600 disabled:opacity-40 disabled:shadow-none"
                 >
                   {sending ? (
                     <span className="block h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -1090,7 +1090,7 @@ export default function GuestInboxPage() {
               </div>
             </div>
             <p className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.04em] text-ink-950">
-              Every guest, <span className="text-brand-500">every channel</span>
+              Every guest, <span className="text-brand-600">every channel</span>
             </p>
             <p className="mt-2 text-sm leading-relaxed text-black/55">
               Pick a conversation to reply, take over from the AI, tag, and
@@ -1148,7 +1148,7 @@ function CountPill({ stats, on }) {
       className={clsx(
         "min-w-[1.35rem] rounded-full px-1.5 py-px text-center text-[10px] font-bold tabular-nums",
         stats.unread > 0
-          ? "bg-brand-500 text-white"
+          ? "bg-brand-500 text-onbrand"
           : on
             ? "bg-white/15 text-white/80"
             : "bg-black/[0.06] text-black/55",
@@ -1208,7 +1208,7 @@ function Bubble({ msg }) {
           "relative max-w-[85%] overflow-hidden px-3.5 py-2.5 text-sm sm:max-w-[68%]",
           out
             ? isBot
-              ? "rounded-2xl rounded-br-md bg-brand-500 text-white shadow-[0_10px_24px_-14px_rgb(var(--brand-500)/0.7)]"
+              ? "rounded-2xl rounded-br-md bg-brand-500 text-onbrand shadow-[0_10px_24px_-14px_rgb(var(--brand-500)/0.7)]"
               : "rounded-2xl rounded-br-md bg-ink-950 text-white shadow-[0_10px_24px_-14px_rgb(var(--ink-950)/0.6)]"
             : "rounded-2xl rounded-bl-md bg-white text-ink-950 ring-1 ring-black/[0.06] shadow-[0_4px_14px_-10px_rgb(var(--ink-950)/0.25)]",
         )}

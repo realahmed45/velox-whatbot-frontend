@@ -198,7 +198,7 @@ function EmptyState({ unansweredOnly, query, noQuestions, onReset }) {
         </>
       ) : noQuestions ? (
         <>
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 text-brand-500">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 text-brand-600">
             <MessageCircleQuestion className="h-6 w-6" strokeWidth={1.8} />
           </span>
           <p className="mt-4 text-[17px] font-semibold text-ink-950">No questions yet</p>

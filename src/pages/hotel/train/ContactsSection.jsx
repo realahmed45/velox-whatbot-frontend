@@ -175,7 +175,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
               >
                 <span
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
-                    missing ? "bg-brand-500 text-ink-950" : set ? "bg-ink-950 text-white" : "bg-neutral-100 text-neutral-500"
+                    missing ? "bg-brand-500 text-ink-950" : set ? "bg-ink-950 text-onbrand" : "bg-neutral-100 text-neutral-500"
                   }`}
                 >
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
@@ -231,7 +231,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
                         onClick={() => setRows((all) => [...all, blankRow(role)])}
                         className={`${btnSecondary} mt-3 min-h-[40px] text-[13px]`}
                       >
-                        <Plus className="h-4 w-4 text-brand-500" />
+                        <Plus className="h-4 w-4 text-brand-600" />
                         Add another {role.key === "taxi" ? "driver or taxi company" : "contact"}
                       </button>
                     )}

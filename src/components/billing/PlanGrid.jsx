@@ -148,7 +148,7 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
               )}
             >
               {featured && (
-                <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-sunset px-3 py-1 text-[11px] font-semibold text-white shadow">
+                <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-sunset px-3 py-1 text-[11px] font-semibold text-onbrand shadow">
                   <Sparkles className="h-3 w-3" /> Most popular
                 </span>
               )}
@@ -161,7 +161,7 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
               <p className="mt-1 min-h-[18px] text-[12px] text-ink-500">
                 {cycle === "annual" ? `${fmt(Math.round(p.annualPrice / 12))}/mo billed yearly` : `or ${fmt(p.annualPrice)}/year (2 months free)`}
               </p>
-              <div className="mt-3 inline-flex self-start rounded-full bg-sunset-soft px-2.5 py-1 text-[12px] font-semibold text-sunset-flame">
+              <div className="mt-3 inline-flex self-start rounded-full bg-sunset-soft px-2.5 py-1 text-[12px] font-semibold text-brand-600">
                 {p.roomsLabel}
               </div>
 
@@ -202,7 +202,7 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
           href="mailto:contactus@botlify.site?subject=Botlify%20custom%20pricing%20(60%2B%20rooms)"
           className="group flex items-center gap-3 rounded-2xl bg-white/70 p-4 text-[13px] text-ink-700 ring-1 ring-ink-900/[0.06] transition-transform duration-300 hover:-translate-y-0.5"
         >
-          <Mail className="h-5 w-5 shrink-0 text-sunset-flame" />
+          <Mail className="h-5 w-5 shrink-0 text-brand-600" />
           <span>
             <b className="text-ink-900">60+ rooms or several properties?</b> Contact us for custom pricing.
           </span>

@@ -165,7 +165,7 @@ export default function PhotoUploader({
       >
         {uploading ? (
           <>
-            <Loader2 className="w-6 h-6 text-sunset-flame animate-spin mx-auto" />
+            <Loader2 className="w-6 h-6 text-brand-600 animate-spin mx-auto" />
             <p className="text-sm font-semibold text-ink-600 mt-2">
               Uploading…
             </p>
@@ -173,7 +173,7 @@ export default function PhotoUploader({
         ) : (
           <>
             <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.14),0_8px_20px_-8px_rgb(var(--brand-600)/0.4)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-8deg]">
-              <ImagePlus className="w-5 h-5 text-sunset-flame" />
+              <ImagePlus className="w-5 h-5 text-brand-600" />
             </span>
             <p className="mt-2.5 text-sm font-semibold text-ink-800">
               {full ? `Photo limit reached (${max})` : "Add photos"}
@@ -228,7 +228,7 @@ export default function PhotoUploader({
 
               {/* The first photo is the one guests see first — say so. */}
               {i === 0 && (
-                <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-sunset px-2 py-0.5 text-[10px] font-semibold text-white shadow-[0_4px_10px_-4px_rgb(var(--brand-600)/0.7)]">
+                <span className="absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-sunset px-2 py-0.5 text-[10px] font-semibold text-onbrand shadow-[0_4px_10px_-4px_rgb(var(--brand-600)/0.7)]">
                   <Star className="w-2.5 h-2.5 fill-current" />
                   Cover
                 </span>

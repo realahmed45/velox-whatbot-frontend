@@ -28,7 +28,7 @@ const FIELD =
   "input";
 const LABEL = "label";
 const ICON =
-  "w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 transition-colors group-focus-within:text-sunset-flame pointer-events-none";
+  "w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 transition-colors group-focus-within:text-brand-600 pointer-events-none";
 
 export default function HotelSetupPage() {
   const navigate = useNavigate();

@@ -133,7 +133,7 @@ export default function CommandPalette({ open, onClose }) {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             <Command label="Command palette" className="relative w-full">
               <div className="flex items-center gap-2 border-b border-ink-900/[0.06] px-4">
-                <Search className="h-4 w-4 shrink-0 text-brand-500" strokeWidth={2} />
+                <Search className="h-4 w-4 shrink-0 text-brand-600" strokeWidth={2} />
                 <Command.Input
                   autoFocus
                   placeholder="Type to search or jump to a page…"
@@ -162,7 +162,7 @@ export default function CommandPalette({ open, onClose }) {
                         onSelect={() => go(to)}
                         className="group/item relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-700 transition-colors aria-selected:bg-ink-950 aria-selected:text-white"
                       >
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-900/[0.04] text-ink-500 transition-all duration-500 ease-spring group-aria-selected/item:-translate-y-0.5 group-aria-selected/item:rotate-[-8deg] group-aria-selected/item:bg-brand-500 group-aria-selected/item:text-white">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-900/[0.04] text-ink-500 transition-all duration-500 ease-spring group-aria-selected/item:-translate-y-0.5 group-aria-selected/item:rotate-[-8deg] group-aria-selected/item:bg-brand-500 group-aria-selected/item:text-onbrand">
                           <Icon className="h-4 w-4" strokeWidth={1.8} />
                         </span>
                         <span className="flex-1">{label}</span>

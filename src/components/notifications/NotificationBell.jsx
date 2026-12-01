@@ -50,7 +50,7 @@ export default function NotificationBell({ className }) {
         {unreadCount > 0 && (
           <span
             key={`badge-${pulse}`}
-            className="animate-badge-pop absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-bold leading-none text-white tabular-nums ring-2 ring-white"
+            className="animate-badge-pop absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-bold leading-none text-onbrand tabular-nums ring-2 ring-white"
           >
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>

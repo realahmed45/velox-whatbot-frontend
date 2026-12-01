@@ -36,7 +36,7 @@ export default function ReactivatePage() {
         <Reveal className="text-center mb-8">
           <div className="relative mx-auto w-14 h-14 mb-5">
             <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
-            <div className="relative w-14 h-14 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.6)]">
+            <div className="relative w-14 h-14 rounded-2xl bg-sunset text-onbrand grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.6)]">
               <Lock className="w-7 h-7" strokeWidth={1.8} />
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function ReactivatePage() {
           ].map(({ icon: Icon, label }, i) => (
             <Reveal key={label} delay={0.08 + i * 0.06}>
               <div className="group card h-full p-3 text-center">
-                <span className="mx-auto mb-2 h-9 w-9 rounded-xl grid place-items-center bg-sunset-soft text-sunset-flame transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                <span className="mx-auto mb-2 h-9 w-9 rounded-xl grid place-items-center bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                   <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
                 </span>
                 <p className="text-[11px] font-medium text-ink-700 leading-tight">
@@ -92,7 +92,7 @@ export default function ReactivatePage() {
             Need help? Email{" "}
             <a
               href="mailto:contactus@botlify.site"
-              className="text-sunset-flame hover:underline underline-offset-4"
+              className="text-brand-600 hover:underline underline-offset-4"
             >
               contactus@botlify.site
             </a>

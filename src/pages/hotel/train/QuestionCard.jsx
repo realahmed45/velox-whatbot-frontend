@@ -97,7 +97,7 @@ export default function QuestionCard({ faq, topicLabel, onSave, onDelete }) {
               <p className="text-[14px] text-neutral-400">Not answered — the AI won't use this yet.</p>
               <button
                 onClick={open}
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-500 transition-colors hover:text-brand-600"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-600 transition-colors hover:text-brand-600"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 Write the answer

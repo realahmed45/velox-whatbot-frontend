@@ -508,7 +508,7 @@ function FlowBuilderInner() {
                     >
                       <div className="relative mx-auto w-12 h-12 mb-3">
                         <div aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-25 blur-2xl" />
-                        <div className="relative w-12 h-12 rounded-2xl bg-sunset-soft text-sunset-flame grid place-items-center">
+                        <div className="relative w-12 h-12 rounded-2xl bg-sunset-soft text-brand-600 grid place-items-center">
                           <Workflow className="w-6 h-6" strokeWidth={1.8} />
                         </div>
                       </div>

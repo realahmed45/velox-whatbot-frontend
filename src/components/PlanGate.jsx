@@ -46,7 +46,7 @@ export default function PlanGate({
     return (
       <div className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-dashed border-sunset-flame/30 bg-sunset-soft p-3">
         <div className="flex items-center gap-2 text-sm text-ink-700">
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/80 text-sunset-flame shadow-[inset_0_1px_0_#fff] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/80 text-brand-600 shadow-[inset_0_1px_0_#fff] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Icon className="h-4 w-4" strokeWidth={1.8} />
           </span>
           <span>

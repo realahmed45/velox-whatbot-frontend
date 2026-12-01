@@ -77,7 +77,7 @@ function VisualConnect() {
           </span>
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-              i < 4 ? "bg-ink-950 text-white" : "bg-brand-500 text-ink-950"
+              i < 4 ? "bg-ink-950 text-onbrand" : "bg-brand-500 text-ink-950"
             }`}
           >
             <Check className="h-2.5 w-2.5" strokeWidth={3.5} /> Connected
@@ -122,13 +122,13 @@ function VisualRun() {
       <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-200">
         <p className="text-[11px] font-medium text-neutral-500">Needs you</p>
         <p className="mt-1 flex items-center gap-2 text-[12.5px] font-semibold">
-          <Hand className="h-3.5 w-3.5 text-brand-500" /> Refund request · Room 12
+          <Hand className="h-3.5 w-3.5 text-brand-600" /> Refund request · Room 12
         </p>
       </div>
       <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-200">
         <p className="text-[11px] font-medium text-neutral-500">Handled by AI</p>
         <p className="mt-1 flex items-center gap-2 text-[12.5px] font-semibold">
-          <Check className="h-3.5 w-3.5 text-brand-500" strokeWidth={3} /> Every other message
+          <Check className="h-3.5 w-3.5 text-brand-600" strokeWidth={3} /> Every other message
         </p>
       </div>
     </div>
@@ -164,7 +164,7 @@ export function HowItWorks() {
           <Reveal className="max-w-2xl">
             <Eyebrow>How it works</Eyebrow>
             <SectionTitle className="mt-5">
-              Live in <span className="text-brand-500">ten minutes.</span>
+              Live in <span className="text-brand-600">ten minutes.</span>
             </SectionTitle>
           </Reveal>
           <Reveal delay={0.05}>
@@ -181,7 +181,7 @@ export function HowItWorks() {
               delay={i * 0.07}
               inner="group flex flex-col rounded-[28px] border border-neutral-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-300 ease-out-expo hover:-translate-y-1.5 hover:border-ink-950 hover:shadow-[0_24px_50px_-28px_rgb(var(--ink-950)/0.35)] sm:p-7"
             >
-              <span className="text-[64px] font-semibold leading-none tracking-[-0.06em] text-brand-500 sm:text-[80px]">
+              <span className="text-[64px] font-semibold leading-none tracking-[-0.06em] text-brand-600 sm:text-[80px]">
                 {n}
               </span>
               <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.03em]">{title}</h3>
@@ -227,7 +227,7 @@ export function Replaces() {
         <Reveal className="max-w-4xl">
           <Eyebrow dark>Replaces the human work</Eyebrow>
           <SectionTitle dark className="mt-5">
-            The guest-messaging shift? <span className="text-brand-500">Gone.</span>
+            The guest-messaging shift? <span className="text-brand-600">Gone.</span>
           </SectionTitle>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-white/60 sm:text-[19px]">
             Guest messaging used to need a person on every channel, every night. Botlify does the job — your
@@ -238,7 +238,7 @@ export function Replaces() {
         <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-white/10 lg:grid-cols-4">
           {NUMBERS.map((n, i) => (
             <Reveal key={n.big} delay={i * 0.06} className="bg-ink-950 p-5 sm:p-8">
-              <p className="text-[56px] font-semibold leading-none tracking-[-0.06em] text-brand-500 sm:text-[84px] lg:text-[96px]">
+              <p className="text-[56px] font-semibold leading-none tracking-[-0.06em] text-brand-600 sm:text-[84px] lg:text-[96px]">
                 {n.big}
                 {n.unit && <span className="ml-1 text-[0.4em] tracking-[-0.03em] text-white">{n.unit}</span>}
               </p>
@@ -267,7 +267,7 @@ export function Replaces() {
               {AFTER.map((a) => (
                 <li key={a} className="flex items-start gap-3 text-[16px] font-medium">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink-950">
-                    <Check className="h-3 w-3 text-brand-500" strokeWidth={3.5} />
+                    <Check className="h-3 w-3 text-brand-600" strokeWidth={3.5} />
                   </span>
                   {a}
                 </li>
@@ -290,7 +290,7 @@ function IconTile({ Icon, dark = false }) {
   return (
     <span
       className={`grid h-11 w-11 place-items-center rounded-2xl ${
-        dark ? "bg-white text-ink-950" : "bg-ink-950 text-brand-500"
+        dark ? "bg-white text-ink-950" : "bg-ink-950 text-brand-600"
       }`}
     >
       <Icon className="h-5 w-5" strokeWidth={2} />

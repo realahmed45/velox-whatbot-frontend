@@ -107,7 +107,7 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
           <Reveal>
             <span className="group relative mx-auto mb-6 grid h-14 w-14 place-items-center">
               <span aria-hidden className="absolute inset-0 rounded-2xl bg-sunset opacity-25 blur-xl" />
-              <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring hover:-translate-y-1 hover:rotate-[-8deg]">
+              <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform duration-500 ease-spring hover:-translate-y-1 hover:rotate-[-8deg]">
                 <Icon className="w-7 h-7" strokeWidth={1.8} />
               </span>
             </span>
@@ -142,7 +142,7 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
                   className={i > 0 ? "pt-9 border-t border-ink-900/[0.06]" : ""}
                 >
                   <h2 className="group flex items-baseline gap-3 font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink-950">
-                    <span className="font-mono text-[11px] font-medium tabular-nums text-sunset-flame transition-transform duration-500 ease-spring group-hover:-translate-y-0.5">
+                    <span className="font-mono text-[11px] font-medium tabular-nums text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {s.h}
@@ -159,7 +159,7 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
                           key={k}
                           className="flex items-start gap-2.5 text-[15px] text-ink-600 leading-relaxed"
                         >
-                          <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-sunset-flame/10 text-sunset-flame">
+                          <span className="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-sunset-flame/10 text-brand-600">
                             <Check className="w-2.5 h-2.5" strokeWidth={3} />
                           </span>
                           <span>{li}</span>
@@ -173,14 +173,14 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
               {/* contact */}
               <section className="pt-9 border-t border-ink-900/[0.06]">
                 <h2 className="flex items-baseline gap-3 font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink-950">
-                  <span className="font-mono text-[11px] font-medium text-sunset-flame">@</span>
+                  <span className="font-mono text-[11px] font-medium text-brand-600">@</span>
                   Contact
                 </h2>
                 <a
                   href="mailto:contactus@botlify.site"
                   className="group mt-4 inline-flex max-w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-ink-900/[0.08] shadow-sm transition-all duration-500 ease-spring hover:-translate-y-0.5 hover:ring-sunset-flame/40 hover:shadow-[0_14px_34px_-14px_rgb(var(--brand-600)/0.4)] active:scale-[0.97]"
                 >
-                  <span className="w-10 h-10 rounded-xl bg-sunset flex items-center justify-center text-white shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-10deg]">
+                  <span className="w-10 h-10 rounded-xl bg-sunset flex items-center justify-center text-onbrand shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-10deg]">
                     <Mail className="w-4 h-4" strokeWidth={1.8} />
                   </span>
                   <span className="min-w-0">

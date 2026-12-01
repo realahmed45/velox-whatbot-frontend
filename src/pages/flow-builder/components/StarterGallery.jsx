@@ -102,7 +102,7 @@ export default function StarterGallery({ open, onClose, onInstalled }) {
         {/* header */}
         <div className="px-4 sm:px-5 py-4 border-b border-ink-900/[0.06] flex items-start justify-between gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <span className="w-10 h-10 rounded-xl bg-sunset text-white grid place-items-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]">
+            <span className="w-10 h-10 rounded-xl bg-sunset text-onbrand grid place-items-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]">
               <Sparkles className="w-5 h-5" strokeWidth={1.8} />
             </span>
             <div className="min-w-0">
@@ -194,7 +194,7 @@ export default function StarterGallery({ open, onClose, onInstalled }) {
                   <p className="text-[13px] text-ink-500 mt-1 leading-relaxed flex-1">
                     {s.description}
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-sunset-flame">
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
                     {installing === s.key ? (
                       <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" /> Adding…

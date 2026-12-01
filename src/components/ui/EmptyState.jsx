@@ -30,7 +30,7 @@ export default function EmptyState({
       {Icon && (
         <div className="relative mb-5">
           <div aria-hidden className="absolute -inset-5 rounded-full bg-brand-500/15 blur-2xl" />
-          <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-500 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_12px_30px_-12px_rgb(var(--brand-500)/0.55)] transition-transform duration-300 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+          <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-600 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_12px_30px_-12px_rgb(var(--brand-500)/0.55)] transition-transform duration-300 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
             <Icon className="h-7 w-7" strokeWidth={1.8} />
           </div>
         </div>

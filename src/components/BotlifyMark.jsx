@@ -1,15 +1,15 @@
 /**
- * BotlifyMark — a fire-gradient tile holding a geometric lowercase "b" whose
- * bowl is a chat bubble (note the tail), crowned by a small flame for the AI.
+ * BotlifyMark — the Botlify crest: an antique hotel concierge bell crowned
+ * with a flame, on a fiery orange medallion with a fine engraved ring and two
+ * small stars, like an old grand-hotel seal. The bell is hospitality, the
+ * flame is the AI that never sleeps.
  *
- * The tile is painted with the active design's three fire stops
- * (--fire-1 → --fire-2 → --fire-3, see src/theme/themes.js), plus a soft inner
- * glow, so the mark always burns in the brand colours of the chosen design.
- * Built on a 48px grid: crisp from a 16px favicon to the hero.
+ * Built on a 48px grid so it reads from a 16px favicon to the hero.
+ * Colours are fixed brand orange (the logo never changes with dark mode).
  *
  * Props:
  *   size      px (width = height), default 36
- *   mono      no tile: just the glyph in currentColor (for inline/badge use)
+ *   mono      no medallion: the bell + flame in currentColor (inline use)
  *   className extra classes on the <svg>
  *   tile      ignored (kept for old call sites)
  */
@@ -21,7 +21,6 @@ export default function BotlifyMark({ size = 36, className = "", mono = false })
   const glow = `blf-glow-${uid}`;
   const flame = `blf-flame-${uid}`;
   const fg = mono ? "currentColor" : "#FFFFFF";
-  const counter = mono ? "var(--blf-bg, #fff)" : `url(#${fire})`;
   return (
     <svg
       width={size}
@@ -34,36 +33,42 @@ export default function BotlifyMark({ size = 36, className = "", mono = false })
       aria-label="Botlify"
     >
       <defs>
-        <linearGradient id={fire} x1="6" y1="2" x2="42" y2="48" gradientUnits="userSpaceOnUse">
-          <stop offset="0" style={{ stopColor: "rgb(var(--fire-1))" }} />
-          <stop offset="0.5" style={{ stopColor: "rgb(var(--fire-2))" }} />
-          <stop offset="1" style={{ stopColor: "rgb(var(--fire-3))" }} />
+        <linearGradient id={fire} x1="8" y1="2" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFA040" />
+          <stop offset="0.55" stopColor="#FF5A1F" />
+          <stop offset="1" stopColor="#D9380C" />
         </linearGradient>
-        <radialGradient id={glow} cx="0.3" cy="0.15" r="0.75">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.45" />
+        <radialGradient id={glow} cx="0.32" cy="0.2" r="0.8">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.38" />
           <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={flame} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#FFF3C4" />
+          <stop offset="0" stopColor="#FFF6D6" />
+          <stop offset="1" stopColor="#FFD26B" />
         </linearGradient>
       </defs>
       {!mono && (
         <>
-          <rect width="48" height="48" rx="12" fill={`url(#${fire})`} />
-          <rect width="48" height="48" rx="12" fill={`url(#${glow})`} />
+          <circle cx="24" cy="24" r="24" fill={`url(#${fire})`} />
+          <circle cx="24" cy="24" r="24" fill={`url(#${glow})`} />
+          {/* engraved ring + two stars: the antique seal */}
+          <circle cx="24" cy="24" r="20.6" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="0.9" />
+          <path d="M8.2 24l1 .4.4 1 .4-1 1-.4-1-.4-.4-1-.4 1Z" fill="#FFFFFF" fillOpacity="0.85" />
+          <path d="M37 24l1 .4.4 1 .4-1 1-.4-1-.4-.4-1-.4 1Z" fill="#FFFFFF" fillOpacity="0.85" />
         </>
       )}
-      {/* the "b": stem + bubble bowl + tail */}
-      <rect x="12.5" y="10" width="7" height="26.5" rx="3.5" fill={fg} />
-      <circle cx="26" cy="27" r="10.5" fill={fg} />
-      <path d="M32.6 34.9l4.6 4.3c.5.5.1 1.4-.6 1.3l-6.7-1.1Z" fill={fg} />
-      <circle cx="26" cy="27" r="4.6" fill={counter} />
-      {/* the flame */}
+      {/* the flame (the AI), sitting where the bell's button is */}
       <path
-        d="M37 4.5c.4 2.3 2.9 3.6 2.9 6.6a3.9 3.9 0 0 1-7.8.1c0-1.6.8-2.6 1.6-3.4.1 1 .6 1.7 1.3 1.9-.4-2.1.4-3.9 2-5.2Z"
+        d="M24 4.6c1.5 2.5 4.4 4.3 4.4 7.9a4.4 4.4 0 0 1-8.8.1c0-2.2 1.1-3.5 2.3-4.5.1 1.4.8 2.3 1.7 2.6-.6-2.4-.1-4.3.4-6.1Z"
         fill={mono ? "currentColor" : `url(#${flame})`}
       />
+      {!mono && <path d="M24 10.4c.7 1.1 1.9 1.9 1.9 3.5a1.9 1.9 0 0 1-3.8 0c0-1 .5-1.6 1-2 .1.6.4 1 .8 1.1-.2-1 0-1.9.1-2.6Z" fill="#FF7A2E" />}
+      {/* the concierge bell: stem, dome, base */}
+      <circle cx="24" cy="18.2" r="2.3" fill={fg} />
+      <path d="M13.6 32.4C13.6 24.6 18.2 19.8 24 19.8s10.4 4.8 10.4 12.6Z" fill={fg} />
+      <path d="M17.4 29.4c.2-2.6 1.6-4.8 3.6-5.9" stroke={mono ? "transparent" : "#FF5A1F"} strokeOpacity="0.45" strokeWidth="1.4" strokeLinecap="round" />
+      <rect x="10.4" y="33.4" width="27.2" height="3.2" rx="1.6" fill={fg} />
+      <rect x="15" y="36.6" width="18" height="1.8" rx="0.9" fill={fg} fillOpacity="0.7" />
     </svg>
   );
 }

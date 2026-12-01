@@ -40,7 +40,7 @@ export function NotificationToast({ t, notification, onOpen }) {
             <span
               className={clsx(
                 "text-[10.5px] font-semibold uppercase tracking-[0.12em]",
-                high ? "text-[#FF8A5B]" : "text-brand-500",
+                high ? "text-[#FF8A5B]" : "text-brand-600",
               )}
             >
               {high ? "Needs attention" : meta.label}
@@ -59,7 +59,7 @@ export function NotificationToast({ t, notification, onOpen }) {
             <span
               className={clsx(
                 "mt-2 inline-flex items-center gap-1 text-[12px] font-semibold transition-transform duration-300 ease-spring group-hover:translate-x-0.5",
-                high ? "text-[#FF8A5B]" : "text-brand-500",
+                high ? "text-[#FF8A5B]" : "text-brand-600",
               )}
             >
               Open <ArrowUpRight className="h-3.5 w-3.5" />

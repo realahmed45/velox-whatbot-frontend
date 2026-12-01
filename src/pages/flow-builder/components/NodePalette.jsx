@@ -19,8 +19,8 @@ const GROUPS = [
     title: "Triggers",
     hint: "Start here",
     nodes: [
-      { type: "keyword_trigger", label: "Keyword Trigger", icon: MessageSquare, color: "text-sunset-flame", bg: "bg-sunset-soft" },
-      { type: "any_message_trigger", label: "Any Message", icon: Zap, color: "text-sunset-flame", bg: "bg-sunset-soft" },
+      { type: "keyword_trigger", label: "Keyword Trigger", icon: MessageSquare, color: "text-brand-600", bg: "bg-sunset-soft" },
+      { type: "any_message_trigger", label: "Any Message", icon: Zap, color: "text-brand-600", bg: "bg-sunset-soft" },
     ],
   },
   {
@@ -30,7 +30,7 @@ const GROUPS = [
       { type: "send_image", label: "Send Image", icon: Image, color: "text-purple-600", bg: "bg-purple-50" },
       { type: "send_file", label: "Send File", icon: FileText, color: "text-indigo-600", bg: "bg-indigo-50" },
       { type: "ask_question", label: "Ask Question", icon: HelpCircle, color: "text-amber-600", bg: "bg-amber-50" },
-      { type: "button_menu", label: "Button Menu", icon: MousePointer, color: "text-sunset-flame", bg: "bg-sunset-soft" },
+      { type: "button_menu", label: "Button Menu", icon: MousePointer, color: "text-brand-600", bg: "bg-sunset-soft" },
       { type: "list_menu", label: "List Menu", icon: List, color: "text-pink-600", bg: "bg-pink-50" },
     ],
   },
@@ -77,7 +77,7 @@ export default function NodePalette({ onClose, onAdd }) {
               {group.title}
             </span>
             {group.hint && (
-              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-sunset-soft text-sunset-flame ring-1 ring-inset ring-sunset-flame/20 font-semibold">
+              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-sunset-soft text-brand-600 ring-1 ring-inset ring-sunset-flame/20 font-semibold">
                 {group.hint}
               </span>
             )}

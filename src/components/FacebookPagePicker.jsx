@@ -172,7 +172,7 @@ export default function FacebookPagePicker({
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-7 h-7 text-sunset-flame animate-spin" />
+            <Loader2 className="w-7 h-7 text-brand-600 animate-spin" />
           </div>
         ) : loadError ? (
           <div className="py-6 text-center">
@@ -261,7 +261,7 @@ export default function FacebookPagePicker({
                     <span
                       className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 border ${
                         active
-                          ? "bg-sunset border-sunset-flame text-white"
+                          ? "bg-sunset border-sunset-flame text-onbrand"
                           : "border-ink-200"
                       }`}
                     >

@@ -25,7 +25,7 @@ const CHANNELS = [
     onText:
       "Answers guests inside their Booking.com, Airbnb, Trip.com and Expedia inboxes.",
     Icon: Globe2,
-    tint: "bg-sunset-soft text-sunset-flame",
+    tint: "bg-sunset-soft text-brand-600",
   },
   FEATURES.whatsapp && {
     field: "whatsappAiEnabled",
@@ -156,7 +156,7 @@ function AiChannelToggle({
         {!on && (
           <Link
             to="/dashboard/inbox"
-            className="group/link mt-1.5 inline-flex items-center gap-1 text-[12px] font-semibold text-sunset-flame hover:text-sunset-magenta"
+            className="group/link mt-1.5 inline-flex items-center gap-1 text-[12px] font-semibold text-brand-600 hover:text-brand-600"
           >
             Open Inbox
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 ease-spring group-hover/link:translate-x-0.5" />

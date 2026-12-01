@@ -170,7 +170,7 @@ function ZodomusConnectCard({ onConnected }) {
           className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500 opacity-[0.12] blur-3xl"
         />
         <div className="relative flex items-start gap-3">
-          <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-500)/0.6)]">
+          <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-500)/0.6)]">
             <Link2 className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -224,7 +224,7 @@ function ZodomusConnectCard({ onConnected }) {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={spring}
-                      className="relative grid h-4 w-4 place-items-center rounded-full bg-brand-500 text-white"
+                      className="relative grid h-4 w-4 place-items-center rounded-full bg-brand-500 text-onbrand"
                     >
                       <Check className="h-2.5 w-2.5" strokeWidth={3} />
                     </motion.span>
@@ -252,7 +252,7 @@ function ZodomusConnectCard({ onConnected }) {
             <button
               type="submit"
               disabled={submitting || !ota || !otaPropertyId.trim()}
-              className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] justify-center disabled:pointer-events-none disabled:opacity-50"
+              className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] justify-center disabled:pointer-events-none disabled:opacity-50"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -439,7 +439,7 @@ export default function ChannelsPage({ hideHeader = false }) {
       {!hideHeader && (
         <Reveal>
           <div className="group mb-8 flex items-center gap-3.5">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
@@ -465,12 +465,12 @@ export default function ChannelsPage({ hideHeader = false }) {
         <Reveal>
           <div className="mb-1 flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500">
+              <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600">
                 <Globe2 className="h-5 w-5" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">
                 <h2 className="font-geist text-xl font-semibold tracking-[-0.03em] text-ink-950">
-                  Booking <span className="text-brand-500">sites</span>
+                  Booking <span className="text-brand-600">sites</span>
                 </h2>
                 <p className="text-sm text-ink-500 mt-1 max-w-xl">
                   Sync + AI replies in their inbox. One connection keeps your
@@ -634,7 +634,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                       <button
                         onClick={() => connect(ch.key)}
                         disabled={busy === ch.key}
-                        className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group/btn w-full min-h-[44px] justify-center disabled:opacity-60"
+                        className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group/btn w-full min-h-[44px] justify-center disabled:opacity-60"
                       >
                         {busy === ch.key ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -744,7 +744,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                     </p>
                     <button
                       onClick={() => setTg(null)}
-                      className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
+                      className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
                     >
                       Done
                     </button>
@@ -766,7 +766,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                     </p>
                     <button
                       onClick={startTelegramPairing}
-                      className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
+                      className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-6 w-full min-h-[44px] justify-center"
                     >
                       Get a new code
                     </button>
@@ -787,7 +787,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                           transition={{ ...spring, delay: i * 0.06 }}
                           className="flex gap-3 text-sm text-ink-700"
                         >
-                          <span className="flex-shrink-0 grid h-6 w-6 place-items-center rounded-full bg-[#FFF1EA] text-brand-500 font-bold text-xs">
+                          <span className="flex-shrink-0 grid h-6 w-6 place-items-center rounded-full bg-[#FFF1EA] text-brand-600 font-bold text-xs">
                             {i + 1}
                           </span>
                           <span>{step}</span>

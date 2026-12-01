@@ -48,14 +48,14 @@ export default function TestAiPage() {
       <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <h1 className={pageTitle}>
-            Test your AI<span className="text-brand-500">.</span>
+            Test your AI<span className="text-brand-600">.</span>
           </h1>
           <p className="mt-1 max-w-xl text-[15px] text-neutral-500">
             Write like a guest and see exactly how your AI would reply.
           </p>
         </div>
         <Link to={TRAIN_PATH} className={`${btnSecondary} self-start shrink-0 sm:self-auto`}>
-          <GraduationCap className="h-4 w-4 text-brand-500" />
+          <GraduationCap className="h-4 w-4 text-brand-600" />
           Train your AI
         </Link>
       </header>

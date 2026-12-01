@@ -111,10 +111,10 @@ function KpiTile({ icon: Icon, label, hero = false, tone = "brand", children }) 
           <div
             className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
               hero
-                ? "bg-brand-500 text-white"
+                ? "bg-brand-500 text-onbrand"
                 : tone === "green"
                   ? "bg-emerald-500/10 text-emerald-600"
-                  : "bg-[#FFF1EA] text-brand-500"
+                  : "bg-[#FFF1EA] text-brand-600"
             }`}
           >
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -264,7 +264,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
       {/* Header */}
       <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="group grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
+          <div className="group grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
             <CalendarCheck className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -278,7 +278,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
           </div>
         </div>
         <Magnetic strength={0.25}>
-          <button onClick={() => setShowNew(true)} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group">
+          <button onClick={() => setShowNew(true)} className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group">
             <Plus className="h-4 w-4 transition-transform duration-500 ease-spring group-hover:rotate-90" />{" "}
             New booking
           </button>
@@ -329,7 +329,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
       {/* Deep-link banner (?code=…) */}
       {focusCode && (
         <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-[#FFF1EA] px-4 py-3 text-sm ring-1 ring-inset ring-brand-500/20">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-white">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-onbrand">
             <CalendarCheck className="h-4 w-4" strokeWidth={1.8} />
           </span>
           <span className="min-w-0 flex-1 text-ink-950">
@@ -408,7 +408,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
           title="No bookings yet"
           description="When your AI concierge books a guest — or a reservation syncs from Booking.com or Airbnb — it shows up here."
           action={
-            <button onClick={() => setShowNew(true)} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
+            <button onClick={() => setShowNew(true)} className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
               <Plus className="h-4 w-4" /> Add a booking
             </button>
           }
@@ -429,7 +429,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-500">
+                    <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-600">
                       {(b.guestName || "?").trim().charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -520,7 +520,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-500 ring-1 ring-brand-500/15 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105">
+                          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-600 ring-1 ring-brand-500/15 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105">
                             {(b.guestName || "?").trim().charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
@@ -771,7 +771,7 @@ function NewBookingModal({ open, onClose, onCreated }) {
           <button
             onClick={submit}
             disabled={saving}
-            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60"
+            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Create booking

@@ -58,7 +58,7 @@ export default function EmailRelayCard() {
   return (
     <section className="rounded-2xl bg-white ring-1 ring-black/[0.08] p-5 sm:p-6">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600">
           <Mail className="h-5 w-5" />
         </span>
         <div className="min-w-0">
@@ -80,7 +80,7 @@ export default function EmailRelayCard() {
         <button
           type="button"
           onClick={copy}
-          className="btn inline-flex min-h-[44px] items-center justify-center gap-2 bg-brand-500 px-4 text-white hover:bg-brand-600"
+          className="btn inline-flex min-h-[44px] items-center justify-center gap-2 bg-brand-500 px-4 text-onbrand hover:bg-brand-600"
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied ? "Copied" : "Copy address"}

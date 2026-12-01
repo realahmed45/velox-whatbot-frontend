@@ -114,8 +114,8 @@ export default function ServicesStep({ services = [], onChange, currency }) {
               <span
                 className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                   active
-                    ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]"
-                    : "bg-sunset-soft text-sunset-flame"
+                    ? "bg-sunset text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]"
+                    : "bg-sunset-soft text-brand-600"
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -165,7 +165,7 @@ export default function ServicesStep({ services = [], onChange, currency }) {
                     className="card p-3.5 sm:p-4"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="h-9 w-9 shrink-0 rounded-xl grid place-items-center bg-sunset-soft text-sunset-flame">
+                      <span className="h-9 w-9 shrink-0 rounded-xl grid place-items-center bg-sunset-soft text-brand-600">
                         <Icon className="w-[18px] h-[18px]" strokeWidth={1.8} />
                       </span>
                       {custom ? (
@@ -239,7 +239,7 @@ export default function ServicesStep({ services = [], onChange, currency }) {
         transition={SPRING}
         className="group mt-4 w-full rounded-2xl border border-dashed border-ink-900/15 hover:border-sunset-flame/50 hover:bg-ink-900/[0.04] py-3.5 font-semibold text-ink-800 inline-flex items-center justify-center gap-1.5 transition-colors"
       >
-        <Plus className="w-4 h-4 text-sunset-flame transition-transform duration-500 ease-spring group-hover:rotate-90" />
+        <Plus className="w-4 h-4 text-brand-600 transition-transform duration-500 ease-spring group-hover:rotate-90" />
         Add your own
       </motion.button>
     </div>

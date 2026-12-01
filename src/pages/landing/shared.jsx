@@ -81,7 +81,7 @@ export function Marker({ children, className = "" }) {
         aria-hidden
         viewBox="0 0 300 20"
         preserveAspectRatio="none"
-        className="absolute -bottom-[0.08em] left-0 z-0 h-[0.32em] w-full text-brand-500"
+        className="absolute -bottom-[0.08em] left-0 z-0 h-[0.32em] w-full text-brand-600"
       >
         <path d="M2 14 C 70 4, 160 4, 298 10" stroke="currentColor" strokeWidth="8" strokeLinecap="round" fill="none" />
       </svg>

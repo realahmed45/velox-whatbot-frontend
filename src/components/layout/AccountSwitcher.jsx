@@ -108,7 +108,7 @@ function AccountRows({ state, close }) {
               >
                 {planBadge(a)}
               </span>
-              {isActive && <Check className="h-4 w-4 shrink-0 text-brand-500" strokeWidth={2.5} />}
+              {isActive && <Check className="h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.5} />}
             </button>
           );
         })}
@@ -119,7 +119,7 @@ function AccountRows({ state, close }) {
           disabled={busy}
           className="group flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-neutral-100 disabled:opacity-60"
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-dashed border-brand-500/50 text-brand-500">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-dashed border-brand-500/50 text-brand-600">
             <Plus className="h-4 w-4 transition-transform duration-300 ease-spring group-hover:rotate-90" />
           </span>
           <span className="min-w-0">

@@ -17,7 +17,7 @@ export default function StatCard({
   className,
 }) {
   const tileMap = {
-    brand: "bg-[#FFF1EA] text-brand-500 ring-brand-500/10",
+    brand: "bg-[#FFF1EA] text-brand-600 ring-brand-500/10",
     accent: "bg-amber-500/10 text-amber-600 ring-amber-500/10",
     emerald: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/10",
     amber: "bg-amber-500/10 text-amber-600 ring-amber-500/10",

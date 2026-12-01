@@ -65,7 +65,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
   return (
     <div className={`${panel} flex flex-col overflow-hidden ${className}`}>
       <div className="flex items-center gap-3 border-b border-neutral-100 px-4 py-3 sm:px-5">
-        <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-ink-950 text-brand-500">
+        <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-ink-950 text-brand-600">
           <Bot className="h-5 w-5" strokeWidth={1.9} />
           <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
         </div>
@@ -150,7 +150,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
                   {!m.fromTraining && m.question && onTeach && (
                     <button
                       onClick={() => onTeach(m.question)}
-                      className="text-[12px] font-semibold text-brand-500 underline-offset-2 transition-colors hover:text-brand-600 hover:underline"
+                      className="text-[12px] font-semibold text-brand-600 underline-offset-2 transition-colors hover:text-brand-600 hover:underline"
                     >
                       Teach it the exact answer
                     </button>

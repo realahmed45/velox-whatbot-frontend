@@ -23,7 +23,7 @@ const COLORS = {
   purple: { text: "text-purple-600", dot: "!bg-purple-400" },
   indigo: { text: "text-indigo-600", dot: "!bg-indigo-400" },
   yellow: { text: "text-amber-600", dot: "!bg-amber-400" },
-  orange: { text: "text-sunset-flame", dot: "!bg-sunset-flame" },
+  orange: { text: "text-brand-600", dot: "!bg-sunset-flame" },
   pink: { text: "text-pink-600", dot: "!bg-pink-400" },
   gray: { text: "text-ink-600", dot: "!bg-ink-400" },
   green: { text: "text-emerald-600", dot: "!bg-emerald-400" },
@@ -150,7 +150,7 @@ export const EndFlowNode = ({ data, selected }) => (
 
 // ── Trigger nodes (entry points — source handle only) ───────────────────────
 const triggerStyle = (selected) =>
-  `${baseStyle} p-3.5 !bg-sunset text-white border-white/30 ${
+  `${baseStyle} p-3.5 !bg-sunset text-onbrand border-white/30 ${
     selected
       ? "ring-2 ring-sunset-flame/70 ring-offset-2 ring-offset-white/80 shadow-[0_18px_40px_-14px_rgb(var(--brand-600)/0.6)]"
       : "ring-1 ring-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_32px_-14px_rgb(var(--brand-600)/0.55)]"

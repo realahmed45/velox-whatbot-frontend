@@ -205,7 +205,7 @@ export default function TimezonePicker({ value, onChange, className }) {
             </span>
           )}
         </span>
-        <ChevronDown className={clsx("h-4 w-4 text-ink-400 transition-transform duration-500 ease-spring", open && "rotate-180 text-sunset-flame")} />
+        <ChevronDown className={clsx("h-4 w-4 text-ink-400 transition-transform duration-500 ease-spring", open && "rotate-180 text-brand-600")} />
       </button>
 
       {open && (
@@ -243,7 +243,7 @@ export default function TimezonePicker({ value, onChange, className }) {
               >
                 <span className="flex items-center gap-2">
                   {o.tz === value ? (
-                    <Check className="h-3.5 w-3.5 text-sunset-flame" strokeWidth={2.5} />
+                    <Check className="h-3.5 w-3.5 text-brand-600" strokeWidth={2.5} />
                   ) : (
                     <span className="w-3.5 h-3.5" />
                   )}

@@ -23,10 +23,10 @@ export const AUTH_LINK =
 export const AUTH_EYE =
   "absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-[#FFF1EA] hover:text-ink-950";
 /** Orange full stop used at the end of every auth title. */
-export const AUTH_DOT = "text-brand-500";
+export const AUTH_DOT = "text-brand-600";
 /** Icon tile above a title (forgot / reset / verify). */
 export const AUTH_ICON =
-  "mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-ink-950 text-brand-500";
+  "mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-ink-950 text-brand-600";
 
 export function AuthDivider({ children = "or" }) {
   return (
@@ -55,7 +55,7 @@ function PanelMockup() {
           <p className="truncate text-[11.5px] text-neutral-500">Airbnb · Deluxe Ocean · Fri – Sun</p>
         </div>
         <span className="inline-flex items-center gap-1 rounded-full bg-ink-950 px-2.5 py-1 text-[11px] font-semibold text-white">
-          <Check className="h-3 w-3 text-brand-500" strokeWidth={3} /> Answered
+          <Check className="h-3 w-3 text-brand-600" strokeWidth={3} /> Answered
         </span>
       </div>
       <div className="space-y-3 px-4 py-4">
@@ -64,14 +64,14 @@ function PanelMockup() {
         </div>
         <div className="ml-auto max-w-[85%]">
           <p className="mb-1 flex items-center justify-end gap-1.5 text-[10.5px] font-semibold text-neutral-500">
-            <span className="rounded bg-ink-950 px-1.5 py-px text-[9.5px] font-bold tracking-[0.06em] text-brand-500">AI</span>
+            <span className="rounded bg-ink-950 px-1.5 py-px text-[9.5px] font-bold tracking-[0.06em] text-brand-600">AI</span>
             Botlify
           </p>
           <div className="rounded-2xl rounded-tr-md bg-brand-500 px-3.5 py-2.5 text-[13px] font-medium leading-relaxed">
             Hi Maya! Your room is free that morning, so early check-in from 12pm is on us. See you Friday.
           </div>
           <p className="mt-1.5 flex items-center justify-end gap-1 text-[11px] font-medium text-neutral-500">
-            <CheckCheck className="h-3 w-3 text-brand-500" strokeWidth={2.5} /> Sent in 6s
+            <CheckCheck className="h-3 w-3 text-brand-600" strokeWidth={2.5} /> Sent in 6s
           </p>
         </div>
       </div>
@@ -142,7 +142,7 @@ export default function AuthLayout() {
             The channel manager for hotels
           </p>
           <h2 className="mt-7 max-w-lg text-[48px] font-semibold leading-[0.95] tracking-[-0.05em] xl:text-[60px]">
-            Every calendar in sync. <span className="text-brand-500">Every guest answered.</span>
+            Every calendar in sync. <span className="text-brand-600">Every guest answered.</span>
           </h2>
           <ul className="mt-8 max-w-md space-y-3">
             {POINTS.map((p) => (

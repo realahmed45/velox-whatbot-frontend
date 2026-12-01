@@ -138,12 +138,12 @@ export default function PropertyPage() {
     <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="group flex items-center gap-3.5 min-w-0">
-          <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] ${hop}`}>
+          <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] ${hop}`}>
             <Hotel className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
             <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
-              Property &amp; <span className="text-brand-500">Rooms</span>
+              Property &amp; <span className="text-brand-600">Rooms</span>
             </h1>
             <p className="text-sm text-black/55">
               Your hotel's details, rooms, rates and availability.
@@ -228,7 +228,7 @@ function SetupCards({ onDone, onCancel }) {
             onClick={() => setMode("import")}
             className="card-hover text-left p-6 group active:scale-[0.98]"
           >
-            <div className={`grid h-12 w-12 place-items-center rounded-xl bg-brand-500 text-white shadow-[0_10px_24px_-10px_rgb(var(--brand-500)/0.6)] mb-4 ${hop}`}>
+            <div className={`grid h-12 w-12 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[0_10px_24px_-10px_rgb(var(--brand-500)/0.6)] mb-4 ${hop}`}>
               <CloudDownload className="w-6 h-6" strokeWidth={1.8} />
             </div>
             <p className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">
@@ -238,7 +238,7 @@ function SetupCards({ onDone, onCancel }) {
               Already listed on an OTA? Pull your property, rooms and rates in
               one click — and keep availability synced both ways.
             </p>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-500 mt-4">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 mt-4">
               Import my property <Plus className="w-3.5 h-3.5 transition-transform duration-500 ease-spring group-hover:rotate-90" />
             </span>
           </Spotlight>
@@ -247,7 +247,7 @@ function SetupCards({ onDone, onCancel }) {
             onClick={() => setMode("manual")}
             className="card-hover text-left p-6 group active:scale-[0.98]"
           >
-            <div className={`grid h-12 w-12 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500 mb-4 ${hop}`}>
+            <div className={`grid h-12 w-12 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 mb-4 ${hop}`}>
               <Building2 className="w-6 h-6" strokeWidth={1.8} />
             </div>
             <p className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">Set up manually</p>
@@ -255,7 +255,7 @@ function SetupCards({ onDone, onCancel }) {
               Not on an OTA yet? Add your hotel and rooms yourself in a couple
               of minutes — you can connect OTAs later.
             </p>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-500 mt-4">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 mt-4">
               Create my property <Plus className="w-3.5 h-3.5 transition-transform duration-500 ease-spring group-hover:rotate-90" />
             </span>
           </Spotlight>
@@ -356,7 +356,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
           </p>
           <button
             onClick={onManual}
-            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group mt-5 min-h-[44px]"
+            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group mt-5 min-h-[44px]"
           >
             <Building2 className={`w-4 h-4 ${hop}`} /> Set up manually
           </button>
@@ -390,7 +390,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
                 <button
                   onClick={() => doImport(p)}
                   disabled={!!importing}
-                  className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] px-3.5 py-2 text-xs disabled:opacity-60"
+                  className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] px-3.5 py-2 text-xs disabled:opacity-60"
                 >
                   {importing === p.channexId ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -553,7 +553,7 @@ function ManualCreateForm({ onBack, onDone }) {
           <p className="text-sm text-amber-800 mt-1">{limitError}</p>
           <Link
             to="/dashboard/billing"
-            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-3 min-h-[40px] px-3.5 py-2 text-xs"
+            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] mt-3 min-h-[40px] px-3.5 py-2 text-xs"
           >
             See upgrade options
           </Link>
@@ -564,7 +564,7 @@ function ManualCreateForm({ onBack, onDone }) {
       <button
         onClick={submit}
         disabled={saving || !!limitError}
-        className="mt-5 btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
+        className="mt-5 btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
       >
         {saving ? (
           <Loader2 className="w-4 h-4 animate-spin" />
@@ -642,7 +642,7 @@ function PropertyEditor({ property, onChanged }) {
       <Reveal>
       <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
         <div className="mb-5"><div className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Building2 className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Property details</p>
@@ -740,7 +740,7 @@ function PropertyEditor({ property, onChanged }) {
           <button
             onClick={saveDetails}
             disabled={saving}
-            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
+            className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
           >
             {saving ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -829,7 +829,7 @@ function PhotosCard({ property, onChanged }) {
     <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Camera className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Photos</p>
@@ -861,7 +861,7 @@ function PhotosCard({ property, onChanged }) {
           onClick={() => fileRef.current?.click()}
           className="group flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink-900/10 bg-white/40 px-4 py-8 text-center transition-colors hover:border-brand-500/40 hover:bg-white/80"
         >
-          <span className={`grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500 ${hop}`}>
+          <span className={`grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 ${hop}`}>
             <Camera className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <span className="text-sm text-ink-500">
@@ -950,14 +950,14 @@ function RoomsSection({ property }) {
     <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <BedDouble className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Rooms</p>
         </div>
         <button
           onClick={() => setEditing({})}
-          className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] px-3.5 py-2 text-xs"
+          className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] px-3.5 py-2 text-xs"
         >
           <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add room
         </button>
@@ -973,7 +973,7 @@ function RoomsSection({ property }) {
         <div className="text-center py-10 rounded-xl border-2 border-dashed border-ink-900/10 bg-white/40">
           <div className="relative mx-auto mb-3 grid h-14 w-14 place-items-center">
             <span aria-hidden className="absolute inset-0 rounded-full bg-brand-500 opacity-20 blur-2xl" />
-            <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500">
+            <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600">
               <BedDouble className="w-6 h-6" strokeWidth={1.8} />
             </span>
           </div>
@@ -1344,7 +1344,7 @@ function TransfersSettingsCard({ property, onChanged }) {
     <Reveal>
     <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="group flex items-center gap-3 mb-5">
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500 ${hop}`}>
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 ${hop}`}>
           <Plane className="h-5 w-5" strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
@@ -1439,7 +1439,7 @@ function TransfersSettingsCard({ property, onChanged }) {
         <button
           onClick={save}
           disabled={saving}
-          className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
+          className="btn bg-brand-500 text-onbrand shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px] disabled:opacity-60"
         >
           {saving ? (
             <Loader2 className="w-4 h-4 animate-spin" />

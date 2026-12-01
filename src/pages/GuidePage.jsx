@@ -59,14 +59,14 @@ const THEME = {
   sub: "text-ink-500",
   lead: "text-ink-800",
   card: "card",
-  tile: "bg-sunset-soft text-sunset-flame",
+  tile: "bg-sunset-soft text-brand-600",
   chip: "bg-ink-900/[0.05] text-ink-500 ring-1 ring-ink-900/[0.06]",
   inset: "bg-ink-900/[0.03] ring-1 ring-ink-900/[0.06]",
   divide: "divide-ink-900/[0.06]",
   thead: "bg-white/70 text-ink-700",
-  eyebrow: "text-sunset-flame",
+  eyebrow: "text-brand-600",
   code: "text-ink-800 bg-ink-900/[0.06]",
-  link: "text-sunset-flame hover:text-sunset-magenta decoration-sunset-flame/30",
+  link: "text-brand-600 hover:text-brand-600 decoration-sunset-flame/30",
   secondaryBtn: "btn-secondary",
 };
 const ThemeCtx = createContext(THEME);
@@ -134,7 +134,7 @@ function Bullets({ items }) {
     <ul className="space-y-2">
       {items.map((x, i) => (
         <li key={i} className="flex items-start gap-2.5">
-          <span className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+          <span className="mt-[3px] grid h-4 w-4 shrink-0 place-items-center rounded-full bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
             <Check className="w-2.5 h-2.5" strokeWidth={3} />
           </span>
           <span className="text-ink-700">{x}</span>
@@ -147,7 +147,7 @@ function Bullets({ items }) {
 function Note({ icon: Icon = Info, tone = "brand", title, children }) {
   const t = useT();
   const tones = {
-    brand: "border-sunset-flame/20 bg-sunset-soft text-sunset-flame",
+    brand: "border-sunset-flame/20 bg-sunset-soft text-brand-600",
     amber: "border-amber-200 bg-amber-50/70 text-amber-600",
     ink: "border-ink-900/[0.08] bg-white/60 text-ink-500",
   };
@@ -282,7 +282,7 @@ function GuideNav() {
                     strokeWidth={1.8}
                     className={`w-4 h-4 shrink-0 transition-transform duration-500 ease-spring group-hover:rotate-[-10deg] group-hover:scale-110 ${
                       on
-                        ? "text-sunset-flame"
+                        ? "text-brand-600"
                         : "text-ink-300 group-hover:text-ink-500"
                     }`}
                   />
@@ -643,7 +643,7 @@ export default function GuidePage() {
                     <Card key={s.title}>
                       <div className="flex gap-4">
                         <div className="flex flex-col items-center gap-2 shrink-0">
-                          <span className="w-10 h-10 rounded-xl bg-sunset text-white font-display font-semibold tabular-nums flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-[-6deg]">
+                          <span className="w-10 h-10 rounded-xl bg-sunset text-onbrand font-display font-semibold tabular-nums flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-[-6deg]">
                             {i + 1}
                           </span>
                           <Icon className={`w-4 h-4 text-ink-300`} strokeWidth={1.8} />
@@ -941,7 +941,7 @@ export default function GuidePage() {
 
               <div className="not-prose card relative overflow-hidden rounded-3xl">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-ink-900/[0.06]">
-                  <Terminal className="w-4 h-4 text-sunset-flame" strokeWidth={1.8} />
+                  <Terminal className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
                   <span className="text-xs font-semibold text-ink-900">
                     Botlify Agent
                   </span>
@@ -961,19 +961,19 @@ export default function GuidePage() {
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   >
                   <div className="flex justify-end">
-                    <span className="max-w-[85%] rounded-2xl rounded-br-md bg-sunset text-white text-sm px-4 py-2.5 leading-snug shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgb(var(--brand-600)/0.6)]">
+                    <span className="max-w-[85%] rounded-2xl rounded-br-md bg-sunset text-onbrand text-sm px-4 py-2.5 leading-snug shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgb(var(--brand-600)/0.6)]">
                       {active.you}
                     </span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="w-7 h-7 rounded-full bg-sunset-soft flex items-center justify-center shrink-0">
-                      <Bot className="w-3.5 h-3.5 text-sunset-flame" strokeWidth={1.8} />
+                      <Bot className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} />
                     </span>
                     <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-ink-900/[0.04] ring-1 ring-ink-900/[0.06] px-4 py-2.5">
                       <p className="text-sm text-ink-800 leading-snug">
                         {active.bot}
                       </p>
-                      <p className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-sunset-flame">
+                      <p className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-600">
                         <Shield className="w-3 h-3" /> {active.kind}
                       </p>
                     </div>
@@ -1042,7 +1042,7 @@ export default function GuidePage() {
                   Drop Deluxe Double from $95 to $85?”
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-sunset rounded-lg px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-onbrand bg-sunset rounded-lg px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
                     <Check className="w-3.5 h-3.5" /> Approve
                   </span>
                   <span className={`inline-flex items-center gap-1.5 text-xs font-semibold rounded-lg px-3 py-1.5 ${t.chip}`}>
@@ -1210,7 +1210,7 @@ export default function GuidePage() {
                         Closed by the AI — WhatsApp or your direct page
                       </td>
                       <td className="px-4 py-3.5 align-top">
-                        <span className="inline-block rounded-full bg-sunset text-white font-semibold tabular-nums px-2.5 py-1 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+                        <span className="inline-block rounded-full bg-sunset text-onbrand font-semibold tabular-nums px-2.5 py-1 text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
                           10%
                         </span>
                       </td>
@@ -1362,14 +1362,14 @@ export default function GuidePage() {
                   </div>
                   <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] text-ink-500">
                     <span className="inline-flex items-center gap-1.5">
-                      <Check className="w-3 h-3 text-sunset-flame" /> Free Launch plan
+                      <Check className="w-3 h-3 text-brand-600" /> Free Launch plan
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Check className="w-3 h-3 text-sunset-flame" /> 0% on OTA
+                      <Check className="w-3 h-3 text-brand-600" /> 0% on OTA
                       bookings
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Check className="w-3 h-3 text-sunset-flame" /> Cancel anytime
+                      <Check className="w-3 h-3 text-brand-600" /> Cancel anytime
                     </span>
                   </p>
                 </div>

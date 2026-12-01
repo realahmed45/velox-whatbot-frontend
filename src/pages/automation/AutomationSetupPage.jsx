@@ -91,7 +91,7 @@ function ExampleRow({ text, onUse }) {
   return (
     <div className="flex items-start gap-2 rounded-xl bg-sunset-soft ring-1 ring-sunset-flame/15 px-3 py-2 mt-1.5">
       <p className="text-xs text-ink-600 leading-relaxed flex-1 min-w-0">
-        <span className="font-semibold text-sunset-flame">Example: </span>
+        <span className="font-semibold text-brand-600">Example: </span>
         {text}
       </p>
       <button

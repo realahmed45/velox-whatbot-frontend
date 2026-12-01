@@ -50,7 +50,7 @@ export default function Hero() {
             Your guests message.
             <br />
             <span className="text-white/45">Botlify </span>
-            <span className="relative inline-block text-brand-500">
+            <span className="relative inline-block text-brand-600">
               answers.
               <motion.span
                 aria-hidden
@@ -115,7 +115,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.9, ease: EASE }}
             className="absolute -left-10 -top-6 hidden items-center gap-3 rounded-2xl bg-white p-3 pr-4 text-ink-950 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)] xl:flex"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink-950 text-brand-500">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink-950 text-brand-600">
               <CalendarCheck2 className="h-4.5 w-4.5" />
             </span>
             <span>

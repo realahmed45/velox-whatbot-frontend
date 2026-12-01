@@ -13,7 +13,7 @@ export default function FlowListSidebar({
         <span className="hidden md:inline font-display font-semibold tracking-[-0.01em] text-sm text-ink-800">Flows</span>
         <button
           onClick={onNew}
-          className="group w-9 h-9 grid place-items-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-8px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 transition-all duration-300 ease-spring"
+          className="group w-9 h-9 grid place-items-center rounded-xl bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-8px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 transition-all duration-300 ease-spring"
           title="New flow"
           aria-label="New flow"
         >
@@ -39,7 +39,7 @@ export default function FlowListSidebar({
             <GitBranch
               className={clsx(
                 "w-4 h-4 md:w-3.5 md:h-3.5 mt-0.5 flex-shrink-0 transition-transform duration-500 ease-spring group-hover:rotate-[-12deg]",
-                currentFlowId === flow._id && "text-sunset-flame",
+                currentFlowId === flow._id && "text-brand-600",
               )}
             />
             <div className="hidden md:block min-w-0">

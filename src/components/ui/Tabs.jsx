@@ -45,7 +45,7 @@ export default function Tabs({ value, onChange, items, className }) {
                 <item.icon
                   className={clsx(
                     "h-4 w-4 transition-transform duration-300 ease-spring group-hover:-translate-y-px",
-                    active && "text-brand-500",
+                    active && "text-brand-600",
                   )}
                   strokeWidth={1.9}
                 />
@@ -55,7 +55,7 @@ export default function Tabs({ value, onChange, items, className }) {
                 <span
                   className={clsx(
                     "rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums transition-colors",
-                    active ? "bg-brand-500 text-white" : "bg-black/[0.06] text-neutral-500",
+                    active ? "bg-brand-500 text-onbrand" : "bg-black/[0.06] text-neutral-500",
                   )}
                 >
                   {item.count}
