@@ -52,9 +52,11 @@ export default {
         // Surfaces: white in light mode, deep grey in the app's dark mode.
         white: v("white"),
         offwhite: v("offwhite"),
+        peach: v("peach"),
+        cream: v("canvas-rgb"),
         canvas: v("canvas-rgb"),
         // Text on orange: always near-black (6.4:1), in light and dark mode.
-        onbrand: "#0A0A0A",
+        onbrand: "#111111",
       },
       // Half-step sizes used by the lean UI pass (w-4.5, h-4.5, translate-x-4.5).
       // Tailwind's default scale jumps 4 → 5, which is a visible 4px step on
@@ -63,15 +65,13 @@ export default {
         4.5: "1.125rem",
       },
       fontFamily: {
-        // One modern grotesk everywhere (Geist), Inter as fallback.
-        sans: ["Geist", "Inter", "system-ui", "sans-serif"],
-        display: ["Geist", "Inter", "system-ui", "sans-serif"],
-        // Old editorial-serif call sites now render in Geist (see index.css).
-        serif: ["Geist", "Inter", "system-ui", "sans-serif"],
-        mono: ["'Geist Mono'", "'JetBrains Mono'", "ui-monospace", "monospace"],
-        geist: ["Geist", "Inter", "system-ui", "sans-serif"],
-        // The wordmark only: an antique, hotel-crest serif.
-        crest: ["Fraunces", "Georgia", "serif"],
+        // Body: Inter. Headlines: Bricolage Grotesque, heavy and tight.
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "Inter", "system-ui", "sans-serif"],
+        serif: ["'Bricolage Grotesque'", "Inter", "system-ui", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+        geist: ["Inter", "system-ui", "sans-serif"],
+        crest: ["'Bricolage Grotesque'", "Inter", "sans-serif"],
       },
       transitionTimingFunction: {
         spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",

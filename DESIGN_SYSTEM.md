@@ -1,3 +1,39 @@
+# >>> THE BOTLIFY DESIGN (Dec 2026, from the owner's landing design) — ONE THEME FOR EVERY SCREEN <<<
+
+This section overrides everything else in this file.
+
+**Palette (tokens in src/theme/themes.js):** page canvas cream `bg-cream`/`bg-canvas` (#FFFCF7); alternate sections
+peach `bg-offwhite` (#FFF3E8); peach tint `bg-peach` (#FFE8D6); brand orange `bg-brand-500` (#F97316); ink `ink-950`
+(#111111); white cards `bg-white`. Orange TEXT = `text-brand-600`; giant display words may use `text-brand-500`.
+Text on orange = `text-onbrand` (near-black). Black (`bg-ink-950`) is an accent surface only: one card in a set, a
+toggle's active pill, a small badge — never a whole page, never the hero's main visual.
+
+**Type:** headlines `font-display font-extrabold tracking-[-0.045em] leading-[0.95] text-ink-950` (Bricolage
+Grotesque), sizes from 28px (app page titles) to 96px (marketing hero). Body Inter `text-ink-600`/`text-ink-700`.
+Kicker: `text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600`.
+
+**Shapes & lines:** thin DARK outlines are the signature — cards `rounded-[20px] border border-ink-950 bg-white`.
+Variants in a set rotate: white / peach / orange / (one) ink. Hard offset shadow for featured cards: an orange block
+offset 10–12px behind (`shadow-[10px_10px_0_0_rgb(var(--brand-500))]`). Dividers: `border-ink-950/70` hairlines.
+Hotel motifs used as UI: key tags (hole punch circle, rounded bottom), ticket stubs with a dashed perforation and a
+"STEP 1" stub, room-key cards ("10 rooms max", "↑ INSERT"), a door hanger.
+
+**Controls:** buttons are PILLS. Primary `rounded-full bg-brand-500 text-onbrand font-semibold h-12 px-6`
+(+ hover:-translate-y-0.5); secondary `rounded-full border-[1.5px] border-ink-950 text-ink-950 bg-transparent
+hover:bg-ink-950 hover:text-white`. Chips: `rounded-full border border-ink-950 px-4 h-10`; selected chip orange.
+Segmented toggle: outer `rounded-full border border-ink-950 p-1`, active pill `bg-ink-950 text-white`.
+Inputs: `rounded-xl border border-ink-950/80 bg-white h-12 px-4 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15`.
+Accordion rows: question in Inter semibold, orange "+", dark hairline between rows.
+
+**Motion:** subtle and physical — hover lift 2–4px, key tags swing/lift, staggered fade-up reveals (once), ≤400ms,
+transform/opacity only, respect prefers-reduced-motion.
+
+**Mobile:** every screen must work at 360px wide and on short (≤700px tall) screens: stack grids, no horizontal page
+scroll, 44px touch targets, sticky bars never cover content, long tables scroll inside their box.
+
+**Logo:** "Folded Wing B" — orange angular B on a #111 rounded tile (`BotlifyMark`), wordmark "botlify." in the
+display face with an orange dot (`Logo`).
+
 # Botlify 2026 — "Bali sunset" design system
 
 > **Dec 2026 redesign — ORANGE, WHITE, BLACK (this overrides everything below).**

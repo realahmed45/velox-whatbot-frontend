@@ -1,64 +1,27 @@
 /**
- * BotlifyMark — the Botlify app-icon mark: a bold lowercase "b" whose bowl
- * holds a hotel KEYHOLE (hospitality, the guest's room), crowned by a
- * four-point AI SPARK, on a fiery orange tile with a soft top-left light and a
- * fine inner rim. Built on a 48px grid; legible from 16px to hero size.
- * Colours are fixed brand orange (the logo doesn't change with dark mode).
+ * BotlifyMark — "Folded Wing B": a sharp, angular B whose right side folds
+ * like wings at rest, brand orange on a near-black rounded tile. Bold enough
+ * to stay crisp at favicon size. Colours are fixed (the logo never changes
+ * with dark mode).
  *
  * Props:
  *   size      px (width = height), default 36
- *   mono      no tile: the "b" + keyhole + spark in currentColor
+ *   mono      no tile: the B alone in currentColor
+ *   inverse   orange tile with a near-black B (for orange surfaces)
  *   className extra classes on the <svg>
- *   tile      ignored (kept for old call sites)
  */
-import { useId } from "react";
+const B_PATH =
+  "M28.3 24.2H56.7L80 35.8L68.3 55L85 67.5L71.7 90H28.3Z" +
+  "M40.8 35.8V49.5H55L62.5 43.3L55 35.8Z" +
+  "M40.8 60.8V77.5H62.5L70 68.3L61.7 60.8Z";
 
-export default function BotlifyMark({ size = 36, className = "", mono = false }) {
-  const uid = useId().replace(/:/g, "");
-  const fire = `blf-g-${uid}`;
-  const light = `blf-h-${uid}`;
-  const key = `blf-k-${uid}`;
-  const fg = mono ? "currentColor" : "#FFFFFF";
+export default function BotlifyMark({ size = 36, className = "", mono = false, inverse = false }) {
+  const tile = inverse ? "#F97316" : "#111111";
+  const fg = mono ? "currentColor" : inverse ? "#111111" : "#F97316";
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      role="img"
-      aria-label="Botlify"
-    >
-      <defs>
-        <linearGradient id={fire} x1="3" y1="1" x2="45" y2="47" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFB547" />
-          <stop offset="0.48" stopColor="#FF5A1F" />
-          <stop offset="1" stopColor="#C4260A" />
-        </linearGradient>
-        <radialGradient id={light} cx="0.25" cy="0.12" r="0.9">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.42" />
-          <stop offset="0.55" stopColor="#FFFFFF" stopOpacity="0" />
-        </radialGradient>
-        <mask id={key}>
-          <rect width="48" height="48" fill="#FFFFFF" />
-          <circle cx="27.2" cy="26.4" r="3.9" fill="#000000" />
-          <path d="M25.3 28.6h3.8l1.2 6.6h-6.2z" fill="#000000" />
-        </mask>
-      </defs>
-      {!mono && (
-        <>
-          <rect width="48" height="48" rx="13" fill={`url(#${fire})`} />
-          <rect width="48" height="48" rx="13" fill={`url(#${light})`} />
-          <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="1.5" />
-        </>
-      )}
-      <g mask={`url(#${key})`} fill={fg}>
-        <rect x="10.5" y="7" width="8" height="33.5" rx="4" />
-        <rect x="14.5" y="16.6" width="12.7" height="23.9" />
-        <circle cx="27.2" cy="28.55" r="11.95" />
-      </g>
-      <path d="M38.6 5.6l1.35 3.25 3.25 1.35-3.25 1.35-1.35 3.25-1.35-3.25-3.25-1.35 3.25-1.35z" fill={mono ? "currentColor" : "#FFF3D1"} />
+    <svg width={size} height={size} viewBox="0 0 113 113" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} role="img" aria-label="Botlify">
+      {!mono && <rect width="113" height="113" rx="26" fill={tile} />}
+      <path d={B_PATH} transform="translate(0 -0.6)" fill={fg} fillRule="evenodd" />
     </svg>
   );
 }
