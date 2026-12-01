@@ -1,8 +1,8 @@
 import BotlifyMark from "@/components/BotlifyMark";
 
 /**
- * Botlify logo — the crest (antique concierge bell crowned with a flame, on a
- * fiery orange medallion) + the "Botlify" wordmark in an antique hotel serif.
+ * Botlify logo — the keyhole-"b" app-icon mark (hotel keyhole + AI spark on a
+ * fiery orange tile) + a tight Geist wordmark ending in an orange spark dot.
  *
  * Props:
  *  - size: sm | md | lg | xl | 2xl
@@ -20,14 +20,14 @@ export default function Logo({ size = "md", showWordmark = true, dark = false, c
   const s = sizes[size] || sizes.md;
   return (
     <div className={`inline-flex items-center ${s.gap} ${className}`}>
-      <BotlifyMark size={s.px} className="shrink-0 drop-shadow-[0_6px_14px_rgba(255,90,31,0.35)]" />
+      <BotlifyMark size={s.px} className="shrink-0 drop-shadow-[0_8px_18px_rgba(255,90,31,0.4)]" />
       {showWordmark && (
         <span
-          className={`font-crest font-semibold leading-none tracking-[-0.02em] ${s.text} ${
+          className={`font-geist font-bold leading-none tracking-[-0.055em] ${s.text} ${
             dark ? "text-white" : "text-ink-950"
           }`}
         >
-          Botlify
+          botlify<span className="text-brand-500">.</span>
         </span>
       )}
     </div>
