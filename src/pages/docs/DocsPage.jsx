@@ -225,7 +225,7 @@ export default function DocsPage() {
                   {on && (
                     <motion.span
                       layoutId={mobile ? "docs-nav-m" : "docs-nav"}
-                      className="absolute inset-0 -z-10 rounded-lg bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_12px_-4px_rgba(15,23,42,0.12),inset_0_1px_0_#fff]"
+                      className="absolute inset-0 -z-10 rounded-lg bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff]"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     >
                       <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-sunset" />
@@ -241,7 +241,7 @@ export default function DocsPage() {
     ));
 
   return (
-    <div className="bg-[#FBFAF8] text-ink-900">
+    <div className="bg-canvas text-ink-900">
       {/* Header band */}
       <div className="relative isolate overflow-hidden border-b border-ink-900/[0.06]">
         <Aurora />
@@ -286,7 +286,7 @@ export default function DocsPage() {
         {/* Mobile nav toggle */}
         <button
           onClick={() => setNavOpen((v) => !v)}
-          className="lg:hidden fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-8px_rgba(255,61,119,0.6)] grid place-items-center transition-transform duration-300 ease-spring hover:scale-110 active:scale-95"
+          className="lg:hidden fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-8px_rgb(var(--brand-600)/0.6)] grid place-items-center transition-transform duration-300 ease-spring hover:scale-110 active:scale-95"
           aria-label="Table of contents"
         >
           <AnimatePresence mode="wait" initial={false}>

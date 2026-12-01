@@ -37,7 +37,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 // Sunset edge colour (flame stop) — solid so smoothstep segments that are
 // perfectly vertical/horizontal never lose their stroke.
-const EDGE = "#FF6A2B";
+const EDGE = "rgb(var(--brand-500))";
 const toolBtn =
   "btn-secondary group/tb text-xs gap-1 px-2.5 sm:px-3 py-1.5 shrink-0";
 const toolIcon =
@@ -332,7 +332,7 @@ function FlowBuilderInner() {
       <div className="flex-1 flex flex-col relative" ref={reactFlowWrapper}>
         {currentFlow ? (
           <>
-            <div className="min-h-[3rem] py-1.5 bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/70 shadow-[0_1px_0_rgba(15,23,42,0.05)] flex flex-wrap items-center justify-between px-2 sm:px-4 gap-x-3 gap-y-1.5 z-10">
+            <div className="min-h-[3rem] py-1.5 bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/70 shadow-[0_1px_0_rgb(var(--ink-950)/0.05)] flex flex-wrap items-center justify-between px-2 sm:px-4 gap-x-3 gap-y-1.5 z-10">
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
                 <button
                   onClick={() => navigate("/dashboard/automation")}
@@ -344,7 +344,7 @@ function FlowBuilderInner() {
                 <input
                   value={flowName}
                   onChange={(e) => setFlowName(e.target.value)}
-                  className="font-display font-semibold tracking-[-0.01em] text-ink-900 text-sm bg-transparent border-0 rounded-lg px-2 py-1 min-w-0 w-full max-w-[220px] ring-1 ring-transparent hover:bg-white/60 focus:ring-sunset-flame/40 focus:bg-white focus:outline-none focus:shadow-[0_0_0_4px_rgba(255,106,43,0.12)] transition-all"
+                  className="font-display font-semibold tracking-[-0.01em] text-ink-900 text-sm bg-transparent border-0 rounded-lg px-2 py-1 min-w-0 w-full max-w-[220px] ring-1 ring-transparent hover:bg-white/60 focus:ring-sunset-flame/40 focus:bg-white focus:outline-none focus:shadow-[0_0_0_4px_rgb(var(--brand-500)/0.12)] transition-all"
                   placeholder="Flow name"
                 />
                 <span
@@ -468,7 +468,7 @@ function FlowBuilderInner() {
                   fitView
                   fitViewOptions={{ padding: 0.3, maxZoom: 1 }}
                   proOptions={{ hideAttribution: true }}
-                  className="!bg-[#F7F5F2]/60"
+                  className="!bg-canvas/60"
                 >
                   <Background
                     color="#d9d3cc"
@@ -478,13 +478,13 @@ function FlowBuilderInner() {
                   />
                   <Controls
                     showInteractive={false}
-                    className="!bg-white/95 !border !border-white/80 !rounded-xl overflow-hidden !shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_10px_24px_-12px_rgba(15,23,42,0.25)]"
+                    className="!bg-white/95 !border !border-white/80 !rounded-xl overflow-hidden !shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_10px_24px_-12px_rgb(var(--ink-950)/0.25)]"
                   />
                   <MiniMap
                     pannable
                     zoomable
-                    className="!hidden sm:!block !bg-white/95 !rounded-2xl !border !border-white/80 overflow-hidden !shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_10px_24px_-12px_rgba(15,23,42,0.25)]"
-                    nodeColor="#FF6A2B"
+                    className="!hidden sm:!block !bg-white/95 !rounded-2xl !border !border-white/80 overflow-hidden !shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_10px_24px_-12px_rgb(var(--ink-950)/0.25)]"
+                    nodeColor="rgb(var(--brand-500))"
                     maskColor="rgba(247,245,242,0.6)"
                   />
                 </ReactFlow>

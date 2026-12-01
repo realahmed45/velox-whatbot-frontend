@@ -36,7 +36,7 @@ export default function IntegrationsTabs() {
                   {isActive && (
                     <motion.span
                       layoutId="integrations-tab-pill"
-                      className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_12px_-4px_rgba(15,23,42,0.12),inset_0_1px_0_#fff]"
+                      className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff]"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}

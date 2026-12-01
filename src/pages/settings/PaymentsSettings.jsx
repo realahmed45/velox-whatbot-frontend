@@ -80,10 +80,10 @@ export default function PaymentsSettings() {
       <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-neutral-100">
-            <Wallet className="h-5 w-5 text-[#0A0A0A]" />
+            <Wallet className="h-5 w-5 text-ink-950" />
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="text-[16px] font-semibold text-[#0A0A0A]">Take payments when your AI books</h3>
+            <h3 className="text-[16px] font-semibold text-ink-950">Take payments when your AI books</h3>
             <p className="text-[14px] text-neutral-500 mt-0.5">
               Guests get a secure link for QRIS, bank transfer, GoPay / OVO / DANA or card. The money goes into your own
               account; Botlify's fee is taken off automatically, so there's nothing to invoice.
@@ -117,7 +117,7 @@ export default function PaymentsSettings() {
                   })
                 }
                 disabled={busy === "connect"}
-                className="h-11 rounded-xl bg-[#0A0A0A] px-5 text-[14px] font-semibold text-white disabled:opacity-60 inline-flex items-center justify-center gap-2"
+                className="h-11 rounded-xl bg-ink-950 px-5 text-[14px] font-semibold text-white disabled:opacity-60 inline-flex items-center justify-center gap-2"
               >
                 {busy === "connect" && <Loader2 className="h-4 w-4 animate-spin" />}
                 Set up payments
@@ -159,10 +159,10 @@ export default function PaymentsSettings() {
 
       {s.connected && (
         <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6 space-y-5">
-          <h3 className="text-[16px] font-semibold text-[#0A0A0A]">How guests pay</h3>
+          <h3 className="text-[16px] font-semibold text-ink-950">How guests pay</h3>
           <label className="flex items-center justify-between gap-4">
             <span>
-              <span className="block text-[14px] font-medium text-[#0A0A0A]">Send a payment link when the AI books</span>
+              <span className="block text-[14px] font-medium text-ink-950">Send a payment link when the AI books</span>
               <span className="block text-[13px] text-neutral-500">Off = guests pay at the property.</span>
             </span>
             <input
@@ -174,11 +174,11 @@ export default function PaymentsSettings() {
                   setS(data);
                 })
               }
-              className="h-5 w-5 accent-[#0A0A0A]"
+              className="h-5 w-5 accent-ink-950"
             />
           </label>
           <div>
-            <span className="block text-[14px] font-medium text-[#0A0A0A]">Amount taken online</span>
+            <span className="block text-[14px] font-medium text-ink-950">Amount taken online</span>
             <div className="mt-2 flex flex-wrap gap-2">
               {[100, 50, 30].map((d) => (
                 <button
@@ -190,7 +190,7 @@ export default function PaymentsSettings() {
                     })
                   }
                   className={`h-10 rounded-xl px-4 text-[13.5px] font-semibold border ${
-                    s.depositPercent === d ? "bg-[#0A0A0A] text-white border-[#0A0A0A]" : "border-neutral-200 text-neutral-700"
+                    s.depositPercent === d ? "bg-ink-950 text-white border-ink-950" : "border-neutral-200 text-neutral-700"
                   }`}
                 >
                   {d === 100 ? "Full amount" : `${d}% deposit`}
@@ -208,7 +208,7 @@ export default function PaymentsSettings() {
 
       {s.live && (
         <div className="rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6 space-y-3">
-          <h3 className="text-[16px] font-semibold text-[#0A0A0A] flex items-center gap-2">
+          <h3 className="text-[16px] font-semibold text-ink-950 flex items-center gap-2">
             <Link2 className="h-4 w-4" /> Send a payment link
           </h3>
           <p className="text-[13.5px] text-neutral-500">For a deposit, an extra, or anything else. Paste the link in any chat.</p>
@@ -239,7 +239,7 @@ export default function PaymentsSettings() {
                 })
               }
               disabled={busy === "link"}
-              className="h-11 rounded-xl bg-[#0A0A0A] px-5 text-[14px] font-semibold text-white disabled:opacity-60 inline-flex items-center justify-center gap-2"
+              className="h-11 rounded-xl bg-ink-950 px-5 text-[14px] font-semibold text-white disabled:opacity-60 inline-flex items-center justify-center gap-2"
             >
               {busy === "link" && <Loader2 className="h-4 w-4 animate-spin" />}
               Create link

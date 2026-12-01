@@ -16,7 +16,7 @@ export default function PayResultPage() {
         ) : (
           <XCircle className="mx-auto h-12 w-12 text-rose-500" />
         )}
-        <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+        <h1 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-ink-950">
           {ok ? "Payment received" : "Payment didn't go through"}
         </h1>
         <p className="mt-2 text-[15px] text-neutral-500">

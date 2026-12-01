@@ -61,7 +61,7 @@ export default function HolidayModeCard({ workspace, onSave }) {
   return (
     <div
       className={`card group mb-5 overflow-hidden p-6 transition-shadow duration-500 ${
-        enabled ? "shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.3),0_18px_40px_-18px_rgba(255,61,119,0.45)]" : ""
+        enabled ? "shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.3),0_18px_40px_-18px_rgb(var(--brand-600)/0.45)]" : ""
       }`}
     >
       {enabled && (
@@ -72,7 +72,7 @@ export default function HolidayModeCard({ workspace, onSave }) {
           <span
             className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
               enabled
-                ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgba(255,61,119,0.7)]"
+                ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]"
                 : "bg-ink-900/[0.05] text-ink-500"
             }`}
           >
@@ -94,13 +94,13 @@ export default function HolidayModeCard({ workspace, onSave }) {
           disabled={saving}
           className={`relative h-7 w-12 shrink-0 rounded-full transition-[background,box-shadow] duration-300 disabled:opacity-60 ${
             enabled
-              ? "bg-sunset shadow-[inset_0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(255,61,119,0.6)]"
-              : "bg-ink-900/[0.14] shadow-[inset_0_1px_2px_rgba(15,23,42,0.12)]"
+              ? "bg-sunset shadow-[inset_0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgb(var(--brand-600)/0.6)]"
+              : "bg-ink-900/[0.14] shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.12)]"
           }`}
           aria-label="Toggle away mode"
         >
           <span
-            className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-[0_2px_6px_rgba(15,23,42,0.25)] transition-all duration-500 ease-spring ${
+            className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-[0_2px_6px_rgb(var(--ink-950)/0.25)] transition-all duration-500 ease-spring ${
               enabled ? "translate-x-5" : "translate-x-0"
             }`}
           />

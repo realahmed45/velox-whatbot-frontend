@@ -16,12 +16,12 @@ export function Pricing() {
   const isAuthed = !!useAuthStore((s) => s.token);
 
   return (
-    <section id="pricing" className="scroll-mt-16 bg-[#0A0A0A] py-24 text-white sm:py-32">
+    <section id="pricing" className="scroll-mt-16 bg-ink-950 py-24 text-white sm:py-32">
       <div className={WRAP}>
         <Reveal className="mx-auto max-w-3xl text-center">
           <Eyebrow dark>Pricing</Eyebrow>
           <SectionTitle dark className="mt-5">
-            Three plans. <span className="text-[#FF5A1F]">No booking fees.</span>
+            Three plans. <span className="text-brand-500">No booking fees.</span>
           </SectionTitle>
           <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-white/60">
             Pick by the number of rooms. Every plan syncs your booking sites and lets your AI answer guests in their inbox.
@@ -32,7 +32,7 @@ export function Pricing() {
           <div role="radiogroup" aria-label="Billing cycle" className="relative inline-flex rounded-full bg-white/[0.08] p-1 ring-1 ring-white/10">
             <span
               aria-hidden
-              className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#FF5A1F] transition-transform duration-300 ease-out-expo ${
+              className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-brand-500 transition-transform duration-300 ease-out-expo ${
                 yearly ? "translate-x-full" : "translate-x-0"
               }`}
             />
@@ -47,7 +47,7 @@ export function Pricing() {
                 aria-checked={cycle === v}
                 onClick={() => setCycle(v)}
                 className={`relative z-10 h-10 w-[150px] rounded-full text-[13.5px] font-semibold transition-colors duration-200 sm:w-[170px] ${
-                  cycle === v ? "text-[#0A0A0A]" : "text-white/70 hover:text-white"
+                  cycle === v ? "text-ink-950" : "text-white/70 hover:text-white"
                 }`}
               >
                 {l}
@@ -64,16 +64,16 @@ export function Pricing() {
               <Reveal key={p.key} delay={i * 0.06}>
                 <div
                   className={`relative flex h-full flex-col rounded-[28px] p-7 ${
-                    featured ? "bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_40px_100px_-40px_rgba(255,90,31,0.7)]" : "bg-white text-[#0A0A0A]"
+                    featured ? "bg-brand-500 text-ink-950 shadow-[0_40px_100px_-40px_rgb(var(--brand-500)/0.7)]" : "bg-white text-ink-950"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-[17px] font-bold tracking-[-0.01em]">{p.name}</p>
                     {featured && (
-                      <span className="rounded-full bg-[#0A0A0A] px-3 py-1 text-[11.5px] font-bold text-white">Most popular</span>
+                      <span className="rounded-full bg-ink-950 px-3 py-1 text-[11.5px] font-bold text-white">Most popular</span>
                     )}
                   </div>
-                  <p className={`mt-1 text-[13.5px] ${featured ? "text-[#0A0A0A]/75" : "text-neutral-500"}`}>{p.tagline}</p>
+                  <p className={`mt-1 text-[13.5px] ${featured ? "text-ink-950/75" : "text-neutral-500"}`}>{p.tagline}</p>
                   <div className="mt-6 flex items-end gap-1.5">
                     <motion.span
                       key={cycle + p.key}
@@ -86,12 +86,12 @@ export function Pricing() {
                     </motion.span>
                     <span className="pb-1 text-[15px] font-semibold">/{yearly ? "year" : "month"}</span>
                   </div>
-                  <p className={`mt-3 text-[13px] font-semibold ${featured ? "text-[#0A0A0A]" : "text-[#FF5A1F]"}`}>{p.roomsLabel}</p>
+                  <p className={`mt-3 text-[13px] font-semibold ${featured ? "text-ink-950" : "text-brand-500"}`}>{p.roomsLabel}</p>
                   <ul className="mt-5 flex-1 space-y-2.5">
                     {p.highlights.map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-[14px] leading-snug">
-                        <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${featured ? "bg-white" : "bg-[#0A0A0A]"}`}>
-                          <Check className={`h-3 w-3 ${featured ? "text-[#FF5A1F]" : "text-[#FF5A1F]"}`} strokeWidth={3.5} />
+                        <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${featured ? "bg-white" : "bg-ink-950"}`}>
+                          <Check className={`h-3 w-3 ${featured ? "text-brand-500" : "text-brand-500"}`} strokeWidth={3.5} />
                         </span>
                         {f}
                       </li>
@@ -112,11 +112,11 @@ export function Pricing() {
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] text-white/60">
           Starter needs a 3rd channel? Add one for $10/month. 60+ rooms or several properties?{" "}
-          <a href="mailto:contactus@botlify.site" className="font-semibold text-white underline decoration-[#FF5A1F] decoration-2 underline-offset-4">
+          <a href="mailto:contactus@botlify.site" className="font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4">
             Contact us
           </a>
           .{" "}
-          <Link to="/pricing" className="font-semibold text-white underline decoration-[#FF5A1F] decoration-2 underline-offset-4 hover:text-[#FF5A1F]">
+          <Link to="/pricing" className="font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4 hover:text-brand-500">
             Compare plans
           </Link>
         </p>
@@ -166,27 +166,27 @@ const FAQS = [
 export function FAQ() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="scroll-mt-16 bg-white py-24 text-[#0A0A0A] sm:py-32">
+    <section id="faq" className="scroll-mt-16 bg-white py-24 text-ink-950 sm:py-32">
       <div className={`${WRAP} grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
         <Reveal>
           <Eyebrow>FAQ</Eyebrow>
           <SectionTitle className="mt-5">
-            Questions, <span className="text-[#FF5A1F]">answered.</span>
+            Questions, <span className="text-brand-500">answered.</span>
           </SectionTitle>
           <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-neutral-600">
             Something else on your mind?{" "}
-            <Link to="/help" className="font-semibold text-[#0A0A0A] underline decoration-[#FF5A1F] decoration-2 underline-offset-4">
+            <Link to="/help" className="font-semibold text-ink-950 underline decoration-brand-500 decoration-2 underline-offset-4">
               Visit help
             </Link>{" "}
             or{" "}
-            <Link to="/contact" className="font-semibold text-[#0A0A0A] underline decoration-[#FF5A1F] decoration-2 underline-offset-4">
+            <Link to="/contact" className="font-semibold text-ink-950 underline decoration-brand-500 decoration-2 underline-offset-4">
               talk to us
             </Link>
             .
           </p>
         </Reveal>
 
-        <ul className="border-t-2 border-[#0A0A0A]">
+        <ul className="border-t-2 border-ink-950">
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -203,8 +203,8 @@ export function FAQ() {
                   <span
                     className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-300 ease-out-expo ${
                       isOpen
-                        ? "rotate-45 bg-[#FF5A1F] text-[#0A0A0A]"
-                        : "bg-neutral-100 text-[#0A0A0A] group-hover:bg-[#0A0A0A] group-hover:text-white"
+                        ? "rotate-45 bg-brand-500 text-ink-950"
+                        : "bg-neutral-100 text-ink-950 group-hover:bg-ink-950 group-hover:text-white"
                     }`}
                   >
                     <Plus className="h-4 w-4" strokeWidth={2.5} />
@@ -235,7 +235,7 @@ export function FAQ() {
 export function FinalCTA() {
   const isAuthed = !!useAuthStore((s) => s.token);
   return (
-    <section className="relative overflow-hidden bg-[#FF5A1F] py-24 text-[#0A0A0A] sm:py-32">
+    <section className="relative overflow-hidden bg-brand-500 py-24 text-ink-950 sm:py-32">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#0A0A0A_1.2px,transparent_1.2px)] [background-size:22px_22px]"
@@ -245,7 +245,7 @@ export function FinalCTA() {
           <h2 className="text-balance text-[48px] font-semibold leading-[0.92] tracking-[-0.055em] sm:text-[80px] lg:text-[112px]">
             Let the AI take the inbox shift.
           </h2>
-          <p className="mt-8 max-w-xl text-[18px] font-medium leading-relaxed text-[#0A0A0A]/75 sm:text-[20px]">
+          <p className="mt-8 max-w-xl text-[18px] font-medium leading-relaxed text-ink-950/75 sm:text-[20px]">
             Connect your channels today and every guest gets an answer tonight.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">

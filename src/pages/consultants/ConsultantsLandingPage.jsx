@@ -24,7 +24,7 @@ export default function ConsultantsLandingPage() {
     : "/register?redirect=/dashboard/consultant";
 
   return (
-    <div className="relative isolate overflow-hidden bg-[#FBFAF8] text-ink-950">
+    <div className="relative isolate overflow-hidden bg-canvas text-ink-950">
       <Aurora />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[90vh] bg-dot-grid mask-fade-b opacity-50" />
 

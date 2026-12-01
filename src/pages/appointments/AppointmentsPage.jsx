@@ -479,7 +479,7 @@ export default function AppointmentsPage() {
                 type="checkbox"
                 checked={!!config?.requireApproval}
                 onChange={(e) => patchCfg("requireApproval", e.target.checked)}
-                className="w-4 h-4 accent-[#FF6A2B]"
+                className="w-4 h-4 accent-brand-500"
               />
               <span className="text-sm text-ink-700">
                 Hold bookings for my approval before confirming
@@ -498,7 +498,7 @@ export default function AppointmentsPage() {
                       type="checkbox"
                       checked={d.isOpen}
                       onChange={(e) => patchHour(i, "isOpen", e.target.checked)}
-                      className="w-4 h-4 accent-[#FF6A2B]"
+                      className="w-4 h-4 accent-brand-500"
                     />
                     <span className="text-sm font-medium text-ink-700 capitalize">
                       {d.day.slice(0, 3)}

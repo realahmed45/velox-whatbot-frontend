@@ -19,13 +19,13 @@ export function NotificationToast({ t, notification, onOpen }) {
         "pointer-events-auto relative w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-2xl transition-all duration-300 ease-out-expo",
         t.visible ? "translate-y-0 opacity-100 sm:translate-x-0" : "-translate-y-2 opacity-0 sm:translate-x-4 sm:translate-y-0",
         high
-          ? "bg-[#0A0A0A] text-white shadow-[0_24px_48px_-16px_rgba(10,10,10,0.55),0_0_0_1px_rgba(255,90,31,0.45)]"
-          : "bg-white text-neutral-900 shadow-[0_0_0_1px_rgba(10,10,10,0.08),0_20px_44px_-18px_rgba(10,10,10,0.3)]",
+          ? "bg-ink-950 text-white shadow-[0_24px_48px_-16px_rgb(var(--ink-950)/0.55),0_0_0_1px_rgb(var(--brand-500)/0.45)]"
+          : "bg-white text-neutral-900 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_20px_44px_-18px_rgb(var(--ink-950)/0.3)]",
       )}
       role="status"
       aria-live={high ? "assertive" : "polite"}
     >
-      <span aria-hidden className={clsx("absolute inset-y-0 left-0 w-1", high ? "bg-[#FF5A1F]" : "bg-[#FF5A1F]/70")} />
+      <span aria-hidden className={clsx("absolute inset-y-0 left-0 w-1", high ? "bg-brand-500" : "bg-brand-500/70")} />
       <button
         type="button"
         onClick={() => {
@@ -40,7 +40,7 @@ export function NotificationToast({ t, notification, onOpen }) {
             <span
               className={clsx(
                 "text-[10.5px] font-semibold uppercase tracking-[0.12em]",
-                high ? "text-[#FF8A5B]" : "text-[#FF5A1F]",
+                high ? "text-[#FF8A5B]" : "text-brand-500",
               )}
             >
               {high ? "Needs attention" : meta.label}
@@ -59,7 +59,7 @@ export function NotificationToast({ t, notification, onOpen }) {
             <span
               className={clsx(
                 "mt-2 inline-flex items-center gap-1 text-[12px] font-semibold transition-transform duration-300 ease-spring group-hover:translate-x-0.5",
-                high ? "text-[#FF8A5B]" : "text-[#FF5A1F]",
+                high ? "text-[#FF8A5B]" : "text-brand-500",
               )}
             >
               Open <ArrowUpRight className="h-3.5 w-3.5" />

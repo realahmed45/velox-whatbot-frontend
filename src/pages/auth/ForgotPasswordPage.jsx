@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
     <div>
       <Link
         to="/login"
-        className="group mb-8 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-600 transition-colors hover:text-[#0A0A0A]"
+        className="group mb-8 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-600 transition-colors hover:text-ink-950"
       >
         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
         Back to sign in
@@ -150,7 +150,7 @@ export default function ForgotPasswordPage() {
             </h1>
             <p className={AUTH_SUB}>
               We emailed a 4-digit code to{" "}
-              <span className="break-all font-semibold text-[#0A0A0A]">{email}</span>.
+              <span className="break-all font-semibold text-ink-950">{email}</span>.
               Enter it and choose a new password.
             </p>
             <form onSubmit={resetPassword} className="mt-8 space-y-5">
@@ -231,7 +231,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="button"
                 onClick={sendCode}
-                className="min-h-[40px] w-full text-[13px] font-medium text-neutral-600 transition-colors hover:text-[#0A0A0A]"
+                className="min-h-[40px] w-full text-[13px] font-medium text-neutral-600 transition-colors hover:text-ink-950"
               >
                 Didn't get it? Resend code
               </button>

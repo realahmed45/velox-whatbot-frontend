@@ -145,7 +145,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
       <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-neutral-50 px-3.5 py-3 text-[13px] text-neutral-600">
         <Lock className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" />
         <p>
-          <span className="font-semibold text-[#0A0A0A]">Private numbers stay private.</span> Your AI only gives a
+          <span className="font-semibold text-ink-950">Private numbers stay private.</span> Your AI only gives a
           guest a number when you switch on <span className="font-semibold">"Guests can get this number"</span>.
           Everyone else is kept on file for your team and never shared with guests.
         </p>
@@ -175,14 +175,14 @@ export default function ContactsSection({ contacts, roles, onSave }) {
               >
                 <span
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
-                    missing ? "bg-[#FF5A1F] text-[#0A0A0A]" : set ? "bg-[#0A0A0A] text-white" : "bg-neutral-100 text-neutral-500"
+                    missing ? "bg-brand-500 text-ink-950" : set ? "bg-ink-950 text-white" : "bg-neutral-100 text-neutral-500"
                   }`}
                 >
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">{role.label}</span>
+                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">{role.label}</span>
                     {missing && <span className={mustHavePill}>Must-have</span>}
                     {set && (
                       <span className="inline-flex items-center gap-1 text-[12px] font-medium text-emerald-600">
@@ -231,7 +231,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
                         onClick={() => setRows((all) => [...all, blankRow(role)])}
                         className={`${btnSecondary} mt-3 min-h-[40px] text-[13px]`}
                       >
-                        <Plus className="h-4 w-4 text-[#FF5A1F]" />
+                        <Plus className="h-4 w-4 text-brand-500" />
                         Add another {role.key === "taxi" ? "driver or taxi company" : "contact"}
                       </button>
                     )}
@@ -311,7 +311,7 @@ function ContactFields({ row, errors, onChange, removable, clearable, onRemove, 
         <button
           type="button"
           onClick={() => setMore(true)}
-          className="mt-2 text-[13px] font-medium text-neutral-500 underline-offset-4 hover:text-[#0A0A0A] hover:underline"
+          className="mt-2 text-[13px] font-medium text-neutral-500 underline-offset-4 hover:text-ink-950 hover:underline"
         >
           + Email and hours (optional)
         </button>
@@ -319,7 +319,7 @@ function ContactFields({ row, errors, onChange, removable, clearable, onRemove, 
 
       <div className="mt-3 flex items-center gap-3 rounded-xl bg-neutral-50 px-3.5 py-3">
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-[14px] font-semibold text-[#0A0A0A]">
+          <span className="flex items-center gap-1.5 text-[14px] font-semibold text-ink-950">
             {row.shareWithGuests ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
             Guests can get this number
           </span>

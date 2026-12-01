@@ -115,7 +115,7 @@ function Badge({ n, active }) {
     <span
       className={clsx(
         "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10.5px] font-bold leading-none tabular-nums",
-        active ? "bg-[#FF5A1F] text-white" : "bg-[#FF5A1F] text-white",
+        active ? "bg-brand-500 text-white" : "bg-brand-500 text-white",
       )}
     >
       {n > 99 ? "99+" : n}
@@ -130,10 +130,10 @@ function Tab({ item, active, badge }) {
       {active ? (
         <motion.span
           layoutId="topnav-active-pill"
-          className="absolute inset-0 rounded-full bg-[#0A0A0A] shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_6px_16px_-8px_rgba(10,10,10,0.55)]"
+          className="absolute inset-0 rounded-full bg-ink-950 shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_6px_16px_-8px_rgb(var(--ink-950)/0.55)]"
           transition={SPRING}
         >
-          <span className="absolute inset-x-3 -bottom-[7px] mx-auto h-[3px] w-5 rounded-full bg-[#FF5A1F]" />
+          <span className="absolute inset-x-3 -bottom-[7px] mx-auto h-[3px] w-5 rounded-full bg-brand-500" />
         </motion.span>
       ) : (
         <span className="absolute inset-0 rounded-full bg-black/[0.05] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
@@ -141,7 +141,7 @@ function Tab({ item, active, badge }) {
       <Icon
         className={clsx(
           "relative h-[17px] w-[17px] transition-transform duration-300 ease-spring",
-          active ? "text-[#FF5A1F]" : "group-hover:-translate-y-px",
+          active ? "text-brand-500" : "group-hover:-translate-y-px",
         )}
         strokeWidth={active ? 2.2 : 1.9}
       />
@@ -184,7 +184,7 @@ function MoreMenu({ items, activeKey, badges }) {
         className={clsx(tabClass(activeInside), "active:scale-[0.96]", open && !activeInside && "text-neutral-950")}
       >
         {activeInside ? (
-          <motion.span layoutId="topnav-active-pill" className="absolute inset-0 rounded-full bg-[#0A0A0A]" transition={SPRING} />
+          <motion.span layoutId="topnav-active-pill" className="absolute inset-0 rounded-full bg-ink-950" transition={SPRING} />
         ) : (
           <span
             className={clsx(
@@ -194,7 +194,7 @@ function MoreMenu({ items, activeKey, badges }) {
           />
         )}
         <span className="relative">More</span>
-        {badgeSum > 0 && <span className="relative h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />}
+        {badgeSum > 0 && <span className="relative h-1.5 w-1.5 rounded-full bg-brand-500" />}
         <ChevronDown className={clsx("relative h-3.5 w-3.5 transition-transform duration-300 ease-spring", open && "rotate-180")} />
       </button>
       <AnimatePresence>
@@ -227,14 +227,14 @@ function MoreMenu({ items, activeKey, badges }) {
                   <span
                     className={clsx(
                       "grid h-8 w-8 place-items-center rounded-lg transition-transform duration-300 ease-spring group-hover:-translate-y-px",
-                      active ? "bg-[#FF5A1F] text-white" : "bg-neutral-100 text-neutral-600",
+                      active ? "bg-brand-500 text-white" : "bg-neutral-100 text-neutral-600",
                     )}
                   >
                     <item.icon className="h-4 w-4" strokeWidth={1.9} />
                   </span>
                   <span className="flex-1">{item.label}</span>
                   {badges[item.key] > 0 && <Badge n={badges[item.key]} />}
-                  {active && <Check className="h-4 w-4 text-[#FF5A1F]" strokeWidth={2.5} />}
+                  {active && <Check className="h-4 w-4 text-brand-500" strokeWidth={2.5} />}
                 </button>
               );
             })}

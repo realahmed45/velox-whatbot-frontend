@@ -140,7 +140,7 @@ export default function QuestionsTab({
 
           {/* Current topic heading */}
           <div className="mb-2.5 mt-5 flex items-baseline justify-between gap-3 px-1">
-            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">{current?.label}</h2>
+            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">{current?.label}</h2>
             <span className="text-[12px] tabular-nums text-neutral-400">
               {current?.count - current?.unanswered} of {current?.count} answered
             </span>
@@ -193,15 +193,15 @@ function EmptyState({ unansweredOnly, query, noQuestions, onReset }) {
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white">
             <CircleCheck className="h-6 w-6" />
           </span>
-          <p className="mt-4 text-[17px] font-semibold text-[#0A0A0A]">Everything here is answered</p>
+          <p className="mt-4 text-[17px] font-semibold text-ink-950">Everything here is answered</p>
           <p className="mt-1 text-[14px] text-neutral-500">Nice work. Pick another topic, or turn off "Unanswered only".</p>
         </>
       ) : noQuestions ? (
         <>
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#FF5A1F]/10 text-[#FF5A1F]">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 text-brand-500">
             <MessageCircleQuestion className="h-6 w-6" strokeWidth={1.8} />
           </span>
-          <p className="mt-4 text-[17px] font-semibold text-[#0A0A0A]">No questions yet</p>
+          <p className="mt-4 text-[17px] font-semibold text-ink-950">No questions yet</p>
           <p className="mt-1 text-[14px] text-neutral-500">Add your own, or restore the default questions.</p>
           <button onClick={onReset} className={`${btnPrimary} mt-5`}>
             <RotateCcw className="h-4 w-4" />
@@ -213,7 +213,7 @@ function EmptyState({ unansweredOnly, query, noQuestions, onReset }) {
           <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-neutral-100 text-neutral-400">
             <Search className="h-5 w-5" />
           </span>
-          <p className="mt-3 font-semibold text-[#0A0A0A]">Nothing matches</p>
+          <p className="mt-3 font-semibold text-ink-950">Nothing matches</p>
           <p className="mt-1 text-[14px] text-neutral-500">Try a different word or topic.</p>
         </>
       )}

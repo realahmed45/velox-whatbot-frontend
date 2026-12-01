@@ -10,7 +10,7 @@ import { Aurora } from "@/components/fx";
  */
 export default function MarketingLayout() {
   return (
-    <div className="relative isolate flex min-h-screen flex-col bg-[#FBFAF8] text-ink-950">
+    <div className="relative isolate flex min-h-screen flex-col bg-canvas text-ink-950">
       <Aurora fixed />
       <PublicHeader />
       <main className="flex-1">

@@ -232,7 +232,7 @@ export default function BillingPage() {
             className={clsx(
               "relative grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]",
               tone === "brand"
-                ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgba(255,61,119,0.6)]"
+                ? "bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]"
                 : tone === "amber"
                   ? "bg-amber-50 text-amber-600 ring-1 ring-amber-500/15"
                   : "bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/15",
@@ -338,7 +338,7 @@ export default function BillingPage() {
                 disabled={portalLoading}
                 className={clsx(
                   actionTile,
-                  "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgba(255,106,43,0.45)]",
+                  "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgb(var(--brand-500)/0.45)]",
                 )}
               >
                 <div className="w-10 h-10 rounded-xl bg-sunset-soft text-sunset-flame flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
@@ -361,7 +361,7 @@ export default function BillingPage() {
                 disabled={portalLoading}
                 className={clsx(
                   actionTile,
-                  "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgba(255,106,43,0.45)]",
+                  "ring-ink-900/[0.07] hover:ring-sunset-flame/30 hover:shadow-[0_14px_30px_-14px_rgb(var(--brand-500)/0.45)]",
                 )}
               >
                 <div className="w-10 h-10 rounded-xl bg-sunset-soft text-sunset-flame flex items-center justify-center mb-3 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[8deg]">
@@ -486,7 +486,7 @@ function UsageBar({ label, used, limit }) {
           {unlimited ? "∞" : numericLimit.toLocaleString()}
         </span>
       </div>
-      <div className="h-2 bg-ink-900/[0.06] rounded-full overflow-hidden shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)]">
+      <div className="h-2 bg-ink-900/[0.06] rounded-full overflow-hidden shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.08)]">
         <motion.div
           className={clsx(
             "h-full rounded-full",

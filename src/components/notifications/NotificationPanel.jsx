@@ -78,7 +78,7 @@ export default function NotificationPanel({ onClose }) {
         <div className="flex items-center gap-2">
           <h2 className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-neutral-950">Notifications</h2>
           {unreadCount > 0 && (
-            <span className="rounded-full bg-[#FF5A1F] px-1.5 py-0.5 text-[10.5px] font-bold leading-none text-white tabular-nums">
+            <span className="rounded-full bg-brand-500 px-1.5 py-0.5 text-[10.5px] font-bold leading-none text-white tabular-nums">
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
@@ -122,7 +122,7 @@ export default function NotificationPanel({ onClose }) {
                 {active && (
                   <motion.span
                     layoutId="notif-filter-pill"
-                    className="absolute inset-0 rounded-full bg-[#0A0A0A]"
+                    className="absolute inset-0 rounded-full bg-ink-950"
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
@@ -140,7 +140,7 @@ export default function NotificationPanel({ onClose }) {
         ) : error && items.length === 0 ? (
           <div className="flex flex-col items-center px-6 py-10 text-center">
             <p className="text-sm font-medium text-neutral-800">Couldn't load notifications</p>
-            <button onClick={() => fetch()} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FF5A1F] hover:text-[#E84A12]">
+            <button onClick={() => fetch()} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-500 hover:text-brand-600">
               <RefreshCw className="h-3.5 w-3.5" /> Try again
             </button>
           </div>
@@ -224,7 +224,7 @@ function Row({ n, now, onOpen, onDelete, onRead }) {
           {(ch || high) && (
             <span className="mt-1 flex items-center gap-1.5">
               {high && (
-                <span className="rounded-full bg-[#0A0A0A] px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white">
+                <span className="rounded-full bg-ink-950 px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white">
                   Urgent
                 </span>
               )}
@@ -241,7 +241,7 @@ function Row({ n, now, onOpen, onDelete, onRead }) {
           aria-label="Mark as read"
           className="absolute right-3 top-[38px] grid h-5 w-5 place-items-center"
         >
-          <span className="h-2 w-2 rounded-full bg-[#FF5A1F] shadow-[0_0_0_3px_rgba(255,90,31,0.18)]" />
+          <span className="h-2 w-2 rounded-full bg-brand-500 shadow-[0_0_0_3px_rgb(var(--brand-500)/0.18)]" />
         </button>
       )}
       <button
@@ -267,7 +267,7 @@ function IconBtn({ label, onClick, children, disabled, active, className }) {
       aria-label={label}
       className={clsx(
         "grid h-8 w-8 place-items-center rounded-lg transition active:scale-90 disabled:opacity-35 disabled:pointer-events-none",
-        active ? "text-[#FF5A1F] hover:bg-[#FFF1EA]" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900",
+        active ? "text-brand-500 hover:bg-[#FFF1EA]" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900",
         className,
       )}
     >
@@ -280,8 +280,8 @@ function Empty({ unreadOnly }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
       <div className="relative mb-4">
-        <div aria-hidden className="absolute -inset-4 rounded-full bg-[#FF5A1F]/15 blur-xl" />
-        <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#FF5A1F] shadow-[0_0_0_1px_rgba(255,90,31,0.18),0_10px_24px_-10px_rgba(255,90,31,0.5)]">
+        <div aria-hidden className="absolute -inset-4 rounded-full bg-brand-500/15 blur-xl" />
+        <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white text-brand-500 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_10px_24px_-10px_rgb(var(--brand-500)/0.5)]">
           <BellRing className="h-6 w-6" strokeWidth={1.8} />
         </div>
       </div>

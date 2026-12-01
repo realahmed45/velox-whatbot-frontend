@@ -363,7 +363,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
         </Reveal>
 
         {/* ── Section tabs ───────────────────────────────────────── */}
-        <div className="sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-[#F7F5F2]/70 backdrop-blur-xl">
+        <div className="sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-canvas/70 backdrop-blur-xl">
           <div className="overflow-x-auto no-scrollbar">
             <SlidingTabs
               size="sm"
@@ -416,14 +416,14 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                   aria-label="AI assistant"
                   onClick={toggleMaster}
                   disabled={masterSaving || !activeWorkspace}
-                  className={`relative w-14 h-8 rounded-full transition-colors duration-300 shrink-0 disabled:opacity-60 shadow-[inset_0_1px_2px_rgba(15,23,42,0.15)] active:scale-95 ${
+                  className={`relative w-14 h-8 rounded-full transition-colors duration-300 shrink-0 disabled:opacity-60 shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.15)] active:scale-95 ${
                     cfg.enabled ? "bg-emerald-500" : "bg-ink-300"
                   }`}
                 >
                   <motion.span
                     layout
                     transition={{ type: "spring", stiffness: 520, damping: 30 }}
-                    className={`absolute top-1 w-6 h-6 bg-white rounded-full shadow-[0_2px_6px_rgba(15,23,42,0.25),inset_0_1px_0_#fff] ${
+                    className={`absolute top-1 w-6 h-6 bg-white rounded-full shadow-[0_2px_6px_rgb(var(--ink-950)/0.25),inset_0_1px_0_#fff] ${
                       cfg.enabled ? "right-1" : "left-1"
                     }`}
                   />
@@ -709,7 +709,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                     onClick={() => set({ brandVoice: on ? "" : v.text })}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-medium ring-1 transition-all duration-300 ease-spring hover:-translate-y-0.5 active:scale-[0.96] ${
                       on
-                        ? "bg-sunset-soft ring-sunset-flame/40 text-ink-900 shadow-[0_8px_20px_-12px_rgba(255,106,43,0.6)]"
+                        ? "bg-sunset-soft ring-sunset-flame/40 text-ink-900 shadow-[0_8px_20px_-12px_rgb(var(--brand-500)/0.6)]"
                         : "bg-white/70 ring-ink-900/[0.08] text-ink-600 hover:bg-white hover:ring-sunset-flame/30"
                     }`}
                   >
@@ -915,7 +915,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
 
       {/* ── Sticky save bar (stays inside the content column) ──── */}
       {showSaveBar && (
-      <div className="sticky bottom-0 z-20 border-t border-white/70 bg-white/60 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_-1px_0_rgba(15,23,42,0.05),0_-12px_30px_-20px_rgba(15,23,42,0.18)]">
+      <div className="sticky bottom-0 z-20 border-t border-white/70 bg-white/60 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_-1px_0_rgb(var(--ink-950)/0.05),0_-12px_30px_-20px_rgb(var(--ink-950)/0.18)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
           <p className="text-xs text-ink-500 hidden sm:flex items-center gap-2">
             {dirty ? (
@@ -1021,7 +1021,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
                 {c.key === activeCat && (
                   <motion.span
                     layoutId="faq-cat-pill"
-                    className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_12px_-4px_rgba(15,23,42,0.12),inset_0_1px_0_#fff] ring-1 ring-sunset-flame/20"
+                    className="absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff] ring-1 ring-sunset-flame/20"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   />
                 )}
@@ -1062,7 +1062,7 @@ function TemplatesModal({ isOn, onToggle, onAddCategory, onClose }) {
                     onClick={() => onToggle(tpl)}
                     className={`w-full text-left rounded-xl ring-1 p-3 flex items-start gap-3 transition-all duration-300 ease-spring hover:-translate-y-0.5 active:scale-[0.99] ${
                       on
-                        ? "ring-sunset-flame/35 bg-sunset-soft shadow-[0_10px_24px_-16px_rgba(255,106,43,0.6)]"
+                        ? "ring-sunset-flame/35 bg-sunset-soft shadow-[0_10px_24px_-16px_rgb(var(--brand-500)/0.6)]"
                         : "ring-ink-900/[0.07] bg-white/70 hover:bg-white hover:ring-ink-900/[0.12]"
                     }`}
                   >
@@ -1275,7 +1275,7 @@ function Playground({ workspaceId, enabled }) {
             <div
               className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm whitespace-pre-wrap ${
                 m.role === "user"
-                  ? "bg-sunset text-white rounded-br-md shadow-[0_8px_20px_-12px_rgba(255,61,119,0.6)]"
+                  ? "bg-sunset text-white rounded-br-md shadow-[0_8px_20px_-12px_rgb(var(--brand-600)/0.6)]"
                   : m.error
                     ? "bg-rose-50 text-rose-700 ring-1 ring-rose-200 rounded-bl-md"
                     : "bg-white/90 text-ink-800 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff] rounded-bl-md"
@@ -1315,7 +1315,7 @@ function Playground({ workspaceId, enabled }) {
         <button
           onClick={send}
           disabled={sending || !input.trim()}
-          className="group w-10 h-10 rounded-xl bg-sunset text-white grid place-items-center shadow-[0_8px_20px_-10px_rgba(255,61,119,0.7)] hover:-translate-y-0.5 active:scale-90 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-300 ease-spring shrink-0"
+          className="group w-10 h-10 rounded-xl bg-sunset text-white grid place-items-center shadow-[0_8px_20px_-10px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 disabled:opacity-40 disabled:hover:translate-y-0 transition-all duration-300 ease-spring shrink-0"
           aria-label="Send"
         >
           <Send className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

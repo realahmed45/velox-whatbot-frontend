@@ -143,8 +143,8 @@ export default function PlanGrid({ onPick, busyKey = null, currentPlan = null, c
               className={clsx(
                 "relative flex flex-col rounded-3xl bg-white p-6 ring-1 transition-all duration-300",
                 featured
-                  ? "ring-2 ring-sunset-flame shadow-[0_30px_60px_-30px_rgba(255,106,43,0.45)] md:-translate-y-2"
-                  : "ring-ink-900/[0.08] shadow-[0_20px_40px_-30px_rgba(10,10,10,0.25)]",
+                  ? "ring-2 ring-sunset-flame shadow-[0_30px_60px_-30px_rgb(var(--brand-500)/0.45)] md:-translate-y-2"
+                  : "ring-ink-900/[0.08] shadow-[0_20px_40px_-30px_rgb(var(--ink-950)/0.25)]",
               )}
             >
               {featured && (

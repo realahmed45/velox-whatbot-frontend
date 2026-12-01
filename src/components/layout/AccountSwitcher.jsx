@@ -89,7 +89,7 @@ function AccountRows({ state, close }) {
                 isActive ? "bg-[#FFF1EA]" : "hover:bg-neutral-100",
               )}
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#0A0A0A] text-xs font-bold text-white">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-950 text-xs font-bold text-white">
                 {(a.name?.[0] || "A").toUpperCase()}
               </span>
               <span className="min-w-0 flex-1">
@@ -108,7 +108,7 @@ function AccountRows({ state, close }) {
               >
                 {planBadge(a)}
               </span>
-              {isActive && <Check className="h-4 w-4 shrink-0 text-[#FF5A1F]" strokeWidth={2.5} />}
+              {isActive && <Check className="h-4 w-4 shrink-0 text-brand-500" strokeWidth={2.5} />}
             </button>
           );
         })}
@@ -119,11 +119,11 @@ function AccountRows({ state, close }) {
           disabled={busy}
           className="group flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-neutral-100 disabled:opacity-60"
         >
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-dashed border-[#FF5A1F]/50 text-[#FF5A1F]">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-dashed border-brand-500/50 text-brand-500">
             <Plus className="h-4 w-4 transition-transform duration-300 ease-spring group-hover:rotate-90" />
           </span>
           <span className="min-w-0">
-            <span className="block text-[13px] font-semibold text-[#E84A12]">Add another account</span>
+            <span className="block text-[13px] font-semibold text-brand-600">Add another account</span>
             <span className="block text-[11.5px] leading-snug text-neutral-500">
               A separate business with its own billing. To add a property to this account, use Property &amp; Rooms.
             </span>
@@ -173,7 +173,7 @@ export default function AccountSwitcher({ variant = "chip", className }) {
           open ? "bg-neutral-100 ring-black/[0.1]" : "bg-white ring-black/[0.08] hover:bg-neutral-50 hover:ring-black/[0.14]",
         )}
       >
-        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#0A0A0A] text-[11px] font-bold text-white">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink-950 text-[11px] font-bold text-white">
           {(activeAcc?.name?.[0] || initial).toUpperCase()}
         </span>
         <span className="hidden truncate text-neutral-900 xl:inline">{activeLabel}</span>

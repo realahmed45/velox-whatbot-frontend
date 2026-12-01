@@ -32,11 +32,11 @@ const COLS = [
   },
 ];
 
-const LINK = "text-[14.5px] text-white/60 transition-colors hover:text-[#FF5A1F]";
+const LINK = "text-[14.5px] text-white/60 transition-colors hover:text-brand-500";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#0A0A0A] font-geist text-white">
+    <footer className="relative overflow-hidden bg-ink-950 font-geist text-white">
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -47,7 +47,7 @@ export default function Footer() {
             </p>
             <a
               href="mailto:contactus@botlify.site"
-              className="mt-5 inline-block text-[14.5px] font-medium text-white underline decoration-[#FF5A1F] decoration-2 underline-offset-4 transition-colors hover:text-[#FF5A1F]"
+              className="mt-5 inline-block text-[14.5px] font-medium text-white underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:text-brand-500"
             >
               contactus@botlify.site
             </a>
@@ -79,7 +79,7 @@ export default function Footer() {
         <div className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Botlify. All rights reserved.</p>
           <p className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" aria-hidden />
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden />
             Answering guests 24/7
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function Footer() {
           aria-hidden
           className="pointer-events-none mt-6 select-none whitespace-nowrap text-center text-[25vw] font-semibold leading-[0.78] tracking-[-0.07em] text-white/[0.06] lg:text-[300px]"
         >
-          botlify<span className="text-[#FF5A1F]/40">.</span>
+          botlify<span className="text-brand-500/40">.</span>
         </p>
       </div>
     </footer>

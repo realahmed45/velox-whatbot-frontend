@@ -85,12 +85,12 @@ function SectionHeader({ title, subtitle, icon: Icon }) {
   return (
     <div className="mb-6 flex items-start gap-3.5 border-b border-neutral-200/70 pb-5 font-geist">
       {Icon && (
-        <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0A0A0A] text-[#FF5A1F]">
+        <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500">
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
         </span>
       )}
       <div className="min-w-0">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink-950">
           {title}
         </h2>
         {subtitle && (
@@ -215,8 +215,8 @@ export default function SettingsPage() {
     <div className="min-h-full">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10">
         <header className="mb-6 lg:mb-8 font-geist">
-          <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] text-[#0A0A0A]">
-            Settings<span className="text-[#FF5A1F]">.</span>
+          <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] text-ink-950">
+            Settings<span className="text-brand-500">.</span>
           </h1>
           <p className="text-[14px] sm:text-[15px] text-neutral-500 mt-1">
             Your hotel, booking sites, AI assistant and plan, all in one place.
@@ -241,18 +241,18 @@ export default function SettingsPage() {
                       onClick={() => setTab(t.id)}
                       aria-current={active ? "page" : undefined}
                       className={`relative shrink-0 inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-[13.5px] font-semibold transition-colors active:scale-[0.97] ${
-                        active ? "text-white" : "text-neutral-500 hover:text-[#0A0A0A]"
+                        active ? "text-white" : "text-neutral-500 hover:text-ink-950"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-tab-pill-m"
-                          className="absolute inset-0 rounded-xl bg-[#0A0A0A]"
+                          className="absolute inset-0 rounded-xl bg-ink-950"
                           transition={{ type: "spring", stiffness: 500, damping: 38 }}
                         />
                       )}
                       <Icon
-                        className={`relative h-3.5 w-3.5 ${active ? "text-[#FF5A1F]" : ""}`}
+                        className={`relative h-3.5 w-3.5 ${active ? "text-brand-500" : ""}`}
                         strokeWidth={2}
                       />
                       <span className="relative">{t.label}</span>
@@ -281,19 +281,19 @@ export default function SettingsPage() {
                           className={`relative w-full flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[14px] transition-colors active:scale-[0.98] ${
                             active
                               ? "text-white font-semibold"
-                              : "text-neutral-600 hover:bg-neutral-100 hover:text-[#0A0A0A]"
+                              : "text-neutral-600 hover:bg-neutral-100 hover:text-ink-950"
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="settings-tab-pill"
-                              className="absolute inset-0 rounded-xl bg-[#0A0A0A] shadow-[0_6px_16px_-8px_rgba(10,10,10,0.5)]"
+                              className="absolute inset-0 rounded-xl bg-ink-950 shadow-[0_6px_16px_-8px_rgb(var(--ink-950)/0.5)]"
                               transition={{ type: "spring", stiffness: 500, damping: 38 }}
                             />
                           )}
                           <Icon
                             className={`relative h-4 w-4 shrink-0 ${
-                              active ? "text-[#FF5A1F]" : "text-neutral-400"
+                              active ? "text-brand-500" : "text-neutral-400"
                             }`}
                             strokeWidth={2}
                           />

@@ -274,7 +274,7 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
           className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-sunset opacity-[0.12] blur-3xl"
         />
         <div className="relative flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sunset text-white shadow-[0_8px_20px_-8px_rgba(255,61,119,0.6)]">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]">
             <Link2 className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">

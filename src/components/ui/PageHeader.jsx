@@ -25,19 +25,19 @@ export default function PageHeader({
     return (
       <div
         className={clsx(
-          "group relative mb-6 overflow-hidden rounded-3xl bg-[#0A0A0A] p-5 text-white shadow-[0_30px_60px_-30px_rgba(10,10,10,0.6)] sm:p-7",
+          "group relative mb-6 overflow-hidden rounded-3xl bg-ink-950 p-5 text-white shadow-[0_30px_60px_-30px_rgb(var(--ink-950)/0.6)] sm:p-7",
           className,
         )}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#FF5A1F]/35 blur-[80px]" />
+          <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-brand-500/35 blur-[80px]" />
           <div className="absolute inset-0 bg-dot-grid-dark opacity-30 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-          <div className="absolute inset-x-0 top-0 h-[3px] bg-[#FF5A1F]" />
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
         </div>
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex min-w-0 items-start gap-4">
             {Icon && (
-              <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-[#FF5A1F] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_24px_-10px_rgba(255,90,31,0.8)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
+              <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-brand-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_24px_-10px_rgb(var(--brand-500)/0.8)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
                 <Icon className="h-5 w-5" strokeWidth={1.9} />
               </div>
             )}
@@ -66,13 +66,13 @@ export default function PageHeader({
     >
       <div className="flex min-w-0 items-center gap-3.5">
         {Icon && (
-          <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-[#0A0A0A] text-[#FF5A1F] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-12px_rgba(10,10,10,0.6)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
+          <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-12px_rgb(var(--ink-950)/0.6)] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
             <Icon className="h-5 w-5" strokeWidth={1.9} />
           </div>
         )}
         <div className="min-w-0">
           {eyebrow && (
-            <span className="mb-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#FF5A1F]">
+            <span className="mb-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-brand-500">
               {eyebrow}
             </span>
           )}
@@ -85,7 +85,7 @@ export default function PageHeader({
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
       {/* hairline with a short orange lead */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-black/[0.07]" />
-      <div aria-hidden className="absolute bottom-0 left-0 h-[2px] w-12 rounded-full bg-[#FF5A1F]" />
+      <div aria-hidden className="absolute bottom-0 left-0 h-[2px] w-12 rounded-full bg-brand-500" />
     </div>
   );
 }

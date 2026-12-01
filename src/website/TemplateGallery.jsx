@@ -32,8 +32,8 @@ export default function TemplateGallery({ site, currentId, onSelect, busyId, sel
             <div
               className={`card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-500 ease-spring hover:-translate-y-1 ${
                 current
-                  ? "shadow-[inset_0_1px_0_#fff,0_0_0_2px_rgba(255,106,43,0.7),0_20px_44px_-18px_rgba(255,61,119,0.45)]"
-                  : "hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.25),0_22px_48px_-20px_rgba(255,61,119,0.4)]"
+                  ? "shadow-[inset_0_1px_0_#fff,0_0_0_2px_rgb(var(--brand-500)/0.7),0_20px_44px_-18px_rgb(var(--brand-600)/0.45)]"
+                  : "hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.25),0_22px_48px_-20px_rgb(var(--brand-600)/0.4)]"
               }`}
             >
               <button type="button" onClick={() => setPreviewId(t.id)} className="relative block w-full overflow-hidden rounded-t-2xl text-left" aria-label={`Preview ${t.name}`}>
@@ -53,7 +53,7 @@ export default function TemplateGallery({ site, currentId, onSelect, busyId, sel
                   </span>
                 </span>
                 {current && (
-                  <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} className="absolute left-3 top-10 inline-flex items-center gap-1 rounded-full bg-sunset px-2.5 py-1 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(255,61,119,0.6)]">
+                  <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} className="absolute left-3 top-10 inline-flex items-center gap-1 rounded-full bg-sunset px-2.5 py-1 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.6)]">
                     <Check className="h-3.5 w-3.5" /> Your design
                   </motion.span>
                 )}
@@ -63,7 +63,7 @@ export default function TemplateGallery({ site, currentId, onSelect, busyId, sel
                   <p className="font-display text-lg font-semibold tracking-[-0.02em] text-ink-900">{t.name}</p>
                   <div className="flex -space-x-1 transition-[gap] duration-500">
                     {t.swatches.map((c, j) => (
-                      <span key={c} className="h-5 w-5 rounded-full border-2 border-white shadow-[0_1px_4px_rgba(15,23,42,0.18)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5" style={{ background: c, transitionDelay: `${j * 40}ms` }} />
+                      <span key={c} className="h-5 w-5 rounded-full border-2 border-white shadow-[0_1px_4px_rgb(var(--ink-950)/0.18)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5" style={{ background: c, transitionDelay: `${j * 40}ms` }} />
                     ))}
                   </div>
                 </div>
@@ -188,7 +188,7 @@ export function TemplatePreview({ site, templateId, onClose, onChange, onSelect,
           </div>
           <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-0 sm:p-4">
             <div
-              className={`h-full overflow-hidden bg-white transition-all duration-500 ease-spring ${device === "mobile" ? "max-h-[860px] w-[390px] max-w-full rounded-[38px] border-[10px] border-white/10 shadow-[0_40px_100px_-30px_rgba(255,61,119,0.45)]" : "w-full sm:rounded-2xl sm:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]"}`}
+              className={`h-full overflow-hidden bg-white transition-all duration-500 ease-spring ${device === "mobile" ? "max-h-[860px] w-[390px] max-w-full rounded-[38px] border-[10px] border-white/10 shadow-[0_40px_100px_-30px_rgb(var(--brand-600)/0.45)]" : "w-full sm:rounded-2xl sm:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)]"}`}
             >
               <SiteRenderer
                 key={`${t.id}-${device}`}

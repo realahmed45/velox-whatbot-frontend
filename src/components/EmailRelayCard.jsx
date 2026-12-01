@@ -58,11 +58,11 @@ export default function EmailRelayCard() {
   return (
     <section className="rounded-2xl bg-white ring-1 ring-black/[0.08] p-5 sm:p-6">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#0A0A0A] text-[#FF5A1F]">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-500">
           <Mail className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h3 className="font-geist text-lg font-semibold tracking-tight text-[#0A0A0A]">
+          <h3 className="font-geist text-lg font-semibold tracking-tight text-ink-950">
             Expedia &amp; Trip.com guest messages
           </h3>
           <p className="mt-1 text-sm text-ink-600">
@@ -74,13 +74,13 @@ export default function EmailRelayCard() {
       </div>
 
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <code className="min-w-0 flex-1 truncate rounded-xl bg-[#FFF1EA] px-4 py-3 font-mono text-sm text-[#0A0A0A] ring-1 ring-[#FF5A1F]/25">
+        <code className="min-w-0 flex-1 truncate rounded-xl bg-[#FFF1EA] px-4 py-3 font-mono text-sm text-ink-950 ring-1 ring-brand-500/25">
           {data.address}
         </code>
         <button
           type="button"
           onClick={copy}
-          className="btn inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#FF5A1F] px-4 text-white hover:bg-[#E84A12]"
+          className="btn inline-flex min-h-[44px] items-center justify-center gap-2 bg-brand-500 px-4 text-white hover:bg-brand-600"
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied ? "Copied" : "Copy address"}
@@ -92,7 +92,7 @@ export default function EmailRelayCard() {
           <li key={s.key} className="flex gap-3 rounded-xl bg-ink-50 p-4 ring-1 ring-black/[0.05]">
             <OtaLogo channelKey={s.key} size={28} />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#0A0A0A]">
+              <p className="text-sm font-semibold text-ink-950">
                 {i + 1}. {s.name}
               </p>
               <p className="mt-0.5 text-[13px] leading-relaxed text-ink-600">{s.text}</p>

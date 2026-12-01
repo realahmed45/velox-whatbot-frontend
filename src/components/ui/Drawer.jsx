@@ -48,14 +48,14 @@ export default function Drawer({
             exit={{ x: fromRight ? "104%" : "-104%", transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
             transition={{ type: "spring", stiffness: 420, damping: 40, mass: 0.9 }}
             className={clsx(
-              "absolute bottom-0 top-0 flex flex-col overflow-hidden bg-white shadow-[0_0_0_1px_rgba(10,10,10,0.06),0_32px_80px_-24px_rgba(10,10,10,0.45)] sm:bottom-2 sm:top-2",
+              "absolute bottom-0 top-0 flex flex-col overflow-hidden bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] sm:bottom-2 sm:top-2",
               fromRight ? "right-0 rounded-l-3xl sm:right-2 sm:rounded-3xl" : "left-0 rounded-r-3xl sm:left-2 sm:rounded-3xl",
               width,
             )}
             role="dialog"
             aria-modal="true"
           >
-            <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[#FF5A1F]" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             {title && (
               <div className="flex items-center justify-between gap-4 border-b border-black/[0.06] px-5 py-4">
                 <h2 className="font-geist text-base font-semibold tracking-[-0.02em] text-neutral-950">{title}</h2>

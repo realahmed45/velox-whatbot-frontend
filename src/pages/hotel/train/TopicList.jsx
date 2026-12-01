@@ -43,14 +43,14 @@ export default function TopicList({ topics, topic, setTopic }) {
                 aria-current={active ? "true" : undefined}
                 className={`flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[14px] transition-colors ${
                   active
-                    ? "bg-[#0A0A0A] font-semibold text-white"
-                    : "text-neutral-600 hover:bg-neutral-100 hover:text-[#0A0A0A]"
+                    ? "bg-ink-950 font-semibold text-white"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-ink-950"
                 }`}
               >
                 <span className="min-w-0 flex-1 truncate">{t.label}</span>
                 {t.missingRequired && (
                   <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF5A1F]"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500"
                     title="Has must-have questions without an answer"
                     aria-label="Needs answers"
                   />

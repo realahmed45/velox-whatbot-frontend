@@ -209,15 +209,15 @@ export default function ManageWebsitePage() {
     return (
       <Reveal className="mx-auto max-w-lg px-6 py-24 text-center">
         <div className="relative mx-auto grid h-16 w-16 place-items-center">
-          <span aria-hidden className="absolute inset-0 rounded-full bg-[#FF5A1F] opacity-20 blur-2xl" />
-          <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-[#0A0A0A] text-[#FF5A1F]">
+          <span aria-hidden className="absolute inset-0 rounded-full bg-brand-500 opacity-20 blur-2xl" />
+          <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-ink-950 text-brand-500">
             <Globe className="h-7 w-7" strokeWidth={1.8} />
           </span>
         </div>
-        <h1 className="mt-5 font-geist text-[28px] font-semibold tracking-[-0.045em] text-[#0A0A0A]">Set up your property first</h1>
+        <h1 className="mt-5 font-geist text-[28px] font-semibold tracking-[-0.045em] text-ink-950">Set up your property first</h1>
         <p className="mt-2 text-ink-500">Your website is built from your hotel's details and rooms.</p>
         <Magnetic strength={0.3} className="mt-6">
-          <Link to="/onboarding/hotel" className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] min-h-[44px] px-5">Set up my property</Link>
+          <Link to="/onboarding/hotel" className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[44px] px-5">Set up my property</Link>
         </Magnetic>
       </Reveal>
     );
@@ -228,11 +228,11 @@ export default function ManageWebsitePage() {
     return (
       <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+          <p className="inline-flex items-center gap-2 rounded-full bg-ink-950 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
             <Sparkles className="h-3.5 w-3.5" /> Your website
           </p>
-          <h1 className="mt-3 font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-[#0A0A0A] sm:text-[40px]">
-            Choose a <span className="text-[#FF5A1F]">design</span> for {data?.property?.name || "your hotel"}
+          <h1 className="mt-3 font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[40px]">
+            Choose a <span className="text-brand-500">design</span> for {data?.property?.name || "your hotel"}
           </h1>
           <p className="mt-2 max-w-2xl text-black/55">
             Five designs, all filled with your own hotel details. Preview any of them full screen — every page, on desktop and phone — then pick one. You can change it any time.
@@ -253,22 +253,22 @@ export default function ManageWebsitePage() {
       {/* Header */}
       <Reveal className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="hidden h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-[#0A0A0A] text-[#FF5A1F] shadow-[0_14px_28px_-14px_rgba(10,10,10,0.7)] sm:grid">
+          <div className="hidden h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] sm:grid">
             <Globe className="h-5 w-5" strokeWidth={1.8} />
           </div>
         <div className="min-w-0">
-          <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-[#0A0A0A] sm:text-[36px]">
-            Manage your <span className="text-[#FF5A1F]">website</span>
+          <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
+            Manage your <span className="text-brand-500">website</span>
           </h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className={`inline-flex items-center gap-1.5 ${baseline.published ? "badge-green" : "badge-gray"}`}>
               {baseline.published ? <PulseDot color="bg-emerald-500" /> : <span className="h-1.5 w-1.5 rounded-full bg-ink-400" />}
               {baseline.published ? "Live" : "Hidden"}
             </span>
-            <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate rounded-lg bg-white px-2 py-1 font-mono text-[13px] font-semibold text-[#0A0A0A] ring-1 ring-black/[0.07] underline-offset-4 hover:text-[#FF5A1F] hover:underline">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate rounded-lg bg-white px-2 py-1 font-mono text-[13px] font-semibold text-ink-950 ring-1 ring-black/[0.07] underline-offset-4 hover:text-brand-500 hover:underline">
               {SITE_HOST}/{baseline.slug}
             </a>
-            <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }} transition={spring} type="button" onClick={() => { navigator.clipboard?.writeText(url); toast.success("Link copied"); }} className="grid h-9 w-9 place-items-center rounded-xl text-ink-400 hover:bg-white hover:text-ink-700 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.08)]" aria-label="Copy link">
+            <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.9 }} transition={spring} type="button" onClick={() => { navigator.clipboard?.writeText(url); toast.success("Link copied"); }} className="grid h-9 w-9 place-items-center rounded-xl text-ink-400 hover:bg-white hover:text-ink-700 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.08)]" aria-label="Copy link">
               <Copy className="h-4 w-4" />
             </motion.button>
           </div>
@@ -279,7 +279,7 @@ export default function ManageWebsitePage() {
             {regenerating ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4 transition-transform duration-700 ease-spring group-hover:rotate-180" />} Rewrite from hotel details
           </button>
           <Magnetic strength={0.25}>
-            <a href={url} target="_blank" rel="noopener noreferrer" className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px]">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px]">
               View live site <ExternalLink className="h-4 w-4 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </Magnetic>
@@ -292,9 +292,9 @@ export default function ManageWebsitePage() {
           <Section icon={LayoutTemplate} title="Design" sub={`${tpl.name} — ${tpl.tagline}`} defaultOpen>
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex -space-x-1">
-                {tpl.swatches.map((c, i) => <motion.span key={c} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: i * 0.05 }} className="h-7 w-7 rounded-full border-2 border-white shadow-[0_2px_6px_rgba(15,23,42,0.18)]" style={{ background: c }} />)}
+                {tpl.swatches.map((c, i) => <motion.span key={c} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: i * 0.05 }} className="h-7 w-7 rounded-full border-2 border-white shadow-[0_2px_6px_rgb(var(--ink-950)/0.18)]" style={{ background: c }} />)}
               </div>
-              <button type="button" onClick={() => setGalleryOpen(true)} className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px]"><LayoutTemplate className="h-4 w-4 transition-transform duration-500 ease-spring group-hover:rotate-[-8deg]" /> Change design</button>
+              <button type="button" onClick={() => setGalleryOpen(true)} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px]"><LayoutTemplate className="h-4 w-4 transition-transform duration-500 ease-spring group-hover:rotate-[-8deg]" /> Change design</button>
             </div>
             <div className="mt-5">
               <Field label="Accent colour" hint="Optional — buttons and highlights. Leave empty for the design's own colour.">
@@ -345,7 +345,7 @@ export default function ManageWebsitePage() {
 
           <Section icon={BedDouble} title="Rooms" sub="Names and prices come from your rooms — here you choose how they look">
             {rooms.length === 0 ? (
-              <p className="text-sm text-ink-500">No rooms yet. Add them in <Link to="/dashboard/settings" className="font-semibold text-[#FF5A1F] underline underline-offset-4">Settings</Link>.</p>
+              <p className="text-sm text-ink-500">No rooms yet. Add them in <Link to="/dashboard/settings" className="font-semibold text-brand-500 underline underline-offset-4">Settings</Link>.</p>
             ) : (
               <div className="space-y-3">
                 {rooms.map((r) => {
@@ -423,11 +423,11 @@ export default function ManageWebsitePage() {
 
       {/* Save bar */}
       <div className={`fixed inset-x-0 bottom-0 z-40 px-3 pb-3 transition-[transform,opacity] duration-500 ease-spring sm:px-6 sm:pb-5 ${dirty ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[120%] opacity-0"}`}>
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0A0A0A] px-4 py-3 shadow-[0_24px_60px_-20px_rgba(10,10,10,0.6)]">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink-950 px-4 py-3 shadow-[0_24px_60px_-20px_rgb(var(--ink-950)/0.6)]">
           <p className="flex items-center gap-2 text-sm font-semibold text-white"><PulseDot color="bg-amber-400" /> You have unsaved changes</p>
           <div className="flex gap-2">
             <button type="button" onClick={() => setDraft(baseline)} className="btn min-h-[40px] text-white/70 hover:bg-white/10 hover:text-white">Discard</button>
-            <button type="button" onClick={save} disabled={saving} className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] disabled:opacity-60">
+            <button type="button" onClick={save} disabled={saving} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] disabled:opacity-60">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4 transition-transform duration-500 ease-spring group-hover:scale-125" />} Save &amp; publish
             </button>
           </div>
@@ -441,7 +441,7 @@ export default function ManageWebsitePage() {
           <motion.div initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.97 }} transition={spring} className="glass-strong mx-auto my-6 max-w-6xl rounded-3xl p-4 sm:p-8" onClick={(e) => e.stopPropagation()}>
             <div className="mb-6 flex items-start justify-between gap-4">
               <div>
-                <h2 className="font-geist text-2xl font-semibold tracking-[-0.04em] text-[#0A0A0A]">Change <span className="text-[#FF5A1F]">design</span></h2>
+                <h2 className="font-geist text-2xl font-semibold tracking-[-0.04em] text-ink-950">Change <span className="text-brand-500">design</span></h2>
                 <p className="text-ink-500">Your content stays the same — only the look changes.</p>
               </div>
               <button type="button" onClick={() => setGalleryOpen(false)} className="btn-secondary min-h-[40px]">Close</button>
@@ -470,11 +470,11 @@ function Section({ icon: Icon, title, sub, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <Reveal y={14}>
-    <div className={`rounded-2xl bg-white ring-1 transition-[box-shadow] duration-300 ${open ? "ring-[#FF5A1F]/30 shadow-[0_18px_40px_-24px_rgba(255,90,31,0.45)]" : "ring-black/[0.06] hover:ring-black/[0.12]"}`}>
+    <div className={`rounded-2xl bg-white ring-1 transition-[box-shadow] duration-300 ${open ? "ring-brand-500/30 shadow-[0_18px_40px_-24px_rgb(var(--brand-500)/0.45)]" : "ring-black/[0.06] hover:ring-black/[0.12]"}`}>
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="group flex w-full items-center gap-3 rounded-2xl p-4 text-left transition-colors hover:bg-[#FAFAF9]">
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${open ? "bg-[#FF5A1F] text-white shadow-[0_8px_20px_-8px_rgba(255,90,31,0.55)]" : "bg-[#0A0A0A] text-[#FF5A1F]"} ${hop}`}><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${open ? "bg-brand-500 text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-500)/0.55)]" : "bg-ink-950 text-brand-500"} ${hop}`}><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
         <span className="min-w-0 flex-1">
-          <span className="block font-geist text-[15px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">{title}</span>
+          <span className="block font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">{title}</span>
           {sub && <span className="block truncate text-sm text-ink-500">{sub}</span>}
         </span>
         <motion.span animate={{ rotate: open ? 180 : 0 }} transition={spring} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-ink-400 group-hover:bg-ink-900/[0.04] group-hover:text-ink-700">
@@ -495,8 +495,8 @@ function Section({ icon: Icon, title, sub, children, defaultOpen = false }) {
 
 function Toggle({ on, onChange }) {
   return (
-    <motion.button whileTap={{ scale: 0.94 }} type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className={`relative h-7 w-12 shrink-0 rounded-full shadow-[inset_0_1px_2px_rgba(15,23,42,0.15)] transition-colors duration-300 ${on ? "bg-emerald-500" : "bg-ink-300"}`}>
-      <motion.span layout transition={{ type: "spring", stiffness: 600, damping: 30 }} className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow-[0_2px_6px_rgba(15,23,42,0.25)] ${on ? "left-6" : "left-1"}`} />
+    <motion.button whileTap={{ scale: 0.94 }} type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className={`relative h-7 w-12 shrink-0 rounded-full shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.15)] transition-colors duration-300 ${on ? "bg-emerald-500" : "bg-ink-300"}`}>
+      <motion.span layout transition={{ type: "spring", stiffness: 600, damping: 30 }} className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow-[0_2px_6px_rgb(var(--ink-950)/0.25)] ${on ? "left-6" : "left-1"}`} />
     </motion.button>
   );
 }
@@ -518,7 +518,7 @@ function SlugField({ value, original, onChange }) {
   }, [value, original]);
   return (
     <Field label="Web address" hint="Lowercase letters, numbers and dashes.">
-      <div className="flex items-center overflow-hidden rounded-xl border border-ink-900/10 bg-white/80 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] duration-300 focus-within:border-[#FF5A1F]/60 focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgba(255,90,31,0.12)]">
+      <div className="flex items-center overflow-hidden rounded-xl border border-ink-900/10 bg-white/80 shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.04)] transition-[border-color,box-shadow] duration-300 focus-within:border-brand-500/60 focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgb(var(--brand-500)/0.12)]">
         <span className="whitespace-nowrap bg-ink-900/[0.03] px-3 py-2.5 font-mono text-[13px] font-semibold text-ink-500 sm:text-sm">{SITE_HOST}/</span>
         <input
           className="w-full min-w-0 bg-transparent px-2 py-2.5 font-mono text-[14px] font-semibold text-ink-900 outline-none"
@@ -543,7 +543,7 @@ function LivePreview({ site, onExpand }) {
   const [page, setPage] = useState("home");
   if (!site) return null;
   return (
-    <Reveal delay={0.1} className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.07] shadow-[0_30px_60px_-40px_rgba(10,10,10,0.45)]">
+    <Reveal delay={0.1} className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.07] shadow-[0_30px_60px_-40px_rgb(var(--ink-950)/0.45)]">
       <div className="flex flex-wrap items-center gap-2 rounded-t-2xl border-b border-black/[0.06] bg-[#FAFAFA] px-3 py-2">
         <div className="hidden items-center gap-1.5 pr-1 sm:flex" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
@@ -563,11 +563,11 @@ function LivePreview({ site, onExpand }) {
             value={device}
             onChange={setDevice}
           />
-          <motion.button whileHover={{ y: -2, rotate: -6 }} whileTap={{ scale: 0.9 }} transition={spring} type="button" onClick={onExpand} className="grid h-9 w-9 place-items-center rounded-xl text-ink-500 hover:bg-white hover:text-ink-800 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.08)]" aria-label="Full screen"><Maximize2 className="h-4 w-4" /></motion.button>
+          <motion.button whileHover={{ y: -2, rotate: -6 }} whileTap={{ scale: 0.9 }} transition={spring} type="button" onClick={onExpand} className="grid h-9 w-9 place-items-center rounded-xl text-ink-500 hover:bg-white hover:text-ink-800 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.08)]" aria-label="Full screen"><Maximize2 className="h-4 w-4" /></motion.button>
         </div>
       </div>
       <div className="flex justify-center bg-[#F5F5F4] p-3" style={{ height: "calc(100vh - 170px)", minHeight: 560 }}>
-        <div className={`h-full overflow-hidden bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.35)] transition-[width,border-radius] duration-500 ease-spring ${device === "mobile" ? "w-[375px] max-w-full rounded-[28px] border-[8px] border-night-950" : "w-full rounded-xl"}`}>
+        <div className={`h-full overflow-hidden bg-white shadow-[0_20px_50px_-24px_rgb(var(--ink-950)/0.35)] transition-[width,border-radius] duration-500 ease-spring ${device === "mobile" ? "w-[375px] max-w-full rounded-[28px] border-[8px] border-night-950" : "w-full rounded-xl"}`}>
           <SiteRenderer key={device} site={site} mode={device === "mobile" ? "frame" : "scaled"} page={page} onNavigate={setPage} className="h-full w-full" />
         </div>
       </div>

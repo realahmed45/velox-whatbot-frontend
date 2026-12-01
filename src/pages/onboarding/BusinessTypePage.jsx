@@ -135,7 +135,7 @@ export default function BusinessTypePage() {
           <div className="relative w-14 h-14 mx-auto mb-5">
             <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
             <div
-              className="relative w-14 h-14 rounded-2xl bg-sunset grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgba(255,61,119,0.6)]"
+              className="relative w-14 h-14 rounded-2xl bg-sunset grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.6)]"
             >
               <Wand2 className="w-7 h-7 text-white" strokeWidth={1.8} />
             </div>
@@ -211,8 +211,8 @@ export default function BusinessTypePage() {
                 whileTap={{ scale: 0.96 }}
                 className={`group relative text-left rounded-2xl p-3.5 sm:p-4 transition-[background-color,box-shadow] duration-500 ${
                   isSel
-                    ? "bg-white shadow-[0_0_0_1.5px_rgba(255,106,43,0.75),0_16px_36px_-18px_rgba(255,61,119,0.45)]"
-                    : "bg-white/90 shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_1px_2px_rgba(15,23,42,0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgba(15,23,42,0.16),0_8px_20px_-12px_rgba(15,23,42,0.18)]"
+                    ? "bg-white shadow-[0_0_0_1.5px_rgb(var(--brand-500)/0.75),0_16px_36px_-18px_rgb(var(--brand-600)/0.45)]"
+                    : "bg-white/90 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgb(var(--ink-950)/0.16),0_8px_20px_-12px_rgb(var(--ink-950)/0.18)]"
                 }`}
               >
                 <AnimatePresence>

@@ -8,12 +8,12 @@ export default function FlowListSidebar({
   onNew,
 }) {
   return (
-    <div className="w-14 md:w-56 flex-shrink-0 bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border-r border-white/70 shadow-[1px_0_0_rgba(15,23,42,0.05)] flex flex-col">
+    <div className="w-14 md:w-56 flex-shrink-0 bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border-r border-white/70 shadow-[1px_0_0_rgb(var(--ink-950)/0.05)] flex flex-col">
       <div className="h-12 flex items-center justify-center md:justify-between px-2 md:px-3 border-b border-ink-900/[0.06]">
         <span className="hidden md:inline font-display font-semibold tracking-[-0.01em] text-sm text-ink-800">Flows</span>
         <button
           onClick={onNew}
-          className="group w-9 h-9 grid place-items-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-8px_rgba(255,61,119,0.7)] hover:-translate-y-0.5 active:scale-90 transition-all duration-300 ease-spring"
+          className="group w-9 h-9 grid place-items-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-8px_rgb(var(--brand-600)/0.7)] hover:-translate-y-0.5 active:scale-90 transition-all duration-300 ease-spring"
           title="New flow"
           aria-label="New flow"
         >
@@ -32,7 +32,7 @@ export default function FlowListSidebar({
             className={clsx(
               "group w-full text-left flex items-start justify-center md:justify-start gap-2 px-2 py-2 rounded-xl transition-all duration-300 ease-spring text-sm active:scale-[0.97]",
               currentFlowId === flow._id
-                ? "bg-white text-ink-900 ring-1 ring-sunset-flame/25 shadow-[inset_0_1px_0_#fff,0_6px_16px_-10px_rgba(255,106,43,0.5)]"
+                ? "bg-white text-ink-900 ring-1 ring-sunset-flame/25 shadow-[inset_0_1px_0_#fff,0_6px_16px_-10px_rgb(var(--brand-500)/0.5)]"
                 : "text-ink-600 hover:bg-white/70 hover:text-ink-900",
             )}
           >

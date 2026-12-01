@@ -25,7 +25,7 @@ export default function ConnectChannelGate({ children, feature }) {
       <div className="card group relative mx-4 mb-0 mt-4 flex flex-col gap-3 overflow-hidden px-4 py-3.5 sm:mx-8 sm:mt-6 sm:flex-row sm:items-center">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-sunset-soft opacity-70" />
         <div aria-hidden className="pointer-events-none absolute inset-y-3 left-0 w-[3px] rounded-full bg-sunset" />
-        <div className="relative grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgba(255,61,119,0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+        <div className="relative grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
           <MessageCircle className="h-4.5 w-4.5 text-white" strokeWidth={1.8} />
         </div>
         <div className="relative min-w-0 flex-1">

@@ -12,11 +12,11 @@ export default function BrandSpinner({ fullScreen = true, label = "Loading" }) {
     <div className="flex flex-col items-center gap-5" role="status" aria-live="polite">
       <div className="relative h-16 w-16">
         {/* halo */}
-        <div aria-hidden className="absolute -inset-4 rounded-full bg-[#FF5A1F] opacity-20 blur-2xl" />
+        <div aria-hidden className="absolute -inset-4 rounded-full bg-brand-500 opacity-20 blur-2xl" />
         {/* conic sunset ring, masked to a thin band */}
         <div
           aria-hidden
-          className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#FF5A1F,#FFB08A,#0A0A0A,#FF5A1F)] animate-spin"
+          className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,rgb(var(--brand-500)),#FFB08A,rgb(var(--ink-950)),rgb(var(--brand-500)))] animate-spin"
           style={{
             animationDuration: "1.1s",
             WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))",
@@ -24,7 +24,7 @@ export default function BrandSpinner({ fullScreen = true, label = "Loading" }) {
           }}
         />
         {/* glass core */}
-        <div className="absolute inset-[5px] grid place-items-center rounded-full bg-white/80 shadow-[inset_0_1px_0_#fff,0_4px_14px_-6px_rgba(255,61,119,0.45)] backdrop-blur">
+        <div className="absolute inset-[5px] grid place-items-center rounded-full bg-white/80 shadow-[inset_0_1px_0_#fff,0_4px_14px_-6px_rgb(var(--brand-600)/0.45)] backdrop-blur">
           <BotlifyMark size={26} className="animate-pulse" />
         </div>
       </div>

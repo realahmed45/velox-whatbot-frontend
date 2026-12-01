@@ -14,13 +14,13 @@ export default function Badge({
 }) {
   const variants = {
     neutral: "bg-neutral-100 text-neutral-600 ring-black/[0.06]",
-    brand: "bg-[#FFF1EA] text-[#D9430F] ring-[#FF5A1F]/20",
+    brand: "bg-[#FFF1EA] text-[#D9430F] ring-brand-500/20",
     accent: "bg-amber-50 text-amber-700 ring-amber-600/20",
     success: "bg-emerald-50 text-emerald-700 ring-emerald-600/15",
     warning: "bg-amber-50 text-amber-700 ring-amber-600/20",
     danger: "bg-rose-50 text-rose-700 ring-rose-600/15",
     outline: "bg-white text-neutral-700 ring-black/10",
-    ink: "bg-[#0A0A0A] text-white ring-black",
+    ink: "bg-ink-950 text-white ring-black",
   };
   const sizes = {
     xs: "text-[10px] px-1.5 py-0.5",

@@ -120,8 +120,8 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1EA] py-1 pl-1 pr-3 text-[12.5px] font-semibold text-[#0A0A0A]">
-        <span className="rounded-full bg-[#FF5A1F] px-2 py-0.5 text-[11px] font-bold">3-day</span>
+      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1EA] py-1 pl-1 pr-3 text-[12.5px] font-semibold text-ink-950">
+        <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold">3-day</span>
         Free trial · 0% OTA commission
       </p>
       <h1 className={AUTH_TITLE}>
@@ -229,8 +229,8 @@ export default function RegisterPage() {
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[12.5px] font-medium text-neutral-600">
           {["0% OTA commission", "Setup in ~10 minutes", "Cancel anytime"].map((t) => (
             <li key={t} className="inline-flex items-center gap-1.5">
-              <span className="grid h-4 w-4 place-items-center rounded-full bg-[#0A0A0A]">
-                <Check className="h-2.5 w-2.5 text-[#FF5A1F]" strokeWidth={3.5} />
+              <span className="grid h-4 w-4 place-items-center rounded-full bg-ink-950">
+                <Check className="h-2.5 w-2.5 text-brand-500" strokeWidth={3.5} />
               </span>{" "}
               {t}
             </li>

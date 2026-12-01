@@ -196,7 +196,7 @@ export function ReadinessModal({ open, readiness, categories = [], onFill, onClo
               <X className="h-4 w-4 transition-transform duration-500 ease-spring group-hover/x:rotate-90" />
             </button>
             <div className="px-6 pt-6 pb-4">
-              <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgba(255,61,119,0.7)]">
+              <div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.7)]">
                 <Sparkles className="h-6 w-6 text-white" strokeWidth={1.8} />
               </div>
               <h2 id="readiness-title" className="mt-4 text-lg font-display font-semibold tracking-[-0.02em] text-ink-900">

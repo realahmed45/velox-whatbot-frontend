@@ -109,7 +109,7 @@ export default function AccountPickerPage() {
 
   if (accounts === null) {
     return (
-      <div className="relative isolate min-h-screen grid place-items-center bg-[#FBFAF8] overflow-hidden">
+      <div className="relative isolate min-h-screen grid place-items-center bg-canvas overflow-hidden">
         <Aurora />
         <div className="w-full max-w-lg px-4 space-y-3" aria-busy="true">
           <div className="mx-auto mb-8 h-14 w-14 rounded-2xl bg-ink-900/[0.04] animate-pulse" />
@@ -126,7 +126,7 @@ export default function AccountPickerPage() {
   }
 
   return (
-    <div className="relative isolate min-h-screen bg-[#FBFAF8] text-ink-950 flex flex-col items-center px-4 py-14 overflow-hidden">
+    <div className="relative isolate min-h-screen bg-canvas text-ink-950 flex flex-col items-center px-4 py-14 overflow-hidden">
       <Aurora />
       <div
         aria-hidden
@@ -161,7 +161,7 @@ export default function AccountPickerPage() {
                   whileHover={entering ? undefined : { y: -3 }}
                   whileTap={entering ? undefined : { scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                  className={`group card w-full flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 text-left disabled:opacity-60 transition-shadow duration-500 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.3),0_18px_40px_-18px_rgba(255,61,119,0.35)] ${
+                  className={`group card w-full flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 text-left disabled:opacity-60 transition-shadow duration-500 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.3),0_18px_40px_-18px_rgb(var(--brand-600)/0.35)] ${
                     isEntering ? "ring-1 ring-sunset-flame/60" : ""
                   }`}
                 >

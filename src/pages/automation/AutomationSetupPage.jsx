@@ -545,7 +545,7 @@ function FallbackTab({ cfg, save, setCfg }) {
         max="168"
         value={f.cooldownHours || 24}
         onChange={(e) => update({ cooldownHours: Number(e.target.value) })}
-        className="w-full accent-[#FF6A2B]"
+        className="w-full accent-brand-500"
       />
       <button
         onClick={() => save("/fallback-reply", cfg.fallbackReply, "Saved")}

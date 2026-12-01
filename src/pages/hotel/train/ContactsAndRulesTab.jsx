@@ -10,9 +10,9 @@ function SectionHeader({ id, step, title, subtitle, attention }) {
   return (
     <header id={id} className="mb-4 scroll-mt-24">
       <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-neutral-400">Step {step}</p>
-      <h3 className="mt-1 flex items-center gap-2 text-[19px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+      <h3 className="mt-1 flex items-center gap-2 text-[19px] font-semibold tracking-[-0.02em] text-ink-950">
         {title}
-        {attention && <span aria-label="Needs attention" className="h-2 w-2 rounded-full bg-[#FF5A1F]" />}
+        {attention && <span aria-label="Needs attention" className="h-2 w-2 rounded-full bg-brand-500" />}
       </h3>
       <p className="mt-0.5 text-[14px] text-neutral-500">{subtitle}</p>
     </header>

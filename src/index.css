@@ -17,10 +17,44 @@
   :root {
     --sidebar-width: 248px;
     /* Rebranded Nov 2026: Botlify orange only (the old multi-colour sunset is retired). */
-    --sunset: linear-gradient(115deg, #ff7a3d 0%, #ff5a1f 55%, #e84a12 100%);
+    --sunset: linear-gradient(115deg, rgb(var(--brand-400)) 0%, rgb(var(--brand-500)) 55%, rgb(var(--brand-600)) 100%);
     --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     --out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --canvas: #f7f5f2;
+    /* Default design (Ember) so the first paint is right before JS runs.
+       src/theme/themes.js overwrites these with the chosen design. */
+    --brand-50: 255 243 238;
+    --ink-50: 249 247 246;
+    --brand-100: 255 230 222;
+    --ink-100: 244 239 238;
+    --brand-200: 255 206 189;
+    --ink-200: 232 223 220;
+    --brand-300: 255 171 141;
+    --ink-300: 213 195 191;
+    --brand-400: 255 125 80;
+    --ink-400: 166 129 119;
+    --brand-500: 255 79 18;
+    --ink-500: 142 95 82;
+    --brand-600: 232 72 17;
+    --ink-600: 128 74 60;
+    --brand-700: 203 62 15;
+    --ink-700: 120 63 48;
+    --brand-800: 175 53 13;
+    --ink-800: 108 47 30;
+    --brand-900: 149 44 11;
+    --ink-900: 100 35 18;
+    --brand-950: 123 36 10;
+    --ink-950: 94 26 8;
+    --night-600: 129 76 62;
+    --night-700: 113 53 38;
+    --night-800: 102 37 20;
+    --night-900: 94 26 8;
+    --night-950: 94 26 8;
+    --fire-1: 255 201 60;
+    --fire-2: 255 107 26;
+    --fire-3: 232 38 28;
+    --canvas-rgb: 255 248 242;
+    --canvas: #FFF8F2;
+    --deep: 94 26 8;
   }
   html {
     scroll-behavior: smooth;
@@ -40,11 +74,11 @@
     @apply font-display tracking-tight;
   }
   ::selection {
-    background: rgba(255, 90, 31, 0.22);
+    background: rgb(var(--brand-500)/0.22);
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid #ff6a2b;
+    outline: 2px solid rgb(var(--brand-500));
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -68,17 +102,17 @@
     transition-duration: 0.12s;
   }
   .btn:focus-visible {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(255, 106, 43, 0.55);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(var(--brand-500)/0.55);
   }
 
   /* Primary: the sunset. Specular edge on top, a light sweep on hover. */
   .btn-primary {
     @apply btn text-white overflow-hidden;
-    background: #ff5a1f;
+    background: rgb(var(--brand-500));
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-      0 1px 2px rgba(10, 10, 10, 0.12),
-      0 8px 20px -10px rgba(255, 90, 31, 0.7);
+      0 1px 2px rgb(var(--ink-950)/0.12),
+      0 8px 20px -10px rgb(var(--brand-500)/0.7);
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
   }
   .btn-primary::after {
@@ -92,12 +126,12 @@
     pointer-events: none;
   }
   .btn-primary:hover {
-    background: #e84a12;
+    background: rgb(var(--brand-600));
     transform: translateY(-1px);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-      0 2px 4px rgba(10, 10, 10, 0.12),
-      0 14px 28px -12px rgba(255, 90, 31, 0.75);
+      0 2px 4px rgb(var(--ink-950)/0.12),
+      0 14px 28px -12px rgb(var(--brand-500)/0.75);
   }
   .btn-primary:hover::after {
     transform: translateX(120%);
@@ -111,16 +145,16 @@
     -webkit-backdrop-filter: blur(14px) saturate(180%);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-      0 0 0 1px rgba(15, 23, 42, 0.08),
-      0 2px 6px -2px rgba(15, 23, 42, 0.08);
+      0 0 0 1px rgb(var(--ink-950)/0.08),
+      0 2px 6px -2px rgb(var(--ink-950)/0.08);
   }
   .btn-secondary:hover {
     background: rgba(255, 255, 255, 0.95);
     transform: translateY(-2px);
     box-shadow:
       inset 0 1px 0 0 #fff,
-      0 0 0 1px rgba(255, 106, 43, 0.28),
-      0 10px 24px -10px rgba(255, 106, 43, 0.35);
+      0 0 0 1px rgb(var(--brand-500)/0.28),
+      0 10px 24px -10px rgb(var(--brand-500)/0.35);
   }
 
   .btn-ghost {
@@ -128,7 +162,7 @@
   }
   .btn-ghost:hover {
     @apply text-ink-900;
-    background: rgba(15, 23, 42, 0.05);
+    background: rgb(var(--ink-950)/0.05);
   }
 
   .btn-danger {
@@ -165,29 +199,29 @@
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
       0 0 0 1px rgba(255, 255, 255, 0.2),
-      0 12px 30px -12px rgba(255, 90, 31, 0.5);
+      0 12px 30px -12px rgb(var(--brand-500)/0.5);
   }
 
   /* ── Inputs ──────────────────────────────────────────────────────────── */
   .input {
     @apply block w-full rounded-xl px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none;
     background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    border: 1px solid rgb(var(--ink-950)/0.1);
+    box-shadow: inset 0 1px 2px rgb(var(--ink-950)/0.04);
     transition:
       border-color 0.2s ease,
       box-shadow 0.3s var(--out-expo),
       background-color 0.2s ease;
   }
   .input:hover {
-    border-color: rgba(15, 23, 42, 0.18);
+    border-color: rgb(var(--ink-950)/0.18);
   }
   .input:focus {
     background: #fff;
-    border-color: rgba(255, 106, 43, 0.65);
+    border-color: rgb(var(--brand-500)/0.65);
     box-shadow:
-      0 0 0 4px rgba(255, 106, 43, 0.12),
-      0 6px 20px -10px rgba(255, 90, 31, 0.4);
+      0 0 0 4px rgb(var(--brand-500)/0.12),
+      0 6px 20px -10px rgb(var(--brand-500)/0.4);
   }
   .textarea {
     @apply input resize-none;
@@ -204,9 +238,9 @@
     background: rgba(255, 255, 255, 0.9);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-      0 0 0 1px rgba(15, 23, 42, 0.06),
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 8px 24px -12px rgba(15, 23, 42, 0.1);
+      0 0 0 1px rgb(var(--ink-950)/0.06),
+      0 1px 2px rgb(var(--ink-950)/0.04),
+      0 8px 24px -12px rgb(var(--ink-950)/0.1);
   }
   .card-hover {
     @apply card;
@@ -218,13 +252,13 @@
     transform: translateY(-3px);
     box-shadow:
       inset 0 1px 0 0 #fff,
-      0 0 0 1px rgba(255, 106, 43, 0.22),
-      0 18px 40px -16px rgba(255, 90, 31, 0.35);
+      0 0 0 1px rgb(var(--brand-500)/0.22),
+      0 18px 40px -16px rgb(var(--brand-500)/0.35);
   }
   /* Dark liquid glass — sidebar, marketing surfaces. */
   .card-dark {
     @apply relative rounded-2xl text-white;
-    background: linear-gradient(180deg, #17151f, #121019);
+    background: linear-gradient(180deg, rgb(var(--night-800)), rgb(var(--night-900)));
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
       0 0 0 1px rgba(255, 255, 255, 0.07),
@@ -285,7 +319,7 @@
   }
   .badge-premium {
     @apply badge text-violet-700 ring-violet-600/15;
-    background: linear-gradient(115deg, rgba(255, 181, 71, 0.18), rgba(255, 90, 31, 0.12), rgba(232, 74, 18, 0.16));
+    background: linear-gradient(115deg, rgb(var(--fire-1)/0.18), rgb(var(--brand-500)/0.12), rgba(232, 74, 18, 0.16));
   }
 
   .gradient-text,
@@ -300,7 +334,7 @@
   }
   .divider {
     @apply h-px my-4;
-    background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.1), transparent);
+    background: linear-gradient(90deg, transparent, rgb(var(--ink-950)/0.1), transparent);
   }
 
   /* ── Toggle: springy knob that stretches while pressed (Jitter-style) ── */
@@ -312,8 +346,8 @@
   }
   .toggle .slider {
     @apply absolute inset-0 rounded-full;
-    background: rgba(15, 23, 42, 0.14);
-    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+    background: rgb(var(--ink-950)/0.14);
+    box-shadow: inset 0 1px 2px rgb(var(--ink-950)/0.12);
     transition:
       background 0.3s ease,
       box-shadow 0.3s ease;
@@ -322,8 +356,8 @@
     content: "";
     @apply absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white;
     box-shadow:
-      0 2px 6px rgba(15, 23, 42, 0.25),
-      inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+      0 2px 6px rgb(var(--ink-950)/0.25),
+      inset 0 -1px 0 rgb(var(--ink-950)/0.06);
     transition:
       transform 0.45s var(--spring),
       width 0.25s var(--out-expo);
@@ -335,7 +369,7 @@
     background: var(--sunset);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 4px 14px -4px rgba(255, 90, 31, 0.55);
+      0 4px 14px -4px rgb(var(--brand-500)/0.55);
   }
   .toggle input:checked + .slider::before {
     transform: translateX(20px);
@@ -344,7 +378,7 @@
     transform: translateX(12px);
   }
   .toggle input:focus-visible + .slider {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(255, 106, 43, 0.55);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(var(--brand-500)/0.55);
   }
 }
 
@@ -362,13 +396,13 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.14);
+  background: rgb(var(--ink-950)/0.14);
   border-radius: 99px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 106, 43, 0.45);
+  background: rgb(var(--brand-500)/0.45);
   background-clip: padding-box;
 }
 
@@ -424,7 +458,7 @@
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.65);
     box-shadow:
-      0 8px 32px 0 rgba(15, 23, 42, 0.08),
+      0 8px 32px 0 rgb(var(--ink-950)/0.08),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
   }
   .glass-strong {
@@ -433,7 +467,7 @@
     -webkit-backdrop-filter: blur(28px) saturate(200%);
     border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow:
-      0 20px 60px -10px rgba(15, 23, 42, 0.18),
+      0 20px 60px -10px rgb(var(--ink-950)/0.18),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
   }
   .glass-dark {
@@ -446,7 +480,7 @@
       inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
   }
   .glass-darker {
-    background: rgba(6, 5, 10, 0.75);
+    background: rgb(var(--night-950)/0.75);
     backdrop-filter: blur(28px) saturate(180%);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -465,7 +499,7 @@
     inset: -1px;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, #ffb547, #ff6a2b, #ff5a1f, #e84a12, #ffb547);
+    background: linear-gradient(135deg, rgb(var(--fire-1)), rgb(var(--brand-500)), rgb(var(--brand-500)), rgb(var(--brand-600)), rgb(var(--fire-1)));
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
@@ -479,7 +513,7 @@
     animation: gradientShift 6s ease infinite;
   }
   .gradient-border-dark {
-    background: #0b0a12;
+    background: rgb(var(--night-900));
   }
 
   /* ── 3-D tilt card ──────────────────────────────────────── */
@@ -492,7 +526,7 @@
   }
   .tilt-card:hover {
     transform: perspective(1200px) rotateX(4deg) rotateY(-6deg) translateY(-6px);
-    box-shadow: 0 35px 80px -20px rgba(255, 90, 31, 0.4);
+    box-shadow: 0 35px 80px -20px rgb(var(--brand-500)/0.4);
   }
   .tilt-card-r:hover {
     transform: perspective(1200px) rotateX(4deg) rotateY(6deg) translateY(-6px);
@@ -532,8 +566,8 @@
     transition: opacity 0.4s ease;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 106, 43, 0.14),
-      rgba(255, 90, 31, 0.08) 35%,
+      rgb(var(--brand-500)/0.14),
+      rgb(var(--brand-500)/0.08) 35%,
       transparent 65%
     );
     pointer-events: none;
@@ -544,21 +578,21 @@
 
   /* ── Backgrounds ────────────────────────────────────────── */
   .bg-mesh-light {
-    background-color: #fbfaf8;
+    background-color: var(--canvas);
     background-image:
-      radial-gradient(at 12% 18%, rgba(255, 181, 71, 0.18) 0px, transparent 50%),
+      radial-gradient(at 12% 18%, rgb(var(--fire-1)/0.18) 0px, transparent 50%),
       radial-gradient(at 88% 12%, rgba(232, 74, 18, 0.12) 0px, transparent 50%),
-      radial-gradient(at 70% 92%, rgba(255, 90, 31, 0.12) 0px, transparent 50%);
+      radial-gradient(at 70% 92%, rgb(var(--brand-500)/0.12) 0px, transparent 50%);
   }
   .bg-mesh-dark {
-    background-color: #06050a;
+    background-color: rgb(var(--night-950));
     background-image:
-      radial-gradient(at 18% 12%, rgba(255, 106, 43, 0.28) 0px, transparent 50%),
+      radial-gradient(at 18% 12%, rgb(var(--brand-500)/0.28) 0px, transparent 50%),
       radial-gradient(at 85% 20%, rgba(232, 74, 18, 0.28) 0px, transparent 50%),
-      radial-gradient(at 50% 100%, rgba(255, 90, 31, 0.22) 0px, transparent 55%);
+      radial-gradient(at 50% 100%, rgb(var(--brand-500)/0.22) 0px, transparent 55%);
   }
   .bg-dot-grid {
-    background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(var(--ink-950)/0.09) 1px, transparent 1px);
     background-size: 22px 22px;
   }
   .bg-dot-grid-dark {
@@ -606,8 +640,8 @@
 
   .ring-glow {
     box-shadow:
-      0 0 0 1px rgba(255, 106, 43, 0.3),
-      0 0 24px 4px rgba(255, 90, 31, 0.35);
+      0 0 0 1px rgb(var(--brand-500)/0.3),
+      0 0 24px 4px rgb(var(--brand-500)/0.35);
   }
 
   .reveal-up {
@@ -627,7 +661,7 @@
   }
 
   .text-gradient-animated {
-    background: linear-gradient(120deg, #ffb547, #ff6a2b, #ff5a1f, #e84a12, #ff5a1f, #ffb547);
+    background: linear-gradient(120deg, rgb(var(--fire-1)), rgb(var(--brand-500)), rgb(var(--brand-500)), rgb(var(--brand-600)), rgb(var(--brand-500)), rgb(var(--fire-1)));
     background-size: 300% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -667,11 +701,11 @@
    Additive only: new tokens + new classes. Nothing above is changed.
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
-  --brand: #ff5a1f;
-  --brand-hover: #e84a12;
-  --brand-tint: #fff1ea;
-  --ink: #0a0a0a;
-  --hairline: rgba(10, 10, 10, 0.08);
+  --brand: rgb(var(--brand-500));
+  --brand-hover: rgb(var(--brand-600));
+  --brand-tint: rgb(var(--brand-50));
+  --ink: rgb(var(--ink-950));
+  --hairline: rgb(var(--ink-950)/0.08);
   --topbar-h: 64px;
 }
 
@@ -684,8 +718,8 @@
     background: var(--brand);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 1px 2px rgba(10, 10, 10, 0.12),
-      0 8px 20px -10px rgba(255, 90, 31, 0.7);
+      0 1px 2px rgb(var(--ink-950)/0.12),
+      0 8px 20px -10px rgb(var(--brand-500)/0.7);
     transition:
       transform 0.3s var(--spring),
       background-color 0.2s ease,
@@ -696,8 +730,8 @@
     transform: translateY(-1px);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 2px 4px rgba(10, 10, 10, 0.12),
-      0 14px 28px -12px rgba(255, 90, 31, 0.75);
+      0 2px 4px rgb(var(--ink-950)/0.12),
+      0 14px 28px -12px rgb(var(--brand-500)/0.75);
   }
   .btn-brand:active {
     transform: scale(0.97);
@@ -708,13 +742,13 @@
       select-none whitespace-nowrap text-white
       focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none;
     background: var(--ink);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -10px rgba(10, 10, 10, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -10px rgb(var(--ink-950)/0.6);
     transition:
       transform 0.3s var(--spring),
       background-color 0.2s ease;
   }
   .btn-ink:hover {
-    background: #262626;
+    background: rgb(var(--ink-800));
     transform: translateY(-1px);
   }
   .btn-ink:active {
@@ -726,8 +760,8 @@
     border-radius: 1rem;
     box-shadow:
       0 0 0 1px var(--hairline),
-      0 1px 2px rgba(10, 10, 10, 0.04),
-      0 8px 24px -16px rgba(10, 10, 10, 0.14);
+      0 1px 2px rgb(var(--ink-950)/0.04),
+      0 8px 24px -16px rgb(var(--ink-950)/0.14);
   }
   /* Floating menus/popovers in the shell. Solid — no backdrop blur. */
   .popover {
@@ -735,12 +769,12 @@
     border-radius: 1rem;
     box-shadow:
       0 0 0 1px var(--hairline),
-      0 4px 8px -2px rgba(10, 10, 10, 0.06),
-      0 24px 56px -20px rgba(10, 10, 10, 0.28);
+      0 4px 8px -2px rgb(var(--ink-950)/0.06),
+      0 24px 56px -20px rgb(var(--ink-950)/0.28);
   }
   .kbd {
     @apply inline-flex min-w-[20px] items-center justify-center rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-500;
-    box-shadow: inset 0 -1px 0 rgba(10, 10, 10, 0.08), 0 0 0 1px rgba(10, 10, 10, 0.08);
+    box-shadow: inset 0 -1px 0 rgb(var(--ink-950)/0.08), 0 0 0 1px rgb(var(--ink-950)/0.08);
   }
 }
 

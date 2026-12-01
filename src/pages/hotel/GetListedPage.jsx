@@ -297,7 +297,7 @@ export default function GetListedPage() {
                 onClick={() => goTo(s.id)}
                 className={clsx(
                   "group flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-all duration-300 lg:w-full",
-                  active ? "bg-white text-ink-950 shadow-[0_0_0_1px_rgba(255,106,43,0.35),0_10px_24px_-14px_rgba(255,106,43,0.5)]" : "text-ink-600 hover:bg-white/70",
+                  active ? "bg-white text-ink-950 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.35),0_10px_24px_-14px_rgb(var(--brand-500)/0.5)]" : "text-ink-600 hover:bg-white/70",
                 )}
               >
                 <span
@@ -370,7 +370,7 @@ function Header({ readiness }) {
     <Reveal>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="group flex min-w-0 items-center gap-3.5">
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sunset text-white shadow-[0_14px_28px_-14px_rgba(255,61,119,0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sunset text-white shadow-[0_14px_28px_-14px_rgb(var(--brand-600)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Rocket className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
@@ -403,18 +403,17 @@ function ScoreRing({ value, size = 34 }) {
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} className="shrink-0 -rotate-90" aria-label={`${value}% ready`}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(10,10,10,0.08)" strokeWidth="4" />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" style={{ stroke: "rgb(var(--ink-950) / 0.08)" }} strokeWidth="4" />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke={value >= 100 ? "#10B981" : "#FF6A2B"}
+        style={{ stroke: value >= 100 ? "#10B981" : "rgb(var(--brand-500))", transition: "stroke-dashoffset .6s cubic-bezier(.16,1,.3,1)" }}
         strokeWidth="4"
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={c - (c * Math.min(100, value)) / 100}
-        style={{ transition: "stroke-dashoffset .6s cubic-bezier(.16,1,.3,1)" }}
       />
       <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" className="rotate-90 fill-ink-900 text-[9px] font-semibold" style={{ transformOrigin: "center" }}>
         {value}
@@ -518,7 +517,7 @@ function SitesStep({ profile, setProfile, onAssisted }) {
                 onClick={() => toggle(s.ota)}
                 className={clsx(
                   "card relative p-4 text-left transition-all duration-300 hover:-translate-y-0.5",
-                  on && "shadow-[0_0_0_2px_rgba(255,106,43,0.65)]",
+                  on && "shadow-[0_0_0_2px_rgb(var(--brand-500)/0.65)]",
                 )}
               >
                 <div className="flex items-center gap-3">

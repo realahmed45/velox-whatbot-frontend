@@ -148,11 +148,11 @@ export default function PublicBookingPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FBFAF8]">
+      <div className="min-h-screen bg-canvas">
         {/* Shimmer skeleton in the page's own shape — hero, then the date bar. */}
         <div className="h-56 sm:h-72 bg-ink-900/[0.06] animate-pulse" />
         <div className="max-w-3xl mx-auto px-4 sm:px-5 -mt-8 relative">
-          <div className="rounded-3xl bg-white/80 p-5 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_20px_50px_-24px_rgba(15,23,42,0.25)] backdrop-blur-xl">
+          <div className="rounded-3xl bg-white/80 p-5 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_20px_50px_-24px_rgb(var(--ink-950)/0.25)] backdrop-blur-xl">
             <div className="grid sm:grid-cols-4 gap-3">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="h-[62px] rounded-xl bg-ink-900/[0.06] animate-pulse" />
@@ -170,15 +170,15 @@ export default function PublicBookingPage() {
 
   if (notFound) {
     return (
-      <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#FBFAF8] p-6">
-        <div aria-hidden className="absolute h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.07),transparent_65%)]" />
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-canvas p-6">
+        <div aria-hidden className="absolute h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgb(var(--ink-950)/0.07),transparent_65%)]" />
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="relative max-w-sm text-center"
         >
-          <span className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-white/80 text-ink-700 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_14px_30px_-14px_rgba(15,23,42,0.3)] backdrop-blur-xl">
+          <span className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-white/80 text-ink-700 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_14px_30px_-14px_rgb(var(--ink-950)/0.3)] backdrop-blur-xl">
             <BedDouble className="h-6 w-6" strokeWidth={1.6} />
           </span>
           <p className="font-display text-xl font-semibold tracking-[-0.02em] text-ink-900">
@@ -199,19 +199,19 @@ export default function PublicBookingPage() {
   // ── Booked ────────────────────────────────────────────────────────────
   if (confirmed) {
     return (
-      <div className="relative min-h-screen overflow-hidden bg-[#FBFAF8] flex items-center justify-center p-4 sm:p-5">
+      <div className="relative min-h-screen overflow-hidden bg-canvas flex items-center justify-center p-4 sm:p-5">
         {/* The hotel's own photo, softly blurred behind the confirmation. */}
         {hero && (
           <div aria-hidden className="absolute inset-0">
             <img src={hero} alt="" className="h-full w-full object-cover scale-110 blur-2xl opacity-40" />
-            <div className="absolute inset-0 bg-[#FBFAF8]/60" />
+            <div className="absolute inset-0 bg-canvas/60" />
           </div>
         )}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 26 }}
-          className="relative max-w-md w-full rounded-[28px] bg-white/80 p-6 sm:p-8 text-center backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_30px_80px_-30px_rgba(15,23,42,0.35)]"
+          className="relative max-w-md w-full rounded-[28px] bg-white/80 p-6 sm:p-8 text-center backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_30px_80px_-30px_rgb(var(--ink-950)/0.35)]"
         >
           {/* Check that pops, with a ring that blooms outward once. */}
           <div className="relative mx-auto mb-5 h-16 w-16">
@@ -274,7 +274,7 @@ export default function PublicBookingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBFAF8] pb-20">
+    <div className="min-h-screen bg-canvas pb-20">
       {/* Hero */}
       <div className="relative h-60 sm:h-80 bg-ink-200 overflow-hidden">
         {hero ? (
@@ -356,7 +356,7 @@ export default function PublicBookingPage() {
             </div>
             <div>
               <label className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">Guests</label>
-              <div className="mt-1.5 flex items-center gap-1 rounded-xl bg-white/80 px-1 h-[42px] ring-1 ring-ink-900/10 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]">
+              <div className="mt-1.5 flex items-center gap-1 rounded-xl bg-white/80 px-1 h-[42px] ring-1 ring-ink-900/10 shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.04)]">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.82 }}
@@ -605,14 +605,14 @@ export default function PublicBookingPage() {
 // Guest-facing surfaces: light liquid glass in neutral, hotel-agnostic tones —
 // the hotel's photos carry the colour, not our brand gradient.
 const glassPanel =
-  "rounded-3xl bg-white/75 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_20px_50px_-24px_rgba(15,23,42,0.25)]";
+  "rounded-3xl bg-white/75 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_20px_50px_-24px_rgb(var(--ink-950)/0.25)]";
 
-const fieldTone = "focus:!border-ink-800/50 focus:!shadow-[0_0_0_4px_rgba(15,23,42,0.08)]";
+const fieldTone = "focus:!border-ink-800/50 focus:!shadow-[0_0_0_4px_rgb(var(--ink-950)/0.08)]";
 
 const hotelBtn =
   "relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-ink-900 font-semibold text-white " +
-  "shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-12px_rgba(15,23,42,0.7)] " +
-  "transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-ink-800 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_32px_-14px_rgba(15,23,42,0.8)] " +
+  "shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-12px_rgb(var(--ink-950)/0.7)] " +
+  "transition-all duration-300 ease-spring hover:-translate-y-0.5 hover:bg-ink-800 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_16px_32px_-14px_rgb(var(--ink-950)/0.8)] " +
   "active:scale-[0.97] active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none";
 
 function RoomCard({ room, currency, selected, onSelect }) {
@@ -624,8 +624,8 @@ function RoomCard({ room, currency, selected, onSelect }) {
       transition={{ type: "spring", stiffness: 380, damping: 26 }}
       className={`group relative rounded-3xl overflow-hidden bg-white/80 backdrop-blur-xl transition-shadow duration-500 ${
         selected
-          ? "shadow-[inset_0_1px_0_#fff,0_0_0_2px_rgba(15,23,42,0.85),0_24px_50px_-24px_rgba(15,23,42,0.45)]"
-          : "shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.07),0_10px_30px_-18px_rgba(15,23,42,0.25)] hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.12),0_22px_44px_-22px_rgba(15,23,42,0.4)]"
+          ? "shadow-[inset_0_1px_0_#fff,0_0_0_2px_rgb(var(--ink-950)/0.85),0_24px_50px_-24px_rgb(var(--ink-950)/0.45)]"
+          : "shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.07),0_10px_30px_-18px_rgb(var(--ink-950)/0.25)] hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.12),0_22px_44px_-22px_rgb(var(--ink-950)/0.4)]"
       } ${room.bookable ? "" : "opacity-75"}`}
     >
       <div className="flex flex-col sm:flex-row">

@@ -1,25 +1,22 @@
 /** @type {import('tailwindcss').Config} */
+// Colour = CSS variable holding an RGB triplet, so opacity modifiers work.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const scale = (name) =>
+  Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, v(`${name}-${n}`)]));
+const c = (name, a = 1) => `rgb(var(--${name}) / ${a})`;
+// THE signature gradient: the design's three fire stops.
+const linear = (deg) => `linear-gradient(${deg}, ${c('fire-1')} 0%, ${c('fire-2')} 50%, ${c('fire-3')} 100%)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   darkMode: "class",
   theme: {
     extend: {
+      // Every brand / neutral colour reads a CSS variable set by the active
+      // design (src/theme/themes.js). Change the design → the whole app follows.
       colors: {
-        // Botlify primary — vibrant orange (from the robot mascot logo)
-        brand: {
-          50: "#fff4ec",
-          100: "#ffe6d5",
-          200: "#ffc8a3",
-          300: "#ffa470",
-          400: "#ff7d3e",
-          500: "#ff5722",
-          600: "#f2440c",
-          700: "#c8330a",
-          800: "#9e2b0e",
-          900: "#7f2710",
-          950: "#451103",
-        },
-        // Warm accent — amber/gold for highlights & premium
+        brand: scale("brand"),
+        // Warm accent — amber/gold for highlights & premium (theme-independent)
         accent: {
           50: "#fffbeb",
           100: "#fef3c7",
@@ -32,40 +29,27 @@ export default {
           800: "#92400e",
           900: "#78350f",
         },
-        // Bali sunset — the 2026 brand system. One gradient, four stops:
-        // gold → flame → magenta → twilight violet.
-        // Rebranded Nov 2026: the old sunset names all resolve to Botlify
-        // orange shades, so every existing page matches the new brand.
+        // Fire gradient stops + legacy "sunset" names → the design's brand.
+        fire: { 1: v("fire-1"), 2: v("fire-2"), 3: v("fire-3") },
         sunset: {
-          gold: "#FF9A5C",
-          flame: "#FF5A1F",
-          coral: "#FF6B35",
-          magenta: "#F2541B",
-          violet: "#E84A12",
-          indigo: "#C93D0E",
+          gold: v("fire-1"),
+          flame: v("brand-500"),
+          coral: v("brand-400"),
+          magenta: v("brand-600"),
+          violet: v("brand-600"),
+          indigo: v("brand-700"),
         },
-        brand2: { DEFAULT: "#FF5A1F", hover: "#E84A12", tint: "#FFF1EA" },
-        // Night canvas for marketing + dark glass (sidebar, modals on dark).
-        night: {
-          600: "#2A2640",
-          700: "#1D1A2B",
-          800: "#14121F",
-          900: "#0B0A12",
-          950: "#06050A",
-        },
-        ink: {
-          50: "#f8fafc",
-          100: "#f1f5f9",
-          200: "#e2e8f0",
-          300: "#cbd5e1",
-          400: "#94a3b8",
-          500: "#64748b",
-          600: "#475569",
-          700: "#334155",
-          800: "#1e293b",
-          900: "#0f172a",
-          950: "#020617",
-        },
+        brand2: { DEFAULT: v("brand-500"), hover: v("brand-600"), tint: v("brand-50") },
+        night: { 600: v("night-600"), 700: v("night-700"), 800: v("night-800"), 900: v("night-900"), 950: v("night-950") },
+        // Neutrals are tinted by the design's deep colour; there is no black.
+        ink: scale("ink"),
+        neutral: scale("ink"),
+        gray: scale("ink"),
+        slate: scale("ink"),
+        zinc: scale("ink"),
+        stone: scale("ink"),
+        black: v("ink-950"),
+        canvas: v("canvas-rgb"),
       },
       // Half-step sizes used by the lean UI pass (w-4.5, h-4.5, translate-x-4.5).
       // Tailwind's default scale jumps 4 → 5, which is a visible 4px step on
@@ -88,25 +72,25 @@ export default {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(255,87,34,0.12), 0 12px 40px -10px rgba(255,87,34,0.35)",
+        glow: `0 0 0 1px ${c('brand-500', 0.12)}, 0 12px 40px -10px ${c('brand-500', 0.35)}`,
         "glow-lg":
-          "0 0 0 1px rgba(255,87,34,0.18), 0 30px 80px -20px rgba(255,87,34,0.55)",
+          `0 0 0 1px ${c('brand-500', 0.18)}, 0 30px 80px -20px ${c('brand-500', 0.55)}`,
         "glow-pink":
           "0 0 0 1px rgba(245,158,11,0.18), 0 25px 70px -15px rgba(245,158,11,0.45)",
-        card: "0 1px 2px rgba(15,23,42,0.04), 0 2px 8px rgba(15,23,42,0.04)",
+        card: `0 1px 2px ${c('ink-950', 0.04)}, 0 2px 8px ${c('ink-950', 0.04)}`,
         "card-lg":
-          "0 4px 6px -1px rgba(15,23,42,0.05), 0 10px 20px -5px rgba(15,23,42,0.08)",
-        hero: "0 25px 60px -15px rgba(242,68,12,0.45)",
-        soft: "0 4px 24px -6px rgba(15,23,42,0.08)",
-        ring: "0 0 0 4px rgba(255,87,34,0.12)",
+          `0 4px 6px -1px ${c('ink-950', 0.05)}, 0 10px 20px -5px ${c('ink-950', 0.08)}`,
+        hero: `0 25px 60px -15px ${c('brand-600', 0.45)}`,
+        soft: `0 4px 24px -6px ${c('ink-950', 0.08)}`,
+        ring: `0 0 0 4px ${c('brand-500', 0.12)}`,
         "neon-violet":
-          "0 0 24px rgba(255,87,34,0.55), 0 0 64px rgba(255,87,34,0.35)",
+          `0 0 24px ${c('brand-500', 0.55)}, 0 0 64px ${c('brand-500', 0.35)}`,
         "neon-pink":
           "0 0 24px rgba(245,158,11,0.55), 0 0 64px rgba(245,158,11,0.35)",
         "inner-glow":
           "inset 0 1px 0 0 rgba(255,255,255,0.08), inset 0 -1px 0 0 rgba(0,0,0,0.25)",
         glass:
-          "0 8px 32px 0 rgba(15,23,42,0.12), inset 0 1px 0 0 rgba(255,255,255,0.6)",
+          `0 8px 32px 0 ${c('ink-950', 0.12)}, inset 0 1px 0 0 rgba(255,255,255,0.6)`,
         "glass-dark":
           "0 8px 32px 0 rgba(0,0,0,0.45), inset 0 1px 0 0 rgba(255,255,255,0.08)",
       },
@@ -118,26 +102,26 @@ export default {
       backgroundImage: {
         // THE signature gradient — Bali sunset. Use for primary actions, the
         // logo, and at most one hero word per screen.
-        sunset: "linear-gradient(115deg, #FF7A3D 0%, #FF5A1F 55%, #E84A12 100%)",
+        sunset: linear("115deg"),
         "sunset-soft":
-          "linear-gradient(115deg, rgba(255,122,61,0.14) 0%, rgba(255,90,31,0.12) 55%, rgba(232,74,18,0.12) 100%)",
-        "sunset-conic": "conic-gradient(from 0deg, #FF7A3D, #FF5A1F, #E84A12, #FF5A1F, #FF7A3D)",
+          `linear-gradient(115deg, ${c('fire-1', 0.16)} 0%, ${c('fire-2', 0.13)} 55%, ${c('fire-3', 0.12)} 100%)`,
+        "sunset-conic": `conic-gradient(from 0deg, ${c('fire-1')}, ${c('fire-2')}, ${c('fire-3')}, ${c('fire-2')}, ${c('fire-1')})`,
         // Kept for older call sites — now resolves to the sunset family.
         "brand-gradient":
-          "linear-gradient(115deg, #FF8A3D 0%, #FF6A2B 40%, #FF3D77 100%)",
+          linear("115deg"),
         "brand-gradient-r":
-          "linear-gradient(135deg, #f2440c 0%, #ff5722 50%, #ff7d3e 100%)",
+          `linear-gradient(135deg, ${c('fire-3')} 0%, ${c('fire-2')} 50%, ${c('fire-1')} 100%)`,
         "brand-gradient-soft":
-          "linear-gradient(135deg, #fff4ec 0%, #fffbeb 100%)",
-        "premium-gradient": "linear-gradient(135deg, #ff5722 0%, #f59e0b 100%)",
+          `linear-gradient(135deg, ${c('brand-50')} 0%, ${c('canvas-rgb')} 100%)`,
+        "premium-gradient": linear("135deg"),
         "dark-mesh":
-          "radial-gradient(at 8% 0%, rgba(255,87,34,0.18) 0px, transparent 50%), radial-gradient(at 92% 100%, rgba(245,158,11,0.16) 0px, transparent 50%), radial-gradient(at 50% 50%, rgba(255,125,62,0.1) 0px, transparent 50%)",
+          `radial-gradient(at 8% 0%, ${c('brand-500', 0.18)} 0px, transparent 50%), radial-gradient(at 92% 100%, rgba(245,158,11,0.16) 0px, transparent 50%), radial-gradient(at 50% 50%, ${c('brand-400', 0.1)} 0px, transparent 50%)`,
         "hero-mesh":
-          "radial-gradient(ellipse at top left, rgba(255,87,34,0.18), transparent 60%), radial-gradient(ellipse at bottom right, rgba(245,158,11,0.15), transparent 60%), radial-gradient(ellipse at center, rgba(255,125,62,0.08), transparent 70%)",
+          `radial-gradient(ellipse at top left, ${c('brand-500', 0.18)}, transparent 60%), radial-gradient(ellipse at bottom right, rgba(245,158,11,0.15), transparent 60%), radial-gradient(ellipse at center, ${c('brand-400', 0.08)}, transparent 70%)`,
         aurora:
           "conic-gradient(from 230.29deg at 51.63% 52.16%, rgba(36,0,255,0.18) 0deg, rgba(0,135,255,0.18) 67.5deg, rgba(108,39,157,0.18) 198.75deg, rgba(24,38,163,0.18) 251.25deg, rgba(54,103,196,0.18) 301.88deg, rgba(105,30,255,0.18) 360deg)",
         "grid-light":
-          "linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)",
+          `linear-gradient(${c('ink-950', 0.05)} 1px, transparent 1px), linear-gradient(90deg, ${c('ink-950', 0.05)} 1px, transparent 1px)`,
         "grid-dark":
           "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
         shine:

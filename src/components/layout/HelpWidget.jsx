@@ -47,7 +47,7 @@ export default function HelpWidget() {
         <Magnetic strength={0.35}>
           <button
             onClick={() => setOpen(true)}
-            className="group relative grid h-12 w-12 place-items-center rounded-full bg-[#0A0A0A] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_28px_-10px_rgba(10,10,10,0.6)] ring-1 ring-white/10 transition-[transform,background-color] duration-300 ease-spring hover:scale-110 hover:bg-[#FF5A1F] active:scale-95"
+            className="group relative grid h-12 w-12 place-items-center rounded-full bg-ink-950 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_28px_-10px_rgb(var(--ink-950)/0.6)] ring-1 ring-white/10 transition-[transform,background-color] duration-300 ease-spring hover:scale-110 hover:bg-brand-500 active:scale-95"
             aria-label="Help"
           >
                         <HelpCircle
@@ -72,14 +72,14 @@ export default function HelpWidget() {
                   rel="noreferrer"
                   className="card-hover group flex items-center gap-3 rounded-2xl p-3"
                 >
-                  <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-[#FFF1EA] text-[#FF5A1F] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                  <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                     <l.icon className="h-4.5 w-4.5" strokeWidth={1.8} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-ink-900">{l.label}</p>
                     <p className="text-xs text-ink-500">{l.hint}</p>
                   </div>
-                  <ExternalLink className="h-3.5 w-3.5 text-ink-300 transition-all duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FF5A1F]" />
+                  <ExternalLink className="h-3.5 w-3.5 text-ink-300 transition-all duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-500" />
                 </Spotlight>
               ))}
             </div>
@@ -97,7 +97,7 @@ export default function HelpWidget() {
                     {s.keys.map((k, ki) => (
                       <kbd
                         key={ki}
-                        className="min-w-[22px] rounded-md bg-white px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold text-ink-600 shadow-[inset_0_-1px_0_rgba(15,23,42,0.1)] ring-1 ring-ink-900/[0.08]"
+                        className="min-w-[22px] rounded-md bg-white px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold text-ink-600 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.1)] ring-1 ring-ink-900/[0.08]"
                       >
                         {k}
                       </kbd>

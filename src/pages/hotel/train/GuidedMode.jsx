@@ -210,7 +210,7 @@ function QuestionStep({ faq, topic, step, total, phase, onBack, onSkip, onSave }
   return (
     <div className={`${panel} p-5 sm:p-8`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13px] font-semibold text-[#0A0A0A]">
+        <p className="text-[13px] font-semibold text-ink-950">
           Question <span className="tabular-nums">{step}</span> of{" "}
           <span className="tabular-nums">{total}</span>{" "}
           <span className="font-medium text-neutral-500">{phase === "required" ? "must-haves" : "extras"}</span>
@@ -223,7 +223,7 @@ function QuestionStep({ faq, topic, step, total, phase, onBack, onSkip, onSave }
       <Progress value={((step - 1) / total) * 100} className="mt-3" />
 
       <p className="mt-6 text-[13px] font-medium text-neutral-500">A guest asks</p>
-      <h2 className="mt-1 text-[22px] sm:text-[26px] font-semibold leading-tight tracking-[-0.02em] text-[#0A0A0A]">
+      <h2 className="mt-1 text-[22px] sm:text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ink-950">
         {faq.question}
       </h2>
 
@@ -278,7 +278,7 @@ function Milestone({ icon: Icon, title, text, celebrate, children }) {
     <div className={`${panel} relative overflow-hidden px-6 py-10 text-center sm:px-10 sm:py-12`}>
       {celebrate && (
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-6 flex justify-center gap-10">
-          {["bg-[#FF5A1F]", "bg-[#0A0A0A]", "bg-amber-400", "bg-[#FF5A1F]", "bg-emerald-400"].map((c, i) => (
+          {["bg-brand-500", "bg-ink-950", "bg-amber-400", "bg-brand-500", "bg-emerald-400"].map((c, i) => (
             <motion.span
               key={i}
               className={`h-1.5 w-1.5 rounded-full ${c}`}
@@ -293,11 +293,11 @@ function Milestone({ icon: Icon, title, text, celebrate, children }) {
         initial={{ scale: 0.6, rotate: -12 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 380, damping: 18 }}
-        className="relative mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_3px_0_0_#0A0A0A]"
+        className="relative mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-500 text-ink-950 shadow-[0_3px_0_0_rgb(var(--ink-950))]"
       >
         <Icon className="h-6 w-6" strokeWidth={2} />
       </motion.span>
-      <h2 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">{title}</h2>
+      <h2 className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-ink-950">{title}</h2>
       <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-neutral-500">{text}</p>
       <div className="mt-7 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         {children}

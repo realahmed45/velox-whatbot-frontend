@@ -49,8 +49,8 @@ export default function UserMenu({ onShortcuts }) {
       <button
         onClick={() => setOpen((v) => !v)}
         className={clsx(
-          "relative grid h-9 w-9 place-items-center rounded-full bg-[#FF5A1F] text-[13px] font-bold text-white ring-2 transition-transform duration-300 ease-spring hover:scale-105 active:scale-95",
-          open ? "ring-[#0A0A0A]" : "ring-white",
+          "relative grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-[13px] font-bold text-white ring-2 transition-transform duration-300 ease-spring hover:scale-105 active:scale-95",
+          open ? "ring-ink-950" : "ring-white",
         )}
         aria-label="Account menu"
         aria-haspopup="menu"
@@ -72,7 +72,7 @@ export default function UserMenu({ onShortcuts }) {
             className="popover absolute right-0 z-50 mt-2.5 w-72 overflow-hidden p-1.5"
           >
             <div className="flex items-center gap-3 px-2.5 pb-3 pt-2">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FF5A1F] text-sm font-bold text-white">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500 text-sm font-bold text-white">
                 {initial}
               </span>
               <div className="min-w-0">
@@ -82,8 +82,8 @@ export default function UserMenu({ onShortcuts }) {
             </div>
 
             {/* Plan & usage */}
-            <div className="relative mx-1 mb-1.5 overflow-hidden rounded-xl bg-[#0A0A0A] p-3.5 text-white">
-              <div aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-[#FF5A1F]/40 blur-2xl" />
+            <div className="relative mx-1 mb-1.5 overflow-hidden rounded-xl bg-ink-950 p-3.5 text-white">
+              <div aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-brand-500/40 blur-2xl" />
               <div className="relative mb-2.5 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/85">
                   {usage.isPremium && <Crown className="h-3.5 w-3.5 text-[#FF8A5B]" />}
@@ -102,7 +102,7 @@ export default function UserMenu({ onShortcuts }) {
               {!usage.unlimited && (
                 <div className="relative h-1.5 overflow-hidden rounded-full bg-white/[0.12]">
                   <motion.div
-                    className={clsx("h-full origin-left rounded-full", usage.pct > 90 ? "bg-rose-500" : "bg-[#FF5A1F]")}
+                    className={clsx("h-full origin-left rounded-full", usage.pct > 90 ? "bg-rose-500" : "bg-brand-500")}
                     style={{ width: `${usage.pct}%` }}
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}

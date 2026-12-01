@@ -26,7 +26,7 @@ export default function QuestionCard({ faq, topicLabel, onSave, onDelete }) {
   };
 
   return (
-    <div className={`group/q px-4 py-4 sm:px-5 transition-colors ${editing ? "bg-[#FF5A1F]/[0.03]" : "hover:bg-neutral-50/70"}`}>
+    <div className={`group/q px-4 py-4 sm:px-5 transition-colors ${editing ? "bg-brand-500/[0.03]" : "hover:bg-neutral-50/70"}`}>
       <div className="flex items-start gap-3">
         <span
           className={`mt-[3px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full ${
@@ -46,7 +46,7 @@ export default function QuestionCard({ faq, topicLabel, onSave, onDelete }) {
               maxLength={300}
             />
           ) : (
-            <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#0A0A0A]">{faq.question}</p>
+            <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink-950">{faq.question}</p>
           )}
           {(faq.required || topicLabel) && !editing && (
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -88,7 +88,7 @@ export default function QuestionCard({ faq, topicLabel, onSave, onDelete }) {
           ) : answered ? (
             <button
               onClick={open}
-              className="mt-1.5 block w-full whitespace-pre-line text-left text-[14px] leading-relaxed text-neutral-600 transition-colors hover:text-[#0A0A0A]"
+              className="mt-1.5 block w-full whitespace-pre-line text-left text-[14px] leading-relaxed text-neutral-600 transition-colors hover:text-ink-950"
             >
               {faq.answer}
             </button>
@@ -97,7 +97,7 @@ export default function QuestionCard({ faq, topicLabel, onSave, onDelete }) {
               <p className="text-[14px] text-neutral-400">Not answered — the AI won't use this yet.</p>
               <button
                 onClick={open}
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#FF5A1F] transition-colors hover:text-[#E84A12]"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-500 transition-colors hover:text-brand-600"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 Write the answer

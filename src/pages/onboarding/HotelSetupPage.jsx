@@ -188,7 +188,7 @@ export default function HotelSetupPage() {
           <div className="relative w-14 h-14 mx-auto mb-5">
             <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
             <div
-              className="relative w-14 h-14 rounded-2xl bg-sunset grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgba(255,61,119,0.6)]"
+              className="relative w-14 h-14 rounded-2xl bg-sunset grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.6)]"
             >
               <Hotel className="w-7 h-7 text-white" strokeWidth={1.8} />
             </div>

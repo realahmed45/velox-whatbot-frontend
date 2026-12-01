@@ -29,14 +29,14 @@ export default function ReactivatePage() {
       : "Pick a plan to unlock your dashboard again. Your account, contacts, flows and settings are all exactly where you left them.";
 
   return (
-    <div className="relative isolate min-h-screen bg-[#FBFAF8] text-ink-950 overflow-hidden">
+    <div className="relative isolate min-h-screen bg-canvas text-ink-950 overflow-hidden">
       <Aurora />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         {/* Header */}
         <Reveal className="text-center mb-8">
           <div className="relative mx-auto w-14 h-14 mb-5">
             <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
-            <div className="relative w-14 h-14 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgba(255,61,119,0.6)]">
+            <div className="relative w-14 h-14 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.6)]">
               <Lock className="w-7 h-7" strokeWidth={1.8} />
             </div>
           </div>

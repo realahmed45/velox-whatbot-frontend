@@ -40,14 +40,14 @@ export default function StatHero({
   return (
     <Spotlight
       className={clsx(
-        "group relative z-10 mb-6 rounded-3xl bg-[#0A0A0A] px-5 py-4 text-white ring-1 ring-white/[0.06] shadow-[0_24px_50px_-28px_rgba(10,10,10,0.65)] sm:px-6 sm:py-5",
+        "group relative z-10 mb-6 rounded-3xl bg-ink-950 px-5 py-4 text-white ring-1 ring-white/[0.06] shadow-[0_24px_50px_-28px_rgb(var(--ink-950)/0.65)] sm:px-6 sm:py-5",
         className,
       )}
     >
       {/* sunset glow + dot texture, clipped to the slab (the popover must not be) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-        <div className="absolute -top-20 right-10 h-56 w-56 rounded-full bg-[#FF5A1F]/30 blur-[70px]" />
-        <div className="absolute -bottom-24 right-1/3 h-48 w-48 rounded-full bg-[#FF5A1F]/10 blur-[70px]" />
+        <div className="absolute -top-20 right-10 h-56 w-56 rounded-full bg-brand-500/30 blur-[70px]" />
+        <div className="absolute -bottom-24 right-1/3 h-48 w-48 rounded-full bg-brand-500/10 blur-[70px]" />
         <div className="absolute inset-0 bg-dot-grid-dark opacity-30 [mask-image:linear-gradient(90deg,transparent,black)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
       </div>
@@ -56,7 +56,7 @@ export default function StatHero({
         {/* left: icon + title */}
         <div className="flex min-w-0 items-center gap-3.5">
           {Icon && (
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FF5A1F] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgba(255,90,31,0.8)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_20px_-8px_rgb(var(--brand-500)/0.8)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Icon className="h-5 w-5" strokeWidth={1.8} />
             </div>
           )}
@@ -175,7 +175,7 @@ function HeroHelp({ title = "How this works", tips = [], footer }) {
             <ul className="space-y-2">
               {tips.map((t, i) => (
                 <li key={i} className="flex items-start gap-2 text-[13px] leading-snug text-ink-600">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF5A1F]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
                   <span>{t}</span>
                 </li>
               ))}

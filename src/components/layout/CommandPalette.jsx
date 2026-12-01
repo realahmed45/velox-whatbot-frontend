@@ -107,7 +107,7 @@ export default function CommandPalette({ open, onClose }) {
   }, {});
 
   const kbd =
-    "rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-500 shadow-[inset_0_-1px_0_rgba(15,23,42,0.08)] ring-1 ring-ink-900/[0.08]";
+    "rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-500 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.08)] ring-1 ring-ink-900/[0.08]";
 
   return (
     <AnimatePresence>
@@ -130,10 +130,10 @@ export default function CommandPalette({ open, onClose }) {
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             className="popover relative w-full max-w-xl overflow-hidden rounded-3xl"
           >
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#FF5A1F]" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             <Command label="Command palette" className="relative w-full">
               <div className="flex items-center gap-2 border-b border-ink-900/[0.06] px-4">
-                <Search className="h-4 w-4 shrink-0 text-[#FF5A1F]" strokeWidth={2} />
+                <Search className="h-4 w-4 shrink-0 text-brand-500" strokeWidth={2} />
                 <Command.Input
                   autoFocus
                   placeholder="Type to search or jump to a page…"
@@ -160,9 +160,9 @@ export default function CommandPalette({ open, onClose }) {
                         key={to}
                         value={label}
                         onSelect={() => go(to)}
-                        className="group/item relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-700 transition-colors aria-selected:bg-[#0A0A0A] aria-selected:text-white"
+                        className="group/item relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-700 transition-colors aria-selected:bg-ink-950 aria-selected:text-white"
                       >
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-900/[0.04] text-ink-500 transition-all duration-500 ease-spring group-aria-selected/item:-translate-y-0.5 group-aria-selected/item:rotate-[-8deg] group-aria-selected/item:bg-[#FF5A1F] group-aria-selected/item:text-white">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-900/[0.04] text-ink-500 transition-all duration-500 ease-spring group-aria-selected/item:-translate-y-0.5 group-aria-selected/item:rotate-[-8deg] group-aria-selected/item:bg-brand-500 group-aria-selected/item:text-white">
                           <Icon className="h-4 w-4" strokeWidth={1.8} />
                         </span>
                         <span className="flex-1">{label}</span>

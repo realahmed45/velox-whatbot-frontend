@@ -65,12 +65,12 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
   return (
     <div className={`${panel} flex flex-col overflow-hidden ${className}`}>
       <div className="flex items-center gap-3 border-b border-neutral-100 px-4 py-3 sm:px-5">
-        <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-[#0A0A0A] text-[#FF5A1F]">
+        <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-ink-950 text-brand-500">
           <Bot className="h-5 w-5" strokeWidth={1.9} />
           <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold text-[#0A0A0A]">Your AI concierge</p>
+          <p className="text-[15px] font-semibold text-ink-950">Your AI concierge</p>
           <p className="text-[12px] text-neutral-400">Test mode · replies stay on this screen</p>
         </div>
         {messages.length > 0 && (
@@ -84,10 +84,10 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
       <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-neutral-50/60 px-4 py-6 sm:px-6">
         {messages.length === 0 && (
           <div className="mx-auto max-w-lg pt-4 text-center sm:pt-10">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_3px_0_0_#0A0A0A]">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 text-ink-950 shadow-[0_3px_0_0_rgb(var(--ink-950))]">
               <Sparkles className="h-6 w-6" strokeWidth={1.9} />
             </span>
-            <p className="mt-5 text-[19px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+            <p className="mt-5 text-[19px] font-semibold tracking-[-0.02em] text-ink-950">
               Ask anything a guest might ask
             </p>
             <p className="mt-1 text-[14px] text-neutral-500">Tap a question to start, or type your own below.</p>
@@ -99,7 +99,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: i * 0.04 }}
-                  className="min-h-[40px] rounded-full border border-neutral-200 bg-white px-4 py-2 text-[14px] font-medium text-neutral-700 transition-colors hover:border-[#FF5A1F] hover:text-[#0A0A0A] active:scale-[0.97]"
+                  className="min-h-[40px] rounded-full border border-neutral-200 bg-white px-4 py-2 text-[14px] font-medium text-neutral-700 transition-colors hover:border-brand-500 hover:text-ink-950 active:scale-[0.97]"
                 >
                   {q}
                 </motion.button>
@@ -120,10 +120,10 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
               <div
                 className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
                   m.role === "user"
-                    ? "rounded-br-md bg-[#0A0A0A] text-white"
+                    ? "rounded-br-md bg-ink-950 text-white"
                     : m.error
                       ? "rounded-bl-md border border-rose-200 bg-rose-50 text-rose-800"
-                      : "rounded-bl-md border border-neutral-200 bg-white text-[#0A0A0A]"
+                      : "rounded-bl-md border border-neutral-200 bg-white text-ink-950"
                 }`}
               >
                 {m.content}
@@ -150,7 +150,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
                   {!m.fromTraining && m.question && onTeach && (
                     <button
                       onClick={() => onTeach(m.question)}
-                      className="text-[12px] font-semibold text-[#FF5A1F] underline-offset-2 transition-colors hover:text-[#E84A12] hover:underline"
+                      className="text-[12px] font-semibold text-brand-500 underline-offset-2 transition-colors hover:text-brand-600 hover:underline"
                     >
                       Teach it the exact answer
                     </button>
@@ -167,7 +167,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
               {[0, 1, 2].map((d) => (
                 <motion.span
                   key={d}
-                  className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F]"
+                  className="h-1.5 w-1.5 rounded-full bg-brand-500"
                   animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
                   transition={{ duration: 1, repeat: Infinity, delay: d * 0.15 }}
                 />
@@ -184,7 +184,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
               <button
                 key={q}
                 onClick={() => ask(q)}
-                className="min-h-[34px] shrink-0 whitespace-nowrap rounded-full border border-neutral-200 bg-white px-3 text-[13px] text-neutral-600 transition-colors hover:border-[#FF5A1F] hover:text-[#0A0A0A]"
+                className="min-h-[34px] shrink-0 whitespace-nowrap rounded-full border border-neutral-200 bg-white px-3 text-[13px] text-neutral-600 transition-colors hover:border-brand-500 hover:text-ink-950"
               >
                 {q}
               </button>
@@ -196,21 +196,21 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
             e.preventDefault();
             ask();
           }}
-          className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-[#FF5A1F] focus-within:ring-4 focus-within:ring-[#FF5A1F]/15"
+          className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white p-1.5 pl-4 transition-[border-color,box-shadow] focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15"
         >
           <input
             ref={inputRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Type a message as a guest…"
-            className="min-h-[40px] flex-1 bg-transparent text-[15px] text-[#0A0A0A] placeholder:text-neutral-400 focus:outline-none"
+            className="min-h-[40px] flex-1 bg-transparent text-[15px] text-ink-950 placeholder:text-neutral-400 focus:outline-none"
             maxLength={2000}
             aria-label="Test question"
           />
           <button
             type="submit"
             disabled={!text.trim() || thinking}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FF5A1F] text-[#0A0A0A] transition-[transform,background-color,opacity] hover:bg-[#FF6B33] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-ink-950 transition-[transform,background-color,opacity] hover:bg-brand-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
             aria-label="Send"
           >
             {thinking ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-[18px] w-[18px]" strokeWidth={2.4} />}

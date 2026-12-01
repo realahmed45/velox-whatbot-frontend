@@ -387,7 +387,7 @@ export default function WhatsAppConnectModal({ onClose, defaultPhone = "" }) {
         {/* Step 2 — QR code */}
         {isOwner && mode === "qr" && (
           <div>
-            <div className="relative mx-auto grid aspect-square w-full max-w-[264px] place-items-center overflow-hidden rounded-2xl bg-white p-3 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff,0_18px_40px_-20px_rgba(15,23,42,0.35)]">
+            <div className="relative mx-auto grid aspect-square w-full max-w-[264px] place-items-center overflow-hidden rounded-2xl bg-white p-3 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff,0_18px_40px_-20px_rgb(var(--ink-950)/0.35)]">
               {qr ? (
                 <img
                   src={qr}

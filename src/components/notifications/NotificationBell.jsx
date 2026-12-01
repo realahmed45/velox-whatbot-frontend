@@ -43,14 +43,14 @@ export default function NotificationBell({ className }) {
         title="Notifications"
         className={clsx(
           "relative grid h-9 w-9 place-items-center rounded-full transition-[background-color,color,transform] duration-200 active:scale-90",
-          open ? "bg-[#0A0A0A] text-white" : "text-neutral-600 hover:bg-black/[0.05] hover:text-neutral-950",
+          open ? "bg-ink-950 text-white" : "text-neutral-600 hover:bg-black/[0.05] hover:text-neutral-950",
         )}
       >
         <Bell key={`bell-${pulse}`} className={clsx("h-[18px] w-[18px]", pulse > 0 && "animate-bell-ring")} strokeWidth={2} />
         {unreadCount > 0 && (
           <span
             key={`badge-${pulse}`}
-            className="animate-badge-pop absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF5A1F] px-1 text-[10px] font-bold leading-none text-white tabular-nums ring-2 ring-white"
+            className="animate-badge-pop absolute -right-0.5 -top-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-bold leading-none text-white tabular-nums ring-2 ring-white"
           >
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>

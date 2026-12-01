@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 
 export default function ContactPage() {
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#FBFAF8] text-ink-950">
+    <div className="relative isolate min-h-screen overflow-hidden bg-canvas text-ink-950">
       <Aurora />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[70vh] bg-dot-grid mask-fade-b opacity-50" />
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
@@ -40,7 +40,7 @@ export default function ContactPage() {
               className="card group block h-full p-7 sm:p-8 transition-transform duration-500 ease-spring hover:-translate-y-1 active:scale-[0.98]"
             >
               <div className="flex items-start gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgba(255,61,119,0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
                   <Mail className="w-5 h-5" strokeWidth={1.8} />
                 </div>
                 <div className="flex-1 min-w-0">

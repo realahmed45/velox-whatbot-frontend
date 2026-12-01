@@ -22,6 +22,7 @@ import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
 import AdminListings from "./AdminListings";
 import AdminBillingStatus from "./AdminBillingStatus";
+import AdminDesign from "./AdminDesign";
 import {
   Loader2,
   LogOut,
@@ -178,7 +179,7 @@ function AdminLogin({ onSuccess }) {
         className="card-dark w-full max-w-sm p-7"
       >
         <div className="flex items-center gap-3 mb-6">
-          <span className="w-10 h-10 rounded-xl bg-sunset flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgba(255,61,119,0.8)]">
+          <span className="w-10 h-10 rounded-xl bg-sunset flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.8)]">
             <ShieldCheck className="w-5 h-5 text-white" strokeWidth={1.8} />
           </span>
           <div>
@@ -409,6 +410,7 @@ function AdminDashboard({ onLogout }) {
                 { value: "drivers", label: "Drivers" },
                 { value: "money", label: "Money" },
                 { value: "listings", label: "Listings" },
+                { value: "design", label: "Design" },
               ]}
               />
             </div>
@@ -686,6 +688,9 @@ function AdminDashboard({ onLogout }) {
 
             {/* ── LISTINGS ── new hotels getting onto Booking.com / Airbnb */}
             {tab === "listings" && <AdminListings client={adminApi} />}
+
+            {/* ── DESIGN ── the look of the whole of Botlify */}
+            {tab === "design" && <AdminDesign client={adminApi} />}
 
             {/* ── SUBS ── */}
             {tab === "subs" && (
@@ -1213,7 +1218,7 @@ function Drawer({ title, subtitle, onClose, children }) {
         initial={{ x: 48, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 420, damping: 36 }}
-        className="w-full max-w-3xl bg-[var(--canvas)] h-full overflow-y-auto shadow-[-24px_0_80px_-24px_rgba(6,5,10,0.45)]"
+        className="w-full max-w-3xl bg-[var(--canvas)] h-full overflow-y-auto shadow-[-24px_0_80px_-24px_rgb(var(--night-950)/0.45)]"
       >
         <div className="sticky top-0 z-10 glass-strong px-5 py-3.5 flex items-start justify-between gap-3">
           <div className="min-w-0">

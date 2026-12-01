@@ -104,14 +104,14 @@ export default function Modal({
             className={clsx(
               // Flex column capped at 90vh so tall content never pushes the
               // header/footer off-screen — the body scrolls instead.
-              "relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_0_0_1px_rgba(10,10,10,0.06),0_32px_80px_-24px_rgba(10,10,10,0.45)] focus:outline-none sm:max-h-[90vh] sm:rounded-3xl",
+              "relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] focus:outline-none sm:max-h-[90vh] sm:rounded-3xl",
               sizes[size] || sizes.md,
             )}
             role="dialog"
             aria-modal="true"
             aria-labelledby={title ? "modal-title" : undefined}
           >
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#FF5A1F]" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             {(title || onClose) && (
               <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-black/[0.06] px-6 pb-4 pt-5">
                 <div className="min-w-0">

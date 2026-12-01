@@ -32,7 +32,7 @@ const SITE_NAV = [
 ];
 
 const CTA =
-  "inline-flex h-9 items-center gap-1.5 rounded-full bg-[#FF5A1F] px-4 text-[14px] font-semibold text-[#0A0A0A] transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-[#FF6B33] active:translate-y-0 active:scale-[0.97]";
+  "inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-500 px-4 text-[14px] font-semibold text-ink-950 transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-brand-400 active:translate-y-0 active:scale-[0.97]";
 
 function NavItem({ l, className, onClick, active }) {
   return l.to ? (
@@ -68,14 +68,14 @@ export default function PublicHeader({ tone = "light" }) {
 
   const bar = dark
     ? solid
-      ? "border-b border-white/10 bg-[#0A0A0A]/85 backdrop-blur-md"
+      ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-md"
       : "border-b border-transparent bg-transparent"
     : solid
       ? "border-b border-neutral-200 bg-white"
       : "border-b border-transparent bg-transparent";
 
-  const linkIdle = dark ? "text-white/65 hover:text-white" : "text-neutral-600 hover:text-[#0A0A0A]";
-  const linkActive = dark ? "text-white" : "text-[#0A0A0A]";
+  const linkIdle = dark ? "text-white/65 hover:text-white" : "text-neutral-600 hover:text-ink-950";
+  const linkActive = dark ? "text-white" : "text-ink-950";
 
   return (
     <header className={`sticky top-0 z-50 font-geist transition-[background-color,border-color] duration-200 ${bar}`}>
@@ -121,7 +121,7 @@ export default function PublicHeader({ tone = "light" }) {
           )}
           <button
             className={`grid h-9 w-9 place-items-center rounded-full transition-colors md:hidden ${
-              dark ? "text-white ring-1 ring-white/20 hover:bg-white/10" : "text-[#0A0A0A] ring-1 ring-neutral-300 hover:bg-neutral-100"
+              dark ? "text-white ring-1 ring-white/20 hover:bg-white/10" : "text-ink-950 ring-1 ring-neutral-300 hover:bg-neutral-100"
             }`}
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -141,8 +141,8 @@ export default function PublicHeader({ tone = "light" }) {
             transition={{ duration: 0.16, ease: "easeOut" }}
             className={`absolute inset-x-0 top-full px-4 pb-5 pt-2 md:hidden ${
               dark
-                ? "border-b border-white/10 bg-[#0A0A0A]"
-                : "border-b border-neutral-200 bg-white shadow-[0_16px_32px_-16px_rgba(10,10,10,0.18)]"
+                ? "border-b border-white/10 bg-ink-950"
+                : "border-b border-neutral-200 bg-white shadow-[0_16px_32px_-16px_rgb(var(--ink-950)/0.18)]"
             }`}
           >
             {links.map((l) => (
@@ -151,7 +151,7 @@ export default function PublicHeader({ tone = "light" }) {
                 l={l}
                 onClick={() => setOpen(false)}
                 className={`block border-b py-3.5 text-[16px] font-medium last:border-0 ${
-                  dark ? "border-white/10 text-white" : "border-neutral-100 text-[#0A0A0A]"
+                  dark ? "border-white/10 text-white" : "border-neutral-100 text-ink-950"
                 }`}
               />
             ))}
@@ -159,7 +159,7 @@ export default function PublicHeader({ tone = "light" }) {
               {isAuthed ? (
                 <Link
                   to="/dashboard"
-                  className="col-span-2 inline-flex h-12 items-center justify-center rounded-full bg-[#FF5A1F] text-[15px] font-semibold text-[#0A0A0A]"
+                  className="col-span-2 inline-flex h-12 items-center justify-center rounded-full bg-brand-500 text-[15px] font-semibold text-ink-950"
                 >
                   Open dashboard
                 </Link>
@@ -168,14 +168,14 @@ export default function PublicHeader({ tone = "light" }) {
                   <Link
                     to="/login"
                     className={`inline-flex h-12 items-center justify-center rounded-full text-[15px] font-semibold ring-1 ${
-                      dark ? "text-white ring-white/25" : "text-[#0A0A0A] ring-neutral-300"
+                      dark ? "text-white ring-white/25" : "text-ink-950 ring-neutral-300"
                     }`}
                   >
                     Sign in
                   </Link>
                   <Link
                     to="/register"
-                    className="inline-flex h-12 items-center justify-center rounded-full bg-[#FF5A1F] text-[15px] font-semibold text-[#0A0A0A]"
+                    className="inline-flex h-12 items-center justify-center rounded-full bg-brand-500 text-[15px] font-semibold text-ink-950"
                   >
                     Start free trial
                   </Link>

@@ -220,7 +220,7 @@ export default function InvitePage() {
   };
 
   return (
-    <div className="relative isolate min-h-screen flex flex-col items-center justify-center bg-[#FBFAF8] text-ink-950 p-4 overflow-hidden">
+    <div className="relative isolate min-h-screen flex flex-col items-center justify-center bg-canvas text-ink-950 p-4 overflow-hidden">
       <Aurora />
       <div
         aria-hidden

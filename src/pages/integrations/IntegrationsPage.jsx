@@ -279,7 +279,7 @@ function WebhookCard({
   const urlCopyId = `url-${i._id}`;
 
   return (
-    <Spotlight className="card group p-4 sm:p-5 transition-shadow duration-300 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.18),0_16px_36px_-18px_rgba(255,61,119,0.3)]">
+    <Spotlight className="card group p-4 sm:p-5 transition-shadow duration-300 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.18),0_16px_36px_-18px_rgb(var(--brand-600)/0.3)]">
       <div className="flex items-start gap-3 sm:gap-4">
         <div
           className={`hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
@@ -484,7 +484,7 @@ function CreateModal({ form, setForm, saving, onClose, onSave, onToggleEvent }) 
         {/* sticky header */}
         <div className="flex items-start justify-between gap-4 border-b border-ink-900/[0.06] px-4 sm:px-6 py-5">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgba(255,61,119,0.7)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.7)]">
               <Plug className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
@@ -557,7 +557,7 @@ function CreateModal({ form, setForm, saving, onClose, onSave, onToggleEvent }) 
                       type="checkbox"
                       checked={checked}
                       onChange={() => onToggleEvent(e.key)}
-                      className="h-4 w-4 rounded border-ink-300 accent-[#FF6A2B] text-sunset-flame focus:ring-2 focus:ring-sunset-flame/20"
+                      className="h-4 w-4 rounded border-ink-300 accent-brand-500 text-sunset-flame focus:ring-2 focus:ring-sunset-flame/20"
                     />
                     <span className="flex-1 min-w-0 text-sm font-medium text-ink-800">
                       {e.label}

@@ -130,10 +130,10 @@ export default function TrainAiPage() {
     ) : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 font-geist text-[#0A0A0A] sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 font-geist text-ink-950 sm:px-6 sm:pt-8 lg:px-8">
       <header className="mb-5">
         <h1 className={pageTitle}>
-          Train your AI<span className="text-[#FF5A1F]">.</span>
+          Train your AI<span className="text-brand-500">.</span>
         </h1>
         <p className="mt-1 max-w-xl text-[15px] text-neutral-500">Teach it about your hotel once. It answers guests on every booking site.</p>
       </header>
@@ -149,7 +149,7 @@ export default function TrainAiPage() {
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-rose-50 text-rose-500">
             <CircleAlert className="h-6 w-6" strokeWidth={1.8} />
           </span>
-          <p className="mt-4 font-semibold text-[#0A0A0A]">{loadError}</p>
+          <p className="mt-4 font-semibold text-ink-950">{loadError}</p>
           <button onClick={t.load} className={`${btnSecondary} mt-4`}>
             <RotateCcw className="h-4 w-4" />
             Try again

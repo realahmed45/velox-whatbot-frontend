@@ -144,8 +144,8 @@ export default function SupportChat() {
         aria-controls="botlify-support-chat"
         className={`group fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full text-white transition-all duration-500 ease-spring hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-flame focus-visible:ring-offset-2 ${
           open
-            ? "bg-white !text-ink-800 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.35),inset_0_1px_0_#fff] ring-1 ring-ink-900/10"
-            : "bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_34px_-10px_rgba(255,61,119,0.7),0_4px_12px_-2px_rgba(124,92,255,0.4)]"
+            ? "bg-white !text-ink-800 shadow-[0_14px_34px_-10px_rgb(var(--ink-950)/0.35),inset_0_1px_0_#fff] ring-1 ring-ink-900/10"
+            : "bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_34px_-10px_rgb(var(--brand-600)/0.7),0_4px_12px_-2px_rgba(124,92,255,0.4)]"
         }`}
       >
         {open ? (
@@ -177,7 +177,7 @@ export default function SupportChat() {
           <div className="relative flex shrink-0 items-center gap-3 overflow-hidden border-b border-ink-900/[0.06] bg-white px-4 py-3.5 text-ink-950">
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-sunset-soft opacity-60" />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-sunset opacity-60" />
-            <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_4px_10px_-4px_rgba(255,61,119,0.35)]">
+            <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_4px_10px_-4px_rgb(var(--brand-600)/0.35)]">
               <BotlifyMark size={22} />
             </div>
             <div className="relative min-w-0 flex-1">
@@ -199,23 +199,23 @@ export default function SupportChat() {
 
           {/* Thread */}
           <div
-            className="flex-1 space-y-3 overflow-y-auto bg-[#FBFAF8] px-3.5 py-4"
+            className="flex-1 space-y-3 overflow-y-auto bg-canvas px-3.5 py-4"
             aria-live="polite"
           >
             {messages.map((m) =>
               m.from === "user" ? (
                 <div key={m.id} className="flex justify-end">
-                  <div className="max-w-[85%] animate-pop-in origin-bottom-right rounded-2xl rounded-br-md bg-sunset px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgba(255,61,119,0.6)]">
+                  <div className="max-w-[85%] animate-pop-in origin-bottom-right rounded-2xl rounded-br-md bg-sunset px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgb(var(--brand-600)/0.6)]">
                     {m.text}
                   </div>
                 </div>
               ) : (
                 <div key={m.id} className="flex items-start gap-2">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_4px_10px_-4px_rgba(255,61,119,0.35)]">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_4px_10px_-4px_rgb(var(--brand-600)/0.35)]">
                     <BotlifyMark size={17} />
                   </span>
                   <div className="min-w-0 max-w-[88%] space-y-2">
-                    <div className="animate-pop-in origin-bottom-left rounded-2xl rounded-bl-md bg-white/90 px-3.5 py-2.5 text-[13px] leading-relaxed text-ink-700 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(15,23,42,0.06),0_6px_16px_-10px_rgba(15,23,42,0.2)]">
+                    <div className="animate-pop-in origin-bottom-left rounded-2xl rounded-bl-md bg-white/90 px-3.5 py-2.5 text-[13px] leading-relaxed text-ink-700 shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--ink-950)/0.06),0_6px_16px_-10px_rgb(var(--ink-950)/0.2)]">
                       <AnswerBody text={m.text} />
                     </div>
 
@@ -271,7 +271,7 @@ export default function SupportChat() {
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send question"
-                className="group/send grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgba(255,61,119,0.7)] transition duration-300 ease-spring hover:scale-110 active:scale-90 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-flame focus-visible:ring-offset-2"
+                className="group/send grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunset text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_18px_-8px_rgb(var(--brand-600)/0.7)] transition duration-300 ease-spring hover:scale-110 active:scale-90 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-flame focus-visible:ring-offset-2"
               >
                 <Send className="h-4 w-4 transition-transform duration-500 ease-spring group-hover/send:-translate-y-0.5 group-hover/send:translate-x-0.5" />
               </button>

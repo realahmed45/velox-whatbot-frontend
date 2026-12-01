@@ -139,23 +139,23 @@ export default function TransfersPage() {
       <Reveal>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div className="group flex items-center gap-3.5 min-w-0">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#0A0A0A] text-[#FF5A1F] shadow-[0_14px_28px_-14px_rgba(10,10,10,0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Car className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-[#0A0A0A] sm:text-[36px]">
+              <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
                 Transfers
               </h1>
               <p className="text-sm text-black/55">
                 Airport pickups and drop-offs for your{" "}
-                <span className="font-semibold text-[#FF5A1F]">guests</span>.
+                <span className="font-semibold text-brand-500">guests</span>.
               </p>
             </div>
           </div>
           <Magnetic strength={0.25}>
             <button
               onClick={() => setShowNew(true)}
-              className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
+              className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
             >
               <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" />{" "}
               Add transfer
@@ -176,27 +176,27 @@ export default function TransfersPage() {
             <div
               className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                 k.hero
-                  ? "bg-[#0A0A0A] text-white shadow-[0_24px_48px_-28px_rgba(10,10,10,0.8)]"
-                  : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgba(255,90,31,0.55)] hover:ring-[#FF5A1F]/25"
+                  ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+                  : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
               }`}
             >
               {k.hero && (
-                <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#FF5A1F] opacity-30 blur-2xl" />
+                <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-500 opacity-30 blur-2xl" />
               )}
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#FF5A1F] transition-transform duration-500 group-hover:scale-x-100" />
+              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
               <div className="relative flex items-start justify-between gap-2">
                 <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-white/55" : "text-black/45"}`}>
                   {k.label}
                 </p>
                 <span
                   className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                    k.hero ? "bg-[#FF5A1F] text-white" : "bg-[#FFF1EA] text-[#FF5A1F]"
+                    k.hero ? "bg-brand-500 text-white" : "bg-[#FFF1EA] text-brand-500"
                   }`}
                 >
                   <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                 </span>
               </div>
-              <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-white" : "text-[#0A0A0A]"}`}>
+              <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-white" : "text-ink-950"}`}>
                 {loading ? "—" : <NumberTicker value={k.value} />}
               </p>
             </div>
@@ -247,7 +247,7 @@ export default function TransfersPage() {
           action={
             <button
               onClick={() => setShowNew(true)}
-              className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
+              className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[44px]"
             >
               <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add a transfer
             </button>
@@ -268,20 +268,20 @@ export default function TransfersPage() {
                 transition={{ ...spring, delay: Math.min(i, 8) * 0.04 }}
               >
               <Spotlight
-                className="card group h-full p-4 flex flex-wrap items-center gap-3 overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(255,90,31,0.25),0_20px_40px_-24px_rgba(255,90,31,0.45)] sm:p-5"
+                className="card group h-full p-4 flex flex-wrap items-center gap-3 overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgb(var(--brand-500)/0.25),0_20px_40px_-24px_rgb(var(--brand-500)/0.45)] sm:p-5"
               >
                 <div
                   className={`grid h-11 w-11 place-items-center rounded-xl shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                     t.direction === "dropoff"
                       ? "bg-sky-50 text-sky-600 ring-1 ring-sky-500/15"
-                      : "bg-[#FFF1EA] text-[#FF5A1F]"
+                      : "bg-[#FFF1EA] text-brand-500"
                   }`}
                 >
                   <DirIcon className="w-5 h-5" strokeWidth={1.8} />
                 </div>
                 <div className="flex-1 min-w-[200px]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                    <span className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
                       {t.direction === "dropoff"
                         ? "Hotel → Airport"
                         : "Airport → Hotel"}
@@ -307,7 +307,7 @@ export default function TransfersPage() {
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-500 mt-1.5">
-                    <span className="rounded-md bg-[#0A0A0A] px-1.5 py-0.5 font-semibold text-white">
+                    <span className="rounded-md bg-ink-950 px-1.5 py-0.5 font-semibold text-white">
                       {fmtDT(t.pickupAt)}
                     </span>
                     {t.guestName && (
@@ -472,7 +472,7 @@ function NewTransferModal({ open, onClose, onCreated }) {
           <button
             onClick={submit}
             disabled={saving}
-            className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] disabled:opacity-60"
+            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] min-h-[40px] disabled:opacity-60"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Add transfer
@@ -495,13 +495,13 @@ function NewTransferModal({ open, onClose, onCreated }) {
               transition={spring}
               className={`group flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-[background-color,box-shadow,color] ${
                 form.direction === val
-                  ? "bg-[#FFF1EA] text-[#0A0A0A] shadow-[0_0_0_1.5px_#FF5A1F,0_10px_24px_-12px_rgba(255,90,31,0.45)]"
+                  ? "bg-[#FFF1EA] text-ink-950 shadow-[0_0_0_1.5px_rgb(var(--brand-500)),0_10px_24px_-12px_rgb(var(--brand-500)/0.45)]"
                   : "bg-white/60 text-ink-600 ring-1 ring-ink-900/[0.08] hover:bg-white"
               }`}
             >
               <Icon
                 className={`w-4 h-4 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 ${
-                  form.direction === val ? "text-[#FF5A1F]" : ""
+                  form.direction === val ? "text-brand-500" : ""
                 }`}
               />{" "}
               {l}

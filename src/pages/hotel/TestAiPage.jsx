@@ -44,18 +44,18 @@ export default function TestAiPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 font-geist text-[#0A0A0A] sm:px-6 sm:pt-8 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 font-geist text-ink-950 sm:px-6 sm:pt-8 lg:px-8">
       <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <h1 className={pageTitle}>
-            Test your AI<span className="text-[#FF5A1F]">.</span>
+            Test your AI<span className="text-brand-500">.</span>
           </h1>
           <p className="mt-1 max-w-xl text-[15px] text-neutral-500">
             Write like a guest and see exactly how your AI would reply.
           </p>
         </div>
         <Link to={TRAIN_PATH} className={`${btnSecondary} self-start shrink-0 sm:self-auto`}>
-          <GraduationCap className="h-4 w-4 text-[#FF5A1F]" />
+          <GraduationCap className="h-4 w-4 text-brand-500" />
           Train your AI
         </Link>
       </header>
@@ -74,7 +74,7 @@ export default function TestAiPage() {
               <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={1.9} />
             </span>
             <div className="min-w-0">
-              <p className="text-[14px] font-semibold text-[#0A0A0A]">Nothing is sent to guests</p>
+              <p className="text-[14px] font-semibold text-ink-950">Nothing is sent to guests</p>
               <p className="mt-0.5 text-[13px] text-neutral-500">
                 A private sandbox. Your team isn't alerted and no guest sees these messages.
               </p>
@@ -94,7 +94,7 @@ export default function TestAiPage() {
               <li className="flex items-start gap-2.5">
                 <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
                 <span>
-                  <span className="font-semibold text-[#0A0A0A]">Written by the AI</span> — no exact answer yet, so it
+                  <span className="font-semibold text-ink-950">Written by the AI</span> — no exact answer yet, so it
                   used your hotel's info. Teach it one to be sure.
                 </span>
               </li>
@@ -110,9 +110,9 @@ export default function TestAiPage() {
 
           <Link
             to={TRAIN_PATH}
-            className="group flex items-center gap-3 rounded-2xl bg-[#0A0A0A] p-4 text-white transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex items-center gap-3 rounded-2xl bg-ink-950 p-4 text-white transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#FF5A1F] text-[#0A0A0A]">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-500 text-ink-950">
               <GraduationCap className="h-[18px] w-[18px]" strokeWidth={1.9} />
             </span>
             <span className="min-w-0 flex-1">

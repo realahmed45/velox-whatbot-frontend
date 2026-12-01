@@ -60,17 +60,17 @@ export default function RulesSection({ playbook, onSave }) {
 
   return (
     <div>
-      <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-[#FF5A1F]/[0.06] px-3.5 py-3 text-[13px] text-neutral-600">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5A1F]" />
+      <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-brand-500/[0.06] px-3.5 py-3 text-[13px] text-neutral-600">
+        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
         <p>
-          These are <span className="font-semibold text-[#0A0A0A]">instructions to your AI</span>, not messages to
+          These are <span className="font-semibold text-ink-950">instructions to your AI</span>, not messages to
           guests — what to do in an emergency, with an angry guest or a refund request.
         </p>
       </div>
 
       {rules.length === 0 ? (
         <div className={`${panel} px-6 py-8 text-center`}>
-          <p className="font-semibold text-[#0A0A0A]">No rules yet</p>
+          <p className="font-semibold text-ink-950">No rules yet</p>
           <p className="mt-1 text-[14px] text-neutral-500">Add one for each situation you want handled your way.</p>
         </div>
       ) : (
@@ -80,7 +80,7 @@ export default function RulesSection({ playbook, onSave }) {
             return (
               <div
                 key={r._k}
-                className={`${panel} p-4 sm:p-5 transition-[border-color,box-shadow] focus-within:border-[#FF5A1F]/50 ${
+                className={`${panel} p-4 sm:p-5 transition-[border-color,box-shadow] focus-within:border-brand-500/50 ${
                   flagged ? "!border-rose-300" : ""
                 }`}
               >
@@ -131,7 +131,7 @@ export default function RulesSection({ playbook, onSave }) {
       )}
 
       <button onClick={add} className={`${btnSecondary} mt-4`} disabled={rules.length >= 60}>
-        <Plus className="h-4 w-4 text-[#FF5A1F]" />
+        <Plus className="h-4 w-4 text-brand-500" />
         Add a rule
       </button>
 

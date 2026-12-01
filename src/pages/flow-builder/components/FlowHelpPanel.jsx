@@ -55,7 +55,7 @@ export default function FlowHelpPanel({ open, onClose, onOpenTemplates }) {
   if (!open) return null;
 
   return (
-    <div className="absolute md:relative inset-y-0 right-0 z-30 w-full max-w-[20rem] md:w-80 bg-white/80 md:bg-white/60 backdrop-blur-2xl backdrop-saturate-150 border-l border-white/70 shadow-[-1px_0_0_rgba(15,23,42,0.05),-12px_0_30px_-20px_rgba(15,23,42,0.25)] flex flex-col flex-shrink-0">
+    <div className="absolute md:relative inset-y-0 right-0 z-30 w-full max-w-[20rem] md:w-80 bg-white/80 md:bg-white/60 backdrop-blur-2xl backdrop-saturate-150 border-l border-white/70 shadow-[-1px_0_0_rgb(var(--ink-950)/0.05),-12px_0_30px_-20px_rgb(var(--ink-950)/0.25)] flex flex-col flex-shrink-0">
       <div className="h-12 flex items-center justify-between px-4 border-b border-ink-900/[0.06]">
         <span className="font-display font-semibold tracking-[-0.01em] text-sm text-ink-900">
           How to build a flow

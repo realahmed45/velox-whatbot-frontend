@@ -95,14 +95,14 @@ function KpiTile({ icon: Icon, label, hero = false, tone = "brand", children }) 
     <div
       className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
         hero
-          ? "bg-[#0A0A0A] text-white shadow-[0_24px_48px_-28px_rgba(10,10,10,0.8)]"
-          : "bg-white ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(10,10,10,0.04)] hover:shadow-[0_20px_40px_-26px_rgba(255,90,31,0.55)] hover:ring-[#FF5A1F]/25"
+          ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+          : "bg-white ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
       }`}
     >
       {hero && (
-        <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#FF5A1F] opacity-30 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-500 opacity-30 blur-2xl" />
       )}
-      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#FF5A1F] transition-transform duration-500 ease-out group-hover:scale-x-100" />
+      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 ease-out group-hover:scale-x-100" />
       <div className="relative flex items-start justify-between gap-2">
         <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${hero ? "text-white/55" : "text-black/45"}`}>
           {label}
@@ -111,10 +111,10 @@ function KpiTile({ icon: Icon, label, hero = false, tone = "brand", children }) 
           <div
             className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
               hero
-                ? "bg-[#FF5A1F] text-white"
+                ? "bg-brand-500 text-white"
                 : tone === "green"
                   ? "bg-emerald-500/10 text-emerald-600"
-                  : "bg-[#FFF1EA] text-[#FF5A1F]"
+                  : "bg-[#FFF1EA] text-brand-500"
             }`}
           >
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -264,11 +264,11 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
       {/* Header */}
       <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
-          <div className="group grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-[#0A0A0A] text-[#FF5A1F] shadow-[0_14px_28px_-14px_rgba(10,10,10,0.7)]">
+          <div className="group grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-500 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
             <CalendarCheck className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-[#0A0A0A] sm:text-[36px]">
+            <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
               Bookings
             </h1>
             <p className="text-sm text-black/55">
@@ -278,7 +278,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
           </div>
         </div>
         <Magnetic strength={0.25}>
-          <button onClick={() => setShowNew(true)} className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] group">
+          <button onClick={() => setShowNew(true)} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group">
             <Plus className="h-4 w-4 transition-transform duration-500 ease-spring group-hover:rotate-90" />{" "}
             New booking
           </button>
@@ -289,14 +289,14 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
       <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Reveal delay={0} className="h-full">
           <KpiTile icon={CalendarCheck} label="Upcoming check-ins">
-            <p className="font-geist text-3xl font-semibold tracking-[-0.04em] text-[#0A0A0A] tabular-nums sm:text-[34px]">
+            <p className="font-geist text-3xl font-semibold tracking-[-0.04em] text-ink-950 tabular-nums sm:text-[34px]">
               <NumberTicker value={stats.upcoming} />
             </p>
           </KpiTile>
         </Reveal>
         <Reveal delay={0.06} className="h-full">
           <KpiTile icon={BedDouble} label="Bookings this month">
-            <p className="font-geist text-3xl font-semibold tracking-[-0.04em] text-[#0A0A0A] tabular-nums sm:text-[34px]">
+            <p className="font-geist text-3xl font-semibold tracking-[-0.04em] text-ink-950 tabular-nums sm:text-[34px]">
               <NumberTicker value={stats.monthCount} />
             </p>
           </KpiTile>
@@ -317,7 +317,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                 Object.entries(stats.bySource).map(([s, n]) => (
                   <span key={s} className="inline-flex items-center gap-1 rounded-full bg-black/[0.03] py-0.5 pl-0.5 pr-2">
                     <SourceBadge source={s} />
-                    <span className="text-xs font-semibold tabular-nums text-[#0A0A0A]">{n}</span>
+                    <span className="text-xs font-semibold tabular-nums text-ink-950">{n}</span>
                   </span>
                 ))
               )}
@@ -328,17 +328,17 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
 
       {/* Deep-link banner (?code=…) */}
       {focusCode && (
-        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-[#FFF1EA] px-4 py-3 text-sm ring-1 ring-inset ring-[#FF5A1F]/20">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#FF5A1F] text-white">
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-[#FFF1EA] px-4 py-3 text-sm ring-1 ring-inset ring-brand-500/20">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-white">
             <CalendarCheck className="h-4 w-4" strokeWidth={1.8} />
           </span>
-          <span className="min-w-0 flex-1 text-[#0A0A0A]">
+          <span className="min-w-0 flex-1 text-ink-950">
             Showing booking <span className="font-mono font-semibold">#{focusCode}</span>
           </span>
           <button
             type="button"
             onClick={onClearFocus}
-            className="min-h-[36px] rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] ring-1 ring-black/10 transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+            className="min-h-[36px] rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-ink-950 ring-1 ring-black/10 transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
           >
             Show all bookings
           </button>
@@ -379,7 +379,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
           <option value="manual">Manual</option>
           <option value="other_ota">Other OTA</option>
         </select>
-        <span className="col-span-2 justify-self-start rounded-full bg-[#0A0A0A] px-3 py-1 text-xs font-semibold tabular-nums text-white sm:col-span-1 sm:ml-auto sm:mr-1">
+        <span className="col-span-2 justify-self-start rounded-full bg-ink-950 px-3 py-1 text-xs font-semibold tabular-nums text-white sm:col-span-1 sm:ml-auto sm:mr-1">
           {total} booking{total === 1 ? "" : "s"}
         </span>
       </div>
@@ -408,7 +408,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
           title="No bookings yet"
           description="When your AI concierge books a guest — or a reservation syncs from Booking.com or Airbnb — it shows up here."
           action={
-            <button onClick={() => setShowNew(true)} className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97]">
+            <button onClick={() => setShowNew(true)} className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97]">
               <Plus className="h-4 w-4" /> Add a booking
             </button>
           }
@@ -425,16 +425,16 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                   key={b._id}
                   id={b.code ? `booking-m-${b.code}` : undefined}
                   className={`rounded-2xl bg-white p-4 ring-1 ${
-                    focused ? "ring-2 ring-[#FF5A1F] shadow-[0_16px_32px_-20px_rgba(255,90,31,0.6)]" : "ring-black/[0.06]"
+                    focused ? "ring-2 ring-brand-500 shadow-[0_16px_32px_-20px_rgb(var(--brand-500)/0.6)]" : "ring-black/[0.06]"
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-[#FF5A1F]">
+                    <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-500">
                       {(b.guestName || "?").trim().charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="truncate font-semibold text-[#0A0A0A]">{b.guestName || "—"}</p>
+                        <p className="truncate font-semibold text-ink-950">{b.guestName || "—"}</p>
                         <span
                           className={`${STATUS_STYLE[b.status] || STATUS_STYLE.completed} flex-shrink-0 whitespace-nowrap capitalize`}
                         >
@@ -452,7 +452,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                     <span className="tabular-nums text-black/60">
                       {fmtDate(b.checkIn)} → {fmtDate(b.checkOut)}
                     </span>
-                    <span className="font-semibold tabular-nums text-[#0A0A0A]">
+                    <span className="font-semibold tabular-nums text-ink-950">
                       {money(b.totalAmount, b.currency)}
                     </span>
                   </div>
@@ -470,7 +470,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                       {b.status === "confirmed" && (
                         <button
                           onClick={() => setBookingStatus(b, "completed")}
-                          className="min-h-[36px] rounded-lg bg-white px-3 text-xs font-semibold text-[#0A0A0A] ring-1 ring-inset ring-black/10 active:scale-95"
+                          className="min-h-[36px] rounded-lg bg-white px-3 text-xs font-semibold text-ink-950 ring-1 ring-inset ring-black/10 active:scale-95"
                         >
                           Done
                         </button>
@@ -490,7 +490,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
             })}
           </div>
 
-          <Reveal y={16} className="hidden overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgba(10,10,10,0.35)] md:block">
+          <Reveal y={16} className="hidden overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)] md:block">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-sm">
                 <thead>
@@ -514,17 +514,17 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                       transition={{ duration: 0.45, delay: Math.min(i, 12) * 0.03, ease: [0.16, 1, 0.3, 1] }}
                       className={`group transition-colors duration-200 hover:bg-[#FFF1EA]/50 ${
                         focusCode && String(b.code || "").toLowerCase() === focusCode.toLowerCase()
-                          ? "bg-[#FFF1EA] shadow-[inset_3px_0_0_#FF5A1F]"
-                          : "hover:shadow-[inset_3px_0_0_#FF5A1F]"
+                          ? "bg-[#FFF1EA] shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
+                          : "hover:shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
                       }`}
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-[#FF5A1F] ring-1 ring-[#FF5A1F]/15 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105">
+                          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-500 ring-1 ring-brand-500/15 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105">
                             {(b.guestName || "?").trim().charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
-                            <div className="truncate font-semibold text-[#0A0A0A]">
+                            <div className="truncate font-semibold text-ink-950">
                               {b.guestName || "—"}
                             </div>
                             <div className="truncate text-xs text-ink-400">
@@ -569,7 +569,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                           </motion.span>
                         </AnimatePresence>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-[#0A0A0A]">
+                      <td className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-ink-950">
                         {money(b.totalAmount, b.currency)}
                         {b.commission?.amount > 0 && (
                           <div className="text-[11px] font-normal text-ink-400">
@@ -619,7 +619,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
                 aria-label="Previous page"
-                className="grid h-10 w-10 place-items-center rounded-xl bg-white text-[#0A0A0A] ring-1 ring-black/[0.08] transition-all duration-300 ease-spring hover:-translate-x-0.5 hover:bg-[#0A0A0A] hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+                className="grid h-10 w-10 place-items-center rounded-xl bg-white text-ink-950 ring-1 ring-black/[0.08] transition-all duration-300 ease-spring hover:-translate-x-0.5 hover:bg-ink-950 hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -630,7 +630,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                 onClick={() => setPage((p) => Math.min(pages, p + 1))}
                 disabled={page >= pages}
                 aria-label="Next page"
-                className="grid h-10 w-10 place-items-center rounded-xl bg-white text-[#0A0A0A] ring-1 ring-black/[0.08] transition-all duration-300 ease-spring hover:translate-x-0.5 hover:bg-[#0A0A0A] hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+                className="grid h-10 w-10 place-items-center rounded-xl bg-white text-ink-950 ring-1 ring-black/[0.08] transition-all duration-300 ease-spring hover:translate-x-0.5 hover:bg-ink-950 hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-40"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -771,7 +771,7 @@ function NewBookingModal({ open, onClose, onCreated }) {
           <button
             onClick={submit}
             disabled={saving}
-            className="btn bg-[#FF5A1F] text-white shadow-[0_10px_24px_-12px_rgba(255,90,31,0.8)] hover:bg-[#E84A12] hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60"
+            className="btn bg-brand-500 text-white shadow-[0_10px_24px_-12px_rgb(var(--brand-500)/0.8)] hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Create booking
@@ -892,7 +892,7 @@ function NewBookingModal({ open, onClose, onCreated }) {
         </div>
 
         {/* Computed total */}
-        <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-[#FFF1EA] px-4 py-3.5 text-sm ring-1 ring-inset ring-[#FF5A1F]/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+        <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-[#FFF1EA] px-4 py-3.5 text-sm ring-1 ring-inset ring-brand-500/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
           <span className="text-ink-600">
             {nights > 0
               ? `${nights} night${nights === 1 ? "" : "s"} × ${form.nightlyRate || 0}${

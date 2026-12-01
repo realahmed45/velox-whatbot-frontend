@@ -22,7 +22,7 @@ export default function Header({ items = [], badges, onSearchClick, onShortcuts 
   return (
     <header className="topbar-glass relative z-30 flex h-[var(--topbar-h)] flex-shrink-0 items-center gap-3 border-b border-black/[0.07] px-3 sm:px-5 lg:gap-5 lg:px-6">
       {/* thin brand line on the very top edge */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF5A1F] to-transparent opacity-70" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-70" />
 
       <Link to="/dashboard" className="group flex shrink-0 items-center rounded-lg" aria-label="Botlify — Today">
         <span className="transition-transform duration-300 ease-spring group-hover:-rotate-3 group-active:scale-95">

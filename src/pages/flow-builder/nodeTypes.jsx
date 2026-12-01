@@ -36,10 +36,10 @@ const COLORS = {
 const CARD_BORDER =
   "border-white/80 ring-1 ring-ink-900/[0.07] hover:ring-sunset-flame/30";
 const CARD_SEL =
-  "border-white ring-2 ring-sunset-flame/70 shadow-[inset_0_1px_0_#fff,0_0_0_4px_rgba(255,106,43,0.12),0_18px_40px_-16px_rgba(255,61,119,0.45)]";
+  "border-white ring-2 ring-sunset-flame/70 shadow-[inset_0_1px_0_#fff,0_0_0_4px_rgb(var(--brand-500)/0.12),0_18px_40px_-16px_rgb(var(--brand-600)/0.45)]";
 
 const baseStyle =
-  "min-w-[190px] max-w-[240px] rounded-2xl border bg-white/80 backdrop-blur-xl text-xs font-medium shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(15,23,42,0.05),0_10px_28px_-14px_rgba(15,23,42,0.22)] transition-[box-shadow,ring-color] duration-300 hover:shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(15,23,42,0.05),0_18px_36px_-14px_rgba(255,106,43,0.35)]";
+  "min-w-[190px] max-w-[240px] rounded-2xl border bg-white/80 backdrop-blur-xl text-xs font-medium shadow-[inset_0_1px_0_#fff,0_1px_2px_rgb(var(--ink-950)/0.05),0_10px_28px_-14px_rgb(var(--ink-950)/0.22)] transition-[box-shadow,ring-color] duration-300 hover:shadow-[inset_0_1px_0_#fff,0_1px_2px_rgb(var(--ink-950)/0.05),0_18px_36px_-14px_rgb(var(--brand-500)/0.35)]";
 
 // Best-effort one-line preview of whatever the node is configured to do.
 const previewText = (data = {}) => {
@@ -57,7 +57,7 @@ const previewText = (data = {}) => {
 };
 
 const HANDLE =
-  "!w-3 !h-3 !border-2 !border-white !shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_2px_6px_rgba(255,106,43,0.35)] transition-transform duration-300 hover:!scale-125";
+  "!w-3 !h-3 !border-2 !border-white !shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_2px_6px_rgb(var(--brand-500)/0.35)] transition-transform duration-300 hover:!scale-125";
 
 const mkNode = (icon, label, color) => {
   const c = COLORS[color] || COLORS.gray;
@@ -152,8 +152,8 @@ export const EndFlowNode = ({ data, selected }) => (
 const triggerStyle = (selected) =>
   `${baseStyle} p-3.5 !bg-sunset text-white border-white/30 ${
     selected
-      ? "ring-2 ring-sunset-flame/70 ring-offset-2 ring-offset-white/80 shadow-[0_18px_40px_-14px_rgba(255,61,119,0.6)]"
-      : "ring-1 ring-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_32px_-14px_rgba(255,61,119,0.55)]"
+      ? "ring-2 ring-sunset-flame/70 ring-offset-2 ring-offset-white/80 shadow-[0_18px_40px_-14px_rgb(var(--brand-600)/0.6)]"
+      : "ring-1 ring-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_32px_-14px_rgb(var(--brand-600)/0.55)]"
   }`;
 
 export const KeywordTriggerNode = ({ data, selected }) => (

@@ -59,7 +59,7 @@ export function ConfirmProvider({ children }) {
             onClick={() => close(false)}
           >
             <motion.div
-              className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-6 text-center shadow-[0_0_0_1px_rgba(10,10,10,0.06),0_32px_80px_-24px_rgba(10,10,10,0.45)] sm:p-7"
+              className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-6 text-center shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_32px_80px_-24px_rgb(var(--ink-950)/0.45)] sm:p-7"
               initial={{ opacity: 0, scale: 0.94, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 6 }}
@@ -72,7 +72,7 @@ export function ConfirmProvider({ children }) {
               <div
                 aria-hidden
                 className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] ${
-                  state.danger ? "bg-rose-500" : "bg-[#FF5A1F]"
+                  state.danger ? "bg-rose-500" : "bg-brand-500"
                 }`}
               />
               <motion.div
@@ -82,7 +82,7 @@ export function ConfirmProvider({ children }) {
                 className={`relative mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl ring-1 ring-inset ${
                   state.danger
                     ? "bg-rose-50 text-rose-500 ring-rose-500/15"
-                    : "bg-[#FFF1EA] text-[#FF5A1F] ring-[#FF5A1F]/15"
+                    : "bg-[#FFF1EA] text-brand-500 ring-brand-500/15"
                 }`}
               >
                 <AlertTriangle className="h-7 w-7" strokeWidth={1.8} />

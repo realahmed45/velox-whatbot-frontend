@@ -107,14 +107,14 @@ export default function ServicesStep({ services = [], onChange, currency }) {
               aria-pressed={active}
               className={`group relative text-left rounded-2xl p-3.5 sm:p-4 min-h-[104px] flex flex-col justify-between gap-3 transition-[background-color,box-shadow] duration-500 ${
                 active
-                  ? "bg-white shadow-[0_0_0_1.5px_rgba(255,106,43,0.75),0_16px_36px_-18px_rgba(255,61,119,0.45)]"
-                  : "bg-white/90 shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_1px_2px_rgba(15,23,42,0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgba(15,23,42,0.16),0_8px_20px_-12px_rgba(15,23,42,0.18)]"
+                  ? "bg-white shadow-[0_0_0_1.5px_rgb(var(--brand-500)/0.75),0_16px_36px_-18px_rgb(var(--brand-600)/0.45)]"
+                  : "bg-white/90 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgb(var(--ink-950)/0.16),0_8px_20px_-12px_rgb(var(--ink-950)/0.18)]"
               }`}
             >
               <span
                 className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                   active
-                    ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgba(255,61,119,0.8)]"
+                    ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]"
                     : "bg-sunset-soft text-sunset-flame"
                 }`}
               >
@@ -130,7 +130,7 @@ export default function ServicesStep({ services = [], onChange, currency }) {
                     animate={{ scale: 1, rotate: 0 }}
                     exit={{ scale: 0, rotate: 45 }}
                     transition={{ type: "spring", stiffness: 520, damping: 18 }}
-                    className="absolute top-3 right-3 h-6 w-6 rounded-full bg-sunset grid place-items-center shadow-[0_6px_16px_-6px_rgba(255,61,119,0.9)]"
+                    className="absolute top-3 right-3 h-6 w-6 rounded-full bg-sunset grid place-items-center shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.9)]"
                   >
                     <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
                   </motion.span>

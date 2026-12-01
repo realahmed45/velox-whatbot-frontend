@@ -31,7 +31,7 @@ function StripRow({ hidden }) {
         <li key={s.label} className="flex items-center">
           <span className="flex items-center gap-3 px-6 sm:px-8">
             {s.ch && (
-              <span className="rounded-[9px] ring-2 ring-[#0A0A0A]/90">
+              <span className="rounded-[9px] ring-2 ring-ink-950/90">
                 <ChannelIcon channel={s.ch} size={34} />
               </span>
             )}
@@ -39,7 +39,7 @@ function StripRow({ hidden }) {
               {s.label}
             </span>
           </span>
-          <span className="text-[22px] text-[#0A0A0A]/60" aria-hidden>
+          <span className="text-[22px] text-ink-950/60" aria-hidden>
             ✦
           </span>
         </li>
@@ -53,7 +53,7 @@ export function ChannelMarquee() {
     <section
       id="channels"
       aria-label="Works with Booking.com, Airbnb, Trip.com and Expedia"
-      className="relative overflow-hidden border-y-2 border-[#0A0A0A] bg-[#FF5A1F] py-5 text-[#0A0A0A] sm:py-6"
+      className="relative overflow-hidden border-y-2 border-ink-950 bg-brand-500 py-5 text-ink-950 sm:py-6"
     >
       <div className="flex w-max animate-marquee will-change-transform motion-reduce:animate-none">
         <StripRow />
@@ -77,7 +77,7 @@ function VisualConnect() {
           </span>
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-              i < 4 ? "bg-[#0A0A0A] text-white" : "bg-[#FF5A1F] text-[#0A0A0A]"
+              i < 4 ? "bg-ink-950 text-white" : "bg-brand-500 text-ink-950"
             }`}
           >
             <Check className="h-2.5 w-2.5" strokeWidth={3.5} /> Connected
@@ -102,7 +102,7 @@ function VisualTeach() {
           <p className="text-[11px] font-medium text-neutral-500">{q}</p>
           <p className="mt-0.5 flex items-center justify-between text-[13px] font-semibold">
             {a}
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
           </p>
         </div>
       ))}
@@ -113,22 +113,22 @@ function VisualTeach() {
 function VisualRun() {
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between rounded-xl bg-[#0A0A0A] px-3.5 py-3 text-white">
+      <div className="flex items-center justify-between rounded-xl bg-ink-950 px-3.5 py-3 text-white">
         <span className="text-[13px] font-semibold">AI replies</span>
-        <span className="flex h-6 w-11 items-center justify-end rounded-full bg-[#FF5A1F] p-0.5">
+        <span className="flex h-6 w-11 items-center justify-end rounded-full bg-brand-500 p-0.5">
           <span className="h-5 w-5 rounded-full bg-white shadow" />
         </span>
       </div>
       <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-200">
         <p className="text-[11px] font-medium text-neutral-500">Needs you</p>
         <p className="mt-1 flex items-center gap-2 text-[12.5px] font-semibold">
-          <Hand className="h-3.5 w-3.5 text-[#FF5A1F]" /> Refund request · Room 12
+          <Hand className="h-3.5 w-3.5 text-brand-500" /> Refund request · Room 12
         </p>
       </div>
       <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-200">
         <p className="text-[11px] font-medium text-neutral-500">Handled by AI</p>
         <p className="mt-1 flex items-center gap-2 text-[12.5px] font-semibold">
-          <Check className="h-3.5 w-3.5 text-[#FF5A1F]" strokeWidth={3} /> Every other message
+          <Check className="h-3.5 w-3.5 text-brand-500" strokeWidth={3} /> Every other message
         </p>
       </div>
     </div>
@@ -158,13 +158,13 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-16 bg-white py-24 text-[#0A0A0A] sm:py-32">
+    <section id="how" className="scroll-mt-16 bg-white py-24 text-ink-950 sm:py-32">
       <div className={WRAP}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
             <Eyebrow>How it works</Eyebrow>
             <SectionTitle className="mt-5">
-              Live in <span className="text-[#FF5A1F]">ten minutes.</span>
+              Live in <span className="text-brand-500">ten minutes.</span>
             </SectionTitle>
           </Reveal>
           <Reveal delay={0.05}>
@@ -179,9 +179,9 @@ export function HowItWorks() {
             <Reveal
               key={n}
               delay={i * 0.07}
-              inner="group flex flex-col rounded-[28px] border border-neutral-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-300 ease-out-expo hover:-translate-y-1.5 hover:border-[#0A0A0A] hover:shadow-[0_24px_50px_-28px_rgba(10,10,10,0.35)] sm:p-7"
+              inner="group flex flex-col rounded-[28px] border border-neutral-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-300 ease-out-expo hover:-translate-y-1.5 hover:border-ink-950 hover:shadow-[0_24px_50px_-28px_rgb(var(--ink-950)/0.35)] sm:p-7"
             >
-              <span className="text-[64px] font-semibold leading-none tracking-[-0.06em] text-[#FF5A1F] sm:text-[80px]">
+              <span className="text-[64px] font-semibold leading-none tracking-[-0.06em] text-brand-500 sm:text-[80px]">
                 {n}
               </span>
               <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.03em]">{title}</h3>
@@ -222,12 +222,12 @@ const AFTER = [
 
 export function Replaces() {
   return (
-    <section id="replaces" className="scroll-mt-16 bg-[#0A0A0A] py-24 text-white sm:py-32">
+    <section id="replaces" className="scroll-mt-16 bg-ink-950 py-24 text-white sm:py-32">
       <div className={WRAP}>
         <Reveal className="max-w-4xl">
           <Eyebrow dark>Replaces the human work</Eyebrow>
           <SectionTitle dark className="mt-5">
-            The guest-messaging shift? <span className="text-[#FF5A1F]">Gone.</span>
+            The guest-messaging shift? <span className="text-brand-500">Gone.</span>
           </SectionTitle>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-white/60 sm:text-[19px]">
             Guest messaging used to need a person on every channel, every night. Botlify does the job — your
@@ -237,8 +237,8 @@ export function Replaces() {
 
         <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-white/10 lg:grid-cols-4">
           {NUMBERS.map((n, i) => (
-            <Reveal key={n.big} delay={i * 0.06} className="bg-[#0A0A0A] p-5 sm:p-8">
-              <p className="text-[56px] font-semibold leading-none tracking-[-0.06em] text-[#FF5A1F] sm:text-[84px] lg:text-[96px]">
+            <Reveal key={n.big} delay={i * 0.06} className="bg-ink-950 p-5 sm:p-8">
+              <p className="text-[56px] font-semibold leading-none tracking-[-0.06em] text-brand-500 sm:text-[84px] lg:text-[96px]">
                 {n.big}
                 {n.unit && <span className="ml-1 text-[0.4em] tracking-[-0.03em] text-white">{n.unit}</span>}
               </p>
@@ -261,13 +261,13 @@ export function Replaces() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.06} className="rounded-[28px] bg-[#FF5A1F] p-7 text-[#0A0A0A] sm:p-9">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0A0A0A]/70">With Botlify</p>
+          <Reveal delay={0.06} className="rounded-[28px] bg-brand-500 p-7 text-ink-950 sm:p-9">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-950/70">With Botlify</p>
             <ul className="mt-6 space-y-4">
               {AFTER.map((a) => (
                 <li key={a} className="flex items-start gap-3 text-[16px] font-medium">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0A0A0A]">
-                    <Check className="h-3 w-3 text-[#FF5A1F]" strokeWidth={3.5} />
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink-950">
+                    <Check className="h-3 w-3 text-brand-500" strokeWidth={3.5} />
                   </span>
                   {a}
                 </li>
@@ -290,7 +290,7 @@ function IconTile({ Icon, dark = false }) {
   return (
     <span
       className={`grid h-11 w-11 place-items-center rounded-2xl ${
-        dark ? "bg-white text-[#0A0A0A]" : "bg-[#0A0A0A] text-[#FF5A1F]"
+        dark ? "bg-white text-ink-950" : "bg-ink-950 text-brand-500"
       }`}
     >
       <Icon className="h-5 w-5" strokeWidth={2} />
@@ -322,7 +322,7 @@ function MiniCalendar() {
               <span
                 key={start}
                 className={`flex h-6 items-center gap-1 rounded-md px-1 ${
-                  ch === "booking" || ch === "trip" ? "bg-[#0A0A0A]" : "bg-[#FF5A1F]"
+                  ch === "booking" || ch === "trip" ? "bg-ink-950" : "bg-brand-500"
                 }`}
                 style={{ gridColumn: `${start + 2} / span ${len}` }}
               >
@@ -338,7 +338,7 @@ function MiniCalendar() {
 
 export function Features() {
   return (
-    <section id="features" className="scroll-mt-16 bg-white py-24 text-[#0A0A0A] sm:py-32">
+    <section id="features" className="scroll-mt-16 bg-white py-24 text-ink-950 sm:py-32">
       <div className={WRAP}>
         <Reveal className="max-w-3xl">
           <Eyebrow>Features</Eyebrow>
@@ -349,12 +349,12 @@ export function Features() {
 
         <div className="mt-14 grid gap-4 lg:grid-cols-6">
           {/* AI in every OTA inbox — the big orange block */}
-          <Reveal className="lg:col-span-4" inner={`relative overflow-hidden rounded-[28px] bg-[#FF5A1F] p-7 sm:p-9 ${CARD_HOVER}`}>
+          <Reveal className="lg:col-span-4" inner={`relative overflow-hidden rounded-[28px] bg-brand-500 p-7 sm:p-9 ${CARD_HOVER}`}>
             <IconTile Icon={MessageSquareText} />
             <h3 className="mt-6 max-w-md text-[28px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[36px]">
               AI inside every booking-site inbox
             </h3>
-            <p className="mt-3 max-w-md text-[15.5px] font-medium leading-relaxed text-[#0A0A0A]/75">
+            <p className="mt-3 max-w-md text-[15.5px] font-medium leading-relaxed text-ink-950/75">
               Guests keep messaging where they booked. Botlify replies in the same Airbnb, Booking.com,
               Expedia and Trip.com thread — no new app for anyone.
             </p>
@@ -365,7 +365,7 @@ export function Features() {
                 ["expedia", "Late checkout?", "Until 1pm is free."],
                 ["trip", "Airport far?", "About 25 min by car."],
               ].map(([ch, q, a]) => (
-                <div key={ch} className="flex items-center gap-3 rounded-2xl bg-[#0A0A0A] p-3 text-white">
+                <div key={ch} className="flex items-center gap-3 rounded-2xl bg-ink-950 p-3 text-white">
                   <ChannelIcon channel={ch} size={28} />
                   <div className="min-w-0">
                     <p className="truncate text-[11.5px] text-white/55">{q}</p>
@@ -377,8 +377,8 @@ export function Features() {
           </Reveal>
 
           {/* Every language — black */}
-          <Reveal delay={0.05} className="lg:col-span-2" inner={`flex flex-col rounded-[28px] bg-[#0A0A0A] p-7 text-white sm:p-9 ${CARD_HOVER}`}>
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FF5A1F] text-[#0A0A0A]">
+          <Reveal delay={0.05} className="lg:col-span-2" inner={`flex flex-col rounded-[28px] bg-ink-950 p-7 text-white sm:p-9 ${CARD_HOVER}`}>
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-500 text-ink-950">
               <Globe2 className="h-6 w-6" strokeWidth={1.8} />
             </span>
             <h3 className="mt-6 text-[24px] font-semibold leading-[1.1] tracking-[-0.035em]">Every guest, every language</h3>
@@ -390,14 +390,14 @@ export function Features() {
               <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white/10 px-3.5 py-2.5 text-[13px]">
                 ¿Dónde aparcamos?
               </div>
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-[#FF5A1F] px-3.5 py-2.5 text-[13px] font-medium text-[#0A0A0A]">
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-brand-500 px-3.5 py-2.5 text-[13px] font-medium text-ink-950">
                 Justo debajo del hotel, gratis. Entrada por Marina St.
               </div>
             </div>
           </Reveal>
 
           {/* Channel sync */}
-          <Reveal className="lg:col-span-2" inner={`rounded-[28px] border border-neutral-200 p-7 hover:border-[#0A0A0A] ${CARD_HOVER}`}>
+          <Reveal className="lg:col-span-2" inner={`rounded-[28px] border border-neutral-200 p-7 hover:border-ink-950 ${CARD_HOVER}`}>
             <IconTile Icon={Globe2} />
             <h3 className="mt-6 text-[22px] font-semibold tracking-[-0.03em]">Channel sync, one calendar</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-neutral-600">
@@ -410,7 +410,7 @@ export function Features() {
           </Reveal>
 
           {/* Human handoff */}
-          <Reveal delay={0.05} className="lg:col-span-2" inner={`rounded-[28px] border border-neutral-200 p-7 hover:border-[#0A0A0A] ${CARD_HOVER}`}>
+          <Reveal delay={0.05} className="lg:col-span-2" inner={`rounded-[28px] border border-neutral-200 p-7 hover:border-ink-950 ${CARD_HOVER}`}>
             <IconTile Icon={Hand} />
             <h3 className="mt-6 text-[22px] font-semibold tracking-[-0.03em]">Human handoff</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-neutral-600">
@@ -418,19 +418,19 @@ export function Features() {
               thread in one click.
             </p>
             <div className="mt-6 flex items-center gap-3 rounded-2xl bg-neutral-100 p-3">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#0A0A0A] text-[12px] font-bold text-white">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink-950 text-[12px] font-bold text-white">
                 SK
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[12.5px] font-semibold">Sara took over</p>
                 <p className="truncate text-[11px] text-neutral-500">AI paused for this guest</p>
               </div>
-              <span className="rounded-full bg-[#FF5A1F] px-2.5 py-1 text-[10.5px] font-bold text-[#0A0A0A]">Live</span>
+              <span className="rounded-full bg-brand-500 px-2.5 py-1 text-[10.5px] font-bold text-ink-950">Live</span>
             </div>
           </Reveal>
 
           {/* Every language */}
-          <Reveal delay={0.1} className="lg:col-span-2" inner={`rounded-[28px] border border-neutral-200 p-7 hover:border-[#0A0A0A] ${CARD_HOVER}`}>
+          <Reveal delay={0.1} className="lg:col-span-2" inner={`rounded-[28px] border border-neutral-200 p-7 hover:border-ink-950 ${CARD_HOVER}`}>
             <IconTile Icon={Languages} />
             <h3 className="mt-6 text-[22px] font-semibold tracking-[-0.03em]">Every language</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-neutral-600">
@@ -441,7 +441,7 @@ export function Features() {
                 <span
                   key={w}
                   className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${
-                    i === 0 ? "bg-[#FF5A1F] text-[#0A0A0A]" : "bg-neutral-100"
+                    i === 0 ? "bg-brand-500 text-ink-950" : "bg-neutral-100"
                   }`}
                 >
                   {w}
@@ -451,7 +451,7 @@ export function Features() {
           </Reveal>
 
           {/* Only true answers — wide strip */}
-          <Reveal className="lg:col-span-6" inner={`grid items-center gap-8 rounded-[28px] border-2 border-[#0A0A0A] p-7 sm:p-9 lg:grid-cols-2 ${CARD_HOVER}`}>
+          <Reveal className="lg:col-span-6" inner={`grid items-center gap-8 rounded-[28px] border-2 border-ink-950 p-7 sm:p-9 lg:grid-cols-2 ${CARD_HOVER}`}>
             <div>
               <IconTile Icon={ShieldCheck} />
               <h3 className="mt-6 text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[32px]">
@@ -466,11 +466,11 @@ export function Features() {
               <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-[13.5px] ring-1 ring-neutral-200">
                 Can I bring my dog?
               </div>
-              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-[#0A0A0A] px-3.5 py-2.5 text-[13.5px] text-white">
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-ink-950 px-3.5 py-2.5 text-[13.5px] text-white">
                 Let me check that with the team — I'll come back to you shortly.
               </div>
               <p className="flex items-center justify-end gap-1.5 text-[11.5px] font-semibold">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" /> Not in hotel facts · sent to your team
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-500" /> Not in hotel facts · sent to your team
               </p>
             </div>
           </Reveal>

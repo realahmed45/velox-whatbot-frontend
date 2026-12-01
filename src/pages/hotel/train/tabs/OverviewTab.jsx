@@ -11,18 +11,18 @@ function Step({ done, Icon, title, body, action, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={`${panel} group flex w-full items-center gap-4 p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgba(10,10,10,0.35)] sm:p-5`}
+      className={`${panel} group flex w-full items-center gap-4 p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgb(var(--ink-950)/0.35)] sm:p-5`}
     >
       <span
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${done ? "bg-emerald-500 text-white" : "bg-[#FF5A1F]/10 text-[#FF5A1F]"}`}
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${done ? "bg-emerald-500 text-white" : "bg-brand-500/10 text-brand-500"}`}
       >
         {done ? <Check className="h-5 w-5" strokeWidth={2.5} /> : <Icon className="h-5 w-5" strokeWidth={1.9} />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold text-[#0A0A0A]">{title}</span>
+        <span className="block text-[15px] font-semibold text-ink-950">{title}</span>
         <span className="mt-0.5 block text-[13px] text-neutral-500">{body}</span>
       </span>
-      <span className="hidden shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0A0A0A] sm:inline-flex">
+      <span className="hidden shrink-0 items-center gap-1 text-[13px] font-semibold text-ink-950 sm:inline-flex">
         {action}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </span>

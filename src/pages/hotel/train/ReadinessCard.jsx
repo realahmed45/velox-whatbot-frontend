@@ -18,7 +18,7 @@ export default function ReadinessCard({ readiness, onFill }) {
           <Check className="h-5 w-5" strokeWidth={2.5} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
+          <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">
             Your AI is ready to look after guests
           </p>
           <p className="mt-0.5 text-[13px] text-neutral-500">
@@ -36,8 +36,8 @@ export default function ReadinessCard({ readiness, onFill }) {
   return (
     <div className={`${panel} flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:gap-5 sm:px-5`}>
       <div className="min-w-0 flex-1">
-        <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">
-          Your AI knows <span className="tabular-nums text-[#FF5A1F]">{readiness.percent}%</span>
+        <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">
+          Your AI knows <span className="tabular-nums text-brand-500">{readiness.percent}%</span>
           <span className="font-normal text-neutral-400"> — </span>
           <span className="font-medium text-neutral-600">{left.join(" and ")} left</span>
         </p>

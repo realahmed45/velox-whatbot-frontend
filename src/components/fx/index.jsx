@@ -44,8 +44,8 @@ const cx = (...a) => a.filter(Boolean).join(" ");
 export function Aurora({ className = "", variant = "light", fixed = false }) {
   const dark = variant === "dark";
   const bg = dark
-    ? "radial-gradient(60% 50% at 10% 0%, rgba(255,181,71,0.22), transparent 70%), radial-gradient(50% 45% at 95% 10%, rgba(124,92,255,0.22), transparent 70%), radial-gradient(60% 50% at 50% 110%, rgba(255,61,119,0.18), transparent 70%)"
-    : "radial-gradient(55% 45% at 8% 0%, rgba(255,181,71,0.20), transparent 70%), radial-gradient(45% 40% at 96% 6%, rgba(124,92,255,0.12), transparent 70%), radial-gradient(55% 45% at 60% 105%, rgba(255,61,119,0.10), transparent 70%)";
+    ? "radial-gradient(60% 50% at 10% 0%, rgb(var(--fire-1)/0.22), transparent 70%), radial-gradient(50% 45% at 95% 10%, rgba(124,92,255,0.22), transparent 70%), radial-gradient(60% 50% at 50% 110%, rgb(var(--brand-600)/0.18), transparent 70%)"
+    : "radial-gradient(55% 45% at 8% 0%, rgb(var(--fire-1)/0.20), transparent 70%), radial-gradient(45% 40% at 96% 6%, rgba(124,92,255,0.12), transparent 70%), radial-gradient(55% 45% at 60% 105%, rgb(var(--brand-600)/0.10), transparent 70%)";
   return (
     <div
       aria-hidden
@@ -287,7 +287,7 @@ export function SlidingTabs({ items, value, onChange, dark = false, className = 
                   "absolute inset-0 -z-10 rounded-xl",
                   dark
                     ? "bg-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
-                    : "bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_12px_-4px_rgba(15,23,42,0.12),inset_0_1px_0_#fff]",
+                    : "bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff]",
                 )}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
               />

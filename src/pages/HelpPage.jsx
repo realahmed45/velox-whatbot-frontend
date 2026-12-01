@@ -69,7 +69,7 @@ const topics = [
 
 export default function HelpPage() {
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#FBFAF8] text-ink-950">
+    <div className="relative isolate min-h-screen overflow-hidden bg-canvas text-ink-950">
       <Aurora />
       <div className="absolute inset-0 -z-10 bg-dot-grid mask-fade-b opacity-50" aria-hidden />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">

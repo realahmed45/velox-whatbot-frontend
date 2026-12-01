@@ -21,7 +21,7 @@ export default function OnboardingLayout() {
   };
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-[#FBFAF8] text-ink-950">
+    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-canvas text-ink-950">
       {/* Warm light canvas — static sunset aurora, faint dot grid */}
       <Aurora />
       <div
@@ -31,7 +31,7 @@ export default function OnboardingLayout() {
 
       {/* Top bar — floating light-glass pill */}
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
-        <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between rounded-[20px] bg-white/80 pl-4 pr-2 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.25),inset_0_1px_0_#fff] ring-1 ring-ink-900/[0.07] backdrop-blur-xl sm:pl-5">
+        <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between rounded-[20px] bg-white/80 pl-4 pr-2 shadow-[0_10px_30px_-18px_rgb(var(--ink-950)/0.25),inset_0_1px_0_#fff] ring-1 ring-ink-900/[0.07] backdrop-blur-xl sm:pl-5">
           <Link to="/dashboard" className="group flex items-center">
             <span className="transition-transform duration-500 ease-spring group-hover:scale-[1.04]">
               <Logo size="sm" />

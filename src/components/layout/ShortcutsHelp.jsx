@@ -42,10 +42,10 @@ export default function ShortcutsHelp({ open, onClose }) {
             exit={{ opacity: 0, scale: 0.96, y: 6 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
           >
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#FF5A1F]" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-[#FF5A1F]">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-brand-500">
                   <Keyboard className="h-5 w-5" strokeWidth={1.8} />
                 </span>
                 <h2 className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">Keyboard shortcuts</h2>
@@ -66,7 +66,7 @@ export default function ShortcutsHelp({ open, onClose }) {
                     {s.keys.map((k, ki) => (
                       <kbd
                         key={ki}
-                        className="min-w-[24px] rounded-md bg-white px-2 py-0.5 text-center font-mono text-[11px] text-ink-700 shadow-[inset_0_-1px_0_rgba(15,23,42,0.1)] ring-1 ring-ink-900/[0.08]"
+                        className="min-w-[24px] rounded-md bg-white px-2 py-0.5 text-center font-mono text-[11px] text-ink-700 shadow-[inset_0_-1px_0_rgb(var(--ink-950)/0.1)] ring-1 ring-ink-900/[0.08]"
                       >
                         {k}
                       </kbd>

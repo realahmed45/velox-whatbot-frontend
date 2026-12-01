@@ -142,7 +142,7 @@ export default function App() {
               duration: 3500,
               style: {
                 borderRadius: "10px",
-                background: "#0f172a",
+                background: "rgb(var(--night-900))",
                 color: "#fff",
                 fontSize: "13px",
               },

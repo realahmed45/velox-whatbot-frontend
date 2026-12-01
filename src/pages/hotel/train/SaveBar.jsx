@@ -14,9 +14,9 @@ export default function SaveBar({ dirty, saving, error, onSave, onDiscard, label
           transition={{ type: "spring", stiffness: 420, damping: 34 }}
           className="sticky bottom-16 z-20 mt-5 pb-4 lg:bottom-0"
         >
-          <div className="flex flex-col gap-3 rounded-2xl bg-[#0A0A0A] px-4 py-3 shadow-[0_18px_40px_-16px_rgba(10,10,10,0.55)] sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-3 rounded-2xl bg-ink-950 px-4 py-3 shadow-[0_18px_40px_-16px_rgb(var(--ink-950)/0.55)] sm:flex-row sm:items-center">
             <p className={`flex flex-1 items-start gap-2 text-[14px] ${error ? "text-rose-300" : "text-white/75"}`}>
-              <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${error ? "bg-rose-400" : "bg-[#FF5A1F]"}`} />
+              <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${error ? "bg-rose-400" : "bg-brand-500"}`} />
               <span>{error || "Unsaved changes. Your AI keeps using the old version until you save."}</span>
             </p>
             <div className="flex items-center justify-end gap-2">

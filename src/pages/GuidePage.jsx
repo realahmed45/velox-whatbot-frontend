@@ -272,7 +272,7 @@ function GuideNav() {
                   {on && (
                     <motion.span
                       layoutId="guide-nav-l"
-                      className={`absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.08),0_4px_12px_-4px_rgba(15,23,42,0.12),inset_0_1px_0_#fff]`}
+                      className={`absolute inset-0 -z-10 rounded-xl bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff]`}
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     >
                       <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-sunset" />
@@ -527,7 +527,7 @@ export default function GuidePage() {
       className={
         inDashboard
           ? "text-ink-900"
-          : "relative isolate overflow-x-clip bg-[#FBFAF8] text-ink-900"
+          : "relative isolate overflow-x-clip bg-canvas text-ink-900"
       }
     >
       {/* ── Hero ───────────────────────────────────────────── */}
@@ -643,7 +643,7 @@ export default function GuidePage() {
                     <Card key={s.title}>
                       <div className="flex gap-4">
                         <div className="flex flex-col items-center gap-2 shrink-0">
-                          <span className="w-10 h-10 rounded-xl bg-sunset text-white font-display font-semibold tabular-nums flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgba(255,61,119,0.6)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-[-6deg]">
+                          <span className="w-10 h-10 rounded-xl bg-sunset text-white font-display font-semibold tabular-nums flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_20px_-8px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:rotate-[-6deg]">
                             {i + 1}
                           </span>
                           <Icon className={`w-4 h-4 text-ink-300`} strokeWidth={1.8} />
@@ -961,7 +961,7 @@ export default function GuidePage() {
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
                   >
                   <div className="flex justify-end">
-                    <span className="max-w-[85%] rounded-2xl rounded-br-md bg-sunset text-white text-sm px-4 py-2.5 leading-snug shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgba(255,61,119,0.6)]">
+                    <span className="max-w-[85%] rounded-2xl rounded-br-md bg-sunset text-white text-sm px-4 py-2.5 leading-snug shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-10px_rgb(var(--brand-600)/0.6)]">
                       {active.you}
                     </span>
                   </div>

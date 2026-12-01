@@ -1,5 +1,12 @@
 # Botlify 2026 — "Bali sunset" design system
 
+> **Dec 2026 — designs are themeable.** Every colour is a CSS variable (RGB
+> triplet) set by `src/theme/themes.js`: Ember (default), Inferno, Saffron,
+> Coral Sunrise, Copper. Pick one in /admin → Design and the whole app follows.
+> Rules: never hard-code a hex — use `brand-*`, `ink-*`, `night-*`, `fire-*`,
+> `canvas`, `bg-sunset`. **No black anywhere**: `black`/`ink-950` resolve to the
+> design's warm deep colour. The logo is the fire-gradient mark (BotlifyMark).
+
 The single source of truth for how every Botlify screen looks and moves.
 Built Nov 2026. If a page disagrees with this file, the page is wrong.
 

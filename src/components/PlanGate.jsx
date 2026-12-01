@@ -72,7 +72,7 @@ export default function PlanGate({
         <div className="glass-strong relative max-w-sm rounded-3xl px-6 py-8 text-center animate-pop-in">
           <div className="relative mx-auto mb-4 h-14 w-14">
             <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-25 blur-2xl animate-glow-pulse" />
-            <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_28px_-10px_rgba(255,61,119,0.7)]">
+            <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-sunset shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_28px_-10px_rgb(var(--brand-600)/0.7)]">
               <Icon className="h-6 w-6 text-white" strokeWidth={1.8} />
             </div>
           </div>

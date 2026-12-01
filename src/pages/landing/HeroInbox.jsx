@@ -77,7 +77,7 @@ const TypedText = memo(function TypedText({ text, onDone, instant }) {
     <>
       {chunks.slice(0, n).join("")}
       {n < chunks.length && (
-        <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-[#0A0A0A]/70" aria-hidden />
+        <span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-ink-950/70" aria-hidden />
       )}
     </>
   );
@@ -89,7 +89,7 @@ function Dots() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0A0A0A]"
+          className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-950"
           style={{ animationDelay: `${i * 140}ms`, animationDuration: "0.9s" }}
         />
       ))}
@@ -140,7 +140,7 @@ export default function HeroInbox() {
   const s = SCENES[scene];
 
   return (
-    <div ref={rootRef} className="relative w-full overflow-hidden rounded-[22px] bg-white text-[#0A0A0A] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_100px_-30px_rgba(255,90,31,0.45),0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+    <div ref={rootRef} className="relative w-full overflow-hidden rounded-[22px] bg-white text-ink-950 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_100px_-30px_rgb(var(--brand-500)/0.45),0_30px_60px_-30px_rgba(0,0,0,0.9)]">
       {/* Title bar */}
       <div className="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
         <div className="flex items-center gap-2.5">
@@ -151,10 +151,10 @@ export default function HeroInbox() {
           </span>
           <span className="text-[13px] font-semibold tracking-[-0.01em]">Unified inbox</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-2.5 py-1 text-[11px] font-semibold text-white">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-950 px-2.5 py-1 text-[11px] font-semibold text-white">
           <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inset-0 animate-ping rounded-full bg-[#FF5A1F] opacity-75" />
-            <span className="relative h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-brand-500 opacity-75" />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-brand-500" />
           </span>
           AI on · 24/7
         </span>
@@ -176,7 +176,7 @@ export default function HeroInbox() {
                   }`}
                 >
                   <span
-                    className={`absolute inset-y-0 left-0 w-[3px] origin-top bg-[#FF5A1F] transition-transform duration-300 ${
+                    className={`absolute inset-y-0 left-0 w-[3px] origin-top bg-brand-500 transition-transform duration-300 ${
                       active ? "scale-y-100" : "scale-y-0"
                     }`}
                     aria-hidden
@@ -186,9 +186,9 @@ export default function HeroInbox() {
                     <span className="flex items-center justify-between gap-2">
                       <span className="truncate text-[12.5px] font-semibold">{t.name}</span>
                       {done ? (
-                        <CheckCheck className="h-3.5 w-3.5 shrink-0 text-[#FF5A1F]" strokeWidth={2.5} />
+                        <CheckCheck className="h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={2.5} />
                       ) : active ? (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#FF5A1F]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" />
                       ) : null}
                     </span>
                     <span className="mt-0.5 block truncate text-[11.5px] text-neutral-500">{t.guest}</span>
@@ -213,7 +213,7 @@ export default function HeroInbox() {
                 onClick={() => pick(i)}
                 aria-label={`${CHANNEL_NAME[t.ch]} conversation`}
                 className={`rounded-lg p-1 transition-[transform,background-color] duration-200 ${
-                  i === scene ? "scale-105 bg-[#FFF1EA] ring-2 ring-[#FF5A1F]" : "opacity-60"
+                  i === scene ? "scale-105 bg-[#FFF1EA] ring-2 ring-brand-500" : "opacity-60"
                 }`}
               >
                 <ChannelIcon channel={t.ch} size={24} />
@@ -230,12 +230,12 @@ export default function HeroInbox() {
               </p>
             </div>
             {phase < 3 ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF1EA] px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0A]">
-                <Sparkles className="h-3 w-3 text-[#FF5A1F]" /> Replying
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF1EA] px-2.5 py-1 text-[11px] font-semibold text-ink-950">
+                <Sparkles className="h-3 w-3 text-brand-500" /> Replying
               </span>
             ) : (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0A0A0A] px-2.5 py-1 text-[11px] font-semibold text-white">
-                <Check className="h-3 w-3 text-[#FF5A1F]" strokeWidth={3} /> Answered
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-2.5 py-1 text-[11px] font-semibold text-white">
+                <Check className="h-3 w-3 text-brand-500" strokeWidth={3} /> Answered
               </span>
             )}
           </div>
@@ -265,12 +265,12 @@ export default function HeroInbox() {
                     className="ml-auto max-w-[86%] origin-bottom-right"
                   >
                     <p className="mb-1 flex items-center justify-end gap-1.5 text-[10.5px] font-semibold text-neutral-500">
-                      <span className="rounded bg-[#0A0A0A] px-1.5 py-px text-[9.5px] font-bold tracking-[0.06em] text-[#FF5A1F]">
+                      <span className="rounded bg-ink-950 px-1.5 py-px text-[9.5px] font-bold tracking-[0.06em] text-brand-500">
                         AI
                       </span>
                       Botlify
                     </p>
-                    <div className="rounded-2xl rounded-tr-md bg-[#FF5A1F] px-3.5 py-2.5 text-[13px] font-medium leading-relaxed text-[#0A0A0A]">
+                    <div className="rounded-2xl rounded-tr-md bg-brand-500 px-3.5 py-2.5 text-[13px] font-medium leading-relaxed text-ink-950">
                       {phase === 1 ? (
                         <Dots />
                       ) : (
@@ -288,7 +288,7 @@ export default function HeroInbox() {
                         animate={{ opacity: 1 }}
                         className="mt-1.5 flex items-center justify-end gap-1 text-[10.5px] font-medium text-neutral-500"
                       >
-                        <CheckCheck className="h-3 w-3 text-[#FF5A1F]" strokeWidth={2.5} />
+                        <CheckCheck className="h-3 w-3 text-brand-500" strokeWidth={2.5} />
                         Sent in {s.took}
                         {s.lang ? ` · ${s.lang}` : ""}
                       </motion.p>

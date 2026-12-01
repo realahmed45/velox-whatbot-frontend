@@ -19,9 +19,9 @@ export default function AddQuestion({ draft, defaultCategory, categories, onAdd,
   };
 
   return (
-    <div className="rounded-2xl border border-[#FF5A1F]/40 bg-white p-4 shadow-[0_0_0_4px_rgba(255,90,31,0.08)] sm:p-5">
+    <div className="rounded-2xl border border-brand-500/40 bg-white p-4 shadow-[0_0_0_4px_rgb(var(--brand-500)/0.08)] sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#0A0A0A]">New question</p>
+        <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">New question</p>
         <button onClick={onCancel} aria-label="Close" className={`${iconBtn} -mr-2`}>
           <X className="h-4 w-4" />
         </button>

@@ -9,7 +9,7 @@ export default function Skeleton({ className, ...props }) {
     <div
       className={clsx(
         "relative isolate overflow-hidden rounded-md bg-black/[0.055]",
-        "after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,0.7)_50%,rgba(255,90,31,0.06)_55%,transparent_70%)] after:bg-[length:200%_100%] after:animate-shimmer after:content-['']",
+        "after:absolute after:inset-0 after:bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,0.7)_50%,rgb(var(--brand-500)/0.06)_55%,transparent_70%)] after:bg-[length:200%_100%] after:animate-shimmer after:content-['']",
         className,
       )}
       {...props}

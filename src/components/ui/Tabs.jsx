@@ -37,7 +37,7 @@ export default function Tabs({ value, onChange, items, className }) {
               {active && (
                 <motion.span
                   layoutId={pillId}
-                  className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_0_0_1px_rgba(10,10,10,0.06),0_2px_6px_-1px_rgba(10,10,10,0.12)]"
+                  className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.06),0_2px_6px_-1px_rgb(var(--ink-950)/0.12)]"
                   transition={{ type: "spring", stiffness: 520, damping: 38 }}
                 />
               )}
@@ -45,7 +45,7 @@ export default function Tabs({ value, onChange, items, className }) {
                 <item.icon
                   className={clsx(
                     "h-4 w-4 transition-transform duration-300 ease-spring group-hover:-translate-y-px",
-                    active && "text-[#FF5A1F]",
+                    active && "text-brand-500",
                   )}
                   strokeWidth={1.9}
                 />
@@ -55,7 +55,7 @@ export default function Tabs({ value, onChange, items, className }) {
                 <span
                   className={clsx(
                     "rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums transition-colors",
-                    active ? "bg-[#FF5A1F] text-white" : "bg-black/[0.06] text-neutral-500",
+                    active ? "bg-brand-500 text-white" : "bg-black/[0.06] text-neutral-500",
                   )}
                 >
                   {item.count}

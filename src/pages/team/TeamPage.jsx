@@ -56,7 +56,7 @@ function PermissionGrid({ catalogue, selected, onToggle, onToggleAll }) {
               onClick={() => onToggle(p.key)}
               className={`group w-full flex items-start gap-3 text-left rounded-xl p-3 ring-1 transition-all duration-300 ease-spring active:scale-[0.98] ${
                 on
-                  ? "bg-white ring-sunset-flame/35 shadow-[0_8px_20px_-12px_rgba(255,106,43,0.5),inset_0_1px_0_#fff]"
+                  ? "bg-white ring-sunset-flame/35 shadow-[0_8px_20px_-12px_rgb(var(--brand-500)/0.5),inset_0_1px_0_#fff]"
                   : "bg-white/60 ring-ink-900/[0.08] hover:bg-white hover:ring-sunset-flame/20 hover:-translate-y-px"
               }`}
             >
@@ -499,7 +499,7 @@ export default function TeamPage() {
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-ink-900/[0.06] shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgba(255,61,119,0.55)]">
+                  <div className="w-9 h-9 rounded-xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
                     <UserPlus className="w-4 h-4" />
                   </div>
                   <h2 className="font-display font-semibold tracking-[-0.02em] text-ink-900">Invite a staff member</h2>
@@ -588,7 +588,7 @@ export default function TeamPage() {
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-ink-900/[0.06] shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-sunset text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgba(255,61,119,0.55)]">
+                  <div className="w-9 h-9 rounded-xl bg-sunset text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_-6px_rgb(var(--brand-600)/0.55)]">
                     <SlidersHorizontal className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">

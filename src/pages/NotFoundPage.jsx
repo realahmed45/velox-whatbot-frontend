@@ -12,7 +12,7 @@ export default function NotFoundPage() {
   const digits = ["4", "0", "4"];
 
   return (
-    <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#FBFAF8] px-4 py-16 text-ink-950 sm:px-6">
+    <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4 py-16 text-ink-950 sm:px-6">
       <Aurora />
       <div aria-hidden className="bg-dot-grid mask-fade-b absolute inset-0 -z-10 opacity-50" />
 

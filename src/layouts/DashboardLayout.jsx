@@ -132,12 +132,12 @@ export default function DashboardLayout() {
     <div className="relative isolate flex h-screen flex-col overflow-hidden bg-[var(--canvas)]">
       {/* Static canvas: a faint warm glow under the top bar + dot texture. Painted once. */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_70%_100%_at_50%_0%,rgba(255,90,31,0.07),transparent_70%)]" />
+        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_70%_100%_at_50%_0%,rgb(var(--brand-500)/0.07),transparent_70%)]" />
         <div className="absolute inset-0 bg-dot-grid opacity-[0.28]" />
       </div>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-[#0A0A0A] focus:px-3 focus:py-1.5 focus:text-sm focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-ink-950 focus:px-3 focus:py-1.5 focus:text-sm focus:text-white"
       >
         Skip to content
       </a>

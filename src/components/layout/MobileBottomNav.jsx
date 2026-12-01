@@ -37,7 +37,7 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
         style={{ bottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}
         aria-label="Primary"
       >
-        <div className="relative mx-auto flex h-[60px] max-w-md items-stretch justify-around rounded-[22px] bg-white px-1 shadow-[0_0_0_1px_rgba(10,10,10,0.08),0_18px_40px_-14px_rgba(10,10,10,0.35)]">
+        <div className="relative mx-auto flex h-[60px] max-w-md items-stretch justify-around rounded-[22px] bg-white px-1 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_18px_40px_-14px_rgb(var(--ink-950)/0.35)]">
           {dock.map((item) => {
             const active = isItemActive(item, location);
             return (
@@ -55,17 +55,17 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
                 {active && (
                   <motion.span
                     layoutId="mobile-dock-pill"
-                    className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-[#0A0A0A]"
+                    className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-ink-950"
                     transition={{ type: "spring", stiffness: 520, damping: 38 }}
                   />
                 )}
                 <span className="relative">
                   <item.icon
-                    className={clsx("h-[20px] w-[20px]", active && "text-[#FF5A1F]")}
+                    className={clsx("h-[20px] w-[20px]", active && "text-brand-500")}
                     strokeWidth={active ? 2.2 : 1.9}
                   />
                   {badges[item.key] > 0 && (
-                    <span className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF5A1F] px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-white">
+                    <span className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-white">
                       {badges[item.key] > 99 ? "99+" : badges[item.key]}
                     </span>
                   )}
@@ -91,13 +91,13 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
             {restActive && (
               <motion.span
                 layoutId="mobile-dock-pill"
-                className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-[#0A0A0A]"
+                className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-ink-950"
                 transition={{ type: "spring", stiffness: 520, damping: 38 }}
               />
             )}
             <span className="relative">
-              <LayoutGrid className={clsx("h-[20px] w-[20px]", restActive && "text-[#FF5A1F]")} strokeWidth={1.9} />
-              {restBadge > 0 && <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-[#FF5A1F] ring-2 ring-white" />}
+              <LayoutGrid className={clsx("h-[20px] w-[20px]", restActive && "text-brand-500")} strokeWidth={1.9} />
+              {restBadge > 0 && <span className="absolute -right-1 -top-0.5 h-2 w-2 rounded-full bg-brand-500 ring-2 ring-white" />}
             </span>
             <span className="relative">More</span>
           </button>
@@ -176,21 +176,21 @@ function MoreSheet({ open, onClose, items, badges }) {
                     className={clsx(
                       "relative flex flex-col items-center gap-2 rounded-2xl px-2 py-3.5 text-[12px] font-semibold transition active:scale-95",
                       active
-                        ? "bg-[#0A0A0A] text-white"
-                        : "bg-white text-neutral-800 shadow-[0_0_0_1px_rgba(10,10,10,0.07)]",
+                        ? "bg-ink-950 text-white"
+                        : "bg-white text-neutral-800 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.07)]",
                     )}
                   >
                     <span
                       className={clsx(
                         "grid h-10 w-10 place-items-center rounded-xl",
-                        active ? "bg-[#FF5A1F] text-white" : "bg-[#FFF1EA] text-[#FF5A1F]",
+                        active ? "bg-brand-500 text-white" : "bg-[#FFF1EA] text-brand-500",
                       )}
                     >
                       <item.icon className="h-5 w-5" strokeWidth={1.9} />
                     </span>
                     {item.label}
                     {badges[item.key] > 0 && (
-                      <span className="absolute right-2 top-2 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF5A1F] px-1 text-[9.5px] font-bold text-white">
+                      <span className="absolute right-2 top-2 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9.5px] font-bold text-white">
                         {badges[item.key]}
                       </span>
                     )}

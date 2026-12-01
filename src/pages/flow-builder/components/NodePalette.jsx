@@ -53,7 +53,7 @@ export default function NodePalette({ onClose, onAdd }) {
   };
 
   return (
-    <div className="absolute md:relative inset-y-0 left-0 z-20 w-56 flex-shrink-0 bg-white/75 md:bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border-r border-white/70 shadow-[1px_0_0_rgba(15,23,42,0.05),12px_0_30px_-20px_rgba(15,23,42,0.25)] md:shadow-[1px_0_0_rgba(15,23,42,0.05)] flex flex-col overflow-y-auto">
+    <div className="absolute md:relative inset-y-0 left-0 z-20 w-56 flex-shrink-0 bg-white/75 md:bg-white/55 backdrop-blur-2xl backdrop-saturate-150 border-r border-white/70 shadow-[1px_0_0_rgb(var(--ink-950)/0.05),12px_0_30px_-20px_rgb(var(--ink-950)/0.25)] md:shadow-[1px_0_0_rgb(var(--ink-950)/0.05)] flex flex-col overflow-y-auto">
       <div className="flex items-center justify-between px-3 pt-3 pb-1">
         <span className="text-[11px] font-semibold text-ink-800 uppercase tracking-[0.12em]">
           Add a node
@@ -89,7 +89,7 @@ export default function NodePalette({ onClose, onAdd }) {
                 draggable
                 onDragStart={(e) => onDragStart(e, type)}
                 onClick={() => onAdd?.(type)}
-                className="group flex items-center gap-2 p-2 rounded-xl cursor-grab active:cursor-grabbing select-none ring-1 ring-transparent hover:bg-white hover:ring-ink-900/[0.07] hover:shadow-[inset_0_1px_0_#fff,0_6px_16px_-10px_rgba(15,23,42,0.25)] hover:translate-x-0.5 active:scale-[0.97] transition-all duration-300 ease-spring"
+                className="group flex items-center gap-2 p-2 rounded-xl cursor-grab active:cursor-grabbing select-none ring-1 ring-transparent hover:bg-white hover:ring-ink-900/[0.07] hover:shadow-[inset_0_1px_0_#fff,0_6px_16px_-10px_rgb(var(--ink-950)/0.25)] hover:translate-x-0.5 active:scale-[0.97] transition-all duration-300 ease-spring"
               >
                 <div
                   className={`w-7 h-7 rounded-lg grid place-items-center ${bg} flex-shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]`}

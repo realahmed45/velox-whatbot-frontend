@@ -21,7 +21,7 @@ import { WhatsAppMark } from "@/components/ChannelMarks";
  * amber = pending/attention, sky = info.
  */
 export const TYPE_META = {
-  "message.new": { icon: MessageSquare, label: "New message", tile: "bg-[#FFF1EA] text-[#FF5A1F]" },
+  "message.new": { icon: MessageSquare, label: "New message", tile: "bg-[#FFF1EA] text-brand-500" },
   "guest.needs_human": { icon: Hand, label: "Needs you", tile: "bg-amber-50 text-amber-600" },
   "booking.new": { icon: BedDouble, label: "New booking", tile: "bg-emerald-50 text-emerald-600" },
   "booking.cancelled": { icon: CalendarX2, label: "Cancelled", tile: "bg-rose-50 text-rose-600" },
@@ -103,7 +103,7 @@ export function NotificationIcon({ notification, size = "md" }) {
         <Icon className={big ? "h-[18px] w-[18px]" : "h-4 w-4"} strokeWidth={2} />
       </span>
       {notification?.channel && (
-        <span className="absolute -bottom-1 -right-1 rounded-[7px] bg-white p-[2px] shadow-[0_1px_2px_rgba(10,10,10,0.15)]">
+        <span className="absolute -bottom-1 -right-1 rounded-[7px] bg-white p-[2px] shadow-[0_1px_2px_rgb(var(--ink-950)/0.15)]">
           <ChannelLogo channel={notification.channel} size={14} />
         </span>
       )}

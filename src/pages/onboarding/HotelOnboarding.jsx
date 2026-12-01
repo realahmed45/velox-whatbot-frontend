@@ -790,7 +790,7 @@ export default function HotelOnboarding() {
                       transition={{ delay: i * 0.05, ...SPRING }}
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full text-left card p-4 transition-shadow duration-500 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.45),0_18px_40px_-18px_rgba(255,61,119,0.55)] disabled:opacity-60"
+                      className="w-full text-left card p-4 transition-shadow duration-500 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.45),0_18px_40px_-18px_rgb(var(--brand-600)/0.55)] disabled:opacity-60"
                     >
                       <p className="font-semibold text-ink-950">{c.name}</p>
                       <p className="text-sm text-ink-600">
@@ -888,7 +888,7 @@ export default function HotelOnboarding() {
                   >
                     <span
                       className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                        active ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgba(255,61,119,0.8)]" : "bg-ink-900/[0.04] text-ink-800"
+                        active ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
                       }`}
                     >
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -913,7 +913,7 @@ export default function HotelOnboarding() {
               onChange={(e) => set({ name: e.target.value })}
               onKeyDown={(e) => e.key === "Enter" && canNext && onNext()}
               placeholder="e.g. Sunset Beach Resort"
-              className="w-full font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950 placeholder:text-ink-400 bg-white ring-1 ring-ink-900/10 hover:ring-ink-900/20 focus:ring-2 focus:ring-sunset-flame/60 focus:bg-white focus:shadow-[0_0_0_6px_rgba(255,106,43,0.1),0_16px_40px_-18px_rgba(255,61,119,0.35)] rounded-2xl px-5 py-4 outline-none transition-[box-shadow,background-color] duration-300"
+              className="w-full font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950 placeholder:text-ink-400 bg-white ring-1 ring-ink-900/10 hover:ring-ink-900/20 focus:ring-2 focus:ring-sunset-flame/60 focus:bg-white focus:shadow-[0_0_0_6px_rgb(var(--brand-500)/0.1),0_16px_40px_-18px_rgb(var(--brand-600)/0.35)] rounded-2xl px-5 py-4 outline-none transition-[box-shadow,background-color] duration-300"
               maxLength={80}
             />
           </Question>
@@ -1215,7 +1215,7 @@ export default function HotelOnboarding() {
               className="relative w-16 h-16 mx-auto"
             >
               <div aria-hidden className="absolute -inset-5 rounded-full bg-sunset opacity-20 blur-2xl" />
-              <div className="relative w-16 h-16 rounded-2xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_40px_-12px_rgba(255,61,119,0.8)]">
+              <div className="relative w-16 h-16 rounded-2xl bg-sunset text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_16px_40px_-12px_rgb(var(--brand-600)/0.8)]">
                 <Check className="w-9 h-9" />
               </div>
             </motion.div>
@@ -1253,7 +1253,7 @@ export default function HotelOnboarding() {
       </div>
 
       {/* ── Fixed footer: progress, Back, Next ──────────────────────── */}
-      <footer className="fixed bottom-0 left-0 right-0 z-30 bg-white/85 backdrop-blur-md shadow-[0_-1px_0_rgba(15,23,42,0.06),0_-12px_30px_-20px_rgba(15,23,42,0.18)]">
+      <footer className="fixed bottom-0 left-0 right-0 z-30 bg-white/85 backdrop-blur-md shadow-[0_-1px_0_rgb(var(--ink-950)/0.06),0_-12px_30px_-20px_rgb(var(--ink-950)/0.18)]">
         <ProgressBar screenIndex={idx} />
         <div className="max-w-5xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
           {idx > 0 && s.screen !== "done" ? (
@@ -1322,7 +1322,7 @@ const SLIDE = {
 };
 
 const FIELD_GROUP =
-  "rounded-2xl overflow-hidden divide-y divide-ink-900/[0.06] bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_1px_2px_rgba(15,23,42,0.04)]";
+  "rounded-2xl overflow-hidden divide-y divide-ink-900/[0.06] bg-white shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_1px_2px_rgb(var(--ink-950)/0.04)]";
 const FIELD_INPUT =
   "w-full outline-none text-ink-900 placeholder:text-ink-400 bg-transparent";
 
@@ -1330,8 +1330,8 @@ const FIELD_INPUT =
 const choiceCls = (active) =>
   ` transition-[background-color,box-shadow] duration-500 ${
     active
-      ? "bg-white shadow-[0_0_0_1.5px_rgba(255,106,43,0.75),0_16px_36px_-18px_rgba(255,61,119,0.45)]"
-      : "bg-white/90 shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_1px_2px_rgba(15,23,42,0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgba(15,23,42,0.16),0_8px_20px_-12px_rgba(15,23,42,0.18)]"
+      ? "bg-white shadow-[0_0_0_1.5px_rgb(var(--brand-500)/0.75),0_16px_36px_-18px_rgb(var(--brand-600)/0.45)]"
+      : "bg-white/90 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgb(var(--ink-950)/0.16),0_8px_20px_-12px_rgb(var(--ink-950)/0.18)]"
   }`;
 
 function SelectedTick({ show }) {
@@ -1343,7 +1343,7 @@ function SelectedTick({ show }) {
           animate={{ scale: 1, rotate: 0 }}
           exit={{ scale: 0, rotate: 45 }}
           transition={{ type: "spring", stiffness: 520, damping: 18 }}
-          className="absolute top-3 right-3 h-6 w-6 rounded-full bg-sunset grid place-items-center shadow-[0_6px_16px_-6px_rgba(255,61,119,0.9)]"
+          className="absolute top-3 right-3 h-6 w-6 rounded-full bg-sunset grid place-items-center shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.9)]"
         >
           <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
         </motion.span>
@@ -1419,7 +1419,7 @@ function PhaseIntro({ phase }) {
         className="relative h-14 w-14 mb-6"
       >
         <div aria-hidden className="absolute -inset-4 rounded-full bg-sunset opacity-20 blur-2xl" />
-        <div className="relative h-14 w-14 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgba(255,61,119,0.8)]">
+        <div className="relative h-14 w-14 rounded-2xl bg-sunset text-white grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_36px_-12px_rgb(var(--brand-600)/0.8)]">
           <Icon className="w-7 h-7" strokeWidth={1.8} />
         </div>
       </motion.div>
@@ -1446,7 +1446,7 @@ function Question({ title, sub, children }) {
 
 function Field({ label, children }) {
   return (
-    <label className="block px-4 py-3 transition-colors duration-300 hover:bg-ink-900/[0.04] focus-within:bg-[#FFF8F3] focus-within:shadow-[inset_2px_0_0_#FF6A2B]">
+    <label className="block px-4 py-3 transition-colors duration-300 hover:bg-ink-900/[0.04] focus-within:bg-[#FFF8F3] focus-within:shadow-[inset_2px_0_0_rgb(var(--brand-500))]">
       <span className="block text-xs text-ink-500">{label}</span>
       <div className="mt-0.5 text-[17px]">{children}</div>
     </label>
@@ -1467,7 +1467,7 @@ function Choice({ active, onClick, title, body, icon }) {
       {icon && (
         <span
           className={`mb-4 h-11 w-11 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-            active ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgba(255,61,119,0.8)]" : "bg-ink-900/[0.04] text-ink-800"
+            active ? "bg-sunset text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
           }`}
         >
           {icon}
@@ -1505,13 +1505,13 @@ function OtaPicker({ otas, onChange }) {
               }}
               className="group w-full flex items-center gap-3.5 p-4 text-left active:scale-[0.99] transition-transform"
             >
-              <span className="rounded-xl bg-white p-1 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.25)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
+              <span className="rounded-xl bg-white p-1 shadow-[0_4px_14px_-6px_rgb(var(--ink-950)/0.25)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
                 <OtaLogo channelKey={c.key} name={c.name} size={32} />
               </span>
               <span className="flex-1 min-w-0 font-semibold text-ink-950 text-[17px] truncate">{c.name}</span>
               <span
                 className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ease-spring ${
-                  on ? "bg-sunset scale-110 shadow-[0_6px_16px_-6px_rgba(255,61,119,0.9)]" : "ring-1 ring-ink-900/15"
+                  on ? "bg-sunset scale-110 shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.9)]" : "ring-1 ring-ink-900/15"
                 }`}
               >
                 {on && <Check className="w-4 h-4 text-white" strokeWidth={3} />}
@@ -1576,7 +1576,7 @@ function RoomsEditor({ s, set }) {
                 initial={{ opacity: 0, y: 12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={SPRING}
-                className="card p-4 focus-within:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.4),0_20px_50px_-24px_rgba(255,61,119,0.5)] transition-shadow duration-500"
+                className="card p-4 focus-within:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.4),0_20px_50px_-24px_rgb(var(--brand-600)/0.5)] transition-shadow duration-500"
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -1713,7 +1713,7 @@ function SiteLive({ slug, site, templateId }) {
             href={url || undefined}
             target="_blank"
             rel="noopener noreferrer"
-            className="block overflow-hidden rounded-2xl bg-white text-left ring-1 ring-ink-900/15 shadow-[0_40px_100px_-40px_rgba(255,61,119,0.35)]"
+            className="block overflow-hidden rounded-2xl bg-white text-left ring-1 ring-ink-900/15 shadow-[0_40px_100px_-40px_rgb(var(--brand-600)/0.35)]"
           >
             <div className="flex items-center gap-1.5 border-b border-ink-900/[0.06] bg-white/80 px-3 py-2">
               <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />

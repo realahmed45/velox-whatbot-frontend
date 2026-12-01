@@ -140,14 +140,14 @@ function AiChannelToggle({
             aria-label={title}
             onClick={toggle}
             disabled={saving || !workspace?._id}
-            className={`relative w-12 h-7 rounded-full transition-colors duration-300 shrink-0 disabled:opacity-60 shadow-[inset_0_1px_2px_rgba(15,23,42,0.15)] active:scale-95 ${
+            className={`relative w-12 h-7 rounded-full transition-colors duration-300 shrink-0 disabled:opacity-60 shadow-[inset_0_1px_2px_rgb(var(--ink-950)/0.15)] active:scale-95 ${
               live ? "bg-emerald-500" : on ? "bg-emerald-300" : "bg-ink-300"
             }`}
           >
             <motion.span
               layout
               transition={{ type: "spring", stiffness: 520, damping: 30 }}
-              className={`absolute top-1 w-5 h-5 bg-white rounded-full shadow-[0_2px_6px_rgba(15,23,42,0.25),inset_0_1px_0_#fff] ${
+              className={`absolute top-1 w-5 h-5 bg-white rounded-full shadow-[0_2px_6px_rgb(var(--ink-950)/0.25),inset_0_1px_0_#fff] ${
                 on ? "right-1" : "left-1"
               }`}
             />

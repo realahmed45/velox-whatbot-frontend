@@ -78,7 +78,7 @@ export function ImageField({ label, value, onChange, aspect = "16/9" }) {
     <div>
       {label && <p className="text-[13px] font-medium text-ink-700">{label}</p>}
       <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className="group relative w-full overflow-hidden rounded-xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.07] shadow-[0_8px_20px_-14px_rgba(15,23,42,0.35)] sm:w-56" style={{ aspectRatio: aspect }}>
+        <div className="group relative w-full overflow-hidden rounded-xl bg-ink-900/[0.04] ring-1 ring-ink-900/[0.07] shadow-[0_8px_20px_-14px_rgb(var(--ink-950)/0.35)] sm:w-56" style={{ aspectRatio: aspect }}>
           <AnimatePresence mode="popLayout" initial={false}>
             {value ? (
               <motion.img key={value} initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} src={value} alt="" className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]" />
@@ -175,11 +175,11 @@ export function GalleryManager({ photos = [], onChange, max = 40 }) {
       >
         <AnimatePresence initial={false}>
         {photos.map((p, i) => (
-          <motion.div layout {...pop} key={p.url + i} className="group overflow-hidden rounded-xl bg-white/80 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff,0_8px_20px_-16px_rgba(15,23,42,0.4)] transition-shadow duration-500 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgba(255,106,43,0.22),0_16px_32px_-18px_rgba(255,61,119,0.4)]">
+          <motion.div layout {...pop} key={p.url + i} className="group overflow-hidden rounded-xl bg-white/80 ring-1 ring-ink-900/[0.07] shadow-[inset_0_1px_0_#fff,0_8px_20px_-16px_rgb(var(--ink-950)/0.4)] transition-shadow duration-500 hover:shadow-[inset_0_1px_0_#fff,0_0_0_1px_rgb(var(--brand-500)/0.22),0_16px_32px_-18px_rgb(var(--brand-600)/0.4)]">
             <div className="relative aspect-[4/3] overflow-hidden bg-ink-900/[0.04]">
               <img src={p.url} alt="" className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]" />
               {(p.stock || isStock(p.url)) && <span className="absolute left-2 top-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold text-ink-700 backdrop-blur">Stock</span>}
-              {i === 0 && <span className="absolute right-2 top-2 rounded-full bg-sunset px-2 py-0.5 text-[11px] font-semibold text-white shadow-[0_6px_14px_-6px_rgba(255,61,119,0.6)]">First</span>}
+              {i === 0 && <span className="absolute right-2 top-2 rounded-full bg-sunset px-2 py-0.5 text-[11px] font-semibold text-white shadow-[0_6px_14px_-6px_rgb(var(--brand-600)/0.6)]">First</span>}
             </div>
             <div className="p-2">
               <input className="w-full rounded-lg bg-transparent px-2 py-1 text-sm outline-none transition-colors focus:bg-white focus:ring-1 focus:ring-sunset-flame/40" placeholder="Caption" value={p.caption || ""} maxLength={200} onChange={(e) => onChange(photos.map((x, j) => (j === i ? { ...x, caption: e.target.value } : x)))} />

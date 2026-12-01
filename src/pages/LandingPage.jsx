@@ -1,7 +1,7 @@
 /**
  * Botlify — public homepage (Nov 2026 redesign).
  *
- * Orange #FF5A1F, black #0A0A0A, white. Sections alternate black / white with
+ * Orange rgb(var(--brand-500)), black rgb(var(--ink-950)), white. Sections alternate black / white with
  * orange bands for rhythm:
  *   Hero (black) → channel marquee (orange) → how it works (white) →
  *   replaces the human work (black) → features (white) → pricing (black) →
@@ -23,7 +23,7 @@ export default function LandingPage() {
     document.title = "Botlify — The AI channel manager for hotels";
   }, []);
   return (
-    <div className="min-h-screen overflow-x-clip bg-white font-geist text-[#0A0A0A] antialiased selection:bg-[#FF5A1F] selection:text-[#0A0A0A]">
+    <div className="min-h-screen overflow-x-clip bg-white font-geist text-ink-950 antialiased selection:bg-brand-500 selection:text-ink-950">
       <PublicHeader tone="dark" />
       <main>
         <Hero />

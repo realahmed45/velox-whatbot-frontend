@@ -72,7 +72,7 @@ export default function PricingPage({ embedded = false, currentPlan = null, curr
   if (embedded) return grid;
 
   return (
-    <div className="relative isolate overflow-hidden bg-[#FBFAF8] px-4 py-20 text-ink-950 sm:py-28">
+    <div className="relative isolate overflow-hidden bg-canvas px-4 py-20 text-ink-950 sm:py-28">
       <Aurora />
       <div aria-hidden className="absolute inset-0 -z-10 bg-dot-grid mask-fade-b opacity-50" />
       <div className="relative mx-auto max-w-6xl">

@@ -109,7 +109,7 @@ const toPayload = (rows) =>
 const sig = (rows) => JSON.stringify(toPayload(rows));
 
 const quiet =
-  "w-full rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-[#0A0A0A] placeholder:text-neutral-400 transition-[border-color,background-color,box-shadow] hover:border-neutral-200 focus:border-[#FF5A1F] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#FF5A1F]/15";
+  "w-full rounded-lg border border-transparent bg-transparent px-2 py-1.5 text-ink-950 placeholder:text-neutral-400 transition-[border-color,background-color,box-shadow] hover:border-neutral-200 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/15";
 
 export default function ServicesSettings() {
   const activeWorkspace = useAuthStore((s) => s.activeWorkspace);
@@ -228,7 +228,7 @@ export default function ServicesSettings() {
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-neutral-100 text-neutral-500">
           <CircleAlert className="h-6 w-6" strokeWidth={1.8} />
         </span>
-        <p className="mt-4 font-semibold text-[#0A0A0A]">
+        <p className="mt-4 font-semibold text-ink-950">
           {failed ? "Couldn't load your services" : "Add your property first"}
         </p>
         <p className="mt-1 text-[14px] text-neutral-500">
@@ -251,7 +251,7 @@ export default function ServicesSettings() {
       <div className="mb-5 flex items-start gap-2.5 rounded-xl bg-neutral-50 px-3.5 py-3 text-[13px] text-neutral-600">
         <Globe className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" />
         <p>
-          These appear on your website's <span className="font-semibold text-[#0A0A0A]">Services</span> section and
+          These appear on your website's <span className="font-semibold text-ink-950">Services</span> section and
           your AI offers them to guests. Leave a price empty and guests are told to ask.
           {property?.name && (
             <span className="text-neutral-400"> · Editing {property.name}</span>
@@ -261,10 +261,10 @@ export default function ServicesSettings() {
 
       {rows.length === 0 ? (
         <div className={`${panel} px-6 py-10 text-center`}>
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#FF5A1F] text-[#0A0A0A] shadow-[0_3px_0_0_#0A0A0A]">
+          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 text-ink-950 shadow-[0_3px_0_0_rgb(var(--ink-950))]">
             <Sparkles className="h-6 w-6" strokeWidth={1.9} />
           </span>
-          <p className="mt-4 text-[17px] font-semibold text-[#0A0A0A]">No services yet</p>
+          <p className="mt-4 text-[17px] font-semibold text-ink-950">No services yet</p>
           <p className="mx-auto mt-1 max-w-sm text-[14px] text-neutral-500">
             Massage, airport pickup, tours… add what you offer and guests can ask your AI to book it.
           </p>
@@ -315,7 +315,7 @@ export default function ServicesSettings() {
             className={`${panel} mt-4 p-4 sm:p-5`}
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[15px] font-semibold text-[#0A0A0A]">Add a service</p>
+              <p className="text-[15px] font-semibold text-ink-950">Add a service</p>
               <button onClick={() => setPicker(false)} aria-label="Close" className={`${iconBtn} -mr-2`}>
                 <X className="h-4 w-4" />
               </button>
@@ -328,7 +328,7 @@ export default function ServicesSettings() {
                   <button
                     key={p.key}
                     onClick={() => add(p)}
-                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-neutral-200 bg-white pl-2 pr-3.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-[#FF5A1F] hover:text-[#0A0A0A] active:scale-[0.97]"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-neutral-200 bg-white pl-2 pr-3.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-brand-500 hover:text-ink-950 active:scale-[0.97]"
                   >
                     <span className="grid h-7 w-7 place-items-center rounded-full bg-neutral-100 text-neutral-600">
                       <Icon className="h-3.5 w-3.5" strokeWidth={2} />
@@ -340,9 +340,9 @@ export default function ServicesSettings() {
               })}
               <button
                 onClick={() => add(null)}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#0A0A0A] pl-2 pr-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-neutral-800 active:scale-[0.97]"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-ink-950 pl-2 pr-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-neutral-800 active:scale-[0.97]"
               >
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-[#FF5A1F]">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-brand-500">
                   <PenLine className="h-3.5 w-3.5" strokeWidth={2} />
                 </span>
                 Custom service
@@ -353,7 +353,7 @@ export default function ServicesSettings() {
           rows.length > 0 && (
             <motion.div key="add" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
               <button onClick={() => setPicker(true)} className={btnSecondary}>
-                <Plus className="h-4 w-4 text-[#FF5A1F]" />
+                <Plus className="h-4 w-4 text-brand-500" />
                 Add service
               </button>
             </motion.div>
@@ -401,7 +401,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
             aria-label="Change icon"
             aria-expanded={iconsOpen}
             className={`grid h-11 w-11 place-items-center rounded-xl transition-colors ${
-              row.enabled ? "bg-[#0A0A0A] text-[#FF5A1F] hover:bg-neutral-800" : "bg-neutral-200 text-neutral-500"
+              row.enabled ? "bg-ink-950 text-brand-500 hover:bg-neutral-800" : "bg-neutral-200 text-neutral-500"
             }`}
           >
             <Icon className="h-5 w-5" strokeWidth={1.9} />
@@ -413,7 +413,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="absolute left-0 top-12 z-30 grid w-[212px] grid-cols-5 gap-1 rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_18px_40px_-16px_rgba(10,10,10,0.35)]"
+                className="absolute left-0 top-12 z-30 grid w-[212px] grid-cols-5 gap-1 rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_18px_40px_-16px_rgb(var(--ink-950)/0.35)]"
               >
                 {Object.entries(ICONS).map(([name, I]) => (
                   <button
@@ -425,7 +425,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
                     }}
                     aria-label={name}
                     className={`grid h-9 w-9 place-items-center rounded-lg transition-colors ${
-                      row.icon === name ? "bg-[#FF5A1F] text-[#0A0A0A]" : "text-neutral-600 hover:bg-neutral-100"
+                      row.icon === name ? "bg-brand-500 text-ink-950" : "text-neutral-600 hover:bg-neutral-100"
                     }`}
                   >
                     <I className="h-4 w-4" strokeWidth={2} />
@@ -457,7 +457,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
             className={`${quiet} text-[14px] text-neutral-600`}
           />
           <div className="mt-1 flex flex-wrap items-center gap-1 px-0.5">
-            <div className="flex items-center rounded-lg border border-neutral-200 bg-white pl-2.5 focus-within:border-[#FF5A1F] focus-within:ring-4 focus-within:ring-[#FF5A1F]/15">
+            <div className="flex items-center rounded-lg border border-neutral-200 bg-white pl-2.5 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15">
               <span className="text-[12px] font-semibold text-neutral-400">{currency}</span>
               <input
                 inputMode="decimal"
@@ -465,7 +465,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
                 onChange={(e) => onChange({ price: e.target.value.replace(/[^0-9.]/g, "") })}
                 placeholder="Ask us"
                 aria-label={`${row.name || "Service"} price`}
-                className="w-[84px] bg-transparent px-2 py-1.5 text-[14px] tabular-nums text-[#0A0A0A] placeholder:text-neutral-400 focus:outline-none"
+                className="w-[84px] bg-transparent px-2 py-1.5 text-[14px] tabular-nums text-ink-950 placeholder:text-neutral-400 focus:outline-none"
               />
             </div>
             <input
@@ -474,7 +474,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
               maxLength={40}
               placeholder="per person, per hour…"
               aria-label={`${row.name || "Service"} price unit`}
-              className="min-w-0 w-[170px] rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-[14px] text-[#0A0A0A] placeholder:text-neutral-400 focus:border-[#FF5A1F] focus:outline-none focus:ring-4 focus:ring-[#FF5A1F]/15"
+              className="min-w-0 w-[170px] rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-[14px] text-ink-950 placeholder:text-neutral-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
             />
           </div>
           {nameError && <p className="mt-1 px-2 text-[12px] text-rose-600">Give this service a name.</p>}

@@ -98,7 +98,7 @@ export default function PrivacyPage() {
 /* ── Shared polished legal-page shell ─────────────────────────── */
 export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
   return (
-    <div className="relative isolate overflow-hidden bg-[#FBFAF8] text-ink-950 py-16 sm:py-24 px-4">
+    <div className="relative isolate overflow-hidden bg-canvas text-ink-950 py-16 sm:py-24 px-4">
       <Aurora />
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[70vh] bg-dot-grid mask-fade-b opacity-50" />
       <div className="relative max-w-3xl mx-auto">
@@ -178,7 +178,7 @@ export function LegalShell({ icon: Icon, eyebrow, title, updated, sections }) {
                 </h2>
                 <a
                   href="mailto:contactus@botlify.site"
-                  className="group mt-4 inline-flex max-w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-ink-900/[0.08] shadow-sm transition-all duration-500 ease-spring hover:-translate-y-0.5 hover:ring-sunset-flame/40 hover:shadow-[0_14px_34px_-14px_rgba(255,61,119,0.4)] active:scale-[0.97]"
+                  className="group mt-4 inline-flex max-w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-ink-900/[0.08] shadow-sm transition-all duration-500 ease-spring hover:-translate-y-0.5 hover:ring-sunset-flame/40 hover:shadow-[0_14px_34px_-14px_rgb(var(--brand-600)/0.4)] active:scale-[0.97]"
                 >
                   <span className="w-10 h-10 rounded-xl bg-sunset flex items-center justify-center text-white shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-10deg]">
                     <Mail className="w-4 h-4" strokeWidth={1.8} />
