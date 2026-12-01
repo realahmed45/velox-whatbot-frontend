@@ -147,7 +147,7 @@ export default function HotelSetupPage() {
       if (refCode.trim() && refState === "valid") {
         try {
           await api.post("/consultants/attribute", { code: refCode.trim() });
-          toast.success(`Referral credited to ${refName || "your consultant"}`);
+          toast.success(`Referral credited to ${refName || "your agent"}`);
         } catch {
           /* ignore */
         }
@@ -246,7 +246,7 @@ export default function HotelSetupPage() {
                   id="refCode"
                   value={refCode}
                   onChange={(e) => setRefCode(e.target.value)}
-                  placeholder="Have a consultant's code?"
+                  placeholder="Have an agent code?"
                   className={`${FIELD} pl-9 pr-9`}
                 />
                 <AnimatePresence mode="wait">
@@ -277,7 +277,7 @@ export default function HotelSetupPage() {
               </div>
               {refState === "valid" && (
                 <p className="text-xs text-emerald-600 mt-1.5">
-                  Referred by {refName || "a Botlify consultant"}
+                  Referred by {refName || "a Botlify agent"}
                 </p>
               )}
               {refState === "invalid" && (

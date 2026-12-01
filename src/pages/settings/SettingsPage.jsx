@@ -85,7 +85,7 @@ function SectionHeader({ title, subtitle, icon: Icon }) {
   return (
     <div className="mb-6 flex items-start gap-3.5 border-b border-neutral-200/70 pb-5 font-geist">
       {Icon && (
-        <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600">
+        <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand">
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
         </span>
       )}
@@ -215,7 +215,7 @@ export default function SettingsPage() {
     <div className="min-h-full">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-10">
         <header className="mb-6 lg:mb-8 font-geist">
-          <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] text-ink-950">
+          <h1 className="text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
             Settings<span className="text-brand-600">.</span>
           </h1>
           <p className="text-[14px] sm:text-[15px] text-neutral-500 mt-1">
@@ -241,13 +241,13 @@ export default function SettingsPage() {
                       onClick={() => setTab(t.id)}
                       aria-current={active ? "page" : undefined}
                       className={`relative shrink-0 inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-[13.5px] font-semibold transition-colors active:scale-[0.97] ${
-                        active ? "text-white" : "text-neutral-500 hover:text-ink-950"
+                        active ? "text-ink-950" : "text-ink-500 hover:text-ink-950"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="settings-tab-pill-m"
-                          className="absolute inset-0 rounded-xl bg-ink-950"
+                          className="absolute inset-0 rounded-xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_6px_16px_-8px_rgb(var(--ink-950)/0.3)]"
                           transition={{ type: "spring", stiffness: 500, damping: 38 }}
                         />
                       )}
@@ -280,14 +280,14 @@ export default function SettingsPage() {
                           aria-current={active ? "page" : undefined}
                           className={`relative w-full flex min-h-[40px] items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[14px] transition-colors active:scale-[0.98] ${
                             active
-                              ? "text-white font-semibold"
+                              ? "text-ink-950 font-semibold"
                               : "text-neutral-600 hover:bg-neutral-100 hover:text-ink-950"
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="settings-tab-pill"
-                              className="absolute inset-0 rounded-xl bg-ink-950 shadow-[0_6px_16px_-8px_rgb(var(--ink-950)/0.5)]"
+                              className="absolute inset-0 rounded-xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_8px_20px_-10px_rgb(var(--brand-500)/0.45)] before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand-500 before:content-['']"
                               transition={{ type: "spring", stiffness: 500, damping: 38 }}
                             />
                           )}

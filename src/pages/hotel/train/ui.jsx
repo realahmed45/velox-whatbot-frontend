@@ -39,7 +39,8 @@ export const mustHavePill =
 export const softPill =
   "inline-flex items-center rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-600";
 
-export const pageTitle = "text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] text-ink-950";
+export const pageTitle =
+  "font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]";
 
 /** Segmented control — black pill slides under the active option. */
 export function Segmented({ items, value, onChange, id = "seg", className = "" }) {
@@ -59,14 +60,14 @@ export function Segmented({ items, value, onChange, id = "seg", className = "" }
             aria-selected={active}
             onClick={() => onChange(it.value)}
             className={`relative inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 text-[14px] font-semibold transition-colors ${focusRing} ${
-              active ? "text-white" : "text-neutral-500 hover:text-ink-950"
+              active ? "text-ink-950" : "text-ink-500 hover:text-ink-950"
             }`}
           >
             {active && (
               <motion.span
                 layoutId={`${id}-pill`}
                 transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                className="absolute inset-0 rounded-xl bg-ink-950 shadow-[0_4px_12px_-6px_rgb(var(--ink-950)/0.5)]"
+                className="absolute inset-0 rounded-xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_6px_16px_-8px_rgb(var(--ink-950)/0.3)] after:absolute after:inset-x-4 after:-bottom-[5px] after:h-[2px] after:rounded-full after:bg-brand-500 after:shadow-[0_0_8px_rgb(var(--brand-500)/0.8)] after:content-['']"
               />
             )}
             {Icon && <Icon className={`relative h-4 w-4 ${active ? "text-brand-600" : ""}`} strokeWidth={2} />}

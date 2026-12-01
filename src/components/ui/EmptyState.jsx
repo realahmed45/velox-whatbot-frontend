@@ -1,4 +1,5 @@
 import { clsx } from "clsx";
+import { GlowIcon, GridBackdrop } from "@/components/ui/Digital";
 
 /**
  * Reusable empty-state card shown when a list has no items yet.
@@ -18,27 +19,20 @@ export default function EmptyState({
   return (
     <div
       className={clsx(
-        "surface group relative flex flex-col items-center justify-center overflow-hidden px-6 py-14 text-center",
+        "group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-ink-200 bg-white px-6 py-16 text-center",
         className,
       )}
     >
-      {/* faint dot texture fading from the centre */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-dot-grid opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_65%)]"
-      />
+      <GridBackdrop dense aurora={false} className="[mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       {Icon && (
-        <div className="relative mb-5">
-          <div aria-hidden className="absolute -inset-5 rounded-full bg-brand-500/15 blur-2xl" />
-          <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-600 shadow-[0_0_0_1px_rgb(var(--brand-500)/0.18),0_12px_30px_-12px_rgb(var(--brand-500)/0.55)] transition-transform duration-300 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
-            <Icon className="h-7 w-7" strokeWidth={1.8} />
-          </div>
+        <div className="relative mb-6 transition-transform duration-300 group-hover:-translate-y-1">
+          <GlowIcon icon={Icon} size="lg" />
         </div>
       )}
       {title && (
-        <h3 className="relative mb-1.5 font-geist text-lg font-semibold tracking-[-0.025em] text-neutral-950">{title}</h3>
+        <h3 className="relative mb-1.5 font-geist text-[20px] font-semibold tracking-[-0.03em] text-ink-950">{title}</h3>
       )}
-      {description && <p className="relative mb-6 max-w-md text-sm leading-relaxed text-neutral-500">{description}</p>}
+      {description && <p className="relative mb-6 max-w-md text-[14.5px] leading-relaxed text-ink-500">{description}</p>}
       <div className="relative flex flex-wrap items-center justify-center gap-3">
         {action}
         {secondaryAction}

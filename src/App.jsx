@@ -75,7 +75,6 @@ const TestAiPage = lazyWithRetry(() => import("@/pages/hotel/TestAiPage"));
 const BookingsPage = lazyWithRetry(() => import("@/pages/hotel/BookingsPage"));
 const PropertyPage = lazyWithRetry(() => import("@/pages/hotel/PropertyPage"));
 const TransfersPage = lazyWithRetry(() => import("@/pages/hotel/TransfersPage"));
-const GetListedPage = lazyWithRetry(() => import("@/pages/hotel/GetListedPage"));
 const ChannelsPage = lazyWithRetry(() => import("@/pages/hotel/ChannelsPage"));
 const ManageWebsitePage = lazyWithRetry(
   () => import("@/pages/website/ManageWebsitePage"),
@@ -176,7 +175,8 @@ export default function App() {
               <Route path="/pay/:result" element={<PayResultPage />} />
               <Route element={<MarketingLayout />}>
                 <Route path="/pricing" element={<WithSeo path="/pricing"><PricingPage /></WithSeo>} />
-                <Route path="/consultants" element={<WithSeo path="/consultants"><ConsultantsLandingPage /></WithSeo>} />
+                <Route path="/agents" element={<WithSeo path="/agents"><ConsultantsLandingPage /></WithSeo>} />
+                <Route path="/consultants" element={<Navigate to="/agents" replace />} />
                 <Route path="/guide" element={<WithSeo path="/guide"><GuidePage /></WithSeo>} />
                 <Route path="/docs" element={<WithSeo path="/docs"><DocsPage /></WithSeo>} />
                 <Route path="/help" element={<WithSeo path="/help"><HelpPage /></WithSeo>} />
@@ -252,12 +252,12 @@ export default function App() {
                 <Route path="property" element={<PropertyPage />} />
                 <Route path="transfers" element={FEATURES.transfers ? <TransfersPage /> : <Navigate to="/dashboard" replace />} />
                 <Route path="channels" element={<ChannelsPage />} />
-                <Route path="get-listed" element={<GetListedPage />} />
                 {/* The hotel's own website — design, content, gallery. */}
                 <Route path="website" element={FEATURES.website ? <ManageWebsitePage /> : <Navigate to="/dashboard" replace />} />
 
                 {/* Consultant program */}
-                <Route path="consultant" element={<ConsultantDashboardPage />} />
+                <Route path="agent" element={<ConsultantDashboardPage />} />
+                <Route path="consultant" element={<Navigate to="/dashboard/agent" replace />} />
                 <Route
                   path="automation"
                   element={

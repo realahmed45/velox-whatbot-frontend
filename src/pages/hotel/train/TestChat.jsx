@@ -65,7 +65,7 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
   return (
     <div className={`${panel} flex flex-col overflow-hidden ${className}`}>
       <div className="flex items-center gap-3 border-b border-neutral-100 px-4 py-3 sm:px-5">
-        <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-ink-950 text-brand-600">
+        <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-onbrand">
           <Bot className="h-5 w-5" strokeWidth={1.9} />
           <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
         </div>
@@ -120,10 +120,10 @@ export default function TestChat({ messages, setMessages, onTeach, className = "
               <div
                 className={`whitespace-pre-line rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
                   m.role === "user"
-                    ? "rounded-br-md bg-ink-950 text-white"
+                    ? "rounded-br-md bg-ink-100 text-ink-950 ring-1 ring-ink-200"
                     : m.error
                       ? "rounded-bl-md border border-rose-200 bg-rose-50 text-rose-800"
-                      : "rounded-bl-md border border-neutral-200 bg-white text-ink-950"
+                      : "rounded-bl-md border border-brand-200 bg-brand-50 text-ink-950 shadow-[0_10px_24px_-18px_rgb(var(--brand-500)/0.7)]"
                 }`}
               >
                 {m.content}

@@ -1,5 +1,5 @@
 /**
- * Consultant dashboard — /dashboard/consultant
+ * Agent dashboard — /dashboard/consultant
  * No profile → application form. Pending → waiting state. Approved →
  * referral code, stats, referred hotels, earnings ledger and payout editor.
  */
@@ -40,7 +40,7 @@ const money = (a, c) =>
 
 export default function ConsultantDashboardPage() {
   const [loading, setLoading] = useState(true);
-  const [me, setMe] = useState(null); // {consultant, stats, entries} or null
+  const [me, setMe] = useState(null); // {agent, stats, entries} or null
   const [hotels, setHotels] = useState([]);
 
   const load = useCallback(async () => {
@@ -55,7 +55,7 @@ export default function ConsultantDashboardPage() {
           .catch(() => {});
       }
     } catch (e) {
-      // 404 = no consultant profile yet → show the application form.
+      // 404 = no agent profile yet → show the application form.
       setMe(null);
     } finally {
       setLoading(false);
@@ -97,9 +97,9 @@ export default function ConsultantDashboardPage() {
           </div>
         </div>
         <div className="min-w-0">
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink-900">
-            Consultant{" "}
-            <span className="font-serif italic font-normal">Program</span>
+          <h1 className="font-display text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
+            Agent{" "}
+            <span className="text-brand-500">Program</span>
           </h1>
           <p className="text-sm text-ink-500 mt-0.5">
             Earn 20% of Botlify's revenue from every hotel you sign — for 12
@@ -168,7 +168,7 @@ function ApplicationForm({ onApplied }) {
         <p className="font-display font-semibold tracking-[-0.01em] text-ink-900">How it works</p>
         <ul className="mt-3 space-y-2.5 text-sm text-ink-600">
           {[
-            "Apply below — we approve consultants within a day or two.",
+            "Apply below — we approve agents within a day or two.",
             "You get a personal referral code.",
             "Hotels enter your code when they sign up (or use your link) — you earn 20% of what Botlify makes from them for 12 months. The Botlify team pays you by bank transfer every month.",
           ].map((t, i) => (
@@ -305,7 +305,7 @@ function SuspendedState() {
       </div>
       <p className="font-display font-semibold tracking-[-0.02em] text-ink-900 text-lg">Account suspended</p>
       <p className="text-sm text-ink-600 mt-2">
-        Your consultant account is currently suspended. If you think this is a
+        Your agent account is currently suspended. If you think this is a
         mistake, email contactus@botlify.site.
       </p>
     </Reveal>

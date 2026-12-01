@@ -138,14 +138,14 @@ export default function PropertyPage() {
     <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div className="group flex items-center gap-3.5 min-w-0">
-          <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] ${hop}`}>
+          <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)] ${hop}`}>
             <Hotel className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
+            <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
               Property &amp; <span className="text-brand-600">Rooms</span>
             </h1>
-            <p className="text-sm text-black/55">
+            <p className="text-sm text-ink-500">
               Your hotel's details, rooms, rates and availability.
             </p>
           </div>
@@ -324,7 +324,7 @@ function ImportFlow({ onBack, onDone, onManual }) {
   };
 
   return (
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between mb-4">
         <p className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">Import from your OTAs</p>
         <button
@@ -640,9 +640,9 @@ function PropertyEditor({ property, onChanged }) {
 
       {/* Details */}
       <Reveal>
-      <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+      <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
         <div className="mb-5"><div className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Building2 className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Property details</p>
@@ -826,10 +826,10 @@ function PhotosCard({ property, onChanged }) {
 
   return (
     <Reveal>
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <Camera className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Photos</p>
@@ -947,10 +947,10 @@ function RoomsSection({ property }) {
 
   return (
     <Reveal>
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
             <BedDouble className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Rooms</p>
@@ -1342,7 +1342,7 @@ function TransfersSettingsCard({ property, onChanged }) {
 
   return (
     <Reveal>
-    <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="group flex items-center gap-3 mb-5">
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 ${hop}`}>
           <Plane className="h-5 w-5" strokeWidth={1.8} />

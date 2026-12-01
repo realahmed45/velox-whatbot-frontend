@@ -27,7 +27,6 @@ const CARD =
 const FAQ = [
   ["How quickly will I get a reply?", "We usually reply within one working day, Monday to Friday."],
   ["What should I include in my email?", "Your account email, your hotel's name, and a short description of the question. Screenshots help if something looks wrong."],
-  ["Can you help me get onto Booking.com or Airbnb?", "Yes. Use Get listed in your dashboard to do it step by step, or ask us and our team will set it up with you."],
   ["Can I request a feature?", "Please do. Email us what you need and why; every request is read."],
 ];
 
@@ -41,7 +40,7 @@ export default function ContactPage() {
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">Contact</p>
             <h1 className="mt-3 text-[44px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[64px]">Talk to a human.</h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-600">
-              Questions about plans, connecting Booking.com, Airbnb, Trip.com or Expedia, or getting your hotel listed? We're
+              Questions about plans, connecting Booking.com, Airbnb, Trip.com or Expedia, or setting up your AI? We're
               happy to help.
             </p>
           </Reveal>

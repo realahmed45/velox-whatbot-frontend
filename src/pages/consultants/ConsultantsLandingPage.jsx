@@ -1,6 +1,6 @@
 /**
- * Public consultant program page — /consultants
- * Consultants sign hotels up to Botlify and earn 20% of what Botlify earns
+ * Public agent program page — /consultants
+ * Agents sign hotels up to Botlify and earn 20% of what Botlify earns
  * from each hotel for 12 months, paid manually by bank transfer every month.
  */
 import { useState } from "react";
@@ -39,14 +39,14 @@ const PLANS = [
 
 const FAQ = [
   ["How much can I earn?", "20% of the subscription each of your hotels pays Botlify, for 12 months from the day they sign up. There's no cap on the number of hotels."],
-  ["How and when am I paid?", "Every month, the Botlify team sends your earnings by bank transfer to the account you add in your consultant dashboard."],
+  ["How and when am I paid?", "Every month, the Botlify team sends your earnings by bank transfer to the account you add in your agent dashboard."],
   ["How do hotels get linked to me?", "They enter your code during setup, or sign up from your personal link. Each hotel and its payments show in your dashboard."],
   ["Does it cost anything to join?", "No. There's no fee and no minimum."],
 ];
 
 export default function ConsultantsLandingPage() {
   const token = useAuthStore((s) => s.token);
-  const cta = token ? "/dashboard/consultant" : "/register?redirect=/dashboard/consultant";
+  const cta = token ? "/dashboard/agent" : "/register?redirect=/dashboard/agent";
   const [plan, setPlan] = useState(1);
   const [hotels, setHotels] = useState(10);
   const monthly = Math.round(PLANS[plan].price * 0.2 * hotels * 100) / 100;
@@ -59,7 +59,7 @@ export default function ConsultantsLandingPage() {
         <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-28">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700 shadow-sm">
-              <HandCoins className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> Botlify Consultant Program
+              <HandCoins className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> Botlify Agent Program
             </span>
             <h1 className="mx-auto mt-6 max-w-4xl text-[44px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[68px]">
               Earn <span className="text-brand-500">20%</span> of what every hotel you sign pays Botlify.
@@ -73,7 +73,7 @@ export default function ConsultantsLandingPage() {
                 to={cta}
                 className="group inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_12px_30px_-12px_rgba(255,90,31,0.9)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
               >
-                Become a consultant <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                Become an agent <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link to="/pricing" className="inline-flex h-12 items-center rounded-[10px] border border-ink-200 bg-white px-6 text-[15px] font-semibold text-ink-950 transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
                 See what hotels pay
@@ -189,7 +189,7 @@ export default function ConsultantsLandingPage() {
               to={cta}
               className="relative mt-7 inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
             >
-              Become a consultant <ArrowRight className="h-4 w-4" />
+              Become an agent <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Reveal>

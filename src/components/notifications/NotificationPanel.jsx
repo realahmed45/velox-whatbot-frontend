@@ -134,7 +134,7 @@ export default function NotificationPanel({ onClose }) {
       </div>
 
       {/* List */}
-      <div ref={scrollRef} className="min-h-[120px] flex-1 overflow-y-auto overscroll-contain border-t border-black/[0.06]">
+      <div ref={scrollRef} className="min-h-[120px] flex-1 overflow-y-auto overscroll-contain border-t border-ink-200">
         {loading && items.length === 0 ? (
           <ListSkeleton />
         ) : error && items.length === 0 ? (
@@ -168,7 +168,7 @@ export default function NotificationPanel({ onClose }) {
                 <button
                   onClick={loadMore}
                   disabled={loadingMore}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-neutral-600 ring-1 ring-black/[0.08] transition hover:bg-neutral-50 hover:text-neutral-950 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-neutral-600 ring-1 ring-ink-200 transition hover:bg-neutral-50 hover:text-neutral-950 disabled:opacity-60"
                 >
                   {loadingMore && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   {loadingMore ? "Loading…" : "Load more"}

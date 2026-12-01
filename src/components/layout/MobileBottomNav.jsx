@@ -49,13 +49,13 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
                 aria-current={active ? "page" : undefined}
                 className={clsx(
                   "group relative flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-[color,transform] duration-200 active:scale-90",
-                  active ? "text-white" : "text-neutral-500",
+                  active ? "text-onbrand" : "text-ink-500",
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="mobile-dock-pill"
-                    className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-ink-950"
+                    className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-brand-500 shadow-[0_8px_20px_-10px_rgb(var(--brand-500)/0.9)]"
                     transition={{ type: "spring", stiffness: 520, damping: 38 }}
                   />
                 )}
@@ -82,7 +82,7 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
             }}
             className={clsx(
               "group relative flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold transition-[color,transform] duration-200 active:scale-90",
-              restActive ? "text-white" : "text-neutral-500",
+              restActive ? "text-onbrand" : "text-ink-500",
             )}
             aria-label="More"
             aria-haspopup="dialog"
@@ -91,7 +91,7 @@ export default function MobileBottomNav({ items = [], badges = {}, onMore }) {
             {restActive && (
               <motion.span
                 layoutId="mobile-dock-pill"
-                className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-ink-950"
+                className="absolute inset-x-1 inset-y-1.5 rounded-2xl bg-brand-500 shadow-[0_8px_20px_-10px_rgb(var(--brand-500)/0.9)]"
                 transition={{ type: "spring", stiffness: 520, damping: 38 }}
               />
             )}
@@ -152,7 +152,7 @@ function MoreSheet({ open, onClose, items, badges }) {
               <h2 className="font-geist text-lg font-semibold tracking-[-0.02em] text-neutral-950">More</h2>
               <button
                 onClick={onClose}
-                className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 ring-1 ring-black/[0.08] transition active:scale-90"
+                className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 ring-1 ring-ink-200 transition active:scale-90"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />

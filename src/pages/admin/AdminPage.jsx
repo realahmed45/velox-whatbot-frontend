@@ -20,7 +20,6 @@ import axios from "axios";
 import DriversPanel from "@/components/DriversPanel";
 import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
-import AdminListings from "./AdminListings";
 import AdminBillingStatus from "./AdminBillingStatus";
 import {
   Loader2,
@@ -404,11 +403,10 @@ function AdminDashboard({ onLogout }) {
                 { value: "subs", label: `Subs (${subs.length})` },
                 {
                   value: "consultants",
-                  label: `Consultants${stats?.consultants?.total != null ? ` (${stats.consultants.total})` : ""}`,
+                  label: `Agents${stats?.consultants?.total != null ? ` (${stats.consultants.total})` : ""}`,
                 },
                 { value: "drivers", label: "Drivers" },
                 { value: "money", label: "Money" },
-                { value: "listings", label: "Listings" },
               ]}
               />
             </div>
@@ -684,9 +682,6 @@ function AdminDashboard({ onLogout }) {
             {/* ── MONEY ── guest payments + automatic payouts */}
             {tab === "money" && <AdminMoney client={adminApi} />}
 
-            {/* ── LISTINGS ── new hotels getting onto Booking.com / Airbnb */}
-            {tab === "listings" && <AdminListings client={adminApi} />}
-
             {/* ── SUBS ── */}
             {tab === "subs" && (
               <div className="card overflow-x-auto">
@@ -863,15 +858,15 @@ function HotelPlatformStats({ stats }) {
             <KV label="Platform invoiced" value={moneyList(byStatus(platform, "invoiced"), "0")} />
             <KV label="Platform paid" value={moneyList(byStatus(platform, "paid"), "0")} />
             <KV
-              label="Consultant share accrued"
+              label="Agent share accrued"
               value={moneyList(byStatus(share, "accrued"), "0")}
             />
             <KV
-              label="Consultant share paid"
+              label="Agent share paid"
               value={moneyList(byStatus(share, "paid"), "0")}
             />
             <KV
-              label="Consultants"
+              label="Agents"
               value={`${stats.consultants?.approved ?? 0} approved · ${stats.consultants?.pending ?? 0} pending`}
             />
           </div>
@@ -893,13 +888,13 @@ function HotelPlatformStats({ stats }) {
         />
         <StatCard
           icon={HandCoins}
-          label="Consultants"
+          label="Agents"
           value={stats.consultants?.total ?? 0}
           sub={`${stats.consultants?.suspended ?? 0} suspended`}
         />
         <StatCard
           icon={Wallet}
-          label="Consultant share (mo)"
+          label="Agent share (mo)"
           value={moneyList(byStatus(share, "accrued"), "—")}
           sub={`paid ${moneyList(byStatus(share, "paid"), "0")}`}
         />
@@ -1015,7 +1010,7 @@ function HotelsAdmin() {
               <th className="px-3 py-2.5">Channels</th>
               <th className="px-3 py-2.5">Bookings (mo)</th>
               <th className="px-3 py-2.5">Revenue (mo)</th>
-              <th className="px-3 py-2.5">Consultant</th>
+              <th className="px-3 py-2.5">Agent</th>
               <th className="px-3 py-2.5">Joined</th>
             </tr>
           </thead>
@@ -1370,7 +1365,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                 value={yesNo(d.workspace?.onboardingCompleted)}
               />
               <KV
-                label="Consultant"
+                label="Agent"
                 value={
                   d.consultant
                     ? `${d.consultant.name || "—"} (${d.consultant.code})`
@@ -1790,7 +1785,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                 }
               />
               <KV
-                label="Consultant share"
+                label="Agent share"
                 value={
                   (d.commissions?.consultantShare || [])
                     .map((x) => `${x.status}: ${moneyList(x.amounts)}`)
@@ -1809,7 +1804,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
                       <th className="px-2 py-1.5">Kind</th>
                       <th className="px-2 py-1.5">Type</th>
                       <th className="px-2 py-1.5">Amount</th>
-                      <th className="px-2 py-1.5">Consultant</th>
+                      <th className="px-2 py-1.5">Agent</th>
                       <th className="px-2 py-1.5">Status</th>
                     </tr>
                   </thead>
@@ -1947,7 +1942,7 @@ function HotelDetailDrawer({ workspaceId, onClose }) {
   );
 }
 
-/* ── Consultants admin ──────────────────────────────────────────────── */
+/* ── Agents admin ──────────────────────────────────────────────── */
 const CONSULTANT_STATUS = {
   pending: "bg-amber-100 text-amber-700",
   approved: "bg-emerald-100 text-emerald-700",
@@ -1963,7 +1958,7 @@ const COMMISSION_STATUS = {
 const cMoney = (a, c) =>
   `${c || "USD"} ${Number(a || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 
-// Render a consultant's totals per currency. The list endpoint returns
+// Render an agent's totals per currency. The list endpoint returns
 // `earnings: [{ currency, accrued, verified, paid }]` — currencies are shown
 // side by side and NEVER added together. Falls back to the older shapes.
 function totalsLabel(c, key) {
@@ -2040,12 +2035,12 @@ function ConsultantsAdmin() {
       <div className="px-4 py-3 border-b border-ink-900/[0.06] flex items-center gap-2">
         <HandCoins className="w-4 h-4 text-brand-600" strokeWidth={1.8} />
         <span className="font-bold text-ink-900 text-sm">
-          Consultants ({consultants.length})
+          Agents ({consultants.length})
         </span>
       </div>
       {consultants.length === 0 ? (
         <p className="px-4 py-10 text-center text-ink-400 text-sm">
-          No consultant applications yet.
+          No agent applications yet.
         </p>
       ) : (
         <div className="overflow-x-auto">
@@ -2200,7 +2195,7 @@ function ConsultantRow({
   );
 }
 
-/* ── Consultant detail drawer ───────────────────────────────────────── */
+/* ── Agent detail drawer ───────────────────────────────────────── */
 function ConsultantDetailDrawer({ consultantId, onClose }) {
   const [loading, setLoading] = useState(true);
   const [d, setD] = useState(null);
@@ -2218,7 +2213,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
       } catch (err) {
         if (alive)
           setError(
-            err?.response?.data?.message || "Could not load this consultant",
+            err?.response?.data?.message || "Could not load this agent",
           );
       } finally {
         if (alive) setLoading(false);
@@ -2235,7 +2230,7 @@ function ConsultantDetailDrawer({ consultantId, onClose }) {
 
   return (
     <Drawer
-      title={c?.fullName || c?.user?.name || "Consultant"}
+      title={c?.fullName || c?.user?.name || "Agent"}
       subtitle={
         c ? [c.code, c.status, c.user?.email].filter(Boolean).join(" · ") : ""
       }
@@ -2524,7 +2519,7 @@ function ConsultantLedger({ consultantId }) {
       return;
     }
     const ref = window.prompt(
-      `Mark ALL of ${period} paid for this consultant. Payout reference:`,
+      `Mark ALL of ${period} paid for this agent. Payout reference:`,
     );
     if (ref === null) return;
     try {

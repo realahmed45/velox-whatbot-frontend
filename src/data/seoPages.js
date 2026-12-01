@@ -30,7 +30,6 @@ export const SEO_PAGES = [
       { title: "AI guest messaging", body: "The AI reads each guest message inside the booking site's inbox and replies with your hotel's real details: check-in times, parking, breakfast, policies.", bullets: ["Replies in the guest's own language", "Works day and night", "Hands over to you when it should"] },
       { title: "Train it in minutes", body: "Answer a short list of guest questions in your own words, add contacts and rules, then test the AI in a private chat before guests ever see it." },
       { title: "One dashboard", body: "Today's arrivals and departures, who's in house, messages that need you and the status of every booking site, on one screen." },
-      { title: "Get listed", body: "New hotel? A step-by-step wizard prepares everything Booking.com and Airbnb ask for and writes your listing text with AI." },
       { title: "Team logins", body: "Invite staff with their own logins and choose what each person can see." },
     ],
     faqs: [
@@ -38,7 +37,7 @@ export const SEO_PAGES = [
       { q: "Does Botlify take a commission on bookings?", a: "No. You pay a flat monthly plan. The booking sites charge their own commission as usual; Botlify adds nothing on top." },
       { q: "Is there a free trial?", a: "Yes, every plan starts with a 3-day free trial." },
     ],
-    related: ["/channel-manager", "/ai-guest-messaging", "/list-your-hotel", "/pricing"],
+    related: ["/channel-manager", "/ai-guest-messaging", "/pricing"],
   },
   {
     path: "/channel-manager",
@@ -97,14 +96,13 @@ export const SEO_PAGES = [
       { title: "Connect with your hotel ID", body: "Enter the hotel ID from your Booking.com extranet, then approve the connection in the extranet under connectivity provider. Botlify finishes the setup." },
       { title: "Availability that's always right", body: "A booking on Airbnb, Trip.com or Expedia closes the room on Booking.com straight away, and the other way round." },
       { title: "AI replies to Booking.com guests", body: "Questions sent through Booking.com messaging get a fast reply with your hotel's details." },
-      { title: "Not on Booking.com yet?", body: "The Get listed wizard prepares your property details, rooms, photos and listing text so you can sign up faster." },
     ],
     faqs: [
       { q: "Where do I find my Booking.com hotel ID?", a: "It's the number shown at the top of your Booking.com extranet." },
       { q: "Do I need to change my Booking.com contract?", a: "No. You keep your own Booking.com account and contract; Botlify connects to it." },
       { q: "Which plan includes Booking.com?", a: "All plans. Starter includes 2 booking channels, Pro and Business include all 4." },
     ],
-    related: ["/channel-manager", "/airbnb-channel-manager", "/list-your-hotel"],
+    related: ["/channel-manager", "/airbnb-channel-manager"],
   },
   {
     path: "/airbnb-channel-manager",
@@ -123,7 +121,6 @@ export const SEO_PAGES = [
     ],
     faqs: [
       { q: "Can Botlify reply to Airbnb messages?", a: "Yes. Airbnb guest messages arrive in Botlify and the AI replies inside the Airbnb conversation." },
-      { q: "I'm not on Airbnb yet. Can you help?", a: "Yes. Get listed prepares everything Airbnb asks for and walks you through publishing your listing." },
       { q: "What does it cost?", a: PLANS_LINE },
     ],
     related: ["/for-villas", "/booking-com-channel-manager", "/ai-guest-messaging"],
@@ -279,37 +276,15 @@ export const SEO_PAGES = [
     intro:
       "Bali's hotels and villas welcome guests from all over the world. Botlify keeps your booking sites in sync and replies to every guest in their language, from Canggu to Ubud and beyond.",
     sections: [
-      { title: "Local support, local consultants", body: "Botlify consultants visit hotels in person to help set up, and Business plans include done-for-you setup." },
+      { title: "Local support, local agents", body: "Botlify agents visit hotels in person to help set up, and Business plans include done-for-you setup." },
       { title: "Rates in IDR or USD", body: "Set your rates in the currency you work in." },
       { title: "Guests from everywhere", body: "Replies in English, Bahasa Indonesia, Chinese, Korean, Russian and every other language guests write in." },
-      { title: "New villa? Get listed", body: "The Get listed wizard helps brand-new properties get onto Booking.com and Airbnb, including licence details like NIB and NPWP." },
     ],
     faqs: [
       { q: "Do you work outside Bali?", a: "Yes. Botlify works for hotels anywhere; Bali and Indonesia are where we started." },
-      { q: "Can a consultant help me set up?", a: "Yes. Ask during sign-up or enter your consultant's code in onboarding." },
+      { q: "Can an agent help me set up?", a: "Yes. Ask during sign-up or enter your agent's code in onboarding." },
     ],
-    related: ["/for-villas", "/list-your-hotel", "/trip-com-channel-manager"],
-  },
-  {
-    path: "/list-your-hotel",
-    title: "List your new hotel on Booking.com and Airbnb | Botlify",
-    description:
-      "New hotel or villa? Botlify's Get listed wizard prepares everything Booking.com, Airbnb, Trip.com and Expedia ask for, writes your listing with AI and connects them when you're live.",
-    kicker: "Get listed",
-    h1: "Brand-new hotel? Get listed on the big booking sites",
-    intro:
-      "Many hotels have never been on a booking site. Botlify's Get listed wizard collects everything the sites ask for in one place, writes your listing text and guides you through each signup. Once a site approves you, Botlify connects it.",
-    sections: [
-      { title: "Everything in one place", body: "Business details, address and map pin, rooms, facilities, policies and photos, collected once." },
-      { title: "AI-written listing text", body: "A headline, an Airbnb title, a description in English and Bahasa Indonesia, built from your facts only." },
-      { title: "A guide for every site", body: "Step-by-step instructions with copy buttons for each field each site asks for." },
-      { title: "Or let us do it", body: "Request done-for-you setup and our team or your consultant sets up the listings with you. The accounts are always in your hotel's name." },
-    ],
-    faqs: [
-      { q: "Who owns the booking site accounts?", a: "You do. Accounts are always created in your hotel's name; Botlify never stores ID scans or bank details." },
-      { q: "How long until I'm live?", a: "That depends on each site's review. Botlify shows the typical review time for each one." },
-    ],
-    related: ["/booking-com-channel-manager", "/airbnb-channel-manager", "/bali-hotel-channel-manager"],
+    related: ["/for-villas", "/trip-com-channel-manager"],
   },
   {
     path: "/about",
@@ -327,9 +302,9 @@ export const SEO_PAGES = [
       { title: "Get in touch", body: "Email contactus@botlify.site. We read every message." },
     ],
     faqs: [
-      { q: "How can I become a Botlify consultant?", a: "Visit the Consultants page to apply. Consultants earn a share of what Botlify earns from the hotels they sign." },
+      { q: "How can I become a Botlify agent?", a: "Visit the Agents page to apply. Agents earn a share of what Botlify earns from the hotels they sign." },
     ],
-    related: ["/features", "/consultants", "/contact"],
+    related: ["/features", "/agents", "/contact"],
   },
 ];
 
@@ -346,8 +321,8 @@ export const PAGE_SEO = {
     title: "Pricing — Botlify plans from $49/month, no booking fees",
     description: `Three flat plans for hotels. ${PLANS_LINE} 3-day free trial, no booking fees.`,
   },
-  "/consultants": {
-    title: "Become a Botlify consultant — earn by signing hotels",
+  "/agents": {
+    title: "Become a Botlify agent — earn by signing hotels",
     description:
       "Help hotels get set up with Botlify and earn a share of what Botlify earns from every hotel you sign, for 12 months.",
   },
@@ -391,6 +366,5 @@ export const FOOTER_SEO_LINKS = [
   { label: "Guesthouses", path: "/for-guesthouses" },
   { label: "Hostels", path: "/for-hostels" },
   { label: "Bali hotels", path: "/bali-hotel-channel-manager" },
-  { label: "List your hotel", path: "/list-your-hotel" },
   { label: "About", path: "/about" },
 ];

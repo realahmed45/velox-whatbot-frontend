@@ -107,7 +107,7 @@ function sameKeys(a, b) {
 const tabClass = (active) =>
   clsx(
     "group relative flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 text-[13.5px] font-medium outline-none transition-colors duration-200",
-    active ? "text-white" : "text-neutral-600 hover:text-neutral-950",
+    active ? "text-ink-950" : "text-ink-500 hover:text-ink-950",
   );
 
 function Badge({ n, active }) {
@@ -130,13 +130,13 @@ function Tab({ item, active, badge }) {
       {active ? (
         <motion.span
           layoutId="topnav-active-pill"
-          className="absolute inset-0 rounded-full bg-ink-950 shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_6px_16px_-8px_rgb(var(--ink-950)/0.55)]"
+          className="absolute inset-0 rounded-full bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_6px_16px_-10px_rgb(var(--ink-950)/0.35)]"
           transition={SPRING}
         >
-          <span className="absolute inset-x-3 -bottom-[7px] mx-auto h-[3px] w-5 rounded-full bg-brand-500" />
+          <span className="absolute inset-x-0 -bottom-[9px] mx-auto h-[2px] w-8 rounded-full bg-brand-500 shadow-[0_0_10px_rgb(var(--brand-500)/0.8)]" />
         </motion.span>
       ) : (
-        <span className="absolute inset-0 rounded-full bg-black/[0.05] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+        <span className="absolute inset-0 rounded-full bg-ink-100 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
       )}
       <Icon
         className={clsx(
@@ -181,14 +181,14 @@ function MoreMenu({ items, activeKey, badges }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={clsx(tabClass(activeInside), "active:scale-[0.96]", open && !activeInside && "text-neutral-950")}
+        className={clsx(tabClass(activeInside), "active:scale-[0.96]", open && !activeInside && "text-ink-950")}
       >
         {activeInside ? (
-          <motion.span layoutId="topnav-active-pill" className="absolute inset-0 rounded-full bg-ink-950" transition={SPRING} />
+          <motion.span layoutId="topnav-active-pill" className="absolute inset-0 rounded-full bg-white shadow-[0_0_0_1px_rgb(var(--ink-200))]" transition={SPRING} />
         ) : (
           <span
             className={clsx(
-              "absolute inset-0 rounded-full bg-black/[0.05] transition-opacity duration-200",
+              "absolute inset-0 rounded-full bg-ink-100 transition-opacity duration-200",
               open ? "opacity-100" : "opacity-0 group-hover:opacity-100",
             )}
           />

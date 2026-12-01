@@ -113,7 +113,7 @@ export default function Modal({
           >
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             {(title || onClose) && (
-              <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-black/[0.06] px-6 pb-4 pt-5">
+              <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-ink-200 px-6 pb-4 pt-5">
                 <div className="min-w-0">
                   {title && (
                     <h2
@@ -138,7 +138,7 @@ export default function Modal({
             )}
             <div className="relative flex-1 overflow-y-auto px-6 py-5">{children}</div>
             {footer && (
-              <div className="relative flex shrink-0 items-center justify-end gap-2 border-t border-black/[0.06] bg-neutral-50/80 px-6 py-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4">
+              <div className="relative flex shrink-0 items-center justify-end gap-2 border-t border-ink-200 bg-neutral-50/80 px-6 py-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-4">
                 {footer}
               </div>
             )}

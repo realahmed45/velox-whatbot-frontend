@@ -579,11 +579,11 @@ export default function HotelOnboarding() {
       } catch {
         /* ignore */
       }
-      toast.success(`Thanks — ${refName || "your consultant"} has been credited`);
+      toast.success(`Thanks — ${refName || "your agent"} has been credited`);
     } catch (e) {
       const msg = e?.response?.data?.message || "";
       if (/already attributed/i.test(msg)) set({ refApplied: true });
-      else throw new Error(msg || "That code didn't work — check it with your consultant, or skip.");
+      else throw new Error(msg || "That code didn't work — check it with your agent, or skip.");
     }
   };
 
@@ -594,11 +594,8 @@ export default function HotelOnboarding() {
       /* ignore */
     }
     if (activeWorkspace) await fetchWorkspace(activeWorkspace, { force: true });
-    // New to booking sites → "Get listed". Already listed → connect the sites.
-    navigate(
-      s.path === "manual" && !s.imported ? "/dashboard/get-listed" : "/dashboard/settings?tab=channels",
-      { replace: true },
-    );
+    // Next stop: connect the booking sites so rooms and guest messages sync.
+    navigate("/dashboard/settings?tab=channels", { replace: true });
   };
 
   // Next, with whatever saving this screen needs first.
@@ -706,7 +703,7 @@ export default function HotelOnboarding() {
     s.screen === "welcome"
       ? "Get started"
       : s.screen === "done"
-        ? s.path === "manual" && !s.imported ? "Get listed" : "Connect my booking sites"
+        ? "Connect my booking sites"
         : s.screen === "import"
           ? "Import my listing"
           : s.screen === "review"
@@ -744,25 +741,27 @@ export default function HotelOnboarding() {
 
         {screen.id === "start" && (
           <Question
-            title="Are you already on Booking.com, Airbnb, Trip.com or Expedia?"
-            sub="If you are, we'll bring your hotel, rooms and prices across for you — no retyping."
+            title="Bring your hotel across from your booking site"
+            sub="We import your hotel, rooms and prices from Booking.com, Airbnb, Trip.com or Expedia. No retyping."
           >
-            <div className="grid sm:grid-cols-2 gap-3">
-              <Choice
-                active={s.path === "import"}
-                onClick={() => set({ path: "import" })}
-                title="Yes — import my listing"
-                body="The fastest way. Takes about a minute."
-                icon={<CloudDownload className="w-6 h-6" strokeWidth={1.8} />}
-              />
-              <Choice
-                active={s.path === "manual"}
-                onClick={() => set({ path: "manual", otas: {} })}
-                title="No — I'm new to booking sites"
-                body="Set up your place here, then we'll help you get listed on Booking.com and Airbnb."
-                icon={<PenLine className="w-6 h-6" strokeWidth={1.8} />}
-              />
-            </div>
+            <Choice
+              active={s.path === "import"}
+              onClick={() => set({ path: "import" })}
+              title="Import my listing"
+              body="The fastest way. Takes about a minute."
+              icon={<CloudDownload className="w-6 h-6" strokeWidth={1.8} />}
+            />
+            <button
+              type="button"
+              onClick={() => set({ path: "manual", otas: {} })}
+              aria-pressed={s.path === "manual"}
+              className={`mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-[10px] px-3 text-[14px] font-medium transition-colors ${
+                s.path === "manual" ? "bg-brand-50 text-brand-600 ring-1 ring-brand-200" : "text-ink-500 hover:bg-ink-100 hover:text-ink-950"
+              }`}
+            >
+              <PenLine className="h-4 w-4" strokeWidth={1.8} />
+              Or set up my rooms manually
+            </button>
           </Question>
         )}
 
@@ -889,7 +888,7 @@ export default function HotelOnboarding() {
                   >
                     <span
                       className={`h-10 w-10 rounded-xl grid place-items-center transition-[transform,background-color,color] duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                        active ? "bg-sunset text-onbrand shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/0.8)]" : "bg-ink-900/[0.04] text-ink-800"
+                        active ? "bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-500)/0.9)]" : "bg-ink-100 text-ink-800 ring-1 ring-ink-200"
                       }`}
                     >
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
@@ -1180,10 +1179,10 @@ export default function HotelOnboarding() {
 
         {screen.id === "referral" && (
           <Question
-            title="Did a Botlify consultant help you?"
-            sub="If someone from Botlify signed you up, enter their code so they get the credit. Otherwise just skip."
+            title="Did a Botlify agent help you?"
+            sub="If a Botlify agent signed you up, enter their code so they get the credit. Otherwise just skip."
           >
-            <Field label="Consultant code">
+            <Field label="Agent code">
               <input
                 className="input font-mono uppercase tracking-wider"
                 value={s.refCode || ""}
@@ -1199,9 +1198,9 @@ export default function HotelOnboarding() {
               ) : refState === "checking" ? (
                 <span className="text-ink-500">Checking…</span>
               ) : refState === "ok" ? (
-                <span className="text-emerald-700">✓ {refName || "Botlify consultant"}</span>
+                <span className="text-emerald-700">✓ {refName || "Botlify agent"}</span>
               ) : refState === "bad" ? (
-                <span className="text-rose-600">This code doesn't look right — check it with your consultant, or clear it to skip.</span>
+                <span className="text-rose-600">This code doesn't look right — check it with your agent, or clear it to skip.</span>
               ) : null}
             </p>
           </Question>
@@ -1227,9 +1226,7 @@ export default function HotelOnboarding() {
             </h1>
             <p className="text-base sm:text-lg text-ink-600 mt-4 max-w-md mx-auto">
               Your calendar is ready and your AI knows your rooms and prices.
-              {s.path === "manual" && !s.imported
-                ? " Next, we'll get you listed on Booking.com and Airbnb."
-                : " Next, connect your booking sites so rooms and guest messages sync."}
+              {" Next, connect your booking sites so rooms and guest messages sync."}
             </p>
             <div className="mt-9 grid sm:grid-cols-3 gap-3 text-left">
               <Summary i={0} label="Rooms" value={`${s.rooms.reduce((n, r) => n + (Number(r.units) || 0), 0)} across ${s.rooms.length} type${s.rooms.length === 1 ? "" : "s"}`} />
@@ -1332,7 +1329,7 @@ const FIELD_INPUT =
 const choiceCls = (active) =>
   ` transition-[background-color,box-shadow] duration-500 ${
     active
-      ? "bg-white shadow-[0_0_0_1.5px_rgb(var(--brand-500)/0.75),0_16px_36px_-18px_rgb(var(--brand-600)/0.45)]"
+      ? "bg-white shadow-[0_0_0_2px_rgb(var(--brand-500)),0_0_0_7px_rgb(var(--brand-500)/0.12),0_22px_44px_-20px_rgb(var(--brand-600)/0.55)]"
       : "bg-white/90 shadow-[0_0_0_1px_rgb(var(--ink-950)/0.08),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:bg-white hover:shadow-[0_0_0_1px_rgb(var(--ink-950)/0.16),0_8px_20px_-12px_rgb(var(--ink-950)/0.18)]"
   }`;
 
@@ -1358,9 +1355,9 @@ function SelectedTick({ show }) {
 
 function Welcome() {
   const steps = [
-    ["Tell us about your hotel", "Already on Airbnb or Booking.com? We'll bring it all across."],
+    ["Bring your hotel across", "We import it from Booking.com, Airbnb, Trip.com or Expedia."],
     ["Make it stand out", "Your rooms and what they cost a night."],
-    ["Your website & AI", "Photos and services, then pick a design for your free website and switch your AI on."],
+    ["Photos & go live", "Add a few photos, then connect your booking sites and let your AI answer guests."],
   ];
   return (
     <div>
@@ -1395,7 +1392,7 @@ function Welcome() {
 const PHASES = {
   1: {
     title: "Tell us about your hotel",
-    body: "If you're already on Booking.com, Airbnb, Trip.com or Expedia we'll import everything. If not, a few quick questions: what kind of place it is and where.",
+    body: "We import your hotel, rooms and prices from Booking.com, Airbnb, Trip.com or Expedia, or you can type them in yourself.",
   },
   2: {
     title: "Make it stand out",
@@ -1437,7 +1434,7 @@ function PhaseIntro({ phase }) {
 function Question({ title, sub, children }) {
   return (
     <div>
-      <h1 className="font-display text-[28px] sm:text-[38px] font-semibold tracking-[-0.035em] text-ink-950 leading-[1.08]">
+      <h1 className="font-display text-[32px] sm:text-[46px] font-semibold tracking-[-0.045em] text-ink-950 leading-[1.02]">
         {title}
       </h1>
       {sub && <p className="text-ink-600 mt-3 text-[15px] sm:text-[17px]">{sub}</p>}
@@ -1448,7 +1445,7 @@ function Question({ title, sub, children }) {
 
 function Field({ label, children }) {
   return (
-    <label className="block px-4 py-3 transition-colors duration-300 hover:bg-ink-900/[0.04] focus-within:bg-[#FFF8F3] focus-within:shadow-[inset_2px_0_0_rgb(var(--brand-500))]">
+    <label className="block px-4 py-3 transition-[background-color,box-shadow] duration-300 hover:bg-ink-50 focus-within:bg-brand-50/60 focus-within:shadow-[inset_2px_0_0_rgb(var(--brand-500))]">
       <span className="block text-xs text-ink-500">{label}</span>
       <div className="mt-0.5 text-[17px]">{children}</div>
     </label>

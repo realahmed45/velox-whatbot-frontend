@@ -57,7 +57,7 @@ export default function Drawer({
           >
             <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-brand-500" />
             {title && (
-              <div className="flex items-center justify-between gap-4 border-b border-black/[0.06] px-5 py-4">
+              <div className="flex items-center justify-between gap-4 border-b border-ink-200 px-5 py-4">
                 <h2 className="font-geist text-base font-semibold tracking-[-0.02em] text-neutral-950">{title}</h2>
                 <button
                   onClick={onClose}
@@ -70,7 +70,7 @@ export default function Drawer({
             )}
             <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
             {footer && (
-              <div className="flex items-center justify-end gap-2 border-t border-black/[0.06] bg-neutral-50/80 px-5 py-4">
+              <div className="flex items-center justify-end gap-2 border-t border-ink-200 bg-neutral-50/80 px-5 py-4">
                 {footer}
               </div>
             )}

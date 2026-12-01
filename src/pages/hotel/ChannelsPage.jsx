@@ -439,14 +439,14 @@ export default function ChannelsPage({ hideHeader = false }) {
       {!hideHeader && (
         <Reveal>
           <div className="group mb-8 flex items-center gap-3.5">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
+              <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
                 Channels
               </h1>
-              <p className="text-sm text-black/55">
+              <p className="text-sm text-ink-500">
                 Connect your booking sites — your AI answers every
                 guest message on them.
               </p>
@@ -465,7 +465,7 @@ export default function ChannelsPage({ hideHeader = false }) {
         <Reveal>
           <div className="mb-1 flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600">
+              <div className="group grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand">
                 <Globe2 className="h-5 w-5" strokeWidth={1.8} />
               </div>
               <div className="min-w-0">
@@ -504,7 +504,7 @@ export default function ChannelsPage({ hideHeader = false }) {
         {wubookConfigured === false && <ZodomusConnectCard onConnected={load} />}
 
         <Reveal delay={0.06}>
-          <div className="mt-5 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)] sm:p-5">
+          <div className="mt-5 rounded-2xl bg-white p-4 ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)] sm:p-5">
             <ChannelWall variant="bare" />
           </div>
         </Reveal>

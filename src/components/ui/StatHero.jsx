@@ -46,8 +46,9 @@ export default function StatHero({
     >
       {/* sunset glow + dot texture, clipped to the slab (the popover must not be) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-        <div className="absolute -top-20 right-10 h-56 w-56 rounded-full bg-brand-500/12 blur-[70px]" />
-        <div className="absolute -bottom-24 right-1/3 h-48 w-48 rounded-full bg-brand-500/10 blur-[70px]" />
+        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_70%_100%_at_100%_0%,black,transparent)] [background-image:linear-gradient(to_right,rgb(var(--ink-950)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--ink-950)/0.05)_1px,transparent_1px)] [background-size:28px_28px]" />
+        <div className="absolute -top-20 right-10 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgb(var(--brand-500)/0.22),transparent)]" />
+        <div className="absolute -bottom-24 right-1/3 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgb(var(--fire-1)/0.14),transparent)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent" />
       </div>
 
@@ -65,7 +66,7 @@ export default function StatHero({
                 {eyebrow}
               </span>
             )}
-            <h1 className="truncate font-display text-lg font-semibold leading-tight tracking-[-0.03em] sm:text-xl">
+            <h1 className="truncate font-display text-[22px] font-semibold leading-tight tracking-[-0.04em] sm:text-[28px]">
               {title}
             </h1>
             {subtitle && <p className="mt-0.5 max-w-md truncate text-[13px] text-ink-500">{subtitle}</p>}

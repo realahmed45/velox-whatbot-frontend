@@ -139,14 +139,14 @@ export default function TransfersPage() {
       <Reveal>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div className="group flex items-center gap-3.5 min-w-0">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)] transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
               <Car className="h-5 w-5" strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
+              <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
                 Transfers
               </h1>
-              <p className="text-sm text-black/55">
+              <p className="text-sm text-ink-500">
                 Airport pickups and drop-offs for your{" "}
                 <span className="font-semibold text-brand-600">guests</span>.
               </p>
@@ -177,7 +177,7 @@ export default function TransfersPage() {
               className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                 k.hero
                   ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
-                  : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
+                  : "bg-white ring-1 ring-ink-200 hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
               }`}
             >
               {k.hero && (
@@ -185,7 +185,7 @@ export default function TransfersPage() {
               )}
               <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
               <div className="relative flex items-start justify-between gap-2">
-                <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-black/45"}`}>
+                <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-ink-400"}`}>
                   {k.label}
                 </p>
                 <span
@@ -230,7 +230,7 @@ export default function TransfersPage() {
       {loading ? (
         <div className="space-y-2.5">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/[0.06]">
+            <div key={i} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink-200">
               <div className="h-11 w-11 rounded-xl bg-ink-900/[0.06] animate-pulse" />
               <div className="flex-1 space-y-2">
                 <div className="h-4 w-48 max-w-full rounded bg-ink-900/[0.06] animate-pulse" />

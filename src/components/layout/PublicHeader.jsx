@@ -16,7 +16,7 @@ const NAV = [
   { label: "How it works", href: "/#how" },
   { label: "Pricing", to: "/pricing" },
   { label: "Channel manager", to: "/channel-manager" },
-  { label: "Consultants", to: "/consultants" },
+  { label: "Agents", to: "/agents" },
 ];
 
 const CTA =

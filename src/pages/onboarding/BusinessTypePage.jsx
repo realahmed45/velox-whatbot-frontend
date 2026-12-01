@@ -111,7 +111,7 @@ export default function BusinessTypePage() {
       if (refCode.trim() && refState === "valid") {
         try {
           await api.post("/consultants/attribute", { code: refCode.trim() });
-          toast.success(`Referral credited to ${refName || "your consultant"}`);
+          toast.success(`Referral credited to ${refName || "your agent"}`);
         } catch {
           /* attribution failures shouldn't stop onboarding */
         }
@@ -252,7 +252,7 @@ export default function BusinessTypePage() {
             <input
               value={refCode}
               onChange={(e) => setRefCode(e.target.value.toUpperCase())}
-              placeholder="Got a code from a Botlify consultant?"
+              placeholder="Got a code from a Botlify agent?"
               className={`${FIELD} font-mono tracking-wider`}
             />
             {refState === "checking" && (
@@ -263,12 +263,12 @@ export default function BusinessTypePage() {
             {refState === "valid" && (
               <p className="mt-1.5 text-[11px] text-emerald-600 inline-flex items-center gap-1 font-semibold">
                 <CheckCircle2 className="w-3 h-3" /> Valid — referred by{" "}
-                {refName || "a Botlify consultant"}
+                {refName || "a Botlify agent"}
               </p>
             )}
             {refState === "invalid" && (
               <p className="mt-1.5 text-[11px] text-rose-600">
-                This code doesn't look right — double-check with your consultant.
+                This code doesn't look right — double-check with your agent.
               </p>
             )}
           </div>

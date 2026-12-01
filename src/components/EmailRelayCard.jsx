@@ -58,7 +58,7 @@ export default function EmailRelayCard() {
   return (
     <section className="rounded-2xl bg-white ring-1 ring-black/[0.08] p-5 sm:p-6">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200">
           <Mail className="h-5 w-5" />
         </span>
         <div className="min-w-0">

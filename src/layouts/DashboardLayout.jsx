@@ -14,6 +14,7 @@ import { useNavItems } from "@/components/layout/navConfig";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { enterApp, leaveApp } from "@/theme/themes";
 import TrainingReminder from "@/components/TrainingReminder";
+import { GridBackdrop } from "@/components/ui/Digital";
 import {
   useNotificationsLive,
   useNotificationStore,
@@ -28,7 +29,7 @@ const ROUTE_TITLES = {
   "/dashboard/train": "Train your AI",
   "/dashboard/test-ai": "Test your AI",
   "/dashboard/website": "Your website",
-  "/dashboard/consultant": "Consultant",
+  "/dashboard/consultant": "Agent",
   "/dashboard/inbox": "Messages",
   "/dashboard/contacts": "Contacts",
   "/dashboard/automation": "Automations",
@@ -137,10 +138,9 @@ export default function DashboardLayout() {
 
   return (
     <div className="relative isolate flex h-screen flex-col overflow-hidden bg-[var(--canvas)]">
-      {/* Static canvas: a faint warm glow under the top bar + dot texture. Painted once. */}
+      {/* Static digital canvas: line grid fading from the top + soft orange aurora. Painted once. */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_70%_100%_at_50%_0%,rgb(var(--brand-500)/0.07),transparent_70%)]" />
-        <div className="absolute inset-0 bg-dot-grid opacity-[0.28]" />
+        <GridBackdrop />
       </div>
       <a
         href="#main-content"

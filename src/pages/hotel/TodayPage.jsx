@@ -33,6 +33,7 @@ import {
   X,
 } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
+import { StatusPulse } from "@/components/ui/Digital";
 import Skeleton from "@/components/ui/Skeleton";
 import ConnectionStatus from "@/components/ConnectionStatus";
 import {
@@ -178,7 +179,7 @@ function AgentChat({ onActionDone }) {
         aria-hidden
         className="pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 rounded-[2.5rem] bg-brand-500 opacity-[0.12] blur-3xl"
       />
-      <div className="relative overflow-hidden rounded-3xl bg-white ring-1 ring-black/[0.07] shadow-[0_30px_60px_-40px_rgb(var(--ink-950)/0.45)]">
+      <div className="relative overflow-hidden rounded-3xl bg-white ring-1 ring-ink-200 shadow-[0_30px_60px_-40px_rgb(var(--ink-950)/0.45)]">
         {/* specular sunset hairline */}
         <div
           aria-hidden
@@ -250,8 +251,8 @@ function AgentChat({ onActionDone }) {
                 <div
                   className={`relative max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                     m.role === "user"
-                      ? "rounded-br-md bg-ink-950 text-white shadow-[0_10px_24px_-14px_rgb(var(--ink-950)/0.6)]"
-                      : "rounded-bl-md bg-white/85 text-ink-800 ring-1 ring-ink-900/[0.06] shadow-[inset_0_1px_0_#fff,0_1px_2px_rgb(var(--ink-950)/0.04)]"
+                      ? "rounded-br-md bg-brand-500 text-onbrand shadow-[0_10px_24px_-14px_rgb(var(--brand-500)/0.7)]"
+                      : "rounded-bl-md bg-white text-ink-800 ring-1 ring-ink-200 shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)]"
                   }`}
                 >
                   {m.content}
@@ -528,8 +529,8 @@ function GlanceRow({ booking, kind, onDone }) {
 
 function GlanceCard({ icon: Icon, title, count, children }) {
   return (
-    <div className="group h-full rounded-2xl bg-white p-4 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] sm:p-5">
-      <div className="mb-3 flex items-center gap-2.5 border-b border-black/[0.05] pb-3">
+    <div className="group h-full rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgb(var(--ink-200)),0_1px_2px_rgb(var(--ink-950)/0.04)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgb(var(--ink-300)),0_20px_40px_-28px_rgb(var(--ink-950)/0.35)] sm:p-5">
+      <div className="mb-3 flex items-center gap-2.5 border-b border-ink-100 pb-3">
         <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
           <Icon className="h-4 w-4" strokeWidth={1.8} />
         </div>
@@ -537,7 +538,7 @@ function GlanceCard({ icon: Icon, title, count, children }) {
           {title}
         </h3>
         {count > 0 && (
-          <span className="ml-auto rounded-full bg-ink-950 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-white">
+          <span className="ml-auto rounded-full bg-brand-500 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-onbrand">
             {count}
           </span>
         )}
@@ -553,7 +554,7 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
       className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
         hero
           ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
-          : "bg-white ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
+          : "bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_0_0_1px_rgb(var(--brand-500)/0.35),0_22px_44px_-26px_rgb(var(--brand-500)/0.6)]"
       }`}
     >
       {hero && (
@@ -562,7 +563,10 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
           className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#FFD26B] opacity-50 blur-2xl"
         />
       )}
-      {/* orange accent bar slides in on hover */}
+      {/* digital texture + orange accent bar that slides in on hover */}
+      {!hero && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_70%)] [background-image:radial-gradient(rgb(var(--ink-950)/0.07)_1px,transparent_1px)] [background-size:12px_12px]" />
+      )}
       <span
         aria-hidden
         className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 ease-out group-hover:scale-x-100"
@@ -570,7 +574,7 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
       <div className="relative flex items-start justify-between gap-2">
         <p
           className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${
-            hero ? "text-onbrand/70" : "text-black/45"
+            hero ? "text-onbrand/70" : "text-ink-500"
           }`}
         >
           {label}
@@ -600,7 +604,7 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
 function EmptyRow({ text }) {
   return (
     <div className="flex flex-col items-center justify-center py-7 text-center">
-      <div className="mb-2 grid h-9 w-9 place-items-center rounded-full bg-ink-900/[0.04] text-ink-400">
+      <div className="mb-2 grid h-9 w-9 place-items-center rounded-full bg-ink-100 text-ink-400">
         <Check className="h-4 w-4" strokeWidth={1.8} />
       </div>
       <p className="text-sm text-ink-500">{text}</p>
@@ -663,9 +667,14 @@ export default function TodayPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
       {/* ── Page header ─────────────────────────────────────────────── */}
-      <Reveal className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[12px] font-medium text-black/60 ring-1 ring-black/[0.07]">
+      <Reveal className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl border border-ink-200 bg-white p-6 shadow-[0_30px_70px_-45px_rgb(var(--ink-950)/0.45)] sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_80%_90%_at_100%_0%,black,transparent)] [background-image:linear-gradient(to_right,rgb(var(--ink-950)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--ink-950)/0.05)_1px,transparent_1px)] [background-size:36px_36px]" />
+          <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--brand-500)/0.28),transparent)]" />
+          <div className="absolute -bottom-32 left-1/3 h-64 w-96 rounded-full bg-[radial-gradient(closest-side,rgb(var(--fire-1)/0.16),transparent)]" />
+        </div>
+        <div className="relative min-w-0">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-ink-50 px-3 py-1 text-[12px] font-medium text-ink-600 ring-1 ring-ink-200">
             <CalendarCheck className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} />
             Today ·{" "}
             {new Date().toLocaleDateString(undefined, {
@@ -674,17 +683,17 @@ export default function TodayPage() {
               month: "long",
             })}
           </p>
-          <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.045em] text-ink-950 sm:text-[44px]">
+          <h1 className="font-geist text-[32px] font-semibold leading-[1] tracking-[-0.05em] text-ink-950 sm:text-[52px]">
             {greeting},{" "}
-            <span className="text-brand-600">{firstName || "there"}</span>
+            <span className="bg-gradient-to-r from-brand-500 via-brand-500 to-brand-700 bg-clip-text text-transparent">{firstName || "there"}</span>
           </h1>
-          <p className="mt-2 text-sm text-black/55 sm:text-[15px]">
+          <p className="mt-2 text-sm text-ink-500 sm:text-[15px]">
             Here&apos;s your hotel at a glance — and an agent ready for anything.
           </p>
         </div>
-        <div className="flex items-center gap-2 self-start rounded-full bg-ink-950 py-1.5 pl-2.5 pr-3.5 text-xs font-medium text-white sm:self-auto">
-          <PulseDot color="bg-emerald-400" />
-          AI agent online
+        <div className="relative flex items-center gap-2 self-start rounded-full bg-white py-1.5 pl-2.5 pr-3.5 text-xs font-semibold text-ink-900 shadow-[0_0_0_1px_rgb(var(--ink-200)),0_8px_20px_-12px_rgb(16_185_129/0.6)] sm:self-auto">
+          <StatusPulse tone="live" />
+          AI online · answering guests
         </div>
       </Reveal>
 
@@ -836,7 +845,7 @@ export default function TodayPage() {
           {suggestions.length > 0 && (
             <section className="mt-8">
               <div className="mb-4 flex items-center gap-2.5">
-                <div className="grid h-8 w-8 place-items-center rounded-lg bg-ink-950 text-brand-600">
+                <div className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-onbrand">
                   <TrendingUp className="h-4 w-4" strokeWidth={1.8} />
                 </div>
                 <h2 className="font-geist text-lg font-semibold tracking-[-0.03em] text-ink-950">

@@ -401,7 +401,7 @@ function ServiceRow({ row, currency, first, last, nameError, onChange, onRemove,
             aria-label="Change icon"
             aria-expanded={iconsOpen}
             className={`grid h-11 w-11 place-items-center rounded-xl transition-colors ${
-              row.enabled ? "bg-ink-950 text-brand-600 hover:bg-neutral-800" : "bg-neutral-200 text-neutral-500"
+              row.enabled ? "bg-brand-500 text-onbrand hover:bg-neutral-800" : "bg-neutral-200 text-neutral-500"
             }`}
           >
             <Icon className="h-5 w-5" strokeWidth={1.9} />

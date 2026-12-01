@@ -76,7 +76,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
           type="button"
           onClick={() => navigate("/dashboard/property")}
           title={active?.name || "Properties"}
-          className="grid h-9 w-9 place-items-center rounded-full text-neutral-600 ring-1 ring-black/[0.08] transition hover:bg-neutral-50 hover:text-neutral-950 active:scale-95"
+          className="grid h-9 w-9 place-items-center rounded-full text-neutral-600 ring-1 ring-ink-200 transition hover:bg-neutral-50 hover:text-neutral-950 active:scale-95"
         >
           <Hotel className="h-4 w-4" strokeWidth={1.9} />
         </button>
@@ -97,7 +97,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
         className={clsx(
           "group flex items-center text-left ring-1 transition active:scale-[0.98]",
           block ? "w-full gap-3 rounded-2xl bg-white px-3 py-2.5" : "h-9 max-w-[190px] gap-2 rounded-full pl-1 pr-2.5",
-          open ? "bg-neutral-100 ring-black/[0.12]" : "bg-white ring-black/[0.08] hover:bg-neutral-50 hover:ring-black/[0.14]",
+          open ? "bg-neutral-100 ring-black/[0.12]" : "bg-white ring-ink-200 hover:bg-neutral-50 hover:ring-black/[0.14]",
         )}
       >
         <span
@@ -168,7 +168,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
               })}
             </div>
 
-            <div className="mx-1.5 mt-1.5 border-t border-black/[0.06] pt-1.5">
+            <div className="mx-1.5 mt-1.5 border-t border-ink-200 pt-1.5">
               <button
                 type="button"
                 onClick={addAnother}

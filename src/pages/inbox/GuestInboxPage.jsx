@@ -534,10 +534,10 @@ export default function GuestInboxPage() {
     <div className="relative flex h-full min-h-0 overflow-hidden bg-offwhite font-geist">
       {/* ── Platform rail (desktop) — the primary split, with logos + counts ── */}
       {showTabs && (
-        <aside className="hidden h-full min-h-0 w-[15.5rem] flex-shrink-0 flex-col border-r border-black/[0.06] bg-white xl:flex">
+        <aside className="hidden h-full min-h-0 w-[15.5rem] flex-shrink-0 flex-col border-r border-ink-200 bg-white xl:flex">
           <div className="px-4 pb-3 pt-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-black/40">
-              Platforms
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600">
+              Booking sites
             </p>
           </div>
           <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2.5 pb-4">
@@ -556,7 +556,7 @@ export default function GuestInboxPage() {
                   whileTap={{ scale: 0.97 }}
                   className={clsx(
                     "group relative isolate flex min-h-[48px] w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-semibold transition-colors duration-200",
-                    on ? "text-white" : "text-ink-950 hover:bg-black/[0.04]",
+                    on ? "text-white" : "text-ink-950 hover:bg-ink-100",
                   )}
                 >
                   {on && (
@@ -577,7 +577,7 @@ export default function GuestInboxPage() {
               );
             })}
           </nav>
-          <div className="border-t border-black/[0.06] p-4">
+          <div className="border-t border-ink-200 p-4">
             <div className="flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2.5 text-[12px] font-medium text-ink-950">
               <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-brand-600" strokeWidth={1.8} />
               AI replies on every platform, 24/7
@@ -589,7 +589,7 @@ export default function GuestInboxPage() {
       {/* ── Conversation list ── */}
       <div
         className={clsx(
-          "relative flex h-full min-h-0 flex-shrink-0 flex-col border-r border-black/[0.06] bg-white",
+          "relative flex h-full min-h-0 flex-shrink-0 flex-col border-r border-ink-200 bg-white",
           "w-full md:w-[21rem] lg:w-[23rem]",
           activeConversationId && "hidden md:flex",
         )}
@@ -597,7 +597,7 @@ export default function GuestInboxPage() {
         <div className="relative px-4 pb-3 pt-4">
           <div className="relative mb-3.5 flex items-center gap-2.5">
             {channel === "all" ? (
-              <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-ink-950 text-brand-600 shadow-[0_10px_22px_-12px_rgb(var(--ink-950)/0.7)]">
+              <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_22px_-12px_rgb(var(--brand-500)/0.9)]">
                 <MessagesSquare className="h-[18px] w-[18px]" strokeWidth={1.8} />
               </span>
             ) : (
@@ -607,7 +607,7 @@ export default function GuestInboxPage() {
               <h2 className="truncate font-geist text-[18px] font-semibold leading-none tracking-[-0.03em] text-ink-950">
                 {channel === "all" ? "Guest messages" : metaFor(channel).name}
               </h2>
-              <p className="mt-1 text-[11px] tabular-nums text-black/50">
+              <p className="mt-1 text-[11px] tabular-nums text-ink-500">
                 {conversations.length} conversation
                 {conversations.length === 1 ? "" : "s"}
               </p>
@@ -618,7 +618,7 @@ export default function GuestInboxPage() {
             </span>
           </div>
           <div className="group relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/35 transition-all duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-600" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 transition-all duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-600" />
             <input
               className="input rounded-xl bg-ink-100 py-2.5 pl-10 text-sm"
               placeholder="Search guests by name or phone"
@@ -648,7 +648,7 @@ export default function GuestInboxPage() {
                     "group relative isolate inline-flex min-h-[38px] flex-shrink-0 items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5 text-[12px] font-semibold ring-1 ring-inset transition-colors duration-200",
                     on
                       ? "text-white ring-transparent"
-                      : "bg-white text-ink-950 ring-black/[0.08] hover:ring-black/20",
+                      : "bg-white text-ink-950 ring-ink-200 hover:ring-black/20",
                   )}
                 >
                   {on && (
@@ -668,7 +668,7 @@ export default function GuestInboxPage() {
         )}
 
         {/* Status filter chips */}
-        <div className="no-scrollbar overflow-x-auto border-b border-black/[0.06] px-3 pb-2.5 pt-1">
+        <div className="no-scrollbar overflow-x-auto border-b border-ink-200 px-3 pb-2.5 pt-1">
           <SlidingTabs
             size="sm"
             items={FILTERS.map((f) => ({ value: f.id, label: f.label }))}
@@ -697,7 +697,7 @@ export default function GuestInboxPage() {
             <div className="px-4 py-14 text-center">
               <div className="relative mx-auto mb-4 h-16 w-16">
                 <div className="absolute inset-0 rounded-2xl bg-brand-500 opacity-20 blur-xl" />
-                <div className="relative grid h-16 w-16 place-items-center rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_12px_28px_-16px_rgb(var(--brand-500)/0.6)]">
+                <div className="relative grid h-16 w-16 place-items-center rounded-2xl bg-white ring-1 ring-ink-200 shadow-[0_12px_28px_-16px_rgb(var(--brand-500)/0.6)]">
                   {channel === "all" ? (
                     <InboxIcon className="h-7 w-7 text-brand-600" strokeWidth={1.8} />
                   ) : (
@@ -708,7 +708,7 @@ export default function GuestInboxPage() {
               <p className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
                 {emptyLabel}
               </p>
-              <p className="mx-auto mt-1 max-w-[16rem] text-[12px] leading-relaxed text-black/50">
+              <p className="mx-auto mt-1 max-w-[16rem] text-[12px] leading-relaxed text-ink-500">
                 {search || filter !== "all"
                   ? "Nothing matches that filter — try clearing it."
                   : "When guests message you, they'll appear here."}
@@ -738,7 +738,8 @@ export default function GuestInboxPage() {
                 whileTap={{ scale: 0.985 }}
                 className={clsx(
                   "group relative isolate mb-0.5 w-full rounded-2xl px-3 py-3 text-left transition-colors duration-200",
-                  !isActive && "hover:bg-black/[0.03]",
+                  !isActive && "hover:bg-ink-100",
+                  !isActive && unread > 0 && "bg-white shadow-[0_0_0_1px_rgb(var(--brand-500)/0.28),0_10px_24px_-16px_rgb(var(--brand-500)/0.7)]",
                 )}
               >
                 {isActive && (
@@ -772,7 +773,7 @@ export default function GuestInboxPage() {
                       <span
                         className={clsx(
                           "flex-shrink-0 whitespace-nowrap text-[10px] tabular-nums",
-                          unread > 0 ? "font-semibold text-brand-600" : "text-black/40",
+                          unread > 0 ? "font-semibold text-brand-600" : "text-ink-400",
                         )}
                       >
                         {dayjs(conv.lastMessageAt || conv.updatedAt).fromNow(
@@ -780,7 +781,7 @@ export default function GuestInboxPage() {
                         )}
                       </span>
                     </div>
-                    <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] font-medium leading-tight text-black/45">
+                    <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] font-medium leading-tight text-ink-500">
                       <span className="truncate">{cMeta.shortName}</span>
                       {handle && (
                         <>
@@ -795,11 +796,11 @@ export default function GuestInboxPage() {
                       <p
                         className={clsx(
                           "min-w-0 flex-1 truncate text-[12.5px]",
-                          unread > 0 ? "font-medium text-ink-950" : "text-black/55",
+                          unread > 0 ? "font-medium text-ink-950" : "text-ink-500",
                         )}
                       >
                         {preview || (
-                          <span className="text-black/30">No messages yet</span>
+                          <span className="text-ink-400">No messages yet</span>
                         )}
                       </p>
                       {unread > 0 && (
@@ -822,7 +823,7 @@ export default function GuestInboxPage() {
                       {(c.tags || []).slice(0, 1).map((t) => (
                         <span
                           key={t}
-                          className="max-w-[80px] truncate rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-medium text-black/55"
+                          className="max-w-[80px] truncate rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-medium text-ink-500"
                         >
                           {t}
                         </span>
@@ -839,8 +840,9 @@ export default function GuestInboxPage() {
       {/* ── Chat pane ── */}
       {active ? (
         <div className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col bg-offwhite">
+          <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(var(--ink-950)/0.045)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
           {/* Chat header */}
-          <div className="relative z-10 border-b border-black/[0.06] bg-white px-3 py-3 sm:px-5">
+          <div className="relative z-10 border-b border-ink-200 bg-white/85 px-3 py-3 backdrop-blur-xl sm:px-5">
             <button
               onClick={() => setActiveConversation(null)}
               className="group mb-2 inline-flex min-h-[36px] items-center gap-1 rounded-lg pr-2 text-xs font-semibold text-ink-950 md:hidden"
@@ -881,13 +883,13 @@ export default function GuestInboxPage() {
                       via {activeMeta.shortName}
                     </span>
                     {(active.contact?.username || active.contact?.phone) && (
-                      <span className="truncate text-[11px] font-medium text-black/45">
+                      <span className="truncate text-[11px] font-medium text-ink-500">
                         {active.contact.username
                           ? `@${active.contact.username}`
                           : active.contact.phone}
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-black/60">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-ink-500">
                       <PulseDot
                         color={clsx(
                           active.status === "human_active"
@@ -966,7 +968,7 @@ export default function GuestInboxPage() {
 
             {/* Tag row */}
             <div className="relative mt-3 flex flex-wrap items-center gap-1.5">
-              <TagIcon className="h-3 w-3 text-black/35" />
+              <TagIcon className="h-3 w-3 text-ink-400" />
               <AnimatePresence initial={false}>
                 {(active.tags || []).map((t) => (
                   <motion.span
@@ -989,9 +991,9 @@ export default function GuestInboxPage() {
                 ))}
               </AnimatePresence>
               <div className="group relative">
-                <Plus className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-black/35 transition-transform duration-500 ease-spring group-focus-within:rotate-90 group-focus-within:text-brand-600" />
+                <Plus className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-ink-400 transition-transform duration-500 ease-spring group-focus-within:rotate-90 group-focus-within:text-brand-600" />
                 <input
-                  className="h-7 w-28 rounded-full bg-ink-100 pl-6 pr-2 text-[11px] text-ink-950 outline-none ring-1 ring-inset ring-black/[0.06] transition-all duration-300 placeholder:text-black/35 focus:w-36 focus:bg-white focus:ring-brand-500/40"
+                  className="h-7 w-28 rounded-full bg-ink-100 pl-6 pr-2 text-[11px] text-ink-950 outline-none ring-1 ring-inset ring-ink-200 transition-all duration-300 placeholder:text-ink-400 focus:w-36 focus:bg-white focus:ring-brand-500/40"
                   placeholder="add tag…"
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
@@ -1024,7 +1026,7 @@ export default function GuestInboxPage() {
           </div>
 
           {/* Reply box */}
-          <div className="border-t border-black/[0.06] bg-white p-3 sm:px-5">
+          <div className="border-t border-ink-200 bg-white p-3 sm:px-5">
             <AnimatePresence initial={false}>
               {active.botEnabled === false && (
                 <motion.div
@@ -1042,9 +1044,9 @@ export default function GuestInboxPage() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="flex items-end gap-2 rounded-2xl bg-ink-100 p-1.5 ring-1 ring-black/[0.06] transition-[box-shadow,background-color] duration-200 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-500/50 focus-within:shadow-[0_0_0_4px_rgb(var(--brand-500)/0.08)]">
+            <div className="flex items-end gap-2 rounded-2xl bg-white p-1.5 shadow-[0_0_0_1px_rgb(var(--ink-200)),0_8px_24px_-16px_rgb(var(--ink-950)/0.3)] transition-[box-shadow] duration-200 focus-within:shadow-[0_0_0_2px_rgb(var(--brand-500)),0_0_0_6px_rgb(var(--brand-500)/0.12),0_16px_36px_-18px_rgb(var(--brand-500)/0.6)]">
               <textarea
-                className="max-h-32 flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-ink-950 outline-none placeholder:text-black/35"
+                className="max-h-32 flex-1 resize-none bg-transparent px-2.5 py-2 text-sm text-ink-950 outline-none placeholder:text-ink-400"
                 rows={1}
                 placeholder={`Reply on ${activeMeta.shortName}…`}
                 value={replyText}
@@ -1091,7 +1093,7 @@ export default function GuestInboxPage() {
                 </motion.button>
               </Magnetic>
             </div>
-            <p className="mt-1.5 hidden px-1 text-[10px] text-black/35 sm:block">
+            <p className="mt-1.5 hidden px-1 text-[10px] text-ink-400 sm:block">
               Enter to send · Shift+Enter for a new line
             </p>
           </div>
@@ -1102,14 +1104,14 @@ export default function GuestInboxPage() {
           <Reveal className="relative max-w-md px-6">
             <div className="relative mx-auto mb-6 h-24 w-24">
               <div className="absolute inset-0 rounded-3xl bg-brand-500 opacity-25 blur-2xl" />
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-ink-950 shadow-[0_20px_40px_-20px_rgb(var(--ink-950)/0.7)]">
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-white shadow-[0_0_0_1px_rgb(var(--ink-200)),0_24px_48px_-20px_rgb(var(--brand-500)/0.55)]">
                 <BotlifyMark size={56} className="drop-shadow" />
               </div>
             </div>
             <p className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.04em] text-ink-950">
-              Every guest, <span className="text-brand-600">every channel</span>
+              Every guest, <span className="text-brand-600">every booking site</span>
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-black/55">
+            <p className="mt-2 text-sm leading-relaxed text-ink-500">
               Pick a conversation to reply, take over from the AI, tag, and
               resolve — new messages slide in live.
             </p>
@@ -1128,11 +1130,11 @@ export default function GuestInboxPage() {
                       transition={{ ...spring, delay: 0.1 + i * 0.05 }}
                       whileHover={{ y: -3 }}
                       whileTap={{ scale: 0.96 }}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-semibold text-ink-950 ring-1 ring-black/[0.07] shadow-[0_6px_16px_-12px_rgb(var(--ink-950)/0.4)]"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-semibold text-ink-950 ring-1 ring-ink-200 shadow-[0_6px_16px_-12px_rgb(var(--ink-950)/0.4)]"
                     >
                       <PlatformLogo channelKey={k} size={28} round />
                       {m.shortName}
-                      <span className="tabular-nums text-black/40">{n}</span>
+                      <span className="tabular-nums text-ink-400">{n}</span>
                     </motion.button>
                   );
                 })}
@@ -1143,7 +1145,7 @@ export default function GuestInboxPage() {
                 (f) => (
                   <span
                     key={f}
-                    className="rounded-full bg-black/[0.04] px-3 py-1 text-[11px] font-medium text-black/55"
+                    className="rounded-full bg-ink-100 px-3 py-1 text-[11px] font-medium text-ink-500"
                   >
                     {f}
                   </span>
@@ -1168,7 +1170,7 @@ function CountPill({ stats, on }) {
           ? "bg-brand-500 text-onbrand"
           : on
             ? "bg-white/15 text-white/80"
-            : "bg-black/[0.06] text-black/55",
+            : "bg-ink-100 text-ink-500",
       )}
     >
       {stats.unread > 0 ? stats.unread : stats.total}
@@ -1186,7 +1188,7 @@ function DayDivider({ date }) {
       : d.format("ddd, D MMM YYYY");
   return (
     <div className="my-2 flex items-center justify-center">
-      <span className="rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-black/45 ring-1 ring-black/[0.06]">
+      <span className="rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500 ring-1 ring-ink-200">
         {label}
       </span>
     </div>
@@ -1227,7 +1229,7 @@ function Bubble({ msg }) {
             ? isBot
               ? "rounded-2xl rounded-br-md bg-brand-50 text-ink-950 ring-1 ring-inset ring-brand-200 shadow-[0_10px_24px_-16px_rgb(var(--brand-500)/0.55)]"
               : "rounded-2xl rounded-br-md bg-ink-950 text-white shadow-[0_10px_24px_-14px_rgb(var(--ink-950)/0.6)]"
-            : "rounded-2xl rounded-bl-md bg-white text-ink-950 ring-1 ring-black/[0.06] shadow-[0_4px_14px_-10px_rgb(var(--ink-950)/0.25)]",
+            : "rounded-2xl rounded-bl-md bg-white text-ink-950 ring-1 ring-ink-200 shadow-[0_4px_14px_-10px_rgb(var(--ink-950)/0.25)]",
         )}
       >
         {isBot && out && <span aria-hidden className="ai-sheen pointer-events-none absolute inset-0" />}
@@ -1244,7 +1246,7 @@ function Bubble({ msg }) {
         <div
           className={clsx(
             "relative mt-1 flex items-center gap-1 text-[10px] tabular-nums",
-            out ? (isBot ? "text-brand-600" : "text-white/70") : "text-black/40",
+            out ? (isBot ? "text-brand-600" : "text-white/70") : "text-ink-400",
           )}
         >
           {isBot && out && (

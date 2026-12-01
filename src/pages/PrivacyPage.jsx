@@ -21,7 +21,6 @@ const SECTIONS = [
     ul: [
       "Property details you enter: rooms, rates, photos, policies, and the answers you give when training your AI.",
       "Guest messages received through connected online travel agency inboxes, reservation details synced from connected platforms, and the guest records (name, contact details) that come with them.",
-      "Listing details you enter in Get listed (business name, licence and tax numbers, contact details). We never ask for ID scans or bank details: you enter those directly with each booking site.",
       "Usage and diagnostic data: log-ins, feature usage, message counts, IP address, browser/device info, and error reports.",
       "Subscription status and plan. Payments are handled by our payment processor, Creem; we never see or store full card numbers.",
     ],
@@ -32,7 +31,6 @@ const SECTIONS = [
     ul: [
       "Keep rates, availability and reservations in sync across the online travel agencies you connect.",
       "Generate AI replies to guest messages using the hotel knowledge you provide.",
-      "Help you prepare listings for booking sites when you use Get listed.",
       "Authenticate you, secure your account, prevent abuse, and apply your plan's limits.",
       "Send you service and account emails, and respond to support requests.",
     ],

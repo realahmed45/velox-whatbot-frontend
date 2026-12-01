@@ -26,7 +26,6 @@ export const TYPE_META = {
   "booking.new": { icon: BedDouble, label: "New booking", tile: "bg-emerald-50 text-emerald-600" },
   "booking.cancelled": { icon: CalendarX2, label: "Cancelled", tile: "bg-rose-50 text-rose-600" },
   "channel.live": { icon: Radio, label: "Channel live", tile: "bg-emerald-50 text-emerald-600" },
-  "listing.update": { icon: Radio, label: "Listing update", tile: "bg-orange-50 text-orange-600" },
   "channel.error": { icon: AlertTriangle, label: "Channel issue", tile: "bg-rose-50 text-rose-600" },
   "whatsapp.connected": { icon: PlugZap, label: "WhatsApp connected", tile: "bg-emerald-50 text-emerald-600" },
   "whatsapp.disconnected": { icon: Unplug, label: "WhatsApp disconnected", tile: "bg-rose-50 text-rose-600" },

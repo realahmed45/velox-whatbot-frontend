@@ -34,7 +34,6 @@ export const DOC_GROUPS = [
               "**AI guest messaging** — fast, accurate replies inside each booking site's inbox, written from your hotel's real details.",
               "**One calendar** — a sale on any site closes the room on every other site, so you never double-book.",
               "**Train your AI** — a short list of questions about your hotel, answered in your own words.",
-              "**Get listed** — new to booking sites? Botlify helps you get onto Booking.com and Airbnb, step by step or done for you.",
             ],
           },
           {
@@ -56,10 +55,6 @@ export const DOC_GROUPS = [
               "**Connect your booking sites** in Settings → Channels with your hotel ID for each site.",
               "**Train your AI** — answer the must-have questions in Train AI, then try it in the Test tab.",
             ],
-          },
-          {
-            note: "Not on any booking site yet? Pick “No, I'm new to booking sites” during setup and Botlify takes you to Get listed when you finish.",
-            tone: "info",
           },
         ],
       },
@@ -132,29 +127,6 @@ export const DOC_GROUPS = [
           {
             note: "Starter includes 2 booking channels. Add a 3rd or 4th for $10/month each in Settings → Billing, or upgrade to Pro for all 4.",
             tone: "tip",
-          },
-        ],
-      },
-      {
-        id: "get-listed",
-        title: "Get listed (new hotels)",
-        summary: "Never been on a booking site? Start here.",
-        blocks: [
-          {
-            p: "**Get listed** prepares everything Booking.com, Airbnb, Trip.com and Expedia ask for when you sign up: business details, rooms, facilities, policies, photos and the listing text.",
-          },
-          {
-            steps: [
-              "Choose the sites you want and whether you'll follow the guide or want it done for you.",
-              "Fill in each step. A readiness score per site shows what's still missing.",
-              "Let the AI write your listing text in English and Bahasa Indonesia, then edit it.",
-              "Follow the go-live guide for each site with copy buttons, or download the listing pack.",
-              "Once a site approves you, paste your new hotel ID and Botlify connects it.",
-            ],
-          },
-          {
-            note: "Your accounts on the booking sites are always in your hotel's name. Botlify never asks for ID scans or bank details: you enter those directly on each site.",
-            tone: "info",
           },
         ],
       },

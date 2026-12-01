@@ -1,6 +1,6 @@
 /**
  * Admin → Money. Everything here runs on its own (payment webhooks, daily
- * driver payouts, monthly consultant payouts). This screen is for watching
+ * driver payouts, monthly agent payouts). This screen is for watching
  * it — and for running a payout batch early when needed.
  */
 import { useEffect, useState } from "react";
@@ -70,18 +70,18 @@ export default function AdminMoney({ client }) {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <p className="font-display font-semibold text-ink-900">Payouts</p>
-            <p className="text-sm text-ink-500">Drivers are paid daily, consultants on the 5th — automatically.</p>
+            <p className="text-sm text-ink-500">Drivers are paid daily, agents on the 5th — automatically.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {["driver", "consultant"].map((t) => (
               <span key={t} className="inline-flex gap-1">
                 <button onClick={() => run(t, true)} disabled={!!busy} className="btn-ghost">
                   {busy === t + "true" ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-                  Preview {t}s
+                  Preview {t === "consultant" ? "agent" : t}s
                 </button>
                 <button onClick={() => run(t, false)} disabled={!!busy} className="btn-primary">
                   {busy === t + "false" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-                  Pay {t}s now
+                  Pay {t === "consultant" ? "agent" : t}s now
                 </button>
               </span>
             ))}

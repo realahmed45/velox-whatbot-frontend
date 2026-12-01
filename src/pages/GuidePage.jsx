@@ -3,7 +3,7 @@
  *
  * A written, scannable guide to Botlify, the AI channel manager for hotels:
  * getting started, connecting Booking.com / Airbnb / Trip.com / Expedia,
- * getting listed as a new hotel, AI guest messaging, training the AI, the
+ * AI guest messaging, training the AI, the
  * calendar, team access, pricing and a FAQ.
  *
  * Rendered both publicly (inside MarketingLayout) and in the dashboard
@@ -34,7 +34,6 @@ const SECTIONS = [
   { id: "what", label: "What Botlify does" },
   { id: "start", label: "Getting started" },
   { id: "connect", label: "Connect booking sites" },
-  { id: "listed", label: "New hotels: get listed" },
   { id: "ai", label: "AI guest messaging" },
   { id: "train", label: "Train your AI" },
   { id: "calendar", label: "Calendar and bookings" },
@@ -255,27 +254,7 @@ export default function GuidePage() {
             </p>
           </Section>
 
-          <Section id="listed" n={4} title="New hotels: get listed" intro="Never been on a booking site? Botlify helps you get onto Booking.com and Airbnb.">
-            <div className="grid gap-4 md:grid-cols-3">
-              <Reveal>
-                <Card Icon={Rocket} title="Everything in one place">
-                  Business details, rooms, facilities, policies and photos, with a readiness score for each site.
-                </Card>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <Card Icon={Sparkles} title="AI writes your listing">
-                  A headline, description and house rules in English and Bahasa Indonesia, from your real details.
-                </Card>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <Card Icon={Hand} title="Guided or done for you">
-                  Follow the step-by-step guide with copy buttons, or ask our team to set it up with you.
-                </Card>
-              </Reveal>
-            </div>
-          </Section>
-
-          <Section id="ai" n={5} title="AI guest messaging" intro="Guests write on Booking.com, Airbnb, Trip.com or Expedia. Your AI answers right there.">
+          <Section id="ai" n={4} title="AI guest messaging" intro="Guests write on Booking.com, Airbnb, Trip.com or Expedia. Your AI answers right there.">
             <div className="grid gap-4 md:grid-cols-3">
               <Reveal>
                 <Card Icon={Languages} title="Every language">Replies in the language the guest writes in.</Card>
@@ -289,7 +268,7 @@ export default function GuidePage() {
             </div>
           </Section>
 
-          <Section id="train" n={6} title="Train your AI" intro="Six simple tabs in Train AI.">
+          <Section id="train" n={5} title="Train your AI" intro="Six simple tabs in Train AI.">
             <div className="grid gap-3 sm:grid-cols-2">
               {[
                 ["Start here", "How ready your AI is, and what to do next."],
@@ -310,7 +289,7 @@ export default function GuidePage() {
             </div>
           </Section>
 
-          <Section id="calendar" n={7} title="Calendar and bookings" intro="Every reservation from every booking site, on one live calendar.">
+          <Section id="calendar" n={6} title="Calendar and bookings" intro="Every reservation from every booking site, on one live calendar.">
             <div className="grid gap-4 md:grid-cols-2">
               <Reveal>
                 <Card Icon={CalendarDays} title="One calendar">
@@ -325,7 +304,7 @@ export default function GuidePage() {
             </div>
           </Section>
 
-          <Section id="team" n={8} title="Team" intro="Invite staff from Settings → Team and choose what they can see.">
+          <Section id="team" n={7} title="Team" intro="Invite staff from Settings → Team and choose what they can see.">
             <Reveal>
               <Card Icon={Users} title="Staff logins by plan">
                 Starter includes 1 login, Pro 3 logins and Business unlimited logins.
@@ -333,7 +312,7 @@ export default function GuidePage() {
             </Reveal>
           </Section>
 
-          <Section id="pricing" n={9} title="Pricing" intro="Three plans. No booking fees.">
+          <Section id="pricing" n={8} title="Pricing" intro="Three plans. No booking fees.">
             <div className="grid gap-4 md:grid-cols-3">
               {[
                 ["Starter", "$49", "$490/yr", "Up to 10 rooms · 2 channels · 1 login"],
@@ -365,7 +344,7 @@ export default function GuidePage() {
             </p>
           </Section>
 
-          <Section id="faq" n={10} title="FAQ">
+          <Section id="faq" n={9} title="FAQ">
             <div className="divide-y divide-ink-200 border-y border-ink-200">
               {FAQS.map(([q, a], i) => {
                 const on = openFaq === i;

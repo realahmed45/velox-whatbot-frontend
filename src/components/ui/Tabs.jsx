@@ -17,7 +17,7 @@ export default function Tabs({ value, onChange, items, className }) {
   return (
     <div className={clsx("max-w-full overflow-x-auto no-scrollbar", className)}>
       <div
-        className="relative inline-flex items-center gap-0.5 rounded-full bg-black/[0.045] p-1 ring-1 ring-inset ring-black/[0.05]"
+        className="relative inline-flex items-center gap-0.5 rounded-full bg-ink-100 p-1 ring-1 ring-inset ring-ink-200"
         role="tablist"
       >
         {items.map((item) => {
@@ -55,7 +55,7 @@ export default function Tabs({ value, onChange, items, className }) {
                 <span
                   className={clsx(
                     "rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums transition-colors",
-                    active ? "bg-brand-500 text-onbrand" : "bg-black/[0.06] text-neutral-500",
+                    active ? "bg-brand-500 text-onbrand" : "bg-ink-100 text-neutral-500",
                   )}
                 >
                   {item.count}

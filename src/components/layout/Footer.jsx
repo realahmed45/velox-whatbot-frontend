@@ -14,7 +14,6 @@ const COLS = [
       { label: "Features", to: "/features" },
       { label: "How it works", href: "/#how" },
       { label: "Pricing", to: "/pricing" },
-      { label: "List your hotel", to: "/list-your-hotel" },
       { label: "Guide", to: "/guide" },
     ],
   },
@@ -24,7 +23,7 @@ const COLS = [
     title: "Company",
     links: [
       { label: "About", to: "/about" },
-      { label: "Consultant program", to: "/consultants" },
+      { label: "Agent program", to: "/agents" },
       { label: "Help", to: "/help" },
       { label: "Contact", to: "/contact" },
       { label: "Privacy", to: "/privacy" },
@@ -85,8 +84,8 @@ export default function Footer() {
           </p>
         </div>
 
-        <p aria-hidden className="pointer-events-none mt-6 select-none whitespace-nowrap text-center font-crest text-[24vw] font-semibold leading-[0.8] tracking-[-0.04em] text-white/[0.06] lg:text-[290px]">
-          Botlify<span className="text-brand-500/50">.</span>
+        <p aria-hidden className="pointer-events-none mt-6 select-none whitespace-nowrap text-center font-geist text-[24vw] font-bold leading-[0.8] tracking-[-0.06em] text-white/[0.06] lg:text-[290px]">
+          botlify<span className="text-brand-500/50">.</span>
         </p>
       </div>
     </footer>

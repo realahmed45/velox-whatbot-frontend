@@ -58,14 +58,6 @@ export const BOTLIFY_FAQ = [
       "Inside the booking sites' own inboxes: Booking.com, Airbnb, Trip.com and Expedia. That's where your guests already message you.\n\nOnce a site is connected, the AI starts replying to its guest messages instantly, 24/7, in the guest's language. You see every conversation in your Botlify inbox and can take over any of them in one tap.",
   },
   {
-    id: "get-listed",
-    question: "I'm not on Booking.com or Airbnb yet. Can you help?",
-    chip: "New to booking sites?",
-    keywords: ["not listed", "new hotel", "get listed", "list my hotel", "create listing", "sign up booking.com", "new property", "never been on"],
-    answer:
-      "Yes. Open Get listed in your dashboard: fill in your hotel's details once, and Botlify prepares everything the booking sites ask for, writes your listing text with AI and gives you a step-by-step guide with copy buttons.\n\nPrefer not to do it yourself? Choose \"Do it for me\" and our team sets it up with you. The accounts are always in your hotel's name.",
-  },
-  {
     id: "onboarding",
     question: "How do I get started?",
     chip: "How do I get started?",
@@ -107,11 +99,11 @@ export const BOTLIFY_FAQ = [
   },
   {
     id: "consultants",
-    question: "How does the consultant program work?",
-    chip: "Consultant program",
+    question: "How does the agent program work?",
+    chip: "Agent program",
     keywords: ["consultant", "consultants", "referral", "refer", "partner", "agent", "earn", "affiliate", "commission for referring"],
     answer:
-      "Consultants sign hotels up to Botlify and earn 20% of what Botlify earns from each hotel they bring in, for 12 months.\n\nApply on the Consultants page. Once approved you get your own code and link. The Botlify team pays your commission by bank transfer every month.",
+      "Agents sign hotels up to Botlify and earn 20% of what Botlify earns from each hotel they bring in, for 12 months.\n\nApply on the Agents page. Once approved you get your own code and link. The Botlify team pays your commission by bank transfer every month.",
   },
   {
     id: "rooms-and-rates",
@@ -168,7 +160,7 @@ export const SUGGESTED_TOPIC_IDS = [
   "pricing",
   "booking-fees",
   "which-otas",
-  "get-listed",
+  "need-channel-manager",
   "onboarding",
 ];
 

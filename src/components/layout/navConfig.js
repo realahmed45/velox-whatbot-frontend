@@ -2,7 +2,7 @@
  * Dashboard navigation model — shared by the desktop top bar, the mobile
  * bottom dock and its "More" sheet. Same permission rules as the old
  * sidebar: `usePermissions().canItem` + optional workspace feature flags, and
- * the Consultant tab only for users with a consultant profile.
+ * the Agent tab only for users with an agent profile.
  */
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -36,9 +36,9 @@ export const NAV_ITEMS = [
 ];
 
 export const CONSULTANT_ITEM = {
-  to: "/dashboard/consultant",
+  to: "/dashboard/agent",
   icon: HandCoins,
-  label: "Consultant",
+  label: "Agent",
   priority: 9,
   key: "consultant",
 };

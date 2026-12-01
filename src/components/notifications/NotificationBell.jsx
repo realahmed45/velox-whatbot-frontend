@@ -43,7 +43,7 @@ export default function NotificationBell({ className }) {
         title="Notifications"
         className={clsx(
           "relative grid h-9 w-9 place-items-center rounded-full transition-[background-color,color,transform] duration-200 active:scale-90",
-          open ? "bg-ink-950 text-white" : "text-neutral-600 hover:bg-black/[0.05] hover:text-neutral-950",
+          open ? "bg-ink-950 text-white" : "text-neutral-600 hover:bg-ink-100 hover:text-neutral-950",
         )}
       >
         <Bell key={`bell-${pulse}`} className={clsx("h-[18px] w-[18px]", pulse > 0 && "animate-bell-ring")} strokeWidth={2} />

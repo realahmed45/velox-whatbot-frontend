@@ -184,7 +184,7 @@ function Housekeeping({ propertyId }) {
     <div className="grid gap-4 lg:grid-cols-2">
       {rooms.map((r, i) => (
         <Reveal key={r.roomTypeId} delay={i * 0.06} y={16} className="h-full">
-        <div className="group h-full rounded-2xl bg-white p-4 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-28px_rgb(var(--ink-950)/0.35)] sm:p-5">
+        <div className="group h-full rounded-2xl bg-white p-4 ring-1 ring-ink-200 shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-28px_rgb(var(--ink-950)/0.35)] sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="flex min-w-0 items-center gap-2.5 font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
               <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
@@ -385,14 +385,14 @@ export default function CalendarPage() {
     <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-6 font-geist sm:px-6 sm:pt-8 lg:px-8">
       <Reveal className="mb-6 sm:mb-8">
         <div className="flex items-center gap-3.5">
-          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-ink-950 text-brand-600 shadow-[0_14px_28px_-14px_rgb(var(--ink-950)/0.7)]">
+          <div className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-brand-500 text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_6px_rgb(var(--brand-500)/0.1),0_14px_28px_-14px_rgb(var(--brand-500)/0.85)]">
             <CalendarDays className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
-            <h1 className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.045em] text-ink-950 sm:text-[36px]">
+            <h1 className="font-geist text-[30px] font-semibold leading-[1.02] tracking-[-0.05em] text-ink-950 sm:text-[42px]">
               Calendar
             </h1>
-            <p className="mt-0.5 text-sm text-black/55">
+            <p className="mt-0.5 text-sm text-ink-500">
               The next{" "}
               <span className="font-semibold text-brand-600">30 days</span>, and
               who's cleaning what.
@@ -444,7 +444,7 @@ export default function CalendarPage() {
                   className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                     k.hero
                       ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
-                      : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
+                      : "bg-white ring-1 ring-ink-200 hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
                   }`}
                 >
                   {k.hero && (
@@ -452,7 +452,7 @@ export default function CalendarPage() {
                   )}
                   <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
                   <div className="relative flex items-start justify-between gap-2">
-                    <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-black/45"}`}>
+                    <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-ink-400"}`}>
                       {k.label}
                     </p>
                     <span
@@ -477,7 +477,7 @@ export default function CalendarPage() {
               <h2 className="font-geist text-lg font-semibold tracking-[-0.03em] text-ink-950">
                 Availability
               </h2>
-              <div className="flex items-center gap-1 rounded-full bg-white p-1 text-xs font-medium text-black/60 ring-1 ring-black/[0.07]">
+              <div className="flex items-center gap-1 rounded-full bg-white p-1 text-xs font-medium text-ink-500 ring-1 ring-ink-200">
                 <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5">
                   <span className="h-2.5 w-2.5 rounded-[4px] bg-emerald-500/20 ring-1 ring-inset ring-emerald-500/30" />
                   Free
@@ -493,12 +493,12 @@ export default function CalendarPage() {
               </div>
             </div>
 
-            <Reveal delay={0.05} y={16} className="overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)]">
+            <Reveal delay={0.05} y={16} className="overflow-hidden rounded-2xl bg-white ring-1 ring-ink-200 shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.35)]">
               <div className="overflow-x-auto">
                 <table className="w-full border-separate border-spacing-0">
                   <thead>
                     <tr>
-                      <th className="sticky left-0 top-0 z-20 min-w-[132px] border-b border-r border-black/[0.06] bg-[#FAFAFA] px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-black/45 sm:min-w-[180px]">
+                      <th className="sticky left-0 top-0 z-20 min-w-[132px] border-b border-r border-ink-200 bg-[#FAFAFA] px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-400 sm:min-w-[180px]">
                         Room
                       </th>
                       {dates.map((d, i) => {
@@ -511,8 +511,8 @@ export default function CalendarPage() {
                               today
                                 ? "bg-brand-50 text-brand-600"
                                 : weekend
-                                  ? "bg-ink-100 text-black/45"
-                                  : "bg-[#FAFAFA] text-black/45"
+                                  ? "bg-ink-100 text-ink-400"
+                                  : "bg-[#FAFAFA] text-ink-400"
                             }`}
                           >
                             <span className="block uppercase leading-tight">
@@ -612,7 +612,7 @@ export default function CalendarPage() {
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-black/[0.06] bg-offwhite p-3 sm:p-4">
+                    <div className="border-t border-ink-200 bg-offwhite p-3 sm:p-4">
                       <RateEditor
                         room={rooms.find((r) => String(r._id) === String(openRoom))}
                         currency={currency}
@@ -629,14 +629,14 @@ export default function CalendarPage() {
           {/* ── Housekeeping ───────────────────────────────────────── */}
           <section>
             <div className="mb-1.5 flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink-950 text-brand-600">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-onbrand">
                 <Sparkles className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <h2 className="font-geist text-lg font-semibold tracking-[-0.03em] text-ink-950">
                 Housekeeping
               </h2>
             </div>
-            <p className="mb-4 text-xs text-black/50">
+            <p className="mb-4 text-xs text-ink-500">
               Tap a unit to move it through clean → dirty → inspected → out of
               service.
             </p>

@@ -9,6 +9,7 @@ import { Outlet, Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { LogOut } from "lucide-react";
 import Logo from "@/components/Logo";
+import { GridBackdrop } from "@/components/ui/Digital";
 
 export default function OnboardingLayout() {
   const { user, logout } = useAuthStore();
@@ -20,12 +21,11 @@ export default function OnboardingLayout() {
   };
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-canvas text-ink-950">
-      {/* White canvas with one soft orange glow at the top. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(var(--brand-500)/0.08),transparent_70%)]"
-      />
+    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-white text-ink-950">
+      {/* Digital canvas: line grid fading from the top + soft orange aurora. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px]">
+        <GridBackdrop />
+      </div>
 
       {/* Top bar — floating light-glass pill */}
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
@@ -38,7 +38,7 @@ export default function OnboardingLayout() {
 
           <div className="flex items-center gap-2">
             {user?.email && (
-              <span className="hidden max-w-[16rem] truncate rounded-full bg-ink-900/[0.04] px-3 py-1 text-xs text-ink-600 ring-1 ring-ink-900/[0.06] sm:inline">
+              <span className="hidden max-w-[16rem] truncate rounded-full bg-ink-50 px-3 py-1 text-xs text-ink-600 ring-1 ring-ink-200 sm:inline">
                 {user.email}
               </span>
             )}

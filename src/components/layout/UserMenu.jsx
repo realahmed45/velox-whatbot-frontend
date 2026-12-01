@@ -158,7 +158,7 @@ export default function UserMenu({ onShortcuts }) {
               Visit botlify.app
               <ArrowUpRight className="ml-auto h-3.5 w-3.5 text-neutral-400 transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <div className="mt-1 border-t border-black/[0.06] pt-1">
+            <div className="mt-1 border-t border-ink-200 pt-1">
               <Item icon={LogOut} label="Sign out" danger onClick={handleLogout} />
             </div>
           </motion.div>

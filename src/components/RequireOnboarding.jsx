@@ -26,6 +26,7 @@ const EXEMPT_PATHS = [
   // Consultants aren't hotels — their program dashboard must stay reachable
   // without connecting a channel or starting a plan.
   "/dashboard/consultant",
+  "/dashboard/agent",
 ];
 
 export default function RequireOnboarding({ children }) {
@@ -74,7 +75,7 @@ export default function RequireOnboarding({ children }) {
   // Exception: the consultant dashboard — consultants aren't hotels and don't
   // need a workspace to apply / see their referral code.
   if (!activeWorkspace) {
-    if (location.pathname.startsWith("/dashboard/consultant")) return children;
+    if (location.pathname.startsWith("/dashboard/consultant") || location.pathname.startsWith("/dashboard/agent")) return children;
     return <Navigate to="/onboarding/hotel" replace />;
   }
 

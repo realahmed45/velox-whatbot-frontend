@@ -24,12 +24,11 @@ function Reveal({ children, delay = 0, className = "" }) {
 const QUICK = [
   { to: "/docs#connect", Icon: CalendarSync, title: "Connect your booking sites", body: "Link Booking.com, Airbnb, Trip.com and Expedia so rooms, rates and availability sync on one calendar." },
   { to: "/docs#train", Icon: Bot, title: "Train your AI", body: "Answer the must-have questions about your hotel so the AI can reply to guests on its own, 24/7." },
-  { to: "/docs#get-listed", Icon: Rocket, title: "Get listed", body: "New to booking sites? Prepare everything Booking.com and Airbnb ask for, or have our team do it with you." },
 ];
 
 const TOPICS = [
   { title: "Getting started", items: [["What is Botlify", "overview"], ["Quick start", "quickstart"], ["Plans and billing", "plans"], ["Property and rooms", "property"]] },
-  { title: "Booking sites", items: [["Connecting Booking.com, Airbnb, Trip.com, Expedia", "connect"], ["Get listed (new hotels)", "get-listed"], ["Calendar and bookings", "calendar"]] },
+  { title: "Booking sites", items: [["Connecting Booking.com, Airbnb, Trip.com, Expedia", "connect"], ["Calendar and bookings", "calendar"]] },
   { title: "Your AI", items: [["Train your AI", "train"], ["Guest messages", "messages"], ["When the AI hands over to you", "messages"]] },
   { title: "Account", items: [["Team and logins", "team"], ["Billing and invoices", "plans"], ["Support", "support"]] },
 ];
