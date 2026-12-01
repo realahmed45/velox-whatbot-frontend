@@ -7,6 +7,8 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import BrandSpinner from "@/components/ui/BrandSpinner";
 import { ConfirmProvider } from "@/components/ui/ConfirmDialog";
 import ConnectChannelGate from "@/components/ConnectChannelGate";
+import Seo, { HOME_JSONLD } from "@/components/Seo";
+import { PAGE_SEO, SEO_PAGES } from "@/data/seoPages";
 import { FEATURES } from "@/config/features";
 import RequireOnboarding from "@/components/RequireOnboarding";
 import RequirePermission from "@/components/RequirePermission";
@@ -113,6 +115,7 @@ const PrivacyPage = lazyWithRetry(() => import("@/pages/PrivacyPage"));
 const TermsPage = lazyWithRetry(() => import("@/pages/TermsPage"));
 const ContactPage = lazyWithRetry(() => import("@/pages/ContactPage"));
 const HelpPage = lazyWithRetry(() => import("@/pages/HelpPage"));
+const SeoLandingPage = lazyWithRetry(() => import("@/pages/seo/SeoLandingPage"));
 const NotFoundPage = lazyWithRetry(() => import("@/pages/NotFoundPage"));
 
 const ProtectedRoute = ({ children }) => {
@@ -130,6 +133,17 @@ const GuestRoute = ({ children }) => {
   }
   return <Navigate to="/dashboard" replace />;
 };
+
+/** Wraps a hand-built public page with its SEO head tags (src/data/seoPages.js). */
+function WithSeo({ path, jsonLd, children }) {
+  const m = PAGE_SEO[path] || {};
+  return (
+    <>
+      <Seo title={m.title} description={m.description} path={path} jsonLd={jsonLd} />
+      {children}
+    </>
+  );
+}
 
 export default function App() {
   return (
@@ -151,7 +165,7 @@ export default function App() {
           <Suspense fallback={<BrandSpinner />}>
             <Routes>
               {/* Public marketing */}
-              <Route path="/" element={<LandingPage />} />
+              <Route path="/" element={<WithSeo path="/" jsonLd={HOME_JSONLD}><LandingPage /></WithSeo>} />
               {/* Admin panel — self-contained auth, no user session */}
               <Route path="/admin" element={<AdminPage />} />
               {/* Team-invite landing (self-redirects to login if needed) */}
@@ -161,20 +175,19 @@ export default function App() {
               <Route path="/book/:slug" element={<PublicBookingPage />} />
               <Route path="/pay/:result" element={<PayResultPage />} />
               <Route element={<MarketingLayout />}>
-                <Route path="/pricing" element={<PricingPage />} />
-                <Route path="/consultants" element={<ConsultantsLandingPage />} />
-                <Route path="/guide" element={<GuidePage />} />
-                <Route path="/docs" element={<DocsPage />} />
-                {/* Legacy pre-pivot features page — send visitors to the current
-                    platform section instead. */}
-                <Route
-                  path="/features"
-                  element={<Navigate to="/#platform" replace />}
-                />
-                <Route path="/help" element={<HelpPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/privacy" element={<PrivacyPage />} />
-                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/pricing" element={<WithSeo path="/pricing"><PricingPage /></WithSeo>} />
+                <Route path="/consultants" element={<WithSeo path="/consultants"><ConsultantsLandingPage /></WithSeo>} />
+                <Route path="/guide" element={<WithSeo path="/guide"><GuidePage /></WithSeo>} />
+                <Route path="/docs" element={<WithSeo path="/docs"><DocsPage /></WithSeo>} />
+                <Route path="/help" element={<WithSeo path="/help"><HelpPage /></WithSeo>} />
+                <Route path="/contact" element={<WithSeo path="/contact"><ContactPage /></WithSeo>} />
+                <Route path="/privacy" element={<WithSeo path="/privacy"><PrivacyPage /></WithSeo>} />
+                <Route path="/terms" element={<WithSeo path="/terms"><TermsPage /></WithSeo>} />
+                {/* SEO landing pages (incl. /features), all data-driven:
+                    src/data/seoPages.js → src/pages/seo/SeoLandingPage.jsx */}
+                {SEO_PAGES.map((pg) => (
+                  <Route key={pg.path} path={pg.path} element={<SeoLandingPage path={pg.path} />} />
+                ))}
               </Route>
 
               {/* Guest Routes (auth) */}
