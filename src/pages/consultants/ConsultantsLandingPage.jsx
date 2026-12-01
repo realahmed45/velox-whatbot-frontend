@@ -1,74 +1,88 @@
 /**
  * Public consultant program page — /consultants
- * Marketing pitch for door-to-door consultants who refer hotels to Botlify
- * for a 20% revenue share over 12 months.
+ * Consultants sign hotels up to Botlify and earn 20% of what Botlify earns
+ * from each hotel for 12 months, paid manually by bank transfer every month.
  */
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Banknote, Building2, Check, ClipboardList, HandCoins, KeyRound } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
-import {
-  ArrowRight,
-  Banknote,
-  Building2,
-  Check,
-  ClipboardList,
-  HandCoins,
-  KeyRound,
-  TrendingUp,
-} from "lucide-react";
-import { Aurora, Magnetic, NumberTicker, Reveal, Spotlight, Tilt } from "@/components/fx";
+
+function Reveal({ children, delay = 0, className = "" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const STEPS = [
+  { Icon: ClipboardList, title: "Apply", body: "Sign up and fill in a short application. We review it within a day or two." },
+  { Icon: KeyRound, title: "Get your code", body: "You get a personal referral code and link. Hotels enter the code during setup, or sign up from your link." },
+  { Icon: Building2, title: "Sign hotels", body: "Show hotels Booking.com, Airbnb, Trip.com and Expedia on one calendar, with an AI that answers every guest." },
+  { Icon: Banknote, title: "Get paid monthly", body: "20% of what Botlify earns from each of your hotels, for 12 months, sent to your bank account every month." },
+];
+
+const PLANS = [
+  { name: "Starter", price: 49 },
+  { name: "Pro", price: 89 },
+  { name: "Business", price: 139 },
+];
+
+const FAQ = [
+  ["How much can I earn?", "20% of the subscription each of your hotels pays Botlify, for 12 months from the day they sign up. There's no cap on the number of hotels."],
+  ["How and when am I paid?", "Every month, the Botlify team sends your earnings by bank transfer to the account you add in your consultant dashboard."],
+  ["How do hotels get linked to me?", "They enter your code during setup, or sign up from your personal link. Each hotel and its payments show in your dashboard."],
+  ["Does it cost anything to join?", "No. There's no fee and no minimum."],
+];
 
 export default function ConsultantsLandingPage() {
   const token = useAuthStore((s) => s.token);
-  const cta = token
-    ? "/dashboard/consultant"
-    : "/register?redirect=/dashboard/consultant";
+  const cta = token ? "/dashboard/consultant" : "/register?redirect=/dashboard/consultant";
+  const [plan, setPlan] = useState(1);
+  const [hotels, setHotels] = useState(10);
+  const monthly = Math.round(PLANS[plan].price * 0.2 * hotels * 100) / 100;
 
   return (
-    <div className="relative isolate overflow-hidden bg-canvas text-ink-950">
-      <Aurora />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[90vh] bg-dot-grid mask-fade-b opacity-50" />
-
+    <div className="bg-white font-geist text-ink-950">
       {/* Hero */}
-      <section className="relative">
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center">
+      <section className="relative overflow-hidden border-b border-ink-200 bg-offwhite">
+        <div aria-hidden className="absolute left-1/2 top-[-260px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.18),transparent)]" />
+        <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-28">
           <Reveal>
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white ring-1 ring-ink-900/[0.08] shadow-sm text-xs font-semibold text-ink-700">
-              <HandCoins className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} /> Botlify Consultant Program
+            <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700 shadow-sm">
+              <HandCoins className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> Botlify Consultant Program
             </span>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="mt-6 font-display text-[2.6rem] sm:text-6xl md:text-7xl font-semibold tracking-[-0.05em] leading-[0.98]">
-              Earn <span className="text-sunset">20% of Botlify's revenue</span>{" "}
-              from every hotel you{" "}
-              <span className="font-serif italic font-normal tracking-[-0.02em]">sign.</span>
+            <h1 className="mx-auto mt-6 max-w-4xl text-[44px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[68px]">
+              Earn <span className="text-brand-500">20%</span> of what every hotel you sign pays Botlify.
             </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mt-6 text-base sm:text-lg text-ink-600 max-w-2xl mx-auto leading-relaxed">
-              For 12 full months, on everything — subscriptions and booking
-              commissions. Walk into hotels, show them Booking.com, Airbnb and Expedia
-              synced on one calendar with an AI that answers every guest message,
-              and get paid monthly for every one that signs up with your code.
+            <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-600">
+              For 12 full months per hotel. Walk into hotels, show them their booking sites synced on one calendar and an AI that
+              answers every guest, and get paid every month for each one that signs up with your code.
             </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Magnetic strength={0.3}>
-                <Link to={cta} className="group btn-primary px-7 py-4 text-[15px]">
-                  Become a consultant{" "}
-                  <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:translate-x-1" />
-                </Link>
-              </Magnetic>
-              <Link to="/pricing" className="btn-secondary px-7 py-4 text-[15px]">
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link
+                to={cta}
+                className="group inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand shadow-[0_12px_30px_-12px_rgba(255,90,31,0.9)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
+              >
+                Become a consultant <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              <Link to="/pricing" className="inline-flex h-12 items-center rounded-[10px] border border-ink-200 bg-white px-6 text-[15px] font-semibold text-ink-950 transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
                 See what hotels pay
               </Link>
             </div>
-          </Reveal>
-          <Reveal delay={0.24}>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-500">
-              {["No cost to join", "Paid monthly to your bank", "Unlimited hotels"].map((t) => (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-ink-500">
+              {["No cost to join", "Paid monthly by bank transfer", "Unlimited hotels"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-brand-600" strokeWidth={2.2} /> {t}
+                  <Check className="h-4 w-4 text-brand-600" strokeWidth={2.5} /> {t}
                 </span>
               ))}
             </div>
@@ -76,169 +90,109 @@ export default function ConsultantsLandingPage() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="relative py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-2xl mx-auto">
-            <Reveal>
-              <span className="inline-block px-3 py-1 rounded-full bg-white ring-1 ring-ink-900/[0.08] text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">
-                How it works
-              </span>
+      {/* Steps */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <Reveal className="max-w-2xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">How it works</p>
+          <h2 className="mt-3 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[46px]">Four steps to your first payout.</h2>
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ Icon, title, body }, i) => (
+            <Reveal key={title} delay={i * 0.06}>
+              <div className="group h-full rounded-2xl border border-ink-200 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)]">
+                <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:-rotate-6">
+                  <Icon className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-400">Step {i + 1}</p>
+                <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.02em]">{title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink-600">{body}</p>
+              </div>
             </Reveal>
-            <Reveal delay={0.06}>
-              <h2 className="mt-4 font-display text-3xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.02]">
-                Four steps to your first{" "}
-                <span className="font-serif italic font-normal">payout.</span>
-              </h2>
-            </Reveal>
-          </div>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                icon: ClipboardList,
-                title: "1 · Apply",
-                desc: "Sign up and fill in a short application — approved within a day or two.",
-              },
-              {
-                icon: KeyRound,
-                title: "2 · Get your code",
-                desc: "You receive a personal referral code that's yours forever.",
-              },
-              {
-                icon: Building2,
-                title: "3 · Sign hotels",
-                desc: "Visit hotels, demo the channel sync and AI guest replies, and have them enter your code at sign-up.",
-              },
-              {
-                icon: Banknote,
-                title: "4 · Get paid monthly",
-                desc: "20% of everything Botlify earns from your hotels, for 12 months each.",
-              },
-            ].map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <Reveal key={s.title} delay={i * 0.07} className="h-full">
-                  <Spotlight className="card group h-full p-6 transition-transform duration-500 ease-spring hover:-translate-y-1">
-                    <div className="w-11 h-11 rounded-xl bg-sunset-soft text-brand-600 flex items-center justify-center mb-5 transition-all duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-8deg] group-hover:bg-sunset group-hover:text-onbrand">
-                      <Icon className="w-5 h-5" strokeWidth={1.8} />
-                    </div>
-                    <p className="font-display font-semibold tracking-[-0.02em] text-ink-950">{s.title}</p>
-                    <p className="text-sm text-ink-500 mt-1.5 leading-relaxed">
-                      {s.desc}
-                    </p>
-                  </Spotlight>
-                </Reveal>
-              );
-            })}
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Earnings example */}
-      <section className="relative py-16 sm:py-24 border-y border-ink-900/[0.06] bg-white/60">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div>
-              <Reveal>
-                <span className="inline-block px-3 py-1 rounded-full bg-white ring-1 ring-ink-900/[0.08] text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">
-                  Your earnings
-                </span>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="mt-4 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.04em]">
-                  It adds up —{" "}
-                  <span className="font-serif italic font-normal">fast.</span>
-                </h2>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="mt-3 text-ink-600 leading-relaxed">
-                  Hotels pay a monthly subscription plus a 10% commission on
-                  bookings the AI closes. You get 20% of all of it. Sign a few
-                  hotels a month and your share keeps stacking for a year per
-                  hotel.
-                </p>
-              </Reveal>
-              <ul className="mt-6 space-y-2.5">
-                {[
-                  "20% of subscription revenue",
-                  "20% of Botlify's booking commissions",
-                  "12 months per hotel, from the day they sign",
-                  "Track everything live in your dashboard",
-                ].map((p, i) => (
-                  <Reveal as="li" key={p} delay={0.12 + i * 0.05} y={12}>
-                    <span className="flex items-center gap-2.5 text-sm font-medium text-ink-800">
-                      <span className="w-5 h-5 rounded-full bg-emerald-500/10 ring-1 ring-emerald-500/20 text-emerald-600 flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3" strokeWidth={2.6} />
-                      </span>
-                      {p}
-                    </span>
-                  </Reveal>
+      {/* Earnings calculator */}
+      <section className="border-y border-ink-200 bg-offwhite py-20 sm:py-24">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
+          <Reveal>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">Your earnings</p>
+            <h2 className="mt-3 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[42px]">Work it out yourself.</h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
+              Hotels pay Botlify a flat monthly plan: Starter $49, Pro $89 or Business $139. You earn 20% of it, for 12 months per
+              hotel. Pick a plan and a number of hotels.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-[0_24px_48px_-32px_rgba(10,10,10,0.3)]">
+              <div className="flex gap-2" role="radiogroup" aria-label="Hotel plan">
+                {PLANS.map((p, i) => (
+                  <button
+                    key={p.name}
+                    type="button"
+                    role="radio"
+                    aria-checked={plan === i}
+                    onClick={() => setPlan(i)}
+                    className={`min-h-[44px] flex-1 rounded-[10px] border text-[14px] font-semibold transition-colors ${
+                      plan === i ? "border-brand-500 bg-brand-500 text-onbrand" : "border-ink-200 text-ink-700 hover:border-ink-400"
+                    }`}
+                  >
+                    {p.name} · ${p.price}
+                  </button>
                 ))}
-              </ul>
-            </div>
-            <Reveal delay={0.1}>
-              <Tilt max={6} className="rounded-2xl">
-                <div className="card p-6 sm:p-7">
-                  <div className="flex items-center gap-2 text-ink-500 text-[11px] font-semibold uppercase tracking-[0.12em] mb-5">
-                    <TrendingUp className="w-4 h-4 text-brand-600 shrink-0" strokeWidth={1.8} /> Example · 10 hotels on the
-                    $49 plan
-                  </div>
-                  <div className="mb-5">
-                    <p className="font-display text-5xl font-semibold tracking-[-0.04em] text-sunset inline-block">
-                      <NumberTicker value={98} prefix="$" />
-                    </p>
-                    <p className="text-xs text-ink-500 mt-1">your share, every month</p>
-                  </div>
-                  {[
-                    ["Subscriptions", "10 × $49 = $490/mo"],
-                    ["Your 20% share", "$98 every month"],
-                    ["+ booking commissions", "20% of those too"],
-                  ].map(([l, v]) => (
-                    <div
-                      key={l}
-                      className="flex items-center justify-between gap-3 py-3 border-b border-ink-900/[0.06] last:border-0 text-sm"
-                    >
-                      <span className="text-ink-500">{l}</span>
-                      <span className="font-semibold text-ink-950 tabular-nums text-right">{v}</span>
-                    </div>
-                  ))}
-                  <p className="mt-4 text-[11px] text-ink-400">
-                    Illustrative example — your earnings depend on the hotels you
-                    sign and their booking volume.
+              </div>
+              <label className="mt-6 block text-[14px] font-medium text-ink-700" htmlFor="hotels">
+                Hotels signed: <b className="text-ink-950">{hotels}</b>
+              </label>
+              <input id="hotels" type="range" min={1} max={50} value={hotels} onChange={(e) => setHotels(Number(e.target.value))} className="mt-2 w-full accent-[#FF5A1F]" />
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-ink-200 pt-5">
+                <div>
+                  <p className="text-[13px] text-ink-500">Per month</p>
+                  <p className="text-[32px] font-semibold tracking-[-0.04em] tabular-nums">${monthly.toLocaleString("en-US", { maximumFractionDigits: 2 })}</p>
+                </div>
+                <div>
+                  <p className="text-[13px] text-ink-500">Over 12 months</p>
+                  <p className="text-[32px] font-semibold tracking-[-0.04em] text-brand-600 tabular-nums">
+                    ${(monthly * 12).toLocaleString("en-US", { maximumFractionDigits: 0 })}
                   </p>
                 </div>
-              </Tilt>
-            </Reveal>
-          </div>
+              </div>
+              <p className="mt-3 text-[12px] text-ink-500">An example based on monthly plans. Your dashboard shows your real earnings.</p>
+            </div>
+          </Reveal>
         </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+        <Reveal>
+          <h2 className="text-[30px] font-semibold tracking-[-0.04em]">Questions</h2>
+          <div className="mt-6 divide-y divide-ink-200 border-y border-ink-200">
+            {FAQ.map(([q, a]) => (
+              <div key={q} className="py-5">
+                <h3 className="text-[16px] font-semibold">{q}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-600">{a}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* CTA */}
-      <section className="relative py-20 sm:py-28">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <Reveal>
-            <h2 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.05em] leading-[0.98]">
-              Know hotels?{" "}
-              <span className="font-serif italic font-normal text-sunset pr-1">Start earning.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <p className="mt-4 text-ink-600">
-              Create your account, apply in two minutes, and get your referral
-              code.
-            </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="mt-8 flex justify-center">
-              <Magnetic strength={0.3}>
-                <Link to={cta} className="group btn-primary px-8 py-4 text-[15px]">
-                  Become a consultant{" "}
-                  <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:translate-x-1" />
-                </Link>
-              </Magnetic>
-            </div>
-          </Reveal>
-        </div>
+      <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-8 py-14 text-center text-white">
+            <div aria-hidden className="absolute -top-24 left-1/2 h-60 w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.35),transparent)]" />
+            <h2 className="relative text-[30px] font-semibold tracking-[-0.04em] sm:text-[38px]">Start earning this month.</h2>
+            <p className="relative mt-2 text-white/65">No cost to join. Paid every month.</p>
+            <Link
+              to={cta}
+              className="relative mt-7 inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
+            >
+              Become a consultant <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

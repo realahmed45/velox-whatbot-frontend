@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Search, BookOpen, ArrowRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Aurora, Magnetic, Reveal } from "@/components/fx";
+import { Magnetic, Reveal } from "@/components/fx";
 import { DOC_GROUPS } from "./docsContent";
 
 /* Flatten sections for search + lookup. */
@@ -83,7 +83,7 @@ function Block({ b }) {
       <ul className="space-y-2 my-1">
         {b.list.map((li, i) => (
           <li key={i} className="flex gap-2.5 text-ink-600 leading-relaxed">
-            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-sunset shrink-0" />
+            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0" />
             <span>
               <RichText text={li} />
             </span>
@@ -96,7 +96,7 @@ function Block({ b }) {
       <ol className="space-y-2.5 my-1">
         {b.steps.map((st, i) => (
           <li key={i} className="flex gap-3 text-ink-600 leading-relaxed">
-            <span className="shrink-0 w-6 h-6 rounded-full bg-sunset text-onbrand text-xs font-bold grid place-items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] tabular-nums">
+            <span className="shrink-0 w-6 h-6 rounded-full bg-brand-500 text-onbrand text-xs font-bold grid place-items-center tabular-nums">
               {i + 1}
             </span>
             <span className="pt-0.5">
@@ -116,13 +116,13 @@ function Block({ b }) {
     );
   if (b.code)
     return (
-      <div className="my-2 rounded-xl bg-night-950 ring-1 ring-ink-900/10 text-white/85 font-mono text-[13px] px-4 py-3 overflow-x-auto">
+      <div className="my-2 rounded-xl border border-ink-200 bg-ink-50 text-ink-800 font-mono text-[13px] px-4 py-3 overflow-x-auto">
         {b.code}
       </div>
     );
   if (b.table)
     return (
-      <div className="my-3 overflow-x-auto rounded-xl ring-1 ring-ink-900/[0.08] bg-white">
+      <div className="my-3 overflow-x-auto rounded-2xl border border-ink-200 bg-white">
         <table className="w-full text-sm border-collapse">
           <thead>
             <tr className="bg-ink-900/[0.03] text-left">
@@ -228,7 +228,7 @@ export default function DocsPage() {
                       className="absolute inset-0 -z-10 rounded-lg bg-white shadow-[0_1px_2px_rgb(var(--ink-950)/0.08),0_4px_12px_-4px_rgb(var(--ink-950)/0.12),inset_0_1px_0_#fff]"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     >
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-sunset" />
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-brand-500" />
                     </motion.span>
                   )}
                   <span className="relative">{s.title}</span>
@@ -241,24 +241,21 @@ export default function DocsPage() {
     ));
 
   return (
-    <div className="bg-canvas text-ink-900">
+    <div className="bg-white font-geist text-ink-900">
       {/* Header band */}
-      <div className="relative isolate overflow-hidden border-b border-ink-900/[0.06]">
-        <Aurora />
-        <div className="absolute inset-0 -z-10 bg-dot-grid mask-fade-b opacity-60" aria-hidden />
+      <div className="relative isolate overflow-hidden border-b border-ink-200 bg-offwhite">
+        <div aria-hidden className="absolute left-1/2 top-[-260px] -z-10 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.16),transparent)]" />
         <Reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12 sm:pt-24 sm:pb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-600 bg-white ring-1 ring-ink-900/[0.08] shadow-sm px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 bg-white border border-ink-200 shadow-sm px-3 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5 text-brand-600" strokeWidth={1.8} /> Documentation
           </span>
-          <h1 className="mt-5 font-display text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1] text-ink-950">
-            Everything you need to{" "}
-            <span className="font-serif italic font-normal text-sunset">run</span>{" "}
-            Botlify.
+          <h1 className="mt-5 text-[40px] sm:text-[60px] font-semibold tracking-[-0.045em] leading-[1] text-ink-950">
+            Everything you need to <span className="text-brand-500">run</span> Botlify.
           </h1>
           <p className="mt-4 text-ink-600 max-w-2xl sm:text-lg">
-            Botlify is the AI channel manager for hotels. Set up your property,
-            connect Booking.com, Airbnb, Expedia and WhatsApp, and teach the AI that
-            answers your guests — step by step. Search below or browse the sidebar.
+            Set up your hotel, connect Booking.com, Airbnb, Trip.com and Expedia,
+            and teach the AI that answers your guests, step by step. Search below
+            or browse the sidebar.
           </p>
           <div className="group mt-7 relative max-w-lg">
             <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 z-10 -translate-y-1/2 transition-transform duration-500 ease-spring group-focus-within:rotate-[-12deg] group-focus-within:scale-110 group-focus-within:text-brand-600" />
@@ -286,7 +283,7 @@ export default function DocsPage() {
         {/* Mobile nav toggle */}
         <button
           onClick={() => setNavOpen((v) => !v)}
-          className="lg:hidden fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_-8px_rgb(var(--brand-600)/0.6)] grid place-items-center transition-transform duration-300 ease-spring hover:scale-110 active:scale-95"
+          className="lg:hidden fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-brand-500 text-onbrand shadow-[0_12px_30px_-8px_rgba(255,90,31,0.7)] grid place-items-center transition-transform duration-300 hover:scale-105 active:scale-95"
           aria-label="Table of contents"
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -311,7 +308,7 @@ export default function DocsPage() {
               exit={{ opacity: 0 }}
             >
               <motion.div
-                className="glass-strong absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] p-5 overflow-y-auto"
+                className="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] border-l border-ink-200 bg-white p-5 overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
                 initial={{ x: "100%" }}
                 animate={{ x: 0 }}
@@ -329,8 +326,7 @@ export default function DocsPage() {
           {visibleSections.length === 0 && (
             <div className="relative text-center py-20">
               <div className="relative mx-auto mb-5 h-14 w-14">
-                <div className="absolute inset-0 rounded-full bg-sunset opacity-20 blur-2xl" />
-                <div className="relative h-14 w-14 rounded-2xl grid place-items-center bg-white ring-1 ring-ink-900/[0.08]">
+                <div className="relative h-14 w-14 rounded-2xl grid place-items-center bg-brand-50 border border-brand-200">
                   <Search className="h-6 w-6 text-brand-600" strokeWidth={1.8} />
                 </div>
               </div>
@@ -345,7 +341,7 @@ export default function DocsPage() {
               className="scroll-mt-24 mb-14 pb-14 border-b border-ink-900/[0.06] last:border-0"
             >
               <Reveal y={16}>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink-950">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.035em] text-ink-950">
                   {s.title}
                 </h2>
                 {s.summary && (
@@ -363,19 +359,19 @@ export default function DocsPage() {
           {/* CTA footer */}
           {!q && (
             <Reveal>
-              <div className="card relative overflow-hidden p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-sunset opacity-15 blur-3xl" aria-hidden />
+              <div className="relative overflow-hidden rounded-2xl bg-ink-950 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.35),transparent)]" aria-hidden />
                 <div className="relative">
-                  <p className="font-display font-semibold text-xl tracking-[-0.02em] text-ink-950">
+                  <p className="font-semibold text-xl tracking-[-0.03em] text-white">
                     Ready to stop answering guests by hand?
                   </p>
-                  <p className="text-ink-600 text-sm">
-                    Start your 3-day free trial — live in minutes.
+                  <p className="text-white/65 text-sm">
+                    Start your 3-day free trial. Live in about ten minutes.
                   </p>
                 </div>
                 <Magnetic className="relative shrink-0">
-                  <Link to="/register" className="btn-primary">
-                    Start free <ArrowRight className="w-4 h-4" />
+                  <Link to="/register" className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-brand-500 px-5 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">
+                    Start free trial <ArrowRight className="w-4 h-4" />
                   </Link>
                 </Magnetic>
               </div>

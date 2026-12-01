@@ -1,141 +1,110 @@
 /**
- * Botlify Contact Page
- * Professional contact page with email and support info
+ * Contact — email support, help center and a short FAQ, in the white-first
+ * design. Rendered inside MarketingLayout (shared header/footer).
  */
-import { Mail, MessageSquare, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Aurora, Magnetic, Reveal, Spotlight } from "@/components/fx";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, BookOpen, Mail } from "lucide-react";
+
+function Reveal({ children, delay = 0, className = "" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+const CARD =
+  "group block h-full rounded-2xl border border-ink-200 bg-white p-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-30px_rgba(10,10,10,0.3)] active:scale-[0.99]";
+
+const FAQ = [
+  ["How quickly will I get a reply?", "We usually reply within one working day, Monday to Friday."],
+  ["What should I include in my email?", "Your account email, your hotel's name, and a short description of the question. Screenshots help if something looks wrong."],
+  ["Can you help me get onto Booking.com or Airbnb?", "Yes. Use Get listed in your dashboard to do it step by step, or ask us and our team will set it up with you."],
+  ["Can I request a feature?", "Please do. Email us what you need and why; every request is read."],
+];
 
 export default function ContactPage() {
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-canvas text-ink-950">
-      <Aurora />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[70vh] bg-dot-grid mask-fade-b opacity-50" />
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
-        {/* Header */}
-        <div className="text-center mb-14">
+    <div className="bg-white font-geist text-ink-950">
+      <section className="relative overflow-hidden border-b border-ink-200 bg-offwhite">
+        <div aria-hidden className="absolute left-1/2 top-[-240px] h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.16),transparent)]" />
+        <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24">
           <Reveal>
-            <h1 className="font-display text-5xl sm:text-7xl font-semibold tracking-[-0.05em] leading-[0.95] text-ink-950 mb-5">
-              Get in{" "}
-              <span className="font-serif italic font-normal tracking-[-0.02em] text-sunset pr-1">
-                Touch
-              </span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="text-base sm:text-lg text-ink-600 max-w-2xl mx-auto leading-relaxed">
-              Questions about connecting Booking.com, Airbnb, Expedia or WhatsApp? Need help?
-              We're here for you. Reach out and we'll get back to you as soon as possible.
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">Contact</p>
+            <h1 className="mt-3 text-[44px] font-semibold leading-[1] tracking-[-0.045em] sm:text-[64px]">Talk to a human.</h1>
+            <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-600">
+              Questions about plans, connecting Booking.com, Airbnb, Trip.com or Expedia, or getting your hotel listed? We're
+              happy to help.
             </p>
           </Reveal>
         </div>
+      </section>
 
-        {/* Contact Options */}
-        <div className="grid md:grid-cols-2 gap-5 mb-12">
-          {/* Email */}
-          <Reveal delay={0.1} className="h-full">
-            <Spotlight
-              as="a"
-              href="mailto:contactus@botlify.site"
-              className="card group block h-full p-7 sm:p-8 transition-transform duration-500 ease-spring hover:-translate-y-1 active:scale-[0.98]"
-            >
-              <div className="flex items-start gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset text-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-10px_rgb(var(--brand-600)/0.6)] transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
-                  <Mail className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-ink-950 mb-1.5">
-                    Email Us
-                  </h3>
-                  <p className="text-sm text-ink-600 mb-3">
-                    Send us an email and we'll respond within 24 hours.
-                  </p>
-                  <p className="inline-flex items-center gap-1 break-all text-sm font-semibold text-brand-600">
-                    contactus@botlify.site
-                    <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </p>
-                </div>
-              </div>
-            </Spotlight>
+      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="grid gap-5 md:grid-cols-2">
+          <Reveal>
+            <a href="mailto:contactus@botlify.site" className={CARD}>
+              <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-brand-500 text-onbrand transition-transform duration-300 group-hover:-rotate-6">
+                <Mail className="h-5 w-5" strokeWidth={1.9} />
+              </span>
+              <h2 className="mt-5 text-[19px] font-semibold tracking-[-0.02em]">Email us</h2>
+              <p className="mt-1.5 text-[15px] text-ink-600">We reply within one working day.</p>
+              <p className="mt-4 inline-flex items-center gap-1 break-all text-[15px] font-semibold text-brand-600">
+                contactus@botlify.site
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </p>
+            </a>
           </Reveal>
-
-          {/* Help Center */}
-          <Reveal delay={0.16} className="h-full">
-            <Spotlight
-              as={Link}
-              to="/help"
-              className="card group block h-full p-7 sm:p-8 transition-transform duration-500 ease-spring hover:-translate-y-1 active:scale-[0.98]"
-            >
-              <div className="flex items-start gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunset-soft text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-10deg]">
-                  <MessageSquare className="w-5 h-5" strokeWidth={1.8} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-ink-950 mb-1.5">
-                    Help Center
-                  </h3>
-                  <p className="text-sm text-ink-600 mb-3">
-                    Browse our guides and tutorials to get started quickly.
-                  </p>
-                  <p className="inline-flex items-center gap-1 text-sm font-semibold text-ink-800">
-                    Visit Help Center{" "}
-                    <span className="transition-transform duration-500 ease-spring group-hover:translate-x-1">→</span>
-                  </p>
-                </div>
-              </div>
-            </Spotlight>
+          <Reveal delay={0.06}>
+            <Link to="/help" className={CARD}>
+              <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-brand-50 text-brand-600 transition-transform duration-300 group-hover:-rotate-6">
+                <BookOpen className="h-5 w-5" strokeWidth={1.9} />
+              </span>
+              <h2 className="mt-5 text-[19px] font-semibold tracking-[-0.02em]">Help center</h2>
+              <p className="mt-1.5 text-[15px] text-ink-600">Guides for setup, booking sites and training your AI.</p>
+              <p className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold text-ink-900">
+                Visit the help center <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </p>
+            </Link>
           </Reveal>
         </div>
 
-        {/* FAQ Section */}
-        <Reveal>
-          <div className="card p-6 sm:p-9">
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink-950 mb-7">
-              Frequently Asked{" "}
-              <span className="font-serif italic font-normal">Questions</span>
-            </h2>
-
-            <div className="divide-y divide-ink-900/[0.06]">
-              {[
-                [
-                  "How quickly will I get a response?",
-                  "We typically respond to all inquiries within 24 hours during business days (Monday-Friday).",
-                ],
-                [
-                  "What information should I include in my email?",
-                  "Please include your workspace email, a detailed description of your issue or question, and any relevant screenshots if applicable.",
-                ],
-                [
-                  "Do you offer phone support?",
-                  "Currently, we provide support via email. This allows us to give you detailed, documented responses and serve you better.",
-                ],
-                [
-                  "Can I request a new feature?",
-                  "Absolutely! We love hearing from our users. Email us your feature request and we'll review it for our product roadmap.",
-                ],
-              ].map(([q, a]) => (
-                <div key={q} className="py-5 first:pt-0 last:pb-0">
-                  <h3 className="font-semibold text-ink-950 mb-1.5">{q}</h3>
-                  <p className="text-[15px] text-ink-600 leading-relaxed">{a}</p>
-                </div>
-              ))}
-            </div>
+        <Reveal className="mt-14">
+          <h2 className="text-[30px] font-semibold tracking-[-0.04em]">Common questions</h2>
+          <div className="mt-6 divide-y divide-ink-200 border-y border-ink-200">
+            {FAQ.map(([q, a]) => (
+              <div key={q} className="py-5">
+                <h3 className="text-[16px] font-semibold">{q}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink-600">{a}</p>
+              </div>
+            ))}
           </div>
         </Reveal>
+      </section>
 
-        {/* CTA */}
+      <section className="mx-auto max-w-4xl px-4 pb-20 sm:px-6">
         <Reveal>
-          <div className="text-center mt-14">
-            <p className="text-ink-600 mb-5">Ready to let Botlify answer your guests on every OTA and WhatsApp?</p>
-            <Magnetic strength={0.3}>
-              <Link to="/register" className="group btn-primary px-8 py-3.5 text-[15px]">
-                Get Started Free
-                <ArrowRight className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:translate-x-1" />
-              </Link>
-            </Magnetic>
+          <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-8 py-12 text-center text-white">
+            <div aria-hidden className="absolute -top-24 left-1/2 h-60 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.35),transparent)]" />
+            <h2 className="relative text-[30px] font-semibold tracking-[-0.04em]">Let your AI answer guests tonight.</h2>
+            <p className="relative mt-2 text-white/65">3-day free trial. No booking fees.</p>
+            <Link
+              to="/register"
+              className="relative mt-7 inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand-500 px-6 text-[15px] font-semibold text-onbrand transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]"
+            >
+              Start free trial <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </Reveal>
-      </div>
+      </section>
     </div>
   );
 }

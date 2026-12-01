@@ -8,19 +8,19 @@ const SECTIONS = [
   },
   {
     h: "Description of Service",
-    p: "Botlify is a channel manager for hotels and other accommodation businesses: it syncs rooms, rates and availability across the online travel agencies you connect (such as Booking.com, Airbnb and Expedia) and lets you automate replies to your guests' messages in those platforms' messaging inboxes and on WhatsApp — auto-replies, drip sequences, broadcasts, and AI-assisted responses. Botlify connects to online travel agencies through a third-party connectivity partner and to WhatsApp through Meta's WhatsApp Business API via a third-party messaging provider, and is not affiliated with, endorsed by, or operated by Booking.com, Airbnb, Expedia, WhatsApp or Meta.",
+    p: "Botlify is an AI channel manager for hotels and other accommodation businesses. It syncs rooms, rates and availability across the online travel agencies you connect (Booking.com, Airbnb, Trip.com and Expedia), brings their reservations onto one calendar, and answers your guests' messages inside those platforms' inboxes with AI. It also helps new properties prepare listings for booking sites (Get listed). Botlify is not affiliated with or endorsed by any online travel agency.",
   },
   {
     h: "Account Requirements",
-    p: "You must be at least 16 years old and provide accurate registration details. To use the channel and messaging features you need an account with each online travel agency you connect and/or a WhatsApp Business number, which you authorize us to access on your behalf. You are responsible for keeping your login credentials secure and for all activity under your account and that of any team members you invite.",
+    p: "You must be at least 16 years old and provide accurate registration details. To use channel sync and guest messaging you need an account with each online travel agency you connect, which you authorize us to access on your behalf through our channel connectivity partner. Your accounts with booking sites are always in your own name. You are responsible for keeping your login credentials secure and for all activity under your account and that of any team members you invite.",
   },
   {
     h: "Your Responsibilities",
     p: "You agree to:",
     ul: [
-      "Comply with the terms of service, policies, and guidelines of each connected platform (including Booking.com, Airbnb, Expedia, WhatsApp and Meta) at all times",
-      "Only message people in line with each connected platform's rules (including WhatsApp's 24-hour messaging window) and applicable anti-spam laws",
-      "Obtain any consent required to contact your audience",
+      "Comply with the terms of service, policies, and guidelines of each connected platform (including Booking.com, Airbnb, Trip.com and Expedia) at all times",
+      "Only message guests in line with each connected platform's rules and applicable laws",
+      "Keep the information you give your AI (rooms, prices, policies) accurate and up to date",
       "Keep your account credentials secure and your billing information current",
       "Not circumvent plan limits, rate limits, or other restrictions",
     ],
@@ -38,18 +38,19 @@ const SECTIONS = [
   },
   {
     h: "Plans, Billing & Free Trial",
-    p: "Botlify is a paid subscription service. Both plans start with a 3-day free trial, and a valid payment method is required to begin the trial.",
+    p: "Botlify is a paid subscription service with three plans (Starter, Pro and Business), chosen by the number of rooms. Payments are processed by our merchant of record, Creem. Botlify charges no per-booking fees or commissions.",
     ul: [
-      "Free trial: your chosen plan starts with a 3-day free trial. You must enter valid card details to start it. If you do not cancel before the trial ends, your paid subscription begins automatically and your card is charged.",
-      "Subscriptions renew automatically each billing cycle (monthly or yearly) until you cancel. You can cancel anytime from Plan & Billing; access continues until the end of the paid period.",
+      "Free trial: every plan starts with a 3-day free trial. You must enter valid card details to start it. If you do not cancel before the trial ends, your paid subscription begins automatically and your card is charged.",
+      "Subscriptions renew automatically each billing cycle (monthly or yearly) until you cancel. You can cancel anytime from Settings → Billing; access continues until the end of the paid period.",
+      "Add-ons (such as an extra booking channel on Starter) are billed as their own monthly subscription and can be cancelled separately.",
       "Fees are billed in advance and, except where required by law, are non-refundable for partial periods.",
       "We may change pricing or plan features with reasonable notice; changes apply from your next billing cycle.",
-      "Each plan includes usage limits (such as monthly message volume and team seats). Exceeding a limit may require an upgrade to continue using the affected feature.",
+      "Each plan includes limits (rooms, booking channels and staff logins). Going beyond a limit requires an upgrade or an add-on.",
     ],
   },
   {
     h: "Service Availability",
-    p: "We work to keep Botlify reliable but do not guarantee uninterrupted or error-free service. Features depend on third parties (including the connected online travel agencies, WhatsApp, our connectivity partner and our messaging provider) whose availability and policies are outside our control, and the Service may be unavailable during maintenance or events beyond our control.",
+    p: "We work to keep Botlify reliable but do not guarantee uninterrupted or error-free service. Features depend on third parties (including the connected online travel agencies, our channel connectivity partner and our AI provider) whose availability and policies are outside our control, and the Service may be unavailable during maintenance or events beyond our control. Booking sites decide whether to approve a property listing; Botlify cannot guarantee approval.",
   },
   {
     h: "Intellectual Property",
@@ -75,7 +76,7 @@ export default function TermsPage() {
       icon={FileText}
       eyebrow="Legal · Terms"
       title="Terms of Service"
-      updated="July 26, 2026"
+      updated="December 2, 2026"
       sections={SECTIONS}
     />
   );
