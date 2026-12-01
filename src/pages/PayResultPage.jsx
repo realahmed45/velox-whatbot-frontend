@@ -9,7 +9,7 @@ export default function PayResultPage() {
   const { result } = useParams();
   const ok = result !== "failed";
   return (
-    <div className="min-h-screen grid place-items-center bg-[#FAFAF9] px-4 font-geist">
+    <div className="min-h-screen grid place-items-center bg-offwhite px-4 font-geist">
       <div className="w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-7 text-center">
         {ok ? (
           <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />

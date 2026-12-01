@@ -86,7 +86,7 @@ function AccountRows({ state, close }) {
               onClick={() => doSwitch(a._id, close)}
               className={clsx(
                 "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors",
-                isActive ? "bg-[#FFF1EA]" : "hover:bg-neutral-100",
+                isActive ? "bg-brand-50" : "hover:bg-neutral-100",
               )}
             >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-950 text-xs font-bold text-white">

@@ -12,6 +12,7 @@ import OfflineBanner from "@/components/layout/OfflineBanner";
 import ShortcutsHelp from "@/components/layout/ShortcutsHelp";
 import { useNavItems } from "@/components/layout/navConfig";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import { enterApp, leaveApp } from "@/theme/themes";
 import TrainingReminder from "@/components/TrainingReminder";
 import {
   useNotificationsLive,
@@ -59,6 +60,12 @@ export default function DashboardLayout() {
   const unreadCount = useNotificationStore((s) => s.unreadCount);
   const unreadMessages = useNotificationStore(selectUnreadMessages);
   const badges = useMemo(() => ({ messages: unreadMessages }), [unreadMessages]);
+
+  // The app honours the user's light/dark choice; marketing pages stay light.
+  useEffect(() => {
+    enterApp();
+    return () => leaveApp();
+  }, []);
 
   useEffect(() => {
     if (!activeWorkspace) return;

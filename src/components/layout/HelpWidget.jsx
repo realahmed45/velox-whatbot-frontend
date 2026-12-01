@@ -72,7 +72,7 @@ export default function HelpWidget() {
                   rel="noreferrer"
                   className="card-hover group flex items-center gap-3 rounded-2xl p-3"
                 >
-                  <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+                  <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                     <l.icon className="h-4.5 w-4.5" strokeWidth={1.8} />
                   </div>
                   <div className="min-w-0 flex-1">

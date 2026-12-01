@@ -89,13 +89,13 @@ const money = (amount, currency) =>
     maximumFractionDigits: 2,
   })}`;
 
-/* Premium KPI tile — black hero variant for the money number. */
+/* Premium KPI tile — orange hero variant for the money number. */
 function KpiTile({ icon: Icon, label, hero = false, tone = "brand", children }) {
   return (
     <div
       className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
         hero
-          ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+          ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
           : "bg-white ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
       }`}
     >
@@ -104,17 +104,17 @@ function KpiTile({ icon: Icon, label, hero = false, tone = "brand", children }) 
       )}
       <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 ease-out group-hover:scale-x-100" />
       <div className="relative flex items-start justify-between gap-2">
-        <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${hero ? "text-white/55" : "text-black/45"}`}>
+        <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${hero ? "text-onbrand/70" : "text-black/45"}`}>
           {label}
         </p>
         {Icon && (
           <div
             className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
               hero
-                ? "bg-brand-500 text-onbrand"
+                ? "bg-[#FFFFFF]/30 text-onbrand"
                 : tone === "green"
                   ? "bg-emerald-500/10 text-emerald-600"
-                  : "bg-[#FFF1EA] text-brand-600"
+                  : "bg-brand-50 text-brand-600"
             }`}
           >
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -303,7 +303,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
         </Reveal>
         <Reveal delay={0.12} className="h-full">
           <KpiTile icon={TrendingUp} label="Revenue this month" hero>
-            <p className="truncate font-geist text-xl font-semibold tabular-nums tracking-[-0.03em] text-white sm:text-2xl">
+            <p className="truncate font-geist text-xl font-semibold tabular-nums tracking-[-0.03em] text-onbrand sm:text-2xl">
               {stats.revenueLabel}
             </p>
           </KpiTile>
@@ -328,7 +328,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
 
       {/* Deep-link banner (?code=…) */}
       {focusCode && (
-        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-[#FFF1EA] px-4 py-3 text-sm ring-1 ring-inset ring-brand-500/20">
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-brand-50 px-4 py-3 text-sm ring-1 ring-inset ring-brand-500/20">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-onbrand">
             <CalendarCheck className="h-4 w-4" strokeWidth={1.8} />
           </span>
@@ -429,7 +429,7 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-600">
+                    <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-brand-50 font-geist text-sm font-semibold text-brand-600">
                       {(b.guestName || "?").trim().charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -512,15 +512,15 @@ function BookingsTable({ focusCode = "", onClearFocus }) {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, delay: Math.min(i, 12) * 0.03, ease: [0.16, 1, 0.3, 1] }}
-                      className={`group transition-colors duration-200 hover:bg-[#FFF1EA]/50 ${
+                      className={`group transition-colors duration-200 hover:bg-brand-50/50 ${
                         focusCode && String(b.code || "").toLowerCase() === focusCode.toLowerCase()
-                          ? "bg-[#FFF1EA] shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
+                          ? "bg-brand-50 shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
                           : "hover:shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
                       }`}
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#FFF1EA] font-geist text-sm font-semibold text-brand-600 ring-1 ring-brand-500/15 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105">
+                          <div className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-brand-50 font-geist text-sm font-semibold text-brand-600 ring-1 ring-brand-500/15 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105">
                             {(b.guestName || "?").trim().charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
@@ -892,7 +892,7 @@ function NewBookingModal({ open, onClose, onCreated }) {
         </div>
 
         {/* Computed total */}
-        <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-[#FFF1EA] px-4 py-3.5 text-sm ring-1 ring-inset ring-brand-500/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
+        <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl bg-brand-50 px-4 py-3.5 text-sm ring-1 ring-inset ring-brand-500/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
           <span className="text-ink-600">
             {nights > 0
               ? `${nights} night${nights === 1 ? "" : "s"} × ${form.nightlyRate || 0}${

@@ -787,7 +787,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                           transition={{ ...spring, delay: i * 0.06 }}
                           className="flex gap-3 text-sm text-ink-700"
                         >
-                          <span className="flex-shrink-0 grid h-6 w-6 place-items-center rounded-full bg-[#FFF1EA] text-brand-600 font-bold text-xs">
+                          <span className="flex-shrink-0 grid h-6 w-6 place-items-center rounded-full bg-brand-50 text-brand-600 font-bold text-xs">
                             {i + 1}
                           </span>
                           <span>{step}</span>

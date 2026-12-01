@@ -362,7 +362,7 @@ export default function GuestsPage() {
               <div
                 className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                   k.hero
-                    ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+                    ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
                     : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
                 }`}
               >
@@ -371,18 +371,18 @@ export default function GuestsPage() {
                 )}
                 <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
                 <div className="relative flex items-start justify-between gap-2">
-                  <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-white/55" : "text-black/45"}`}>
+                  <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-black/45"}`}>
                     {k.label}
                   </p>
                   <span
                     className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                      k.hero ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600"
+                      k.hero ? "bg-[#FFFFFF]/30 text-onbrand" : "bg-brand-50 text-brand-600"
                     }`}
                   >
                     <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                   </span>
                 </div>
-                <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-white" : "text-ink-950"}`}>
+                <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
                   <NumberTicker value={k.value} />
                 </p>
               </div>
@@ -448,7 +448,7 @@ export default function GuestsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: Math.min(i, 12) * 0.03, ease: [0.16, 1, 0.3, 1] }}
               whileTap={{ scale: 0.985 }}
-              className="group flex w-full items-center gap-3 px-4 py-3.5 text-left transition-[background-color,box-shadow] duration-200 hover:bg-[#FFF1EA]/50 hover:shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
+              className="group flex w-full items-center gap-3 px-4 py-3.5 text-left transition-[background-color,box-shadow] duration-200 hover:bg-brand-50/50 hover:shadow-[inset_3px_0_0_rgb(var(--brand-500))]"
             >
               <div className="relative flex-shrink-0">
                 <div className="grid h-11 w-11 place-items-center rounded-full bg-ink-950 font-geist text-sm font-semibold text-onbrand ring-2 ring-white transition-[transform,background-color] group-hover:bg-brand-500 duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-[-6deg]">

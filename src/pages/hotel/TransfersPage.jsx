@@ -176,7 +176,7 @@ export default function TransfersPage() {
             <div
               className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                 k.hero
-                  ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+                  ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
                   : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
               }`}
             >
@@ -185,18 +185,18 @@ export default function TransfersPage() {
               )}
               <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
               <div className="relative flex items-start justify-between gap-2">
-                <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-white/55" : "text-black/45"}`}>
+                <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-black/45"}`}>
                   {k.label}
                 </p>
                 <span
                   className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                    k.hero ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600"
+                    k.hero ? "bg-[#FFFFFF]/30 text-onbrand" : "bg-brand-50 text-brand-600"
                   }`}
                 >
                   <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                 </span>
               </div>
-              <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-white" : "text-ink-950"}`}>
+              <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
                 {loading ? "—" : <NumberTicker value={k.value} />}
               </p>
             </div>
@@ -274,7 +274,7 @@ export default function TransfersPage() {
                   className={`grid h-11 w-11 place-items-center rounded-xl shrink-0 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
                     t.direction === "dropoff"
                       ? "bg-sky-50 text-sky-600 ring-1 ring-sky-500/15"
-                      : "bg-[#FFF1EA] text-brand-600"
+                      : "bg-brand-50 text-brand-600"
                   }`}
                 >
                   <DirIcon className="w-5 h-5" strokeWidth={1.8} />
@@ -495,7 +495,7 @@ function NewTransferModal({ open, onClose, onCreated }) {
               transition={spring}
               className={`group flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-[background-color,box-shadow,color] ${
                 form.direction === val
-                  ? "bg-[#FFF1EA] text-ink-950 shadow-[0_0_0_1.5px_rgb(var(--brand-500)),0_10px_24px_-12px_rgb(var(--brand-500)/0.45)]"
+                  ? "bg-brand-50 text-ink-950 shadow-[0_0_0_1.5px_rgb(var(--brand-500)),0_10px_24px_-12px_rgb(var(--brand-500)/0.45)]"
                   : "bg-white/60 text-ink-600 ring-1 ring-ink-900/[0.08] hover:bg-white"
               }`}
             >

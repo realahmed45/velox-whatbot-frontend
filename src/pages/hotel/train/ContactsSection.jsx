@@ -175,7 +175,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
               >
                 <span
                   className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
-                    missing ? "bg-brand-500 text-ink-950" : set ? "bg-ink-950 text-onbrand" : "bg-neutral-100 text-neutral-500"
+                    missing ? "bg-brand-500 text-ink-950" : set ? "bg-ink-950 text-white" : "bg-neutral-100 text-neutral-500"
                   }`}
                 >
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />

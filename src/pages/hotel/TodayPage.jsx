@@ -185,7 +185,7 @@ function AgentChat({ onActionDone }) {
           className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/60 to-transparent"
         />
         {/* header */}
-        <div className="relative flex items-center gap-3 bg-ink-950 px-4 py-4 sm:px-6">
+        <div className="relative flex items-center gap-3 border-b border-ink-200 bg-brand-50 px-4 py-4 sm:px-6">
           <div className="group relative flex-shrink-0">
             <div
               aria-hidden
@@ -196,11 +196,11 @@ function AgentChat({ onActionDone }) {
             </div>
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="flex items-center gap-2 font-geist text-[15px] font-semibold leading-tight tracking-[-0.02em] text-white">
+            <h2 className="flex items-center gap-2 font-geist text-[15px] font-semibold leading-tight tracking-[-0.02em] text-ink-950">
               Botlify Agent
               <PulseDot color="bg-emerald-500" />
             </h2>
-            <p className="mt-0.5 truncate text-xs leading-tight text-white/55">
+            <p className="mt-0.5 truncate text-xs leading-tight text-ink-500">
               Ask about your hotel, or tell it what to change.
             </p>
           </div>
@@ -470,12 +470,12 @@ function GlanceRow({ booking, kind, onDone }) {
   const initial = (booking.guestName || "G").trim().charAt(0).toUpperCase();
 
   return (
-    <div className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors duration-200 hover:bg-[#FFF1EA]/60">
+    <div className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors duration-200 hover:bg-brand-50/60">
       <div
         className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-full font-geist text-sm font-semibold ring-1 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:scale-105 ${
           done
             ? "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20"
-            : "bg-[#FFF1EA] text-brand-600 ring-brand-500/15"
+            : "bg-brand-50 text-brand-600 ring-brand-500/15"
         }`}
       >
         {initial}
@@ -530,7 +530,7 @@ function GlanceCard({ icon: Icon, title, count, children }) {
   return (
     <div className="group h-full rounded-2xl bg-white p-4 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] sm:p-5">
       <div className="mb-3 flex items-center gap-2.5 border-b border-black/[0.05] pb-3">
-        <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+        <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
           <Icon className="h-4 w-4" strokeWidth={1.8} />
         </div>
         <h3 className="font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
@@ -552,14 +552,14 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
     <div
       className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
         hero
-          ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+          ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
           : "bg-white ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
       }`}
     >
       {hero && (
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-500 opacity-30 blur-2xl"
+          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#FFD26B] opacity-50 blur-2xl"
         />
       )}
       {/* orange accent bar slides in on hover */}
@@ -570,7 +570,7 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
       <div className="relative flex items-start justify-between gap-2">
         <p
           className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${
-            hero ? "text-white/55" : "text-black/45"
+            hero ? "text-onbrand/70" : "text-black/45"
           }`}
         >
           {label}
@@ -578,8 +578,8 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
         <div
           className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
             hero
-              ? "bg-brand-500 text-onbrand shadow-[0_8px_18px_-8px_rgb(var(--brand-500)/0.8)]"
-              : "bg-[#FFF1EA] text-brand-600"
+              ? "bg-[#FFFFFF]/30 text-onbrand"
+              : "bg-brand-50 text-brand-600"
           }`}
         >
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -587,7 +587,7 @@ function KpiCard({ icon: Icon, label, children, footer, hero = false }) {
       </div>
       <p
         className={`relative mt-3 truncate font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${
-          hero ? "text-white" : "text-ink-950"
+          hero ? "text-onbrand" : "text-ink-950"
         }`}
       >
         {children}
@@ -729,7 +729,23 @@ export default function TodayPage() {
                 hero
                 footer={
                   topSources.length > 0 && (
-                    <p className="relative mt-1.5 truncate text-[11px] capitalize text-white/50">
+                    <>
+                    <div className="relative mt-2 flex h-1.5 overflow-hidden rounded-full bg-onbrand/10" aria-hidden>
+                      {topSources.map((s, i) => {
+                        const total = topSources.reduce((n, x) => n + Number(x.revenue || 0), 0) || 1;
+                        return (
+                          <motion.span
+                            key={i}
+                            className="h-full"
+                            style={{ background: ["#0A0A0A", "#FFF6D6", "#FFA040", "#7A2E0E"][i % 4] }}
+                            initial={{ width: 0 }}
+                            animate={{ width: `${(Number(s.revenue || 0) / total) * 100}%` }}
+                            transition={{ duration: 0.8, delay: 0.3 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <p className="relative mt-1.5 truncate text-[11px] capitalize text-onbrand/70">
                       {topSources
                         .map(
                           (s) =>
@@ -740,6 +756,7 @@ export default function TodayPage() {
                         )
                         .join(" · ")}
                     </p>
+                    </>
                   )
                 }
               >

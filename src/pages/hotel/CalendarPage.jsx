@@ -187,7 +187,7 @@ function Housekeeping({ propertyId }) {
         <div className="group h-full rounded-2xl bg-white p-4 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgb(var(--ink-950)/0.04)] transition-shadow duration-300 hover:shadow-[0_20px_40px_-28px_rgb(var(--ink-950)/0.35)] sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="flex min-w-0 items-center gap-2.5 font-geist text-[15px] font-semibold tracking-[-0.02em] text-ink-950">
-              <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-[#FFF1EA] text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
+              <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg]">
                 <BedDouble className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <span className="truncate">{r.roomName}</span>
@@ -443,7 +443,7 @@ export default function CalendarPage() {
                 <div
                   className={`group relative h-full overflow-hidden rounded-2xl p-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:p-5 ${
                     k.hero
-                      ? "bg-ink-950 text-white shadow-[0_24px_48px_-28px_rgb(var(--ink-950)/0.8)]"
+                      ? "bg-brand-500 text-onbrand shadow-[0_24px_48px_-28px_rgb(var(--brand-500)/0.9)]"
                       : "bg-white ring-1 ring-black/[0.06] hover:shadow-[0_20px_40px_-26px_rgb(var(--brand-500)/0.55)] hover:ring-brand-500/25"
                   }`}
                 >
@@ -452,18 +452,18 @@ export default function CalendarPage() {
                   )}
                   <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-500 transition-transform duration-500 group-hover:scale-x-100" />
                   <div className="relative flex items-start justify-between gap-2">
-                    <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-white/55" : "text-black/45"}`}>
+                    <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${k.hero ? "text-onbrand/70" : "text-black/45"}`}>
                       {k.label}
                     </p>
                     <span
                       className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:rotate-[-8deg] ${
-                        k.hero ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600"
+                        k.hero ? "bg-[#FFFFFF]/30 text-onbrand" : "bg-brand-50 text-brand-600"
                       }`}
                     >
                       <k.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                     </span>
                   </div>
-                  <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-white" : "text-ink-950"}`}>
+                  <p className={`relative mt-3 font-geist text-3xl font-semibold tracking-[-0.04em] tabular-nums sm:text-[34px] ${k.hero ? "text-onbrand" : "text-ink-950"}`}>
                     <NumberTicker value={k.value} />
                   </p>
                 </div>
@@ -509,9 +509,9 @@ export default function CalendarPage() {
                             key={d.toISOString()}
                             className={`min-w-[36px] border-b border-ink-900/[0.06] px-1 py-2 text-center text-[10px] font-semibold ${
                               today
-                                ? "bg-[#FFF1EA] text-brand-600"
+                                ? "bg-brand-50 text-brand-600"
                                 : weekend
-                                  ? "bg-[#F5F5F4] text-black/45"
+                                  ? "bg-ink-100 text-black/45"
                                   : "bg-[#FAFAFA] text-black/45"
                             }`}
                           >
@@ -540,12 +540,12 @@ export default function CalendarPage() {
                         <tr
                           key={room._id}
                           className={`group/row transition-colors duration-300 ${
-                            open ? "bg-[#FFF1EA]" : "hover:bg-[#FFF1EA]/40"
+                            open ? "bg-brand-50" : "hover:bg-brand-50/40"
                           }`}
                         >
                           <td
                             className={`sticky left-0 z-10 border-b border-r border-ink-900/[0.06] px-2 py-1.5 transition-colors duration-300 ${
-                              open ? "bg-[#FFF1EA]" : "bg-white group-hover/row:bg-[#FFFAF6]"
+                              open ? "bg-brand-50" : "bg-white group-hover/row:bg-[#FFFAF6]"
                             }`}
                           >
                             <button
@@ -612,7 +612,7 @@ export default function CalendarPage() {
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-black/[0.06] bg-[#FAFAF9] p-3 sm:p-4">
+                    <div className="border-t border-black/[0.06] bg-offwhite p-3 sm:p-4">
                       <RateEditor
                         room={rooms.find((r) => String(r._id) === String(openRoom))}
                         currency={currency}

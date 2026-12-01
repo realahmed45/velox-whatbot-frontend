@@ -120,7 +120,7 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFF1EA] py-1 pl-1 pr-3 text-[12.5px] font-semibold text-ink-950">
+      <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 py-1 pl-1 pr-3 text-[12.5px] font-semibold text-ink-950">
         <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold">3-day</span>
         Free trial · 0% OTA commission
       </p>

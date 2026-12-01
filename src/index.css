@@ -146,7 +146,7 @@
   /* Secondary: frosted glass chip. */
   .btn-secondary {
     @apply btn text-ink-800;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgb(var(--white)/0.72);
     backdrop-filter: blur(14px) saturate(180%);
     -webkit-backdrop-filter: blur(14px) saturate(180%);
     box-shadow:
@@ -155,7 +155,7 @@
       0 2px 6px -2px rgb(var(--ink-950)/0.08);
   }
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgb(var(--white)/0.95);
     transform: translateY(-2px);
     box-shadow:
       inset 0 1px 0 0 #fff,
@@ -192,7 +192,7 @@
   /* Dark glass button — for use on night/marketing surfaces. */
   .btn-glass-dark {
     @apply btn text-white;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--white)/0.06);
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     box-shadow:
@@ -200,7 +200,7 @@
       0 0 0 1px rgba(255, 255, 255, 0.1);
   }
   .btn-glass-dark:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgb(var(--white)/0.12);
     transform: translateY(-2px);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
@@ -211,7 +211,7 @@
   /* ── Inputs ──────────────────────────────────────────────────────────── */
   .input {
     @apply block w-full rounded-xl px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgb(var(--white)/0.78);
     border: 1px solid rgb(var(--ink-950)/0.1);
     box-shadow: inset 0 1px 2px rgb(var(--ink-950)/0.04);
     transition:
@@ -223,7 +223,7 @@
     border-color: rgb(var(--ink-950)/0.18);
   }
   .input:focus {
-    background: #fff;
+    background: rgb(var(--white));
     border-color: rgb(var(--brand-500)/0.65);
     box-shadow:
       0 0 0 4px rgb(var(--brand-500)/0.12),
@@ -241,7 +241,7 @@
      scrolling stutter. A near-opaque fill reads as glass on the soft canvas. */
   .card {
     @apply relative rounded-2xl;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgb(var(--white)/0.9);
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
       0 0 0 1px rgb(var(--ink-950)/0.06),
@@ -459,7 +459,7 @@
 
   /* ── Glass surfaces ─────────────────────────────────────── */
   .glass {
-    background: rgba(255, 255, 255, 0.6);
+    background: rgb(var(--white)/0.6);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.65);
@@ -468,7 +468,7 @@
       inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
   }
   .glass-strong {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgb(var(--white)/0.82);
     backdrop-filter: blur(28px) saturate(200%);
     -webkit-backdrop-filter: blur(28px) saturate(200%);
     border: 1px solid rgba(255, 255, 255, 0.75);
@@ -762,7 +762,7 @@
   }
   /* Plain white surface with a crisp hairline — readable all day. */
   .surface {
-    background: #fff;
+    background: rgb(var(--white));
     border-radius: 1rem;
     box-shadow:
       0 0 0 1px var(--hairline),
@@ -771,7 +771,7 @@
   }
   /* Floating menus/popovers in the shell. Solid — no backdrop blur. */
   .popover {
-    background: #fff;
+    background: rgb(var(--white));
     border-radius: 1rem;
     box-shadow:
       0 0 0 1px var(--hairline),
@@ -787,7 +787,7 @@
 @layer utilities {
   /* The only backdrop-blur in the shell: the sticky top bar. */
   .topbar-glass {
-    background: rgba(255, 255, 255, 0.86);
+    background: rgb(var(--white)/0.86);
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
   }
@@ -816,4 +816,28 @@
   0% { transform: scale(0.4); opacity: 0; }
   60% { transform: scale(1.25); opacity: 1; }
   100% { transform: scale(1); }
+}
+
+
+/* ── Skeleton shimmer + AI sheen (app redesign) ─────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, rgb(var(--ink-950) / 0.05) 0%, rgb(var(--ink-950) / 0.1) 40%, rgb(var(--ink-950) / 0.05) 80%);
+  background-size: 200% 100%;
+  animation: shimmerMove 1.3s ease-in-out infinite;
+}
+@keyframes shimmerMove {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+/* One soft orange sweep across a fresh AI message or draft. */
+.ai-sheen {
+  background: linear-gradient(110deg, transparent 30%, rgb(var(--brand-300) / 0.45) 50%, transparent 70%);
+  transform: translateX(-110%);
+  animation: aiSheen 1.4s 0.15s ease-out 1 forwards;
+}
+@keyframes aiSheen {
+  to { transform: translateX(110%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .ai-sheen { animation: none; }
 }

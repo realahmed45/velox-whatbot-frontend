@@ -200,7 +200,7 @@ function Row({ n, now, onOpen, onDelete, onRead }) {
         onClick={onOpen}
         className={clsx(
           "flex w-full items-start gap-3 rounded-xl px-2.5 py-2.5 pr-9 text-left transition-colors",
-          unread ? "bg-[#FFF1EA]/60 hover:bg-[#FFF1EA]" : "hover:bg-neutral-50",
+          unread ? "bg-brand-50/60 hover:bg-brand-50" : "hover:bg-neutral-50",
         )}
       >
         <NotificationIcon notification={n} />
@@ -267,7 +267,7 @@ function IconBtn({ label, onClick, children, disabled, active, className }) {
       aria-label={label}
       className={clsx(
         "grid h-8 w-8 place-items-center rounded-lg transition active:scale-90 disabled:opacity-35 disabled:pointer-events-none",
-        active ? "text-brand-600 hover:bg-[#FFF1EA]" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900",
+        active ? "text-brand-600 hover:bg-brand-50" : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900",
         className,
       )}
     >

@@ -72,6 +72,7 @@ import { useWorkspaceStore } from "@/store/workspaceStore";
 import OtaLogo from "@/components/OtaLogo";
 import WhatsAppConnectModal from "@/components/WhatsAppConnectModal";
 import { LIVE_OTA_CHANNELS } from "@/data/otaChannels";
+import Confetti from "@/components/Confetti";
 import TemplateGallery from "@/website/TemplateGallery";
 import SiteRenderer from "@/website/SiteRenderer";
 import { GalleryManager } from "@/website/editor";
@@ -1207,7 +1208,8 @@ export default function HotelOnboarding() {
         )}
 
         {screen.id === "done" && (
-          <div className="text-center pt-6">
+          <div className="relative text-center pt-6">
+            <Confetti />
             <motion.div
               initial={{ scale: 0.3, rotate: -25, opacity: 0 }}
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
@@ -1798,6 +1800,8 @@ function Summary({ label, value, i = 0 }) {
 }
 
 /** Airbnb's three-segment bar: each phase fills as its screens are passed. */
+const PHASE_LABELS = ["Your hotel", "Rooms", "Photos & finish"];
+
 function ProgressBar({ screenIndex }) {
   const segments = [1, 2, 3].map((phase) => {
     const screens = SCREENS.map((sc, i) => ({ ...sc, i })).filter(
@@ -1810,19 +1814,46 @@ function ProgressBar({ screenIndex }) {
     return (screenIndex - first + 1) / (last - first + 1);
   });
   return (
-    <div className="flex gap-1.5">
+    <div className="flex gap-2" aria-label="Setup progress">
       {segments.map((fill, i) => (
-        <div key={i} className="relative flex-1 h-1.5 bg-ink-900/[0.07] overflow-hidden">
-          <motion.div
-            className="h-full bg-sunset relative"
-            initial={false}
-            animate={{ width: `${fill * 100}%` }}
-            transition={{ type: "spring", stiffness: 140, damping: 24 }}
-          >
-            {fill > 0 && fill < 1 && (
-              <span className="absolute right-0 top-1/2 -translate-y-1/2 h-3 w-3 rounded-full bg-sunset-magenta blur-[6px]" />
-            )}
-          </motion.div>
+        <div key={i} className="min-w-0 flex-1">
+          <div className="relative h-1.5 overflow-hidden rounded-full bg-ink-900/[0.07]">
+            <motion.div
+              className="h-full rounded-full bg-brand-500"
+              initial={false}
+              animate={{ width: `${fill * 100}%` }}
+              transition={{ type: "spring", stiffness: 160, damping: 26 }}
+            />
+          </div>
+          <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium">
+            <AnimatePresence initial={false}>
+              {fill >= 1 && (
+                <motion.span
+                  key="done"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 520, damping: 22 }}
+                  className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full bg-brand-500 text-onbrand"
+                >
+                  <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden>
+                    <motion.path
+                      d="M2.5 6.3l2.3 2.2L9.5 3.8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.3, delay: 0.1 }}
+                    />
+                  </svg>
+                </motion.span>
+              )}
+            </AnimatePresence>
+            <span className={`truncate ${fill > 0 ? "text-ink-800" : "text-ink-400"}`}>{PHASE_LABELS[i]}</span>
+          </div>
         </div>
       ))}
     </div>

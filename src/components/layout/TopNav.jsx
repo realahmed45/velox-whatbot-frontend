@@ -221,7 +221,7 @@ function MoreMenu({ items, activeKey, badges }) {
                   }}
                   className={clsx(
                     "group flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13.5px] font-medium transition-colors",
-                    active ? "bg-[#FFF1EA] text-neutral-950" : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950",
+                    active ? "bg-brand-50 text-neutral-950" : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950",
                   )}
                 >
                   <span

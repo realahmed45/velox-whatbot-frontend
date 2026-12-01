@@ -14,7 +14,7 @@ export default function Badge({
 }) {
   const variants = {
     neutral: "bg-neutral-100 text-neutral-600 ring-black/[0.06]",
-    brand: "bg-[#FFF1EA] text-[#D9430F] ring-brand-500/20",
+    brand: "bg-brand-50 text-[#D9430F] ring-brand-500/20",
     accent: "bg-amber-50 text-amber-700 ring-amber-600/20",
     success: "bg-emerald-50 text-emerald-700 ring-emerald-600/15",
     warning: "bg-amber-50 text-amber-700 ring-amber-600/20",

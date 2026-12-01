@@ -247,7 +247,7 @@ function SetupCards({ onDone, onCancel }) {
             onClick={() => setMode("manual")}
             className="card-hover text-left p-6 group active:scale-[0.98]"
           >
-            <div className={`grid h-12 w-12 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 mb-4 ${hop}`}>
+            <div className={`grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600 mb-4 ${hop}`}>
               <Building2 className="w-6 h-6" strokeWidth={1.8} />
             </div>
             <p className="font-geist text-lg font-semibold tracking-[-0.02em] text-ink-900">Set up manually</p>
@@ -861,7 +861,7 @@ function PhotosCard({ property, onChanged }) {
           onClick={() => fileRef.current?.click()}
           className="group flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink-900/10 bg-white/40 px-4 py-8 text-center transition-colors hover:border-brand-500/40 hover:bg-white/80"
         >
-          <span className={`grid h-10 w-10 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 ${hop}`}>
+          <span className={`grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600 ${hop}`}>
             <Camera className="h-5 w-5" strokeWidth={1.8} />
           </span>
           <span className="text-sm text-ink-500">
@@ -973,7 +973,7 @@ function RoomsSection({ property }) {
         <div className="text-center py-10 rounded-xl border-2 border-dashed border-ink-900/10 bg-white/40">
           <div className="relative mx-auto mb-3 grid h-14 w-14 place-items-center">
             <span aria-hidden className="absolute inset-0 rounded-full bg-brand-500 opacity-20 blur-2xl" />
-            <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600">
+            <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-600">
               <BedDouble className="w-6 h-6" strokeWidth={1.8} />
             </span>
           </div>
@@ -1344,7 +1344,7 @@ function TransfersSettingsCard({ property, onChanged }) {
     <Reveal>
     <div className="rounded-2xl bg-white p-5 ring-1 ring-black/[0.06] shadow-[0_24px_48px_-36px_rgb(var(--ink-950)/0.3)] sm:p-6">
       <div className="group flex items-center gap-3 mb-5">
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FFF1EA] text-brand-600 ${hop}`}>
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 ${hop}`}>
           <Plane className="h-5 w-5" strokeWidth={1.8} />
         </span>
         <div className="min-w-0">

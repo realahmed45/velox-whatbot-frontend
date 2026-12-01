@@ -142,7 +142,7 @@ export default function VerifyEmailPage() {
             onChange={(e) => setDigit(i, e.target.value)}
             onKeyDown={(e) => handleKeyDown(i, e)}
             className={`h-16 w-14 rounded-2xl border-2 bg-white text-center text-[28px] font-semibold tabular-nums text-ink-950 outline-none transition-[border-color,box-shadow,background-color] duration-150 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 disabled:opacity-50 sm:h-[72px] sm:w-16 ${
-              d ? "border-ink-950 bg-[#FFF1EA]" : "border-neutral-300 hover:border-neutral-400"
+              d ? "border-ink-950 bg-brand-50" : "border-neutral-300 hover:border-neutral-400"
             }`}
           />
         ))}

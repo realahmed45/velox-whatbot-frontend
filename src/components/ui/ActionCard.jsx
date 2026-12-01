@@ -20,7 +20,7 @@ export default function ActionCard({
   className,
 }) {
   const iconBgMap = {
-    brand: "bg-[#FFF1EA] text-brand-600",
+    brand: "bg-brand-50 text-brand-600",
     accent: "bg-amber-500/10 text-amber-600",
     emerald: "bg-emerald-500/10 text-emerald-600",
     amber: "bg-amber-500/10 text-amber-600",

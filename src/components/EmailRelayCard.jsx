@@ -74,7 +74,7 @@ export default function EmailRelayCard() {
       </div>
 
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <code className="min-w-0 flex-1 truncate rounded-xl bg-[#FFF1EA] px-4 py-3 font-mono text-sm text-ink-950 ring-1 ring-brand-500/25">
+        <code className="min-w-0 flex-1 truncate rounded-xl bg-brand-50 px-4 py-3 font-mono text-sm text-ink-950 ring-1 ring-brand-500/25">
           {data.address}
         </code>
         <button

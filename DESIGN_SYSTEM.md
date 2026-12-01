@@ -1,11 +1,22 @@
 # Botlify 2026 — "Bali sunset" design system
 
-> **Dec 2026 — designs are themeable.** Every colour is a CSS variable (RGB
-> triplet) set by `src/theme/themes.js`: Ember (default), Inferno, Saffron,
-> Coral Sunrise, Copper. Pick one in /admin → Design and the whole app follows.
-> Rules: never hard-code a hex — use `brand-*`, `ink-*`, `night-*`, `fire-*`,
-> `canvas`, `bg-sunset`. **No black anywhere**: `black`/`ink-950` resolve to the
-> design's warm deep colour. The logo is the fire-gradient mark (BotlifyMark).
+> **Dec 2026 redesign — ORANGE, WHITE, BLACK (this overrides everything below).**
+> - Tokens live in `src/theme/themes.js` (CSS variables, RGB triplets). Never
+>   hard-code hex: use `brand-*` (logo orange #FF5A1F = brand-500), `ink-*`
+>   (warm greys → #0A0A0A), `white`, `offwhite`, `onbrand`.
+> - White-first everywhere. Near-black only for main text, the footer and at
+>   most one or two contrast bands on a marketing page.
+> - Orange text = `text-brand-600` (AA on white). Text on orange =
+>   `text-onbrand` (near-black, 6.4:1). Never white text on orange.
+> - Type: Geist for everything; Fraunces (`font-crest`) only in the wordmark.
+>   Headings tight (-0.03 to -0.045em). Old `font-serif` accents render as Geist.
+> - Shape: cards rounded-2xl + hairline `border-ink-200`; buttons rounded-[10px].
+> - Motion: framer-motion, 150–450ms, spring/ease-out, transform/opacity only,
+>   reveals once, always respect prefers-reduced-motion.
+> - The app has an optional dark mode (`setAppMode`): white/ink swap, so use
+>   tokens, not literal colours. Marketing is always light.
+> - Logo: the crest — antique concierge bell crowned with a flame on an orange
+>   medallion (`BotlifyMark`), wordmark "Botlify" in Fraunces.
 
 The single source of truth for how every Botlify screen looks and moves.
 Built Nov 2026. If a page disagrees with this file, the page is wrong.

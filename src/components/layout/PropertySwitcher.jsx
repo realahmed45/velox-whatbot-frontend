@@ -102,7 +102,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
       >
         <span
           className={clsx(
-            "grid shrink-0 place-items-center bg-[#FFF1EA] text-brand-600 transition-transform duration-300 ease-spring group-hover:-rotate-6",
+            "grid shrink-0 place-items-center bg-brand-50 text-brand-600 transition-transform duration-300 ease-spring group-hover:-rotate-6",
             block ? "h-9 w-9 rounded-xl" : "h-7 w-7 rounded-full",
           )}
         >
@@ -151,7 +151,7 @@ export default function PropertySwitcher({ collapsed, onNavigate, variant = "chi
                     onClick={() => pick(p._id)}
                     className={clsx(
                       "relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-colors",
-                      isActive ? "bg-[#FFF1EA] text-neutral-950" : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950",
+                      isActive ? "bg-brand-50 text-neutral-950" : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950",
                     )}
                   >
                     <span className="min-w-0 flex-1">

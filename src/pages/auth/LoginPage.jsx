@@ -146,7 +146,7 @@ export default function LoginPage() {
             toast.success("Dev session — UI only (no backend)");
             navigate("/dashboard");
           }}
-          className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-neutral-300 text-[13px] font-medium text-neutral-600 transition-colors hover:border-ink-950 hover:bg-[#FFF1EA] hover:text-ink-950"
+          className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-neutral-300 text-[13px] font-medium text-neutral-600 transition-colors hover:border-ink-950 hover:bg-brand-50 hover:text-ink-950"
         >
           <Wrench className="h-4 w-4" /> Enter as Dev (UI only · local)
         </motion.button>

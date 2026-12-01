@@ -9,10 +9,13 @@ import {
   ArrowUpRight,
   Keyboard,
   Globe,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { clsx } from "clsx";
 import { useAuthStore } from "@/store/authStore";
 import { planLabel, usePlanUsage } from "./navConfig";
+import { getAppMode, setAppMode } from "@/theme/themes";
 
 /** Avatar + menu: who you are, plan & usage, Settings, Billing, Sign out. */
 export default function UserMenu({ onShortcuts }) {
@@ -20,7 +23,13 @@ export default function UserMenu({ onShortcuts }) {
   const navigate = useNavigate();
   const usage = usePlanUsage();
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState(getAppMode);
   const ref = useRef(null);
+  const toggleMode = () => {
+    const next = mode === "dark" ? "light" : "dark";
+    setAppMode(next);
+    setMode(next);
+  };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -123,6 +132,11 @@ export default function UserMenu({ onShortcuts }) {
 
             <Item icon={SettingsIcon} label="Settings" onClick={() => go("/dashboard/settings")} />
             <Item icon={CreditCard} label="Plan & billing" onClick={() => go("/dashboard/billing")} />
+            <Item
+              icon={mode === "dark" ? Sun : Moon}
+              label={mode === "dark" ? "Light mode" : "Dark mode"}
+              onClick={toggleMode}
+            />
             {onShortcuts && (
               <Item
                 icon={Keyboard}

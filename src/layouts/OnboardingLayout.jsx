@@ -9,7 +9,6 @@ import { Outlet, Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/authStore";
 import { LogOut } from "lucide-react";
 import Logo from "@/components/Logo";
-import { Aurora } from "@/components/fx";
 
 export default function OnboardingLayout() {
   const { user, logout } = useAuthStore();
@@ -22,16 +21,15 @@ export default function OnboardingLayout() {
 
   return (
     <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-canvas text-ink-950">
-      {/* Warm light canvas — static sunset aurora, faint dot grid */}
-      <Aurora />
+      {/* White canvas with one soft orange glow at the top. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-dot-grid opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(var(--brand-500)/0.08),transparent_70%)]"
       />
 
       {/* Top bar — floating light-glass pill */}
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
-        <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between rounded-[20px] bg-white/80 pl-4 pr-2 shadow-[0_10px_30px_-18px_rgb(var(--ink-950)/0.25),inset_0_1px_0_#fff] ring-1 ring-ink-900/[0.07] backdrop-blur-xl sm:pl-5">
+        <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl bg-white/85 pl-4 pr-2 shadow-[0_10px_30px_-20px_rgb(var(--ink-950)/0.25)] ring-1 ring-ink-200 backdrop-blur-xl sm:pl-5">
           <Link to="/dashboard" className="group flex items-center">
             <span className="transition-transform duration-500 ease-spring group-hover:scale-[1.04]">
               <Logo size="sm" />

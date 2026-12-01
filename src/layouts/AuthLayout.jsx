@@ -21,7 +21,7 @@ export const AUTH_SUB = "mt-3 text-[15px] leading-relaxed text-neutral-600";
 export const AUTH_LINK =
   "font-semibold text-ink-950 underline decoration-brand-500 decoration-2 underline-offset-4 transition-colors hover:text-brand-600";
 export const AUTH_EYE =
-  "absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-[#FFF1EA] hover:text-ink-950";
+  "absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-brand-50 hover:text-ink-950";
 /** Orange full stop used at the end of every auth title. */
 export const AUTH_DOT = "text-brand-600";
 /** Icon tile above a title (forgot / reset / verify). */

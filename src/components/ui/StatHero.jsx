@@ -40,16 +40,15 @@ export default function StatHero({
   return (
     <Spotlight
       className={clsx(
-        "group relative z-10 mb-6 rounded-3xl bg-ink-950 px-5 py-4 text-white ring-1 ring-white/[0.06] shadow-[0_24px_50px_-28px_rgb(var(--ink-950)/0.65)] sm:px-6 sm:py-5",
+        "group relative z-10 mb-6 rounded-2xl bg-white px-5 py-4 text-ink-950 ring-1 ring-ink-200 shadow-[0_20px_40px_-32px_rgb(var(--ink-950)/0.35)] sm:px-6 sm:py-5",
         className,
       )}
     >
       {/* sunset glow + dot texture, clipped to the slab (the popover must not be) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-        <div className="absolute -top-20 right-10 h-56 w-56 rounded-full bg-brand-500/30 blur-[70px]" />
+        <div className="absolute -top-20 right-10 h-56 w-56 rounded-full bg-brand-500/12 blur-[70px]" />
         <div className="absolute -bottom-24 right-1/3 h-48 w-48 rounded-full bg-brand-500/10 blur-[70px]" />
-        <div className="absolute inset-0 bg-dot-grid-dark opacity-30 [mask-image:linear-gradient(90deg,transparent,black)]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent" />
       </div>
 
       <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
@@ -62,14 +61,14 @@ export default function StatHero({
           )}
           <div className="min-w-0">
             {eyebrow && (
-              <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FF8A5B]">
+              <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-600">
                 {eyebrow}
               </span>
             )}
             <h1 className="truncate font-display text-lg font-semibold leading-tight tracking-[-0.03em] sm:text-xl">
               {title}
             </h1>
-            {subtitle && <p className="mt-0.5 max-w-md truncate text-[13px] text-white/55">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 max-w-md truncate text-[13px] text-ink-500">{subtitle}</p>}
           </div>
         </div>
 
@@ -79,17 +78,17 @@ export default function StatHero({
             <div className="hidden items-center gap-5 pr-1 md:flex">
               {stats.map((s, i) => (
                 <div key={s.label} className="flex items-center gap-5">
-                  {i > 0 && <span aria-hidden className="h-7 w-px bg-white/10" />}
+                  {i > 0 && <span aria-hidden className="h-7 w-px bg-ink-200" />}
                   <div className="text-right leading-none">
                     <p
                       className={clsx(
                         "font-display text-lg font-semibold tabular-nums tracking-[-0.02em]",
-                        s.accent ? "text-[#FF7A45]" : "text-white",
+                        s.accent ? "text-brand-600" : "text-ink-950",
                       )}
                     >
                       <StatValue value={s.value} />
                     </p>
-                    <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-white/45">{s.label}</p>
+                    <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-ink-500">{s.label}</p>
                   </div>
                 </div>
               ))}
@@ -110,12 +109,12 @@ export default function StatHero({
           {stats.map((s) => (
             <div
               key={s.label}
-              className="shrink-0 rounded-xl bg-white/[0.07] px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-inset ring-white/10"
+              className="shrink-0 rounded-xl bg-ink-50 px-3 py-1.5 ring-1 ring-inset ring-ink-200"
             >
-              <span className={clsx("text-sm font-semibold tabular-nums", s.accent ? "text-[#FF7A45]" : "text-white")}>
+              <span className={clsx("text-sm font-semibold tabular-nums", s.accent ? "text-brand-600" : "text-ink-950")}>
                 <StatValue value={s.value} />
               </span>{" "}
-              <span className="text-[10px] text-white/50">{s.label}</span>
+              <span className="text-[10px] text-ink-500">{s.label}</span>
             </div>
           ))}
         </div>
@@ -146,7 +145,7 @@ function HeroHelp({ title = "How this works", tips = [], footer }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="btn-glass-dark group gap-1.5 rounded-xl px-2.5 py-1.5 text-xs"
+        className="btn-secondary group gap-1.5 rounded-xl px-2.5 py-1.5 text-xs"
         aria-label="Help"
       >
         <HelpCircle className="h-3.5 w-3.5 transition-transform duration-500 ease-spring group-hover:rotate-[-12deg] group-hover:scale-110" />

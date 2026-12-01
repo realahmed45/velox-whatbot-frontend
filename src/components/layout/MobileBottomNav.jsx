@@ -183,7 +183,7 @@ function MoreSheet({ open, onClose, items, badges }) {
                     <span
                       className={clsx(
                         "grid h-10 w-10 place-items-center rounded-xl",
-                        active ? "bg-brand-500 text-onbrand" : "bg-[#FFF1EA] text-brand-600",
+                        active ? "bg-brand-500 text-onbrand" : "bg-brand-50 text-brand-600",
                       )}
                     >
                       <item.icon className="h-5 w-5" strokeWidth={1.9} />
