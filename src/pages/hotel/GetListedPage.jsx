@@ -640,7 +640,7 @@ function BusinessStep({ b, set }) {
         <Field label="Hotel email (login on the sites)">
           <input className="input" type="email" value={b.contactEmail || ""} onChange={(e) => set({ contactEmail: e.target.value })} placeholder="stay@yourhotel.com" />
         </Field>
-        <Field label="Hotel phone / WhatsApp">
+        <Field label="Hotel phone">
           <input className="input" value={b.contactPhone || ""} onChange={(e) => set({ contactPhone: e.target.value })} placeholder="+62 812 …" />
         </Field>
         <Field label="Business licence (NIB)" hint="Optional for individuals, recommended for companies.">

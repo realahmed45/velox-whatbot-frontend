@@ -196,7 +196,7 @@ function ApplicationForm({ onApplied }) {
             />
           </div>
           <div>
-            <span className={label}>Phone (WhatsApp)</span>
+            <span className={label}>Phone</span>
             <input
               value={form.phone}
               onChange={(e) => patch("phone", e.target.value)}

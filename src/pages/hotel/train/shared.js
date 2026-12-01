@@ -70,11 +70,6 @@ export const ROLE_META = {
     icon: SprayCan,
     help: "Housekeeping, for cleaning requests and fresh towels.",
   },
-  taxi: {
-    icon: Car,
-    help: "Your own driver or a taxi company you trust. Add as many as you like.",
-    multiple: true,
-  },
   restaurant: {
     icon: Utensils,
     help: "For table bookings, room service and food questions.",
@@ -87,7 +82,7 @@ export const SUGGESTED_TESTS = [
   "Is breakfast included?",
   "The AC in my room isn't working",
   "Can I get a refund?",
-  "Can you book me a taxi to the airport?",
+  "Can I check out late on Sunday?",
 ];
 
 /** Same rules as readinessOf() on the backend, so optimistic edits update the bar instantly. */

@@ -256,7 +256,7 @@ export function ReadinessModal({ open, readiness, categories = [], onFill, onClo
                     {contacts.map((c) => (
                       <li key={c.role} className="flex items-start gap-2 text-sm text-ink-700">
                         <Phone className="w-4 h-4 text-accent-500 mt-0.5 shrink-0" />
-                        <span>{c.label} — WhatsApp number</span>
+                        <span>{c.label} — phone number</span>
                       </li>
                     ))}
                   </ul>

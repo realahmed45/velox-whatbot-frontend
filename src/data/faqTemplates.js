@@ -43,7 +43,7 @@ export const FAQ_TEMPLATES = [
 
   // ── Rates & payment ────────────────────────────────────────────────
   { category: "rates", question: "How much is a room per night?", answer: "Rates start from [amount] per night and change with the season and dates 🏷️. Tell me your dates and I'll quote you exactly." },
-  { category: "rates", question: "What's your best rate?", answer: "Booking direct with us is always the best price — no commission added. Share your dates and I'll send you our lowest available rate! ✨" },
+  { category: "rates", question: "What's your best rate?", answer: "We always show our best available price on every booking site. Share your dates and I'll send you our lowest available rate! ✨" },
   { category: "rates", question: "Is breakfast included in the price?", answer: "[Yes, breakfast is included / Breakfast is [amount] per person per day]. 🍳" },
   { category: "rates", question: "Are taxes included?", answer: "Our quoted rates [include/exclude] taxes and fees — the total you see before confirming is exactly what you pay. ✅" },
   { category: "rates", question: "What payment methods do you accept?", answer: "We accept [cards, bank transfer, cash] 💳. Whatever's easiest for you!" },
@@ -82,7 +82,6 @@ export const FAQ_TEMPLATES = [
   { category: "amenities", question: "Is there a gym?", answer: "[Yes, our gym is open [hours] and free for guests / We don't have a gym on site]. 💪" },
   { category: "amenities", question: "Do you have a spa?", answer: "[Yes — treatments can be booked at reception / We don't have a spa, but there's one nearby I can recommend]. 💆" },
   { category: "amenities", question: "Is there a laundry service?", answer: "[Yes, laundry is available for [amount] / There's a laundrette [distance] away] 🧺." },
-  { category: "amenities", question: "Do you have airport transfers?", answer: "We do! A transfer is [amount] each way 🚗. Send me your flight details and I'll arrange it." },
   { category: "amenities", question: "Is the property accessible?", answer: "[Yes — we have step-free access and accessible rooms / [details]] ♿. Tell me what you need and I'll confirm." },
   { category: "amenities", question: "Do you have a business centre or workspace?", answer: "[Yes, there's a workspace with printing / Rooms have a desk and fast WiFi if you're working]. 💻" },
 
@@ -97,11 +96,10 @@ export const FAQ_TEMPLATES = [
 
   // ── Location & getting here ────────────────────────────────────────
   { category: "location", question: "Where exactly are you located?", answer: "We're at [full address] 📍. Here's a map: [maps link]." },
-  { category: "location", question: "How far are you from the airport?", answer: "About [X] minutes / [X] km from [airport] ✈️. I can arrange a transfer if you'd like." },
-  { category: "location", question: "How do I get to you from the airport?", answer: "[Taxi takes about [X] min and costs around [amount] / There's a direct [train/bus]] 🚕. Or we can pick you up — just ask!" },
+  { category: "location", question: "How far are you from the airport?", answer: "About [X] minutes / [X] km from [airport]." },
   { category: "location", question: "What's nearby?", answer: "You're right by [attractions/landmarks] 🗺️. Happy to recommend places once you arrive!" },
   { category: "location", question: "Are you close to the beach?", answer: "[Yes — about [X] minutes' walk / We're [distance] from the nearest beach] 🏖️." },
-  { category: "location", question: "Is it easy to get around from there?", answer: "Very! [Public transport/taxis] are right on the doorstep, and lots is walkable. 🚶" },
+  { category: "location", question: "Is it easy to get around from there?", answer: "Very! [Shops, cafes and sights] are close by, and we're happy to suggest the best way to explore." },
   { category: "location", question: "Is the area safe?", answer: "Yes — it's a [quiet/central] neighbourhood and guests walk about comfortably. Reception is always happy to advise. 😊" },
 
   // ── Policies & cancellation ────────────────────────────────────────
@@ -128,7 +126,6 @@ export const FAQ_TEMPLATES = [
   { category: "support", question: "Something's wrong with my room", answer: "I'm sorry about that 😔. Tell me the room number and what's happening and I'll get someone up right away." },
   { category: "support", question: "Can I request extra towels?", answer: "Of course! 🧻 What's your room number and I'll send housekeeping." },
   { category: "support", question: "What's the WiFi password?", answer: "The network is [network name] and the password is [password] 📶. Give me a shout if it won't connect." },
-  { category: "support", question: "Can you book a taxi for me?", answer: "Happy to 🚕. What time do you need it, and where are you heading?" },
   { category: "support", question: "Can you recommend somewhere to eat?", answer: "Always! 🍽️ Tell me what you fancy and your budget, and I'll point you to a local favourite." },
   { category: "support", question: "I left something behind", answer: "Let's find it 🔎. Tell me your room number, your dates and what it was — we'll check lost property." },
   { category: "support", question: "How do I leave a review?", answer: "That would mean a lot to us 🙏 — you can leave one here: [review link]. Thank you!" },

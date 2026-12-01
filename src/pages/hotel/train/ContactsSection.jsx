@@ -232,7 +232,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
                         className={`${btnSecondary} mt-3 min-h-[40px] text-[13px]`}
                       >
                         <Plus className="h-4 w-4 text-brand-600" />
-                        Add another {role.key === "taxi" ? "driver or taxi company" : "contact"}
+                        Add another contact
                       </button>
                     )}
                   </motion.div>
@@ -296,7 +296,7 @@ function ContactFields({ row, errors, onChange, removable, clearable, onRemove, 
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         {input("name", "Name", { placeholder: "e.g. Wayan", maxLength: 120 })}
-        {input("whatsapp", "WhatsApp number", { placeholder: "+62 812 3456 7890", inputMode: "tel", maxLength: 30 })}
+        {input("whatsapp", "Phone number", { placeholder: "+62 812 3456 7890", inputMode: "tel", maxLength: 30 })}
         {showMore && (
           <>
             {input("email", "Email (optional)", { placeholder: "name@hotel.com", type: "email", maxLength: 160 })}

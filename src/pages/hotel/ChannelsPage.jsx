@@ -447,7 +447,7 @@ export default function ChannelsPage({ hideHeader = false }) {
                 Channels
               </h1>
               <p className="text-sm text-black/55">
-                Connect your booking sites and WhatsApp — your AI answers every
+                Connect your booking sites — your AI answers every
                 guest message on them.
               </p>
             </div>

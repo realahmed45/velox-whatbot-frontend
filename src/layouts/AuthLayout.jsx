@@ -2,7 +2,6 @@ import { Outlet, Link } from "react-router-dom";
 import { ArrowLeft, Check, CheckCheck } from "lucide-react";
 import Logo from "@/components/Logo";
 import OtaLogo from "@/components/OtaLogo";
-import { WhatsAppMark } from "@/components/ChannelMarks";
 
 /* ─────────────────────────────────────────────────────────────────────────
  * Shared auth styling tokens — imported by Login / Register / Forgot /
@@ -39,9 +38,9 @@ export function AuthDivider({ children = "or" }) {
 }
 
 const POINTS = [
-  "Rooms, rates & availability synced across Airbnb, Booking.com, Expedia & Trip.com",
-  "AI answers inside every booking-site inbox and on WhatsApp, 24/7",
-  "0% commission on OTA bookings · live in about 10 minutes",
+  "Rooms, rates & availability synced across Booking.com, Airbnb, Trip.com & Expedia",
+  "AI answers guests inside every booking-site inbox, 24/7, in their language",
+  "No booking fees · live in about 10 minutes",
 ];
 
 /** Product vignette for the black panel — one answered thread. Static. */
@@ -166,9 +165,6 @@ export default function AuthLayout() {
               <OtaLogo channelKey="booking" size={24} />
               <OtaLogo channelKey="expedia" size={24} />
               <OtaLogo channelKey="trip" size={24} />
-              <span className="grid h-6 w-6 place-items-center rounded-[6px] bg-[#25D366] text-white">
-                <WhatsAppMark className="h-3.5 w-3.5" />
-              </span>
             </span>
           </div>
         </div>

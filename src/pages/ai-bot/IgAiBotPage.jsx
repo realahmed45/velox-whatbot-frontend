@@ -355,8 +355,8 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                 </span>
               </div>
               <p className="text-sm text-ink-500 mt-1">
-                Answers guests inside Airbnb, Booking.com and Expedia, and on
-                WhatsApp — in your voice.
+                Answers guests inside Booking.com, Airbnb, Trip.com and Expedia,
+                in your voice.
               </p>
             </div>
           </div>
@@ -754,7 +754,7 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
         <Section
           icon={HelpCircle}
           title="Exact-answer FAQs"
-          subtitle="Questions that need a precise reply — parking, early check-in, airport pick-up. Your assistant answers these word-for-word."
+          subtitle="Questions that need a precise reply — parking, early check-in, breakfast times. Your assistant answers these word-for-word."
         >
           {/* Browse the template library */}
           <button

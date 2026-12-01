@@ -263,7 +263,7 @@ export default function SupportChat() {
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about pricing, OTAs, WhatsApp…"
+                placeholder="Ask about pricing, booking sites, the AI…"
                 autoComplete="off"
                 className="min-w-0 flex-1 rounded-full border border-ink-900/10 bg-white/80 px-4 py-2.5 text-[13px] text-ink-800 transition placeholder:text-ink-400 focus:border-sunset-flame/60 focus:bg-white focus:outline-none focus:ring-4 focus:ring-sunset-flame/10"
               />

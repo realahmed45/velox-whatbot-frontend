@@ -31,13 +31,13 @@ export default function ConnectChannelGate({ children, feature }) {
         <div className="relative min-w-0 flex-1">
           <p className="text-sm font-semibold text-ink-900">
             {feature
-              ? `${feature} needs a connected messaging channel`
-              : "Connect a channel to see guest messages"}
+              ? `${feature} needs a connected booking site`
+              : "Connect a booking site to see guest messages"}
           </p>
           <p className="text-xs text-ink-500 mt-0.5">
-            Connect WhatsApp and your AI starts answering guests there —
-            booking-site messages arrive once Airbnb, Booking.com or Expedia
-            is linked. Takes about a minute.
+            Guest messages arrive here once Booking.com, Airbnb, Trip.com or
+            Expedia is connected, and your AI starts answering them. Takes
+            about a minute.
           </p>
         </div>
         <Link

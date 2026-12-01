@@ -122,7 +122,7 @@ export default function RegisterPage() {
     <div>
       <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 py-1 pl-1 pr-3 text-[12.5px] font-semibold text-ink-950">
         <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold">3-day</span>
-        Free trial · 0% OTA commission
+        Free trial · no booking fees
       </p>
       <h1 className={AUTH_TITLE}>
         Create your account<span className={AUTH_DOT}>.</span>
@@ -227,7 +227,7 @@ export default function RegisterPage() {
           )}
         </button>
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[12.5px] font-medium text-neutral-600">
-          {["0% OTA commission", "Setup in ~10 minutes", "Cancel anytime"].map((t) => (
+          {["No booking fees", "Setup in ~10 minutes", "Cancel anytime"].map((t) => (
             <li key={t} className="inline-flex items-center gap-1.5">
               <span className="grid h-4 w-4 place-items-center rounded-full bg-ink-950">
                 <Check className="h-2.5 w-2.5 text-brand-600" strokeWidth={3.5} />

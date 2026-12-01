@@ -9,7 +9,6 @@
 export const SERVICE_PRESETS = [
   { key: "massage", name: "Massage", icon: "HandHeart", priceUnit: "per hour", description: "Relaxing massage in your room or at our spa." },
   { key: "spa", name: "Spa & wellness", icon: "Flower2", priceUnit: "per person", description: "Treatments, scrubs and facials." },
-  { key: "airport_pickup", name: "Airport pickup", icon: "Plane", priceUnit: "per trip", description: "Private driver waiting at arrivals." },
   { key: "tours", name: "Tours & excursions", icon: "Map", priceUnit: "per person", description: "Day trips to the best spots nearby." },
   { key: "restaurant", name: "Restaurant", icon: "UtensilsCrossed", priceUnit: "", description: "Fresh local and international dishes." },
   { key: "breakfast", name: "Breakfast", icon: "Coffee", priceUnit: "per person", description: "Served every morning." },

@@ -257,7 +257,7 @@ export default function AutomationSetupPage() {
             "These reply to guest messages instantly, without anyone at the desk.",
             "Pick a type: welcome message, keyword replies, business hours or a catch-all default reply.",
             "Toggle any automation on or off, and add your own message or use the one-click example.",
-            "Connect WhatsApp under Channels first, or nothing will fire.",
+            "Connect a booking site under Channels first, or nothing will fire.",
             "The default reply is the safety net when nothing else matches — your AI concierge handles the rest.",
           ],
         }}
