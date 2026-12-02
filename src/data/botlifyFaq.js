@@ -14,6 +14,8 @@
  *   chip     — optional short label used on the suggestion chips.
  */
 
+import { AGENT_DEAL, AGENT_MINIMUM_LABEL } from "@/config/agentProgram";
+
 export const SUPPORT_EMAIL = "contactus@botlify.site";
 
 export const BOTLIFY_FAQ = [
@@ -103,7 +105,7 @@ export const BOTLIFY_FAQ = [
     chip: "Agent program",
     keywords: ["consultant", "consultants", "referral", "refer", "partner", "agent", "earn", "affiliate", "commission for referring"],
     answer:
-      "Agents sign hotels up to Botlify and earn 20% of what Botlify earns from each hotel they bring in, for 12 months.\n\nApply on the Agents page. Once approved you get your own code and link. The Botlify team pays your commission by bank transfer every month.",
+      `Agents bring hotels to Botlify and earn ${AGENT_DEAL}. Agents can be from any country.\n\nApply on the Become an agent page. We review applications within a day or two, then email you your own code and link. Commission is paid monthly via Wise or bank transfer, from ${AGENT_MINIMUM_LABEL}.`,
   },
   {
     id: "rooms-and-rates",

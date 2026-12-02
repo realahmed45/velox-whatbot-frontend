@@ -6,7 +6,7 @@
  * Logged in but not an agent yet → the join form (they can join with this account).
  */
 import { NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
-import { BadgeDollarSign, Building2, LayoutGrid, LogOut, UserRound } from "lucide-react";
+import { BadgeDollarSign, Building2, LayoutGrid, LifeBuoy, LogOut, UserRound } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useAuthStore } from "@/store/authStore";
 import { useAgent } from "@/pages/agents/agentShared";
@@ -16,6 +16,7 @@ const TABS = [
   { to: "/agent/hotels", label: "Hotels", Icon: Building2 },
   { to: "/agent/earnings", label: "Earnings", Icon: BadgeDollarSign },
   { to: "/agent/profile", label: "Profile", Icon: UserRound },
+  { to: "/agent/help", label: "Help", Icon: LifeBuoy },
 ];
 
 export default function AgentLayout() {
@@ -91,7 +92,7 @@ export default function AgentLayout() {
       </main>
 
       {/* Phone tab bar */}
-      <nav aria-label="Agent" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-ink-950 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
+      <nav aria-label="Agent" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-ink-950 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
         {TABS.map((t) => (
           <NavLink
             key={t.to}

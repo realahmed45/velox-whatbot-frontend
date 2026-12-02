@@ -2,14 +2,17 @@
  * The agent program pages (inside AgentLayout, data from the Outlet context):
  *   AgentOverview  — the agent code key-card, share link, KPIs, recent hotels
  *   AgentHotels    — every hotel attributed to the agent
- *   AgentEarnings  — commission ledger, paid monthly by bank transfer
+ *   AgentEarnings  — commission ledger, paid monthly via Wise or bank transfer
+ * Pending agents (review first) see an "under review" card instead of a code.
  *   AgentProfile   — profile + payout details (PUT /consultants/me)
  */
 import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
-import { ArrowRight, Building2, Check, Copy, Link2, Loader2, Save, Share2 } from "lucide-react";
+import { ArrowRight, Building2, Check, Clock, Copy, Link2, Loader2, Save, Share2 } from "lucide-react";
+import { AGENT_DEAL, AGENT_MINIMUM_LABEL } from "@/config/agentProgram";
+import PayoutFields from "./PayoutFields";
 import api from "@/services/api";
 import PasswordCard from "@/components/auth/PasswordCard";
 import { HEARD_FROM, LANGUAGES, REACH, countries, countryName, money, shareLink, totals } from "./agentShared";
@@ -53,8 +56,59 @@ function StatusPill({ status }) {
 }
 
 /* ── Overview ─────────────────────────────────────────────────────────── */
+/** Review first: shown until an admin approves the agent (or if suspended). */
+function NotApproved({ consultant }) {
+  const suspended = consultant.status === "suspended";
+  const first = (consultant.fullName || "").split(" ")[0];
+  return (
+    <div>
+      <Title kicker="Agent overview">{suspended ? "Your agent account is paused." : `Thanks, ${first || "there"}. We're reviewing your application.`}</Title>
+      <div className={`${CARD} max-w-2xl p-6 sm:p-8`}>
+        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-peach text-brand-600">
+          <Clock className="h-6 w-6" />
+        </span>
+        {suspended ? (
+          <p className="mt-4 text-[15px] text-ink-700">
+            Your code is switched off for now{consultant.suspendedReason ? `: ${consultant.suspendedReason}` : "."} Questions? Write to us from the Help tab.
+          </p>
+        ) : (
+          <>
+            <p className="mt-4 text-[15px] text-ink-700">
+              We review every application within a day or two. As soon as you're approved, we email you your agent code and
+              personal link, and they appear right here.
+            </p>
+            <ul className="mt-5 space-y-2 text-[14px] text-ink-700">
+              {[
+                "Meanwhile, check your profile and payout details.",
+                `You'll earn ${AGENT_DEAL}.`,
+                `Paid monthly via Wise or bank transfer, from ${AGENT_MINIMUM_LABEL}.`,
+              ].map((t) => (
+                <li key={t} className="flex gap-2">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" /> {t}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <div className="mt-6 flex flex-wrap gap-2">
+          <Link to="/agent/profile" className="inline-flex h-11 items-center rounded-full bg-ink-950 px-5 text-[14px] font-semibold text-white">
+            Check my details
+          </Link>
+          <Link to="/agent/help" className="inline-flex h-11 items-center rounded-full border-[1.5px] border-ink-950 px-5 text-[14px] font-semibold">
+            Ask a question
+          </Link>
+          <Link to="/agents/terms" className="inline-flex h-11 items-center px-3 text-[14px] font-semibold text-brand-600 hover:underline">
+            Agent Terms
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function AgentOverview() {
   const { consultant, stats, hotels } = useOutletContext();
+  if (consultant.status !== "approved" || !consultant.code) return <NotApproved consultant={consultant} />;
   const t = totals(stats);
   const link = shareLink(consultant.code);
   const first = (consultant.fullName || "").split(" ")[0];
@@ -115,7 +169,7 @@ export function AgentOverview() {
             </button>
           </div>
           <ol className="mt-5 space-y-3 text-[14px] text-ink-700">
-            {["Send the link (or your code) to a hotel.", "They sign up and pick a plan; your code is saved on their account.", "You earn 20% of what Botlify makes from them for 12 months."].map((s, i) => (
+            {["Send the link (or your code) to a hotel.", "They sign up and pick a plan; your code is saved on their account.", `You earn ${AGENT_DEAL}.`].map((s, i) => (
               <li key={s} className="flex gap-3">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-ink-950 text-[12px] font-bold">{i + 1}</span>
                 {s}
@@ -169,7 +223,7 @@ export function AgentHotels() {
   const { hotels } = useOutletContext();
   return (
     <div>
-      <Title kicker="Your hotels" sub="Every hotel that joined with your code. Your share is 20% of what Botlify earns from each, for 12 months.">
+      <Title kicker="Your hotels" sub={`Every hotel that joined with your code. Your share is ${AGENT_DEAL}.`}>
         {hotels.length} hotel{hotels.length === 1 ? "" : "s"} signed
       </Title>
       {hotels.length === 0 ? (
@@ -252,7 +306,7 @@ export function AgentEarnings() {
   const t = totals(stats);
   return (
     <div>
-      <Title kicker="Earnings" sub="The Botlify team pays your commission by bank transfer at the start of every month.">
+      <Title kicker="Earnings" sub={`Paid at the start of every month via Wise or bank transfer, once your balance reaches ${AGENT_MINIMUM_LABEL}. Smaller balances roll over to the next month.`}>
         {money(t.earned)} earned
       </Title>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -308,10 +362,13 @@ export function AgentProfile() {
     expectedHotels: consultant.expectedHotels || 0,
     heardFrom: consultant.heardFrom || "",
     payout: {
+      method: consultant.payout?.method || (consultant.payout?.iban || consultant.payout?.accountNumber ? "bank" : ""),
+      wiseEmail: consultant.payout?.wiseEmail || "",
       bankName: consultant.payout?.bankName || "",
       accountName: consultant.payout?.accountName || "",
       accountNumber: consultant.payout?.accountNumber || "",
       iban: consultant.payout?.iban || "",
+      swift: consultant.payout?.swift || "",
       notes: consultant.payout?.notes || "",
     },
   }));
@@ -409,29 +466,10 @@ export function AgentProfile() {
 
         <section className={`${CARD} p-5 sm:p-6`}>
           <h2 className="font-display text-[20px] font-extrabold tracking-[-0.03em]">Payout details</h2>
-          <p className="mt-1 text-[13.5px] text-ink-600">Where the Botlify team sends your commission each month.</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label>
-              <span className={LABEL}>Bank name</span>
-              <input className={INPUT} value={f.payout.bankName} onChange={(e) => setP("bankName", e.target.value)} />
-            </label>
-            <label>
-              <span className={LABEL}>Account holder</span>
-              <input className={INPUT} value={f.payout.accountName} onChange={(e) => setP("accountName", e.target.value)} />
-            </label>
-            <label>
-              <span className={LABEL}>Account number</span>
-              <input className={INPUT} inputMode="numeric" value={f.payout.accountNumber} onChange={(e) => setP("accountNumber", e.target.value)} />
-            </label>
-            <label>
-              <span className={LABEL}>IBAN / SWIFT</span>
-              <input className={`${INPUT} uppercase`} value={f.payout.iban} onChange={(e) => setP("iban", e.target.value)} />
-            </label>
-            <label className="sm:col-span-2">
-              <span className={LABEL}>Notes</span>
-              <input className={INPUT} value={f.payout.notes} onChange={(e) => setP("notes", e.target.value)} />
-            </label>
-          </div>
+          <p className="mt-1 text-[13.5px] text-ink-600">
+            Where the Botlify team sends your commission each month, once your balance reaches {AGENT_MINIMUM_LABEL}.
+          </p>
+          <PayoutFields payout={f.payout} setP={setP} className="mt-4" />
         </section>
       </div>
       <div className="sticky bottom-20 mt-6 flex justify-end sm:bottom-4">

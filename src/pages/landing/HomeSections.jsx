@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AGENT_RATE_LABEL, agentProgram } from "@/config/agentProgram";
 import { ArrowRight, Plus } from "lucide-react";
 import PlanGrid from "@/components/billing/PlanGrid";
 import { useAuthStore } from "@/store/authStore";
@@ -299,7 +300,7 @@ export function FinalCTA() {
           <p className="mt-6 text-[15px] text-ink-600">
             Sell to hotels?{" "}
             <Link to="/agents" className="font-semibold text-brand-600 hover:underline">
-              Earn 20% of every hotel's plan for 12 months as a Botlify agent →
+              Earn {AGENT_RATE_LABEL} of every hotel's payments for {agentProgram.months} paid months as a Botlify agent →
             </Link>
           </p>
         </Reveal>

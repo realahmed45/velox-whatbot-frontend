@@ -21,6 +21,8 @@ import DriversPanel from "@/components/DriversPanel";
 import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
 import AdminChannelRequests from "./AdminChannelRequests";
+import AdminAgentPayouts from "./AdminAgentPayouts";
+import AdminAgentQueries from "./AdminAgentQueries";
 import AdminBillingStatus from "./AdminBillingStatus";
 import {
   Loader2,
@@ -406,6 +408,7 @@ function AdminDashboard({ onLogout }) {
                   value: "consultants",
                   label: `Agents${stats?.consultants?.total != null ? ` (${stats.consultants.total})` : ""}`,
                 },
+                { value: "agenthelp", label: "Agent help" },
                 { value: "channels", label: "Channels" },
                 { value: "drivers", label: "Drivers" },
                 { value: "money", label: "Money" },
@@ -661,7 +664,13 @@ function AdminDashboard({ onLogout }) {
             )}
 
             {/* ── CONSULTANTS ── */}
-            {tab === "consultants" && <ConsultantsAdmin />}
+            {tab === "consultants" && (
+              <div className="space-y-5">
+                <AdminAgentPayouts client={adminApi} />
+                <ConsultantsAdmin />
+              </div>
+            )}
+            {tab === "agenthelp" && <AdminAgentQueries client={adminApi} />}
 
             {/* ── DRIVERS ──
                 Botlify's own pool, dispatched for hotels with no taxi service
@@ -1988,7 +1997,9 @@ function ConsultantsAdmin() {
     setLoading(true);
     try {
       const { data } = await adminApi.get("/admin/consultants");
-      setConsultants(data.consultants || data.rows || []);
+      // Review first: applications waiting for approval at the top.
+      const list = data.consultants || data.rows || [];
+      setConsultants([...list].sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1)));
     } catch {
       /* keep old list */
     } finally {
@@ -2001,6 +2012,7 @@ function ConsultantsAdmin() {
   }, [load]);
 
   const approve = async (c) => {
+    if (!window.confirm(`Approve ${c.fullName || "this agent"}? We'll email them their code (${c.code}).`)) return;
     setBusy(c._id);
     try {
       await adminApi.post(`/admin/consultants/${c._id}/approve`);
@@ -2040,6 +2052,11 @@ function ConsultantsAdmin() {
         <span className="font-bold text-ink-900 text-sm">
           Agents ({consultants.length})
         </span>
+        {consultants.some((c) => c.status === "pending") && (
+          <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+            {consultants.filter((c) => c.status === "pending").length} waiting for review
+          </span>
+        )}
       </div>
       {consultants.length === 0 ? (
         <p className="px-4 py-10 text-center text-ink-400 text-sm">
@@ -2162,7 +2179,7 @@ function ConsultantRow({
                 disabled={busy}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg px-2.5 py-1.5 transition duration-300 ease-spring hover:-translate-y-px active:scale-95 disabled:opacity-60"
               >
-                <CheckCircle2 className="w-3.5 h-3.5" /> Approve
+                <CheckCircle2 className="w-3.5 h-3.5" /> {c.status === "pending" ? "Approve & email code" : "Re-approve"}
               </button>
             )}
             {c.status !== "suspended" && (

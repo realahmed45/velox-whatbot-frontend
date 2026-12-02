@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
 import Logo from "@/components/Logo";
 import OtaLogo from "@/components/OtaLogo";
+import { AGENT_DEAL } from "@/config/agentProgram";
 
 /* ─────────────────────────────────────────────────────────────────────────
  * Shared auth styling tokens — imported by Login / Register / Forgot /
@@ -47,8 +48,8 @@ const POINTS = [
 
 const AGENT_POINTS = [
   "Free to join, from any country",
-  "Your own BOT- code the moment you sign up",
-  "20% of what Botlify makes from each hotel you bring, for 12 months",
+  "Your own BOT- code by email once you're approved",
+  `Earn ${AGENT_DEAL}`,
 ];
 
 const STREAM = [

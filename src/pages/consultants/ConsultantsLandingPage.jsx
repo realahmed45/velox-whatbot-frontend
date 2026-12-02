@@ -1,13 +1,30 @@
 /**
- * Public agent program page — /consultants
- * Agents sign hotels up to Botlify and earn 20% of what Botlify earns
- * from each hotel for 12 months, paid manually by bank transfer every month.
+ * Public agent program page — /agents
+ * Agents bring hotels to Botlify and earn a share of each hotel payment for a
+ * set number of paid months, paid monthly via Wise or bank transfer. Review
+ * first: we approve applications within a day or two, then email the code.
+ * Every number comes from @/config/agentProgram.
  */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Banknote, Building2, Check, ClipboardList, HandCoins, KeyRound } from "lucide-react";
-import { useAuthStore } from "@/store/authStore";
+import {
+  ArrowRight,
+  Banknote,
+  Building2,
+  Check,
+  ClipboardList,
+  FileText,
+  HandCoins,
+  KeyRound,
+  MessageCircle,
+  MessagesSquare,
+  PlayCircle,
+  Presentation,
+  Receipt,
+  Smartphone,
+} from "lucide-react";
+import { AGENT_MINIMUM_LABEL, AGENT_RATE_LABEL, agentProgram } from "@/config/agentProgram";
 
 function Reveal({ children, delay = 0, className = "" }) {
   const reduce = useReducedMotion();
@@ -24,11 +41,22 @@ function Reveal({ children, delay = 0, className = "" }) {
   );
 }
 
+const { months } = agentProgram;
+
 const STEPS = [
   { Icon: ClipboardList, title: "Apply", body: "Sign up and fill in a short application. We review it within a day or two." },
-  { Icon: KeyRound, title: "Get your code", body: "You get a personal referral code and link. Hotels enter the code during setup, or sign up from your link." },
+  { Icon: KeyRound, title: "Get your code", body: "Once approved, we email you a personal code and link. Hotels enter the code during setup, or sign up from your link." },
   { Icon: Building2, title: "Sign hotels", body: "Show hotels Booking.com, Airbnb, Trip.com and Expedia on one calendar, with an AI that answers every guest." },
-  { Icon: Banknote, title: "Get paid monthly", body: "20% of what Botlify earns from each of your hotels, for 12 months, sent to your bank account every month." },
+  { Icon: Banknote, title: "Get paid monthly", body: `${AGENT_RATE_LABEL} of every payment each of your hotels makes, for its first ${months} paid months, sent via Wise or bank transfer every month.` },
+];
+
+const KIT = [
+  { Icon: Smartphone, title: "Demo account", body: "A live Botlify hotel you can show on your phone or laptop." },
+  { Icon: PlayCircle, title: "2-minute demo video", body: "Send it before a meeting, or play it on the spot." },
+  { Icon: Presentation, title: "Pitch deck", body: "Short slides that explain Botlify to a hotel owner." },
+  { Icon: Receipt, title: "Pricing sheet", body: "The three plans on one page, ready to share." },
+  { Icon: MessagesSquare, title: "Objection FAQ", body: "Straight answers to what hotels usually ask." },
+  { Icon: MessageCircle, title: "WhatsApp line to the founder", body: "Stuck with a hotel? Message the founder directly." },
 ];
 
 const PLANS = [
@@ -38,18 +66,21 @@ const PLANS = [
 ];
 
 const FAQ = [
-  ["How much can I earn?", "20% of the subscription each of your hotels pays Botlify, for 12 months from the day they sign up. There's no cap on the number of hotels."],
-  ["How and when am I paid?", "Every month, the Botlify team sends your earnings by bank transfer to the account you add in your agent dashboard."],
+  ["How much can I earn?", `${AGENT_RATE_LABEL} of every payment each of your hotels makes, for its first ${months} paid months. An annual plan pays your share of the full year at once. There's no cap on the number of hotels.`],
+  ["When do I get my code?", "We review every application within a day or two. As soon as you're approved, we email your code and personal link."],
+  ["How and when am I paid?", "Every month, via Wise or bank transfer, to the details in your agent dashboard."],
+  ["Is there a minimum payout?", `Yes, ${AGENT_MINIMUM_LABEL}. Smaller balances roll over to the next month.`],
   ["How do hotels get linked to me?", "They enter your code during setup, or sign up from your personal link. Each hotel and its payments show in your dashboard."],
-  ["Does it cost anything to join?", "No. There's no fee and no minimum."],
+  ["What am I not allowed to do?", "No spam emails, no cold WhatsApp messages, no false claims, no discounts we haven't approved."],
+  ["Can I join from any country?", "Yes. Agents can be anywhere in the world, and so can the hotels they bring."],
+  ["Does it cost anything to join?", "No. There's no fee."],
 ];
 
 export default function ConsultantsLandingPage() {
-  const token = useAuthStore((s) => s.token);
   const cta = "/agents/join"; // free agent signup (logged-in users join with their account)
   const [plan, setPlan] = useState(1);
   const [hotels, setHotels] = useState(10);
-  const monthly = Math.round(PLANS[plan].price * 0.2 * hotels * 100) / 100;
+  const monthly = Math.round(PLANS[plan].price * agentProgram.rate * hotels * 100) / 100;
 
   return (
     <div className="bg-white font-geist text-ink-950">
@@ -62,11 +93,11 @@ export default function ConsultantsLandingPage() {
               <HandCoins className="h-3.5 w-3.5 text-brand-600" strokeWidth={1.8} /> Botlify Agent Program
             </span>
             <h1 className="font-display mx-auto mt-6 max-w-4xl text-[44px] font-extrabold leading-[1] tracking-[-0.045em] sm:text-[68px]">
-              Earn <span className="text-brand-500">20%</span> of what every hotel you sign pays Botlify.
+              Earn <span className="text-brand-500">{AGENT_RATE_LABEL}</span> of what every hotel you sign pays Botlify.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-600">
-              For 12 full months per hotel. Walk into hotels, show them their booking sites synced on one calendar and an AI that
-              answers every guest, and get paid every month for each one that signs up with your code.
+              For the first {months} paid months of every hotel. Visit, call or email hotels, show them their booking sites synced
+              on one calendar and an AI that answers every guest, and get paid every month for each one that signs up with your code.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
@@ -86,7 +117,7 @@ export default function ConsultantsLandingPage() {
               </Link>
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-ink-500">
-              {["No cost to join", "Agents from any country", "Paid monthly by bank transfer", "Unlimited hotels"].map((t) => (
+              {["No cost to join", "Agents from any country", "Paid monthly via Wise or bank transfer", "Unlimited hotels"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-brand-600" strokeWidth={2.5} /> {t}
                 </span>
@@ -118,6 +149,29 @@ export default function ConsultantsLandingPage() {
         </div>
       </section>
 
+      {/* What you get */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24">
+        <Reveal className="max-w-2xl">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">What you get</p>
+          <h2 className="font-display mt-3 text-[34px] font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-[46px]">Everything you need to sell it.</h2>
+        </Reveal>
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {KIT.map(({ Icon, title, body }, i) => (
+            <Reveal key={title} delay={i * 0.04}>
+              <div className="flex h-full gap-4 rounded-[18px] border border-ink-950 bg-white p-5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-brand-500 text-onbrand">
+                  <Icon className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <div>
+                  <h3 className="text-[16px] font-semibold tracking-[-0.02em]">{title}</h3>
+                  <p className="mt-1 text-[14px] leading-relaxed text-ink-600">{body}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Earnings calculator */}
       <section className="border-y border-ink-950/70 bg-offwhite py-20 sm:py-24">
         <div className="mx-auto grid max-w-5xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
@@ -125,8 +179,8 @@ export default function ConsultantsLandingPage() {
             <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-600">Your earnings</p>
             <h2 className="font-display mt-3 text-[34px] font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-[42px]">Work it out yourself.</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-600">
-              Hotels pay Botlify a flat monthly plan: Starter $49, Pro $89 or Business $139. You earn 20% of it, for 12 months per
-              hotel. Pick a plan and a number of hotels.
+              Hotels pay Botlify a flat monthly plan: Starter $49, Pro $89 or Business $139. You earn {AGENT_RATE_LABEL} of it, for
+              each hotel's first {months} paid months. Pick a plan and a number of hotels.
             </p>
           </Reveal>
           <Reveal delay={0.08}>
@@ -157,13 +211,15 @@ export default function ConsultantsLandingPage() {
                   <p className="text-[32px] font-semibold tracking-[-0.04em] tabular-nums">${monthly.toLocaleString("en-US", { maximumFractionDigits: 2 })}</p>
                 </div>
                 <div>
-                  <p className="text-[13px] text-ink-500">Over 12 months</p>
+                  <p className="text-[13px] text-ink-500">Over {months} months</p>
                   <p className="text-[32px] font-semibold tracking-[-0.04em] text-brand-600 tabular-nums">
-                    ${(monthly * 12).toLocaleString("en-US", { maximumFractionDigits: 0 })}
+                    ${(monthly * months).toLocaleString("en-US", { maximumFractionDigits: 0 })}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 text-[12px] text-ink-500">An example based on monthly plans. Your dashboard shows your real earnings.</p>
+              <p className="mt-3 text-[12px] text-ink-500">
+                An example based on monthly plans. Your dashboard shows your real earnings. Payouts start at {AGENT_MINIMUM_LABEL}.
+              </p>
             </div>
           </Reveal>
         </div>
@@ -181,6 +237,13 @@ export default function ConsultantsLandingPage() {
               </div>
             ))}
           </div>
+          <p className="mt-5 inline-flex items-center gap-2 text-[14px] text-ink-600">
+            <FileText className="h-4 w-4 text-brand-600" /> The full rules are in the{" "}
+            <Link to="/agents/terms" className="font-semibold text-brand-600 hover:underline">
+              Agent Terms
+            </Link>
+            .
+          </p>
         </Reveal>
       </section>
 
@@ -188,9 +251,8 @@ export default function ConsultantsLandingPage() {
       <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-ink-950 bg-brand-500 shadow-[10px_10px_0_0_rgb(var(--ink-950))] px-8 py-14 text-center text-ink-950">
-
             <h2 className="font-display relative text-[30px] font-extrabold tracking-[-0.04em] sm:text-[38px]">Start earning this month.</h2>
-            <p className="relative mt-2 text-ink-950/75">No cost to join. Paid every month.</p>
+            <p className="relative mt-2 text-ink-950/75">No cost to join. We review applications within a day or two.</p>
             <Link
               to={cta}
               className="relative mt-7 inline-flex h-12 items-center gap-2 rounded-full border border-ink-950 bg-ink-950 px-6 text-[15px] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ink-800 active:scale-[0.98]"

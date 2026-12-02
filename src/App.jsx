@@ -85,6 +85,8 @@ const ConsultantsLandingPage = lazyWithRetry(
   () => import("@/pages/consultants/ConsultantsLandingPage"),
 );
 const AgentJoinPage = lazyWithRetry(() => import("@/pages/agents/AgentJoinPage"));
+const AgentTermsPage = lazyWithRetry(() => import("@/pages/agents/AgentTermsPage"));
+const AgentHelpPage = lazyWithRetry(() => import("@/pages/agents/AgentHelpPage"));
 const AgentLayout = lazyWithRetry(() => import("@/layouts/AgentLayout"));
 const AgentOverview = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentOverview })));
 const AgentHotels = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentHotels })));
@@ -187,6 +189,7 @@ export default function App() {
                 <Route path="hotels" element={<AgentHotels />} />
                 <Route path="earnings" element={<AgentEarnings />} />
                 <Route path="profile" element={<AgentProfile />} />
+                <Route path="help" element={<AgentHelpPage />} />
               </Route>
               <Route path="/" element={<WithSeo path="/" jsonLd={HOME_JSONLD}><LandingPage /></WithSeo>} />
               {/* Admin panel — self-contained auth, no user session */}
@@ -200,6 +203,7 @@ export default function App() {
               <Route element={<MarketingLayout />}>
                 <Route path="/pricing" element={<WithSeo path="/pricing"><PricingPage /></WithSeo>} />
                 <Route path="/agents" element={<WithSeo path="/agents"><ConsultantsLandingPage /></WithSeo>} />
+                <Route path="/agents/terms" element={<AgentTermsPage />} />
                 <Route path="/consultants" element={<Navigate to="/agents" replace />} />
                 <Route path="/bali-hotel-channel-manager" element={<Navigate to="/worldwide-hotel-channel-manager" replace />} />
                 <Route path="/guide" element={<WithSeo path="/guide"><GuidePage /></WithSeo>} />

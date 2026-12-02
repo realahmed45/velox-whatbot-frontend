@@ -12,6 +12,8 @@
  * FOOTER_SEO_LINKS: the pages worth linking from the marketing footer.
  */
 
+import { AGENT_DEAL } from "@/config/agentProgram";
+
 const PLANS_LINE =
   "Starter is $49 a month for up to 10 rooms and 2 booking channels, Pro is $89 for up to 30 rooms and all 4 channels, and Business is $139 for up to 60 rooms. Yearly billing gives you 2 months free.";
 
@@ -324,7 +326,7 @@ export const PAGE_SEO = {
   "/agents": {
     title: "Become a Botlify agent — earn by signing hotels",
     description:
-      "Help hotels get set up with Botlify and earn a share of what Botlify earns from every hotel you sign, for 12 months.",
+      `Bring hotels to Botlify from anywhere in the world and earn ${AGENT_DEAL}. Free to join.`,
   },
   "/guide": {
     title: "Getting started guide — Botlify",
