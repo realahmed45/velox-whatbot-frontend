@@ -5,7 +5,9 @@
  *   2. Your market (languages, how many hotels you can reach, how you heard)
  *   3. Payouts     (bank, account holder, account number / IBAN, notes; skippable)
  * → POST /consultants/signup → session → /agent (code issued instantly).
- * Already logged in? The same form (minus email/password) joins via /consultants/apply.
+ * Or "Sign up with Google" first: that creates the login, and the same form
+ * (minus email/password) finishes the agent profile via /consultants/apply.
+ * Already logged in? Same as the Google path.
  */
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -15,6 +17,7 @@ import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Loader2 } from "lucide-react
 import api from "@/services/api";
 import Logo from "@/components/Logo";
 import TurnstileWidget, { turnstileEnabled } from "@/components/auth/TurnstileWidget";
+import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 import { useAuthStore } from "@/store/authStore";
 import { HEARD_FROM, LANGUAGES, REACH, countries } from "./agentShared";
 
@@ -47,7 +50,7 @@ export default function AgentJoinPage() {
     email: "",
     password: "",
     phone: "",
-    country: "ID",
+    country: "",
     city: "",
     companyName: "",
     languages: ["English"],
@@ -102,15 +105,15 @@ export default function AgentJoinPage() {
         <Link to="/" aria-label="Botlify home">
           <Logo size="sm" />
         </Link>
-        <Link to={loggedIn ? "/agent" : "/login"} className="text-[14px] font-semibold text-ink-700 hover:text-ink-950">
-          {loggedIn ? "Agent dashboard" : "Log in"}
+        <Link to={loggedIn ? "/agent" : "/agents/login"} className="text-[14px] font-semibold text-ink-700 hover:text-ink-950">
+          {loggedIn ? "Agent dashboard" : "Agent sign in"}
         </Link>
       </header>
 
       <main className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-4 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:pt-10">
         {/* Pitch */}
         <section className="lg:pt-6">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600">Agent program · free to join</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600">Become an agent · free · any country</p>
           <h1 className="mt-4 font-display text-[44px] font-extrabold leading-[0.95] tracking-[-0.05em] sm:text-[64px]">
             Sell Botlify. <span className="text-brand-500">Earn every month.</span>
           </h1>
@@ -134,6 +137,9 @@ export default function AgentJoinPage() {
         <section className="relative">
           <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-[24px] bg-brand-500" />
           <div className="relative rounded-[24px] border border-ink-950 bg-white p-5 sm:p-8">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-ink-950 px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white">
+              You're creating an agent account
+            </p>
             {/* stepper */}
             <ol className="mb-7 grid grid-cols-3 gap-2">
               {STEPS.map((s, i) => (
@@ -148,6 +154,33 @@ export default function AgentJoinPage() {
 
             <AnimatePresence mode="wait">
               <motion.div key={step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+                {step === 0 && !loggedIn && (
+                  <div className="mb-5">
+                    <GoogleSignInButton
+                      as="agent"
+                      label="Sign up with Google"
+                      onDone={(data) => {
+                        if (data.isAgent) {
+                          toast.success("You're already an agent. Opening your dashboard.");
+                          navigate("/agent", { replace: true });
+                          return;
+                        }
+                        setF((x) => ({ ...x, fullName: x.fullName || data.user?.name || "" }));
+                        toast.success("Google connected. Now fill in the rest to get your code.");
+                      }}
+                    />
+                    <div className="mt-5 flex items-center gap-3" role="separator">
+                      <span className="h-px flex-1 bg-ink-950/20" />
+                      <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-500">or with email</span>
+                      <span className="h-px flex-1 bg-ink-950/20" />
+                    </div>
+                  </div>
+                )}
+                {step === 0 && loggedIn && user?.email && (
+                  <p className="mb-5 rounded-xl bg-peach px-4 py-3 text-[13.5px] text-ink-800">
+                    Signed in as <b className="break-all">{user.email}</b>. Fill in the rest to get your agent code.
+                  </p>
+                )}
                 {step === 0 && (
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field label="Full name *" className="sm:col-span-2">
@@ -169,10 +202,11 @@ export default function AgentJoinPage() {
                       </>
                     )}
                     <Field label="Phone *">
-                      <input className={INPUT} type="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+62 812 …" autoComplete="tel" />
+                      <input className={INPUT} type="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} placeholder="With country code, e.g. +44 …" autoComplete="tel" />
                     </Field>
                     <Field label="Country *">
                       <select className={INPUT} value={f.country} onChange={(e) => set("country", e.target.value)}>
+                        <option value="">Choose your country</option>
                         {countries().map((c) => (
                           <option key={c.code} value={c.code}>
                             {c.name}
@@ -181,7 +215,7 @@ export default function AgentJoinPage() {
                       </select>
                     </Field>
                     <Field label="City *">
-                      <input className={INPUT} value={f.city} onChange={(e) => set("city", e.target.value)} placeholder="Denpasar" autoComplete="address-level2" />
+                      <input className={INPUT} value={f.city} onChange={(e) => set("city", e.target.value)} placeholder="Your city" autoComplete="address-level2" />
                     </Field>
                     <Field label="Company / agency" hint="Optional">
                       <input className={INPUT} value={f.companyName} onChange={(e) => set("companyName", e.target.value)} autoComplete="organization" />
@@ -240,10 +274,10 @@ export default function AgentJoinPage() {
                 {step === 2 && (
                   <div className="grid gap-4 sm:grid-cols-2">
                     <p className="rounded-xl bg-peach px-4 py-3 text-[13.5px] text-ink-800 sm:col-span-2">
-                      Where we send your commission each month. You can skip this and add it later from your dashboard.
+                      Where we send your commission each month, by international bank transfer in USD. You can skip this and add it later from your dashboard.
                     </p>
                     <Field label="Bank name">
-                      <input className={INPUT} value={f.payout.bankName} onChange={(e) => setP("bankName", e.target.value)} placeholder="BCA" />
+                      <input className={INPUT} value={f.payout.bankName} onChange={(e) => setP("bankName", e.target.value)} placeholder="Your bank" />
                     </Field>
                     <Field label="Account holder">
                       <input className={INPUT} value={f.payout.accountName} onChange={(e) => setP("accountName", e.target.value)} />

@@ -89,7 +89,7 @@ const AgentLayout = lazyWithRetry(() => import("@/layouts/AgentLayout"));
 const AgentOverview = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentOverview })));
 const AgentHotels = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentHotels })));
 const AgentEarnings = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentEarnings })));
-const AgentProfile = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentProfile })));
+const AgentProfile = lazyWithRetry(() => import("@/pages/agents/AgentPages").then((m) => ({ default: m.AgentProfilePage })));
 
 // Onboarding
 const ChooseChannelPage = lazyWithRetry(
@@ -120,9 +120,15 @@ const HelpPage = lazyWithRetry(() => import("@/pages/HelpPage"));
 const SeoLandingPage = lazyWithRetry(() => import("@/pages/seo/SeoLandingPage"));
 const NotFoundPage = lazyWithRetry(() => import("@/pages/NotFoundPage"));
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, loginPath = "/login" }) => {
   const { token } = useAuthStore();
-  return token ? children : <Navigate to="/login" replace />;
+  return token ? children : <Navigate to={loginPath} replace />;
+};
+
+/** Agent sign-in: already logged in → the agent dashboard (it sends non-agents to the join form). */
+const AgentGuestRoute = ({ children }) => {
+  const { token } = useAuthStore();
+  return token ? <Navigate to="/agent" replace /> : children;
 };
 
 const GuestRoute = ({ children }) => {
@@ -172,7 +178,7 @@ export default function App() {
               <Route
                 path="/agent"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute loginPath="/agents/login">
                     <AgentLayout />
                   </ProtectedRoute>
                 }
@@ -195,6 +201,7 @@ export default function App() {
                 <Route path="/pricing" element={<WithSeo path="/pricing"><PricingPage /></WithSeo>} />
                 <Route path="/agents" element={<WithSeo path="/agents"><ConsultantsLandingPage /></WithSeo>} />
                 <Route path="/consultants" element={<Navigate to="/agents" replace />} />
+                <Route path="/bali-hotel-channel-manager" element={<Navigate to="/worldwide-hotel-channel-manager" replace />} />
                 <Route path="/guide" element={<WithSeo path="/guide"><GuidePage /></WithSeo>} />
                 <Route path="/docs" element={<WithSeo path="/docs"><DocsPage /></WithSeo>} />
                 <Route path="/help" element={<WithSeo path="/help"><HelpPage /></WithSeo>} />
@@ -216,6 +223,14 @@ export default function App() {
                     <GuestRoute>
                       <LoginPage />
                     </GuestRoute>
+                  }
+                />
+                <Route
+                  path="/agents/login"
+                  element={
+                    <AgentGuestRoute>
+                      <LoginPage as="agent" />
+                    </AgentGuestRoute>
                   }
                 />
                 <Route

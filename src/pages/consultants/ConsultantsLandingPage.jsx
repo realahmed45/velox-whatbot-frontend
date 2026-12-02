@@ -79,8 +79,14 @@ export default function ConsultantsLandingPage() {
                 See what hotels pay
               </Link>
             </div>
+            <p className="mt-4 text-[14px] text-ink-600">
+              Already an agent?{" "}
+              <Link to="/agents/login" className="font-semibold text-brand-600 hover:underline">
+                Agent sign in
+              </Link>
+            </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-ink-500">
-              {["No cost to join", "Paid monthly by bank transfer", "Unlimited hotels"].map((t) => (
+              {["No cost to join", "Agents from any country", "Paid monthly by bank transfer", "Unlimited hotels"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-brand-600" strokeWidth={2.5} /> {t}
                 </span>

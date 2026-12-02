@@ -3,7 +3,7 @@
  *   Starter  $49/mo · $490/yr    up to 10 rooms, 2 channels, 1 login
  *   Pro      $89/mo · $890/yr    11–30 rooms, all 4 channels, 3 logins (most popular)
  *   Business $139/mo · $1,390/yr 31–60 rooms, all 4 channels, unlimited logins
- * 60+ rooms → contact us. Add-on: extra channel on Starter, $10/mo.
+ * 60+ rooms → contact us. Add-on: extra booking channel, $10/mo, any plan.
  *
  * Used as the public /pricing page and embedded (Billing, Reactivate,
  * /dashboard/pricing). Picking a plan starts a Creem checkout (3-day trial,
@@ -35,9 +35,9 @@ const COMPARE = [
 
 const FAQ = [
   ["Do you take a cut of my bookings?", "No. You pay the plan fee only. Booking.com, Airbnb, Trip.com and Expedia charge their own commission as usual; Botlify adds nothing on top."],
-  ["Which booking sites can I connect?", "Booking.com, Airbnb, Trip.com and Expedia. Rooms, rates and availability stay in sync, and your AI answers guests inside each site's inbox."],
+  ["Which booking sites can I connect?", "Booking.com, Airbnb, Trip.com and Expedia are built in: rooms, rates and availability stay in sync, and your AI answers guests inside each site's inbox. Use another site, like Agoda or Vrbo? Search for it on the Channels page and add it for $10/month."],
   ["What happens after the 3-day trial?", "Your card is charged for the plan you picked. Cancel any time before the trial ends and you won't pay anything."],
-  ["I'm on Starter but need a 3rd channel.", "Add an extra channel for $10/month from Settings → Billing. Two extras give you all 4 channels."],
+  ["I'm on Starter but need a 3rd channel.", "Add it as an extra channel for $10/month from the Channels page. Two extras give you all 4 main sites, or move to Pro."],
   ["I have more than 60 rooms.", "Contact us at contactus@botlify.site and we'll put together custom pricing."],
 ];
 

@@ -5,11 +5,19 @@
 import { useCallback, useEffect, useState } from "react";
 import api from "@/services/api";
 
-const ISO =
-  "AE AR AT AU BD BE BG BH BR CA CH CL CN CO CY CZ DE DK EE EG ES FI FJ FR GB GE GH GR HK HR HU ID IE IL IN IS IT JO JP KE KH KR KW KZ LA LK LT LU LV MA MM MO MT MU MV MX MY NG NL NO NP NZ OM PE PH PK PL PT QA RO RS RU SA SE SG SI SK TH TR TW TZ UA UG US UY UZ VN ZA".split(" ");
+// Every ISO 3166-1 country / territory: agents can be from anywhere, none preferred.
+const ISO = (
+  "AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ " +
+  "CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR " +
+  "GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP " +
+  "KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ " +
+  "NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW " +
+  "SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ " +
+  "UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW"
+).split(" ");
 
 let names = null;
-/** [{ code, name }] sorted by name, Indonesia first (our home market). */
+/** [{ code, name }] for every country, sorted A→Z. No country is preferred. */
 export function countries() {
   if (names) return names;
   let dn = null;
@@ -18,15 +26,17 @@ export function countries() {
   } catch {
     /* old browser */
   }
-  const list = ISO.map((code) => ({ code, name: dn?.of(code) || code })).sort((a, b) => a.name.localeCompare(b.name));
-  const id = list.findIndex((c) => c.code === "ID");
-  if (id > 0) list.unshift(...list.splice(id, 1));
-  names = list;
-  return list;
+  names = ISO.map((code) => ({ code, name: dn?.of(code) || code })).sort((a, b) => a.name.localeCompare(b.name));
+  return names;
 }
 export const countryName = (code) => countries().find((c) => c.code === code)?.name || code || "";
 
-export const LANGUAGES = ["English", "Bahasa Indonesia", "Mandarin", "Spanish", "French", "German", "Arabic", "Hindi", "Thai", "Vietnamese", "Japanese", "Korean", "Russian", "Portuguese", "Italian", "Dutch"];
+// A→Z, no language preferred. Agents can add more in their profile notes.
+export const LANGUAGES = [
+  "Arabic", "Bengali", "Chinese (Mandarin)", "Dutch", "English", "French", "German", "Greek", "Hebrew", "Hindi",
+  "Indonesian", "Italian", "Japanese", "Korean", "Malay", "Persian", "Polish", "Portuguese", "Russian", "Spanish",
+  "Swahili", "Swedish", "Tagalog", "Thai", "Turkish", "Ukrainian", "Urdu", "Vietnamese",
+];
 
 export const HEARD_FROM = ["A friend or colleague", "A hotel I work with", "Google search", "Social media", "An event or meetup", "Other"];
 

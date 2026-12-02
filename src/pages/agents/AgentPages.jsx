@@ -11,6 +11,7 @@ import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { ArrowRight, Building2, Check, Copy, Link2, Loader2, Save, Share2 } from "lucide-react";
 import api from "@/services/api";
+import PasswordCard from "@/components/auth/PasswordCard";
 import { HEARD_FROM, LANGUAGES, REACH, countries, countryName, money, shareLink, totals } from "./agentShared";
 
 const INPUT =
@@ -300,7 +301,7 @@ export function AgentProfile() {
   const [f, setF] = useState(() => ({
     fullName: consultant.fullName || "",
     phone: consultant.phone || "",
-    country: consultant.country || "ID",
+    country: consultant.country || "",
     city: consultant.city || "",
     companyName: consultant.companyName || "",
     languages: consultant.languages || [],
@@ -352,7 +353,8 @@ export function AgentProfile() {
             <label>
               <span className={LABEL}>Country</span>
               <select className={INPUT} value={f.country} onChange={(e) => set("country", e.target.value)}>
-                {!countryKnown && <option value={f.country}>{countryName(f.country)}</option>}
+                {!f.country && <option value="">Choose your country</option>}
+                {f.country && !countryKnown && <option value={f.country}>{countryName(f.country)}</option>}
                 {countries().map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.name}
@@ -371,7 +373,7 @@ export function AgentProfile() {
             <div className="sm:col-span-2">
               <span className={LABEL}>Languages</span>
               <div className="flex flex-wrap gap-2">
-                {LANGUAGES.map((l) => {
+                {[...new Set([...LANGUAGES, ...f.languages])].map((l) => {
                   const on = f.languages.includes(l);
                   return (
                     <button key={l} type="button" aria-pressed={on} onClick={() => set("languages", on ? f.languages.filter((x) => x !== l) : [...f.languages, l])} className={`h-9 rounded-full border px-3.5 text-[13px] font-medium ${on ? "border-brand-500 bg-brand-500 text-onbrand" : "border-ink-950 bg-white hover:bg-peach"}`}>
@@ -438,5 +440,15 @@ export function AgentProfile() {
         </button>
       </div>
     </form>
+  );
+}
+
+/** Profile page = details form + sign-in / password (kept outside the form: its own submit). */
+export function AgentProfilePage() {
+  return (
+    <div>
+      <AgentProfile />
+      <PasswordCard className="mt-6" />
+    </div>
   );
 }

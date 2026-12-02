@@ -20,6 +20,7 @@ import axios from "axios";
 import DriversPanel from "@/components/DriversPanel";
 import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
+import AdminChannelRequests from "./AdminChannelRequests";
 import AdminBillingStatus from "./AdminBillingStatus";
 import {
   Loader2,
@@ -405,6 +406,7 @@ function AdminDashboard({ onLogout }) {
                   value: "consultants",
                   label: `Agents${stats?.consultants?.total != null ? ` (${stats.consultants.total})` : ""}`,
                 },
+                { value: "channels", label: "Channels" },
                 { value: "drivers", label: "Drivers" },
                 { value: "money", label: "Money" },
               ]}
@@ -681,6 +683,7 @@ function AdminDashboard({ onLogout }) {
 
             {/* ── MONEY ── guest payments + automatic payouts */}
             {tab === "money" && <AdminMoney client={adminApi} />}
+            {tab === "channels" && <AdminChannelRequests client={adminApi} />}
 
             {/* ── SUBS ── */}
             {tab === "subs" && (

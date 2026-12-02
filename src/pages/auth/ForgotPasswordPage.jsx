@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import api from "@/services/api";
 import toast from "react-hot-toast";
 import { AnimatePresence, motion } from "framer-motion";
@@ -28,6 +28,10 @@ import {
  */
 export default function ForgotPasswordPage() {
   const navigate = useNavigate();
+  // Same reset for hotels and agents; ?as=agent only changes labels and where
+  // "back" / "done" lead. Google-only accounts use this to create a password.
+  const agent = useSearchParams()[0].get("as") === "agent";
+  const loginPath = agent ? "/agents/login" : "/login";
   const [step, setStep] = useState(1); // 1 = email, 2 = code + new password
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -72,8 +76,8 @@ export default function ForgotPasswordPage() {
         code: code.trim(),
         password,
       });
-      toast.success("Password reset! Please sign in.");
-      navigate("/login", { replace: true });
+      toast.success("Password saved. Please sign in.");
+      navigate(loginPath, { replace: true });
     } catch (err) {
       toast.error(err.response?.data?.message || "Reset failed");
     } finally {
@@ -84,11 +88,11 @@ export default function ForgotPasswordPage() {
   return (
     <div>
       <Link
-        to="/login"
+        to={loginPath}
         className="group mb-8 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-600 transition-colors hover:text-ink-950"
       >
         <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-        Back to sign in
+        Back to {agent ? "agent" : "hotel"} sign in
       </Link>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -107,7 +111,9 @@ export default function ForgotPasswordPage() {
               Reset your password<span className={AUTH_DOT}>.</span>
             </h1>
             <p className={AUTH_SUB}>
-              Enter your email and we'll send you a 4-digit reset code.
+              {agent ? "Agent account: " : "Hotel account: "}enter your email and we'll
+              send you a 4-digit code. Signed up with Google? This also lets you
+              create a password.
             </p>
             <form onSubmit={sendCode} className="mt-8 space-y-5">
               <div>
@@ -119,7 +125,7 @@ export default function ForgotPasswordPage() {
                   className={AUTH_FIELD}
                   type="email"
                   autoComplete="email"
-                  placeholder="you@hotel.com"
+                  placeholder={agent ? "you@email.com" : "you@hotel.com"}
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}

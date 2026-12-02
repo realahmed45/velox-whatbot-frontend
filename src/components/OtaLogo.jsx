@@ -5,7 +5,7 @@
  * letterform/glyph rendered in that brand's exact colour on a rounded tile.
  * Deliberately not the OTAs' real trademarked logos (we have no licence to
  * ship those) and deliberately NOT hotlinked from a CDN — a strict CSP and a
- * hotelier on Indonesian mobile data both punish external image requests.
+ * hotelier on slow mobile data both punish external image requests.
  *
  * Every mark is a self-contained <svg> with no external refs, so it renders
  * identically in the wizard, the marketing pages and a print stylesheet.

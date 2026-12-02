@@ -6,6 +6,7 @@ import api from "@/services/api";
 import toast from "react-hot-toast";
 import { Eye, EyeOff, ArrowRight, Wrench } from "lucide-react";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
+import AccountTypeSwitch from "@/components/auth/AccountTypeSwitch";
 import TurnstileWidget, {
   turnstileEnabled,
 } from "@/components/auth/TurnstileWidget";
@@ -22,7 +23,14 @@ import {
 } from "@/layouts/AuthLayout";
 
 
-export default function LoginPage() {
+/**
+ * Sign in — one page, two clearly labelled doors:
+ *   /login         → hotels (inbox, calendar, channels)
+ *   /agents/login  → agents (code, hotels, earnings)
+ * Same accounts underneath; the label, Google flow and landing page differ.
+ */
+export default function LoginPage({ as = "hotel" }) {
+  const agent = as === "agent";
   const [searchParams] = useSearchParams();
   const next = searchParams.get("next");
   // Team-invite links prefill the invited email so it lines up with the invite.
@@ -49,20 +57,33 @@ export default function LoginPage() {
         "cf-turnstile-token": captcha,
       });
       login(data.user, data.token, data.refreshToken);
-      toast.success("Welcome back!");
       // Honor a post-login redirect (e.g. a team-invite link).
       if (next) {
+        toast.success("Welcome back!");
         navigate(next, { replace: true });
         return;
       }
-      // One identity, many accounts → always land on the account picker, which
-      // fetches the full list and lets them choose which account to enter (or
-      // routes straight through / to onboarding when there's only one / none).
-      // Agents (no hotel of their own) go straight to their agent dashboard.
-      if (data.user?.role === "consultant" && !(data.user?.workspaces || []).length && !data.user?.activeWorkspace) {
+      const ownsHotel = (data.user?.workspaces || []).length > 0 || !!data.user?.activeWorkspace;
+      const isAgent = !!data.isAgent || data.user?.role === "consultant";
+      if (agent) {
+        if (data.isAgent) {
+          toast.success("Welcome back to your agent dashboard");
+          navigate("/agent", { replace: true });
+        } else {
+          toast.success("Signed in. Finish your agent profile to get your code.");
+          navigate("/agents/join", { replace: true });
+        }
+        return;
+      }
+      // Hotel door, but this login is only an agent → their agent dashboard.
+      if (isAgent && !ownsHotel) {
+        toast("This is an agent account, so we opened your agent dashboard.", { icon: "🔑" });
         navigate("/agent", { replace: true });
         return;
       }
+      toast.success("Welcome back!");
+      // One identity, many accounts → the account picker lets them choose which
+      // hotel to enter (or routes straight through when there's only one / none).
       navigate("/accounts", { replace: true });
     } catch (err) {
       toast.error(err.response?.data?.message || "Login failed");
@@ -73,16 +94,20 @@ export default function LoginPage() {
 
   return (
     <div>
+      <AccountTypeSwitch active={as} mode="login" className="mb-7" />
       <h1 className={AUTH_TITLE}>
-        Welcome back<span className={AUTH_DOT}>.</span>
+        {agent ? "Agent sign in" : "Hotel sign in"}
+        <span className={AUTH_DOT}>.</span>
       </h1>
       <p className={AUTH_SUB}>
-        Sign in to your hotel's inbox and calendar.
+        {agent
+          ? "Open your agent dashboard: your code, your hotels and your earnings."
+          : "Sign in to your hotel's inbox, calendar and booking sites."}
       </p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         <div className="overflow-hidden rounded-xl">
-          <GoogleSignInButton />
+          <GoogleSignInButton as={as} />
         </div>
         <AuthDivider>or continue with email</AuthDivider>
         <div>
@@ -94,7 +119,7 @@ export default function LoginPage() {
             className={AUTH_FIELD}
             type="email"
             autoComplete="email"
-            placeholder="you@hotel.com"
+            placeholder={agent ? "you@email.com" : "you@hotel.com"}
             required
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -106,7 +131,7 @@ export default function LoginPage() {
               Password
             </label>
             <Link
-              to="/forgot-password"
+              to={agent ? "/forgot-password?as=agent" : "/forgot-password"}
               className="text-[13px] font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-ink-950 hover:underline hover:decoration-brand-500 hover:decoration-2"
             >
               Forgot password?
@@ -135,14 +160,14 @@ export default function LoginPage() {
         </div>
         {turnstileEnabled && <TurnstileWidget onToken={setCaptcha} />}
         <button type="submit" className={AUTH_BTN} disabled={loading}>
-          {loading ? "Signing in…" : "Sign in"}
+          {loading ? "Signing in…" : agent ? "Sign in as agent" : "Sign in as hotel"}
           {!loading && (
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           )}
         </button>
       </form>
 
-      {import.meta.env.DEV && (
+      {import.meta.env.DEV && !agent && (
         <motion.button
           type="button"
           whileTap={{ scale: 0.98 }}
@@ -158,9 +183,9 @@ export default function LoginPage() {
       )}
 
       <p className="mt-8 text-center text-[14px] text-neutral-600">
-        New to Botlify?{" "}
-        <Link to="/register" className={AUTH_LINK}>
-          Create an account
+        {agent ? "Not an agent yet?" : "New to Botlify?"}{" "}
+        <Link to={agent ? "/agents/join" : "/register"} className={AUTH_LINK}>
+          {agent ? "Become an agent (free)" : "Create a hotel account"}
         </Link>
       </p>
     </div>

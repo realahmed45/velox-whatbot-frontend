@@ -19,7 +19,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowRight,
@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import api from "@/services/api";
 import OtaLogo from "@/components/OtaLogo";
+import ExtraSitesPanel, { buyExtraChannel } from "@/components/ExtraSitesPanel";
 import { PulseDot, Reveal, Spotlight } from "@/components/fx";
 
 const POLL_MS = 20000;
@@ -95,6 +96,8 @@ function byOta(list) {
 
 export default function WubookConnectCard({ onConfigured, onConnected }) {
   const [configured, setConfigured] = useState(null); // null = loading
+  const [catalog, setCatalog] = useState(null); // GET /hotel/channels/catalog
+  const [params, setParams] = useSearchParams();
   const [sites, setSites] = useState({}); // ota → site
   const [conn, setConn] = useState(null);
   const [ids, setIds] = useState({}); // ota → typed hotel ID
@@ -172,9 +175,37 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
     }
   }, [applySites]);
 
+  const loadCatalog = useCallback(async () => {
+    try {
+      const { data } = await api.get("/hotel/channels/catalog");
+      setCatalog(data || null);
+    } catch {
+      /* search panel just stays hidden */
+    }
+  }, []);
+
   useEffect(() => {
     loadSites().then((ok) => ok && loadConnection());
-  }, [loadSites, loadConnection]);
+    loadCatalog();
+  }, [loadSites, loadConnection, loadCatalog]);
+
+  // Back from the $10/month checkout: the payment webhook starts connecting
+  // the site, so tell them and refresh once it has had a moment to land.
+  useEffect(() => {
+    if (params.get("addon") !== "success") return undefined;
+    const site = params.get("site") || "Your new booking site";
+    toast.success(`Payment received. ${site} is being connected, it will show below in a moment.`, { duration: 7000 });
+    const next = new URLSearchParams(params);
+    next.delete("addon");
+    next.delete("site");
+    setParams(next, { replace: true });
+    const t = setTimeout(() => {
+      loadSites();
+      loadCatalog();
+    }, 6000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Auto-refresh while any site is mid-connection.
   const shouldPoll =
@@ -213,6 +244,22 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
       setRetrying((r) => ({ ...r, [site.ota]: false }));
       toast.success(`Connecting ${site.name} — one step left for you below.`);
     } catch (err) {
+      const d = err?.response?.data || {};
+      // Starter's 3rd / 4th main site: a $10/month extra channel.
+      if (err?.response?.status === 402 && d.code === "extra_channel_required") {
+        setErrors((e) => ({ ...e, [site.ota]: d.message }));
+        if (window.confirm(`${d.message}
+
+Add ${site.name} for $10/month now?`)) {
+          try {
+            await buyExtraChannel({ ota: site.ota, otaName: site.name, otaHotelId });
+            return;
+          } catch (e2) {
+            toast.error(errMsg(e2, "Couldn't open checkout. Please try again."));
+          }
+        }
+        return;
+      }
       const msg = errMsg(err, `We couldn't start connecting ${site.name}. Please try again.`);
       setErrors((e) => ({ ...e, [site.ota]: msg }));
       toast.error(msg);
@@ -333,7 +380,43 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
               onCheck={() => checkNow(s.ota)}
             />
           ))}
+          {/* Extra sites (Agoda, Vrbo, … or a requested one) */}
+          {Object.values(sites)
+            .filter((x) => !SITES.some((s) => s.ota === x.ota))
+            .map((x) => {
+              const name = x.name || catalog?.other?.find((c) => c.key === x.ota)?.name || x.ota;
+              return (
+                <SiteRow
+                  key={x.ota}
+                  site={{ ota: x.ota, logo: x.ota, name, needsId: false }}
+                  data={x}
+                  configured={configured}
+                  value=""
+                  onChange={() => {}}
+                  error={null}
+                  busy={false}
+                  anyBusy={!!busy}
+                  checking={false}
+                  anyChecking
+                  retrying={false}
+                  onRetry={() => {}}
+                  onConnect={() => {}}
+                  onCheck={() => {}}
+                />
+              );
+            })}
         </ul>
+
+        {configured && catalog && (
+          <ExtraSitesPanel
+            catalog={catalog}
+            sites={sites}
+            onAdded={(s) => {
+              if (s) applySites([s], { replace: false });
+              loadCatalog();
+            }}
+          />
+        )}
       </Spotlight>
     </Reveal>
   );

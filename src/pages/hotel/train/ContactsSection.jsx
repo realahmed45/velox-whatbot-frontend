@@ -87,7 +87,7 @@ export default function ContactsSection({ contacts, roles, onSave }) {
     const e = {};
     for (const r of rows) {
       if (hasText(r.whatsapp) && !PHONE_RE.test(r.whatsapp.trim()))
-        e[`${r._k}.whatsapp`] = "Use the full international number, e.g. +62 812 3456 7890";
+        e[`${r._k}.whatsapp`] = "Use the full international number with country code, e.g. +44 20 7946 0958";
       if (hasText(r.email) && !EMAIL_RE.test(r.email.trim()))
         e[`${r._k}.email`] = "That email doesn't look right";
     }
@@ -296,7 +296,7 @@ function ContactFields({ row, errors, onChange, removable, clearable, onRemove, 
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         {input("name", "Name", { placeholder: "e.g. Wayan", maxLength: 120 })}
-        {input("whatsapp", "Phone number", { placeholder: "+62 812 3456 7890", inputMode: "tel", maxLength: 30 })}
+        {input("whatsapp", "Phone number", { placeholder: "+44 20 7946 0958", inputMode: "tel", maxLength: 30 })}
         {showMore && (
           <>
             {input("email", "Email (optional)", { placeholder: "name@hotel.com", type: "email", maxLength: 160 })}

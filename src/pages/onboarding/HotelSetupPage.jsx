@@ -228,7 +228,7 @@ export default function HotelSetupPage() {
                   id="hotelCity"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="Canggu, Bali"
+                  placeholder="e.g. Lisbon, Portugal"
                   className={`${FIELD} pl-9`}
                 />
               </div>

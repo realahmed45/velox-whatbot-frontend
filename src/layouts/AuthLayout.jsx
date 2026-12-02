@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
 import Logo from "@/components/Logo";
@@ -43,6 +43,12 @@ const POINTS = [
   "Rooms, rates & availability in sync on Booking.com, Airbnb, Trip.com & Expedia",
   "AI answers every guest inside their inbox, 24/7, in their language",
   "No booking fees · live in about 10 minutes",
+];
+
+const AGENT_POINTS = [
+  "Free to join, from any country",
+  "Your own BOT- code the moment you sign up",
+  "20% of what Botlify makes from each hotel you bring, for 12 months",
 ];
 
 const STREAM = [
@@ -112,6 +118,8 @@ function DoorHanger() {
  * hanger and a live mini chat (guest message → orange AI reply).
  */
 export default function AuthLayout() {
+  const { pathname, search } = useLocation();
+  const agent = pathname.startsWith("/agents") || /(^|[?&])as=agent(&|$)/.test(search);
   return (
     <div className="flex min-h-screen bg-cream font-sans text-ink-950 antialiased selection:bg-brand-500 selection:text-ink-950">
       {/* ── Form column ───────────────────────────────────────────── */}
@@ -154,12 +162,22 @@ export default function AuthLayout() {
       {/* ── Peach brand panel (lg+) ───────────────────────────────── */}
       <aside className="relative m-3 hidden w-[48%] max-w-[760px] flex-col overflow-hidden rounded-[28px] border border-ink-950 bg-offwhite lg:flex">
         <div className="relative flex flex-1 flex-col justify-center px-12 py-12 xl:px-16">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600">The AI channel manager for hotels</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-600">
+            {agent ? "Botlify agent program" : "The AI channel manager for hotels"}
+          </p>
           <h2 className="mt-4 max-w-lg font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.05em] text-ink-950 xl:text-[58px]">
-            Every guest answered. <span className="text-brand-500">Even at 3 a.m.</span>
+            {agent ? (
+              <>
+                Bring hotels. <span className="text-brand-500">Earn every month.</span>
+              </>
+            ) : (
+              <>
+                Every guest answered. <span className="text-brand-500">Even at 3 a.m.</span>
+              </>
+            )}
           </h2>
           <ul className="mt-7 max-w-md space-y-2.5">
-            {POINTS.map((p) => (
+            {(agent ? AGENT_POINTS : POINTS).map((p) => (
               <li key={p} className="flex items-start gap-3 text-[14.5px] leading-relaxed text-ink-700">
                 <Check className="mt-1 h-4 w-4 shrink-0 text-brand-600" strokeWidth={2.6} />
                 {p}

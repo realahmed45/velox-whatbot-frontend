@@ -92,7 +92,29 @@ const TYPES = [
   { value: "apartment", label: "Apartment", Icon: Building2 },
 ];
 
-const CURRENCIES = ["IDR", "USD", "EUR", "GBP", "AUD", "SGD", "MYR", "THB"];
+// Worldwide: the big three first, then A→Z. No country preferred.
+const CURRENCIES = [
+  "USD", "EUR", "GBP",
+  "AED", "ARS", "AUD", "BDT", "BRL", "CAD", "CHF", "CLP", "CNY", "COP", "CZK", "DKK", "EGP", "GEL", "GHS", "HKD",
+  "HUF", "IDR", "ILS", "INR", "ISK", "JOD", "JPY", "KES", "KRW", "KZT", "LKR", "MAD", "MUR", "MVR", "MXN", "MYR",
+  "NGN", "NOK", "NPR", "NZD", "OMR", "PEN", "PHP", "PKR", "PLN", "QAR", "RON", "RSD", "SAR", "SEK", "SGD", "THB",
+  "TND", "TRY", "TWD", "TZS", "UAH", "UGX", "UYU", "VND", "XOF", "ZAR",
+];
+
+/** The visitor's own country + time zone, from the browser. Never a hard-coded default. */
+const LOCALE = (() => {
+  const out = { country: "", timezone: "" };
+  try {
+    out.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const region = new Intl.Locale(navigator.language || "en").maximize().region;
+    if (region) {
+      out.country = new Intl.DisplayNames(["en"], { type: "region" }).of(region) || "";
+    }
+  } catch {
+    /* old browser — the hotel types it */
+  }
+  return out;
+})();
 
 const ID_HINT = {
   booking: "The number in your Booking.com extranet URL",
@@ -168,9 +190,9 @@ const initial = () => ({
   type: "",
   name: "",
   city: "",
-  country: "Indonesia",
+  country: LOCALE.country,
   address: "",
-  currency: "IDR",
+  currency: "USD",
   rooms: [blankRoom(1)],
   otas: {}, // { booking: "1234567", airbnb: "" }
   imported: false,
@@ -373,6 +395,7 @@ export default function HotelOnboarding() {
       country: s.country.trim(),
       address: s.address.trim(),
       currency: s.currency,
+      ...(LOCALE.timezone ? { timezone: LOCALE.timezone } : {}),
     };
     const { data } = s.propertyId
       ? await api.put(`/hotel/properties/${s.propertyId}`, body)
@@ -937,7 +960,7 @@ export default function HotelOnboarding() {
                   autoFocus
                   value={s.city}
                   onChange={(e) => set({ city: e.target.value })}
-                  placeholder="Seminyak"
+                  placeholder="e.g. Lisbon"
                   className={FIELD_INPUT}
                 />
               </Field>
@@ -945,7 +968,7 @@ export default function HotelOnboarding() {
                 <input
                   value={s.country}
                   onChange={(e) => set({ country: e.target.value })}
-                  placeholder="Indonesia"
+                  placeholder="e.g. Portugal"
                   className={FIELD_INPUT}
                 />
               </Field>

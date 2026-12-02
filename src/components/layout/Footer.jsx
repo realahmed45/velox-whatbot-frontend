@@ -9,7 +9,7 @@ import { FOOTER_SEO_LINKS } from "@/data/seoPages";
 const MAIN = [
   { label: "Product", href: "/#features" },
   { label: "Pricing", to: "/pricing" },
-  { label: "Agents", to: "/agents" },
+  { label: "Become an agent", to: "/agents" },
   { label: "Guide", to: "/guide" },
   { label: "Help", to: "/help" },
   { label: "Privacy", to: "/privacy" },

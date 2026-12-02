@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "@/services/api";
 import { useWorkspaceStore } from "@/store/workspaceStore";
@@ -189,9 +189,9 @@ export default function BillingPage() {
     ) &&
     planId !== "free";
   const cancelPending = !isLifetime && sub?.cancelAtPeriodEnd;
-  // Starter can add up to 2 extra channels ($10/mo each).
-  const canBuyChannel =
-    !isLifetime && planId === "hotel_starter" && ["active", "trialing"].includes(status) && (allowance.extraChannels || 0) < 2;
+  // Any plan can add extra booking channels ($10/mo each): a site beyond the
+  // main four, or Starter's 3rd / 4th main site.
+  const canBuyChannel = !isLifetime && planId !== "free" && ["active", "trialing"].includes(status);
 
   const tone = isLifetime ? "brand" : isTrial ? "amber" : "emerald";
   const actionTile =
@@ -403,15 +403,18 @@ export default function BillingPage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-3">
             <UsageBar label="Rooms" used={used.rooms || 0} limit={allowance.rooms} />
-            <UsageBar label="Booking channels" used={used.otaChannels || 0} limit={allowance.otaChannels} />
+            <UsageBar label="Main booking sites" used={used.otaChannels || 0} limit={allowance.otaChannels} />
             <UsageBar label="Staff logins" used={used.teamSeats || 1} limit={allowance.teamSeats} />
           </div>
           {canBuyChannel && (
             <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-peach p-4 sm:flex-row sm:items-center">
               <p className="flex-1 text-[13px] text-ink-800">
-                <b>Need another booking channel?</b> Add one to Starter for $10/month
-                {allowance.extraChannels ? ` (you have ${allowance.extraChannels} extra)` : ""}. Or upgrade to Pro for all 4
-                channels, 30 rooms and 3 logins.
+                <b>Sell on more booking sites?</b> Add Agoda, Vrbo or any other site for $10/month each
+                {planId === "hotel_starter" ? ", or a 3rd and 4th main site on Starter" : ""}.
+                {allowance.extraChannels
+                  ? ` You pay for ${allowance.extraChannels} extra channel${allowance.extraChannels === 1 ? "" : "s"} and use ${used.extraChannels || 0}.`
+                  : ""}{" "}
+                Pick the site on the <Link to="/dashboard/channels" className="font-semibold underline">Channels</Link> page.
               </p>
               <button className="btn-primary shrink-0" disabled={addonLoading} onClick={buyChannel}>
                 {addonLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Add a channel · $10/mo

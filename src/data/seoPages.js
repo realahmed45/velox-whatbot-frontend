@@ -73,7 +73,7 @@ export const SEO_PAGES = [
     sections: [
       { title: "Inside the booking site inbox", body: "Guests keep messaging where they booked. The AI replies right there, so nothing gets lost between apps." },
       { title: "Your hotel's real answers", body: "The AI uses what you teach it: your check-in times, policies, facilities and contacts. When it doesn't know, it doesn't guess." },
-      { title: "Any language", body: "A guest writing in Spanish, German, Chinese or Bahasa Indonesia gets a reply in that language." },
+      { title: "Any language", body: "A guest writing in Spanish, German, Chinese or Arabic gets a reply in that language." },
       { title: "You stay in control", body: "Switch AI replies on or off, set rules for tricky moments and let it hand a conversation to your team when needed." },
     ],
     faqs: [
@@ -143,7 +143,7 @@ export const SEO_PAGES = [
       { q: "Which plan includes Trip.com?", a: "Pro and Business include all 4 channels. On Starter you can add a third or fourth channel for $10 a month each." },
       { q: "Do I need a Trip.com account?", a: "Yes. You keep your own Trip.com account; Botlify connects to it." },
     ],
-    related: ["/channel-manager", "/expedia-channel-manager", "/bali-hotel-channel-manager"],
+    related: ["/channel-manager", "/expedia-channel-manager", "/worldwide-hotel-channel-manager"],
   },
   {
     path: "/expedia-channel-manager",
@@ -224,7 +224,7 @@ export const SEO_PAGES = [
       { q: "I have three villas. Which plan?", a: "Starter covers up to 10 units. If you need more than 2 booking channels, add an extra channel or choose Pro." },
       { q: "Can it handle different villas with different rules?", a: "Each unit is set up as a room type with its own details, and the AI uses the right details for each booking." },
     ],
-    related: ["/airbnb-channel-manager", "/bali-hotel-channel-manager", "/for-boutique-hotels"],
+    related: ["/airbnb-channel-manager", "/worldwide-hotel-channel-manager", "/for-boutique-hotels"],
   },
   {
     path: "/for-guesthouses",
@@ -267,22 +267,22 @@ export const SEO_PAGES = [
     related: ["/for-guesthouses", "/ai-guest-messaging", "/pricing"],
   },
   {
-    path: "/bali-hotel-channel-manager",
-    title: "Channel manager for Bali hotels and villas | Botlify",
+    path: "/worldwide-hotel-channel-manager",
+    title: "Hotel channel manager for any country | Botlify",
     description:
-      "Botlify is built in Bali for Indonesian hotels and villas: sync Booking.com, Airbnb, Trip.com and Expedia and answer guests in English, Bahasa Indonesia and more.",
-    kicker: "Bali & Indonesia",
-    h1: "Built in Bali, for Bali's hotels and villas",
+      "Botlify works for hotels in every country: sync Booking.com, Airbnb, Trip.com and Expedia, add any other booking site, and answer guests in their own language.",
+    kicker: "Worldwide",
+    h1: "One channel manager, for hotels in every country",
     intro:
-      "Bali's hotels and villas welcome guests from all over the world. Botlify keeps your booking sites in sync and replies to every guest in their language, from Canggu to Ubud and beyond.",
+      "Wherever your hotel is, your guests come from everywhere. Botlify keeps your booking sites in sync and replies to every guest in their language, in your time zone and your currency.",
     sections: [
-      { title: "Local support, local agents", body: "Botlify agents visit hotels in person to help set up, and Business plans include done-for-you setup." },
-      { title: "Rates in IDR or USD", body: "Set your rates in the currency you work in." },
-      { title: "Guests from everywhere", body: "Replies in English, Bahasa Indonesia, Chinese, Korean, Russian and every other language guests write in." },
+      { title: "Your currency, your time zone", body: "Set rates in the currency you work in. Replies and reminders follow your local time." },
+      { title: "Any booking site", body: "Booking.com, Airbnb, Trip.com and Expedia are built in. Search for any other site and add it for $10/month." },
+      { title: "Guests from everywhere", body: "Replies in English, Spanish, Chinese, Arabic, French, German and every other language guests write in." },
     ],
     faqs: [
-      { q: "Do you work outside Bali?", a: "Yes. Botlify works for hotels anywhere; Bali and Indonesia are where we started." },
-      { q: "Can an agent help me set up?", a: "Yes. Ask during sign-up or enter your agent's code in onboarding." },
+      { q: "Does Botlify work in my country?", a: "Yes. Botlify works for hotels in any country that sell on online booking sites." },
+      { q: "Can an agent help me set up?", a: "Yes. Botlify agents are in many countries. Enter your agent's code during setup." },
     ],
     related: ["/for-villas", "/trip-com-channel-manager"],
   },
@@ -298,11 +298,11 @@ export const SEO_PAGES = [
     sections: [
       { title: "What we build", body: "A channel manager for Booking.com, Airbnb, Trip.com and Expedia, an AI that answers guests in their inboxes, and a clean dashboard to run it all." },
       { title: "How we price", body: "Three flat plans by room count, a 3-day trial and no booking fees." },
-      { title: "Where we started", body: "Botlify started with hotels and villas in Bali, Indonesia, and works for hotels anywhere." },
+      { title: "Where we work", body: "Everywhere. Botlify is built for hotels in every country, and our agents come from all over the world." },
       { title: "Get in touch", body: "Email contactus@botlify.site. We read every message." },
     ],
     faqs: [
-      { q: "How can I become a Botlify agent?", a: "Visit the Agents page to apply. Agents earn a share of what Botlify earns from the hotels they sign." },
+      { q: "How can I become a Botlify agent?", a: "Open Become an agent and sign up for free, from any country. Agents earn a share of what Botlify earns from the hotels they sign." },
     ],
     related: ["/features", "/agents", "/contact"],
   },
@@ -365,6 +365,6 @@ export const FOOTER_SEO_LINKS = [
   { label: "Villas", path: "/for-villas" },
   { label: "Guesthouses", path: "/for-guesthouses" },
   { label: "Hostels", path: "/for-hostels" },
-  { label: "Bali hotels", path: "/bali-hotel-channel-manager" },
+  { label: "Any country", path: "/worldwide-hotel-channel-manager" },
   { label: "About", path: "/about" },
 ];

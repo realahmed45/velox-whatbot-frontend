@@ -5,6 +5,7 @@ import { useAuthStore, REQUIRE_EMAIL_VERIFICATION } from "@/store/authStore";
 import toast from "react-hot-toast";
 import { Eye, EyeOff, ArrowRight, Check } from "lucide-react";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
+import AccountTypeSwitch from "@/components/auth/AccountTypeSwitch";
 import PasswordStrength from "@/components/auth/PasswordStrength";
 import TurnstileWidget, {
   turnstileEnabled,
@@ -124,12 +125,13 @@ export default function RegisterPage() {
         <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold">3-day</span>
         Free trial · no booking fees
       </p>
+      <AccountTypeSwitch active="hotel" mode="signup" className="mb-7" />
       <h1 className={AUTH_TITLE}>
-        Create your account<span className={AUTH_DOT}>.</span>
+        Create your hotel account<span className={AUTH_DOT}>.</span>
       </h1>
       <p className={AUTH_SUB}>
-        Connect your channels and let the AI answer your guests. Setup takes
-        about 10 minutes.
+        For hotels already on Booking.com, Airbnb, Expedia or Trip.com. Connect
+        your sites and let the AI answer your guests. Setup takes about 10 minutes.
       </p>
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         <div className="overflow-hidden rounded-xl">

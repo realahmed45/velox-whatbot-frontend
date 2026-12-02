@@ -31,7 +31,7 @@ export const BOTLIFY_FAQ = [
     chip: "Pricing",
     keywords: ["how much does it cost", "how much", "what does it cost", "price", "pricing", "cost", "monthly fee", "subscription", "per month", "plan", "plans", "expensive", "yearly", "annual", "free trial", "trial", "starter", "pro", "business"],
     answer:
-      "Three plans, chosen by your number of rooms:\n• Starter: $49/month (or $490/year). Up to 10 rooms, 2 booking channels, 1 login.\n• Pro: $89/month (or $890/year). Up to 30 rooms, all 4 channels, 3 logins, setup call.\n• Business: $139/month (or $1,390/year). Up to 60 rooms, all 4 channels, unlimited logins, done-for-you setup.\n\nYearly gives you 2 months free. Every plan has a 3-day free trial (card required). Need a 3rd channel on Starter? Add one for $10/month. More than 60 rooms? Contact us.",
+      "Three plans, chosen by your number of rooms:\n• Starter: $49/month (or $490/year). Up to 10 rooms, 2 booking channels, 1 login.\n• Pro: $89/month (or $890/year). Up to 30 rooms, all 4 channels, 3 logins, setup call.\n• Business: $139/month (or $1,390/year). Up to 60 rooms, all 4 channels, unlimited logins, done-for-you setup.\n\nYearly gives you 2 months free. Every plan has a 3-day free trial (card required). Any extra booking site (Agoda, Vrbo, or a 3rd/4th main site on Starter) is $10/month each, on any plan. More than 60 rooms? Contact us.",
   },
   {
     id: "booking-fees",

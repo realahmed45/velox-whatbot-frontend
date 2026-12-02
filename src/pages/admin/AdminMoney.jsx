@@ -57,7 +57,7 @@ export default function AdminMoney({ client }) {
   return (
     <div className="space-y-6">
       <div className="grid sm:grid-cols-3 gap-3">
-        {(data.totals.length ? data.totals : [{ _id: "IDR", volume: 0, fees: 0, count: 0 }]).map((t) => (
+        {(data.totals.length ? data.totals : [{ _id: "USD", volume: 0, fees: 0, count: 0 }]).map((t) => (
           <div key={t._id} className="card p-4">
             <p className="text-xs uppercase tracking-wide text-ink-400">Paid through Botlify ({t._id})</p>
             <p className="font-display text-xl font-semibold text-ink-900 mt-1">{fmt(t._id, t.volume)}</p>

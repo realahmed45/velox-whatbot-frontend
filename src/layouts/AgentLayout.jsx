@@ -27,7 +27,7 @@ export default function AgentLayout() {
 
   const signOut = () => {
     logout();
-    navigate("/login", { replace: true });
+    navigate("/agents/login", { replace: true });
   };
 
   return (
