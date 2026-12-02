@@ -35,9 +35,9 @@ export default function ConnectChannelGate({ children, feature }) {
               : "Connect a booking site to see guest messages"}
           </p>
           <p className="text-xs text-ink-500 mt-0.5">
-            Guest messages arrive here once Booking.com, Airbnb, Trip.com or
-            Expedia is connected, and your AI starts answering them. Takes
-            about a minute.
+            Guest messages arrive here once Booking.com or Airbnb is connected,
+            and your AI starts answering them. Expedia and Trip.com sync rooms,
+            rates and bookings; AI replies there are coming soon.
           </p>
         </div>
         <Link

@@ -22,7 +22,7 @@ export const PERMISSION_LIST = [
   {
     key: "inbox",
     label: "Guest messages",
-    desc: "Reply to guests on Booking.com, Airbnb, Trip.com & Expedia",
+    desc: "Reply to guests on Booking.com & Airbnb",
   },
   {
     key: "calendar",

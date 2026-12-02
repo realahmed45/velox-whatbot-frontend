@@ -45,8 +45,8 @@ export default function HelpPage() {
             </span>
             <h1 className="font-display mt-5 text-[44px] font-extrabold leading-[1] tracking-[-0.045em] sm:text-[64px]">How can we help?</h1>
             <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-ink-600">
-              Guides for setting up your hotel, connecting Booking.com, Airbnb, Trip.com and Expedia, and training the AI that
-              answers your guests.
+              Guides for setting up your hotel, connecting Booking.com, Airbnb, Expedia and Trip.com, and training the AI that
+              answers your Booking.com and Airbnb guests.
             </p>
           </Reveal>
         </div>

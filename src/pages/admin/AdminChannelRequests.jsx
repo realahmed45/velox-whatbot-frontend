@@ -50,7 +50,7 @@ export default function AdminChannelRequests({ client }) {
         <div>
           <h3 className="font-display text-lg font-semibold text-ink-900">Booking sites to connect</h3>
           <p className="text-xs text-ink-500">
-            Connect each one in WuBook, then mark it live. Extra sites are $10/month add-ons; if one can't be connected, cancel that add-on in Creem.
+            Connect each one in Beds24, then mark it live. If a site was a paid $10/month extra and can't be connected, cancel that add-on in Creem.
           </p>
         </div>
         <button type="button" onClick={load} className="btn-secondary shrink-0" aria-label="Refresh">

@@ -92,9 +92,15 @@ export const OTA_CHANNELS = [
  * The wider list stays for marketing pages, where it is a roadmap claim
  * rather than something the hotelier is about to click.
  */
-export const LIVE_OTA_KEYS = ["booking", "airbnb", "trip", "expedia"];
+// The six sites that are full two-way connections in BOTH channel managers
+// Botlify runs on (Beds24 today, Nobeds later). Mirrors the backend's
+// config/otaCatalog.js; add a site only after confirming it in both.
+export const LIVE_OTA_KEYS = ["booking", "airbnb", "expedia", "trip", "agoda", "hostelworld"];
 
-/** The four live channels, in display order. */
+/** Sites where the AI replies to guests. The rest sync rooms, rates and bookings. */
+export const AI_OTA_KEYS = ["booking", "airbnb"];
+
+/** The live channels, in display order. */
 export const LIVE_OTA_CHANNELS = LIVE_OTA_KEYS.map((k) =>
   OTA_CHANNELS.find((c) => c.key === k),
 ).filter(Boolean);

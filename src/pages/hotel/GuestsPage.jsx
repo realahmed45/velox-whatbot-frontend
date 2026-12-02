@@ -33,6 +33,10 @@ const errMsg = (e, fallback) => e?.response?.data?.message || fallback;
 const SOURCE_META = {
   booking_com: { label: "Booking.com", cls: "bg-blue-500/10 text-blue-700 ring-blue-500/20" },
   airbnb: { label: "Airbnb", cls: "bg-rose-500/10 text-rose-600 ring-rose-500/20" },
+  expedia: { label: "Expedia", cls: "bg-amber-500/10 text-amber-700 ring-amber-500/20" },
+  trip_com: { label: "Trip.com", cls: "bg-violet-500/10 text-violet-700 ring-violet-500/20" },
+  agoda: { label: "Agoda", cls: "bg-indigo-500/10 text-indigo-700 ring-indigo-500/20" },
+  hostelworld: { label: "Hostelworld", cls: "bg-orange-500/10 text-orange-700 ring-orange-500/20" },
   whatsapp: { label: "WhatsApp", cls: "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20" },
   tiktok: { label: "TikTok", cls: "bg-ink-900 text-white ring-ink-900" },
   direct: { label: "Direct", cls: "bg-ink-900/[0.04] text-ink-600 ring-ink-900/10" },

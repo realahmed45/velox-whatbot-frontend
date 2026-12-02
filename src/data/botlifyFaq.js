@@ -25,7 +25,7 @@ export const BOTLIFY_FAQ = [
     chip: "What is Botlify?",
     keywords: ["what is botlify", "what does botlify do", "what do you do", "about botlify", "explain botlify", "what is this", "tell me about botlify", "overview"],
     answer:
-      "Botlify is the AI channel manager for hotels.\n\nIt does two jobs that usually take two tools and a person:\n• Channel sync: your rooms, rates and availability stay in sync across Booking.com, Airbnb, Trip.com and Expedia, on one calendar.\n• AI guest messaging: the AI answers every guest message inside those booking-site inboxes, 24/7, in the guest's language.\n\nOne login, one calendar, one flat monthly plan.",
+      "Botlify is the AI channel manager for hotels.\n\nIt does two jobs that usually take two tools and a person:\n• Channel sync: your rooms, rates, availability and bookings stay in sync across Booking.com, Airbnb, Expedia and Trip.com, on one calendar.\n• AI guest messaging: the AI answers your Booking.com and Airbnb guests inside those inboxes, 24/7, in the guest's language. (Expedia and Trip.com replies are coming soon.)\n\nOne login, one calendar, one flat monthly plan.",
   },
   {
     id: "pricing",
@@ -33,7 +33,7 @@ export const BOTLIFY_FAQ = [
     chip: "Pricing",
     keywords: ["how much does it cost", "how much", "what does it cost", "price", "pricing", "cost", "monthly fee", "subscription", "per month", "plan", "plans", "expensive", "yearly", "annual", "free trial", "trial", "starter", "pro", "business"],
     answer:
-      "Three plans, chosen by your number of rooms:\n• Starter: $49/month (or $490/year). Up to 10 rooms, 2 booking channels, 1 login.\n• Pro: $89/month (or $890/year). Up to 30 rooms, all 4 channels, 3 logins, setup call.\n• Business: $139/month (or $1,390/year). Up to 60 rooms, all 4 channels, unlimited logins, done-for-you setup.\n\nYearly gives you 2 months free. Every plan has a 3-day free trial (card required). Any extra booking site (Agoda, Vrbo, or a 3rd/4th main site on Starter) is $10/month each, on any plan. More than 60 rooms? Contact us.",
+      "Three plans, chosen by your number of rooms:\n• Starter: $49/month (or $490/year). Up to 10 rooms, 2 booking sites, 1 login.\n• Pro: $89/month (or $890/year). Up to 30 rooms, up to 5 booking sites, 3 logins, setup call.\n• Business: $139/month (or $1,390/year). Up to 60 rooms, all 6 booking sites (Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld), unlimited logins, done-for-you setup.\n\nYearly gives you 2 months free. Every plan has a 3-day free trial (card required). Need more booking sites than your plan includes? Each extra site is $10/month. More than 60 rooms? Contact us.",
   },
   {
     id: "booking-fees",
@@ -49,15 +49,15 @@ export const BOTLIFY_FAQ = [
     chip: "Which booking sites?",
     keywords: ["which otas do you connect to", "ota", "otas", "trip.com", "booking.com", "booking com", "airbnb", "expedia", "agoda", "traveloka", "channels", "channel manager", "connect booking", "sync", "two-way sync"],
     answer:
-      "Booking.com, Airbnb, Trip.com and Expedia, through one certified channel-manager connection.\n\nThe sync is two-way: rooms, rates and availability go out, reservations come in. The moment a room sells on one site, it closes on the others, so double bookings stop.\n\nConnecting is simple: enter your hotel ID for each site and approve the connection in that site's extranet.",
+      "Booking.com, Airbnb, Expedia, Trip.com, Agoda and Hostelworld, through one certified channel-manager connection.\n\nThe sync is two-way: rooms, rates and availability go out, reservations come in. The moment a room sells on one site, it closes on the others, so double bookings stop.\n\nConnecting is simple: enter your hotel ID for each site and approve the connection in that site's extranet.",
   },
   {
     id: "messaging-channels",
-    question: "Where does the AI answer guests?",
+    question: "Which booking sites does the AI reply on?",
     chip: "Where does the AI reply?",
     keywords: ["which messaging channels", "messaging", "inbox", "ota inbox", "guest messages", "booking.com inbox", "airbnb inbox", "expedia inbox", "trip.com inbox", "where does the ai reply", "whatsapp", "tiktok", "instagram", "facebook", "telegram"],
     answer:
-      "Inside the booking sites' own inboxes: Booking.com, Airbnb, Trip.com and Expedia. That's where your guests already message you.\n\nOnce a site is connected, the AI starts replying to its guest messages instantly, 24/7, in the guest's language. You see every conversation in your Botlify inbox and can take over any of them in one tap.",
+      "Booking.com and Airbnb today. Expedia and Trip.com sync your rooms, rates and bookings now; AI replies there are coming.\n\nOnce Booking.com or Airbnb is connected, the AI starts replying to its guest messages instantly, 24/7, in the guest's language. You see every conversation in your Botlify inbox and can take over any of them in one tap.",
   },
   {
     id: "onboarding",

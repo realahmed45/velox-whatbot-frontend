@@ -162,14 +162,14 @@ export default function HomeHero() {
         <div>
           <motion.span {...rise(0)} className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-ink-950/15 bg-white py-1 pl-1 pr-4 text-[12.5px] text-ink-700">
             <span className="rounded-full bg-ink-950 px-2.5 py-0.5 text-[11.5px] font-semibold text-white">New</span>
-            <span className="truncate">AI that replies inside Booking.com, Airbnb, Trip.com &amp; Expedia</span>
+            <span className="truncate">AI that replies inside Booking.com &amp; Airbnb</span>
           </motion.span>
           <motion.h1 {...rise(0.06)} className="mt-6 font-display text-[54px] font-extrabold leading-[0.9] tracking-[-0.06em] text-ink-950 sm:text-[84px] lg:text-[100px]">
             Every guest answered. Even at <span className="text-brand-500">3&nbsp;a.m.</span>
           </motion.h1>
           <motion.p {...rise(0.14)} className="mt-7 max-w-[520px] text-[18px] leading-[1.6] text-ink-600 sm:text-[19px]">
-            Botlify is the AI channel manager for hotels. Rooms, rates and availability stay in sync on every booking site, and every guest
-            message gets a reply in seconds, in their language, 24/7.
+            Botlify is the AI channel manager for hotels. It syncs Booking.com, Airbnb, Expedia and Trip.com, and answers your Booking.com
+            and Airbnb guests in seconds, in their language, 24/7.
           </motion.p>
           <motion.div {...rise(0.2)} className="mt-9 flex flex-wrap gap-3">
             <Link to={isAuthed ? "/dashboard" : "/register"} className="inline-flex h-[52px] items-center rounded-full bg-brand-500 px-7 text-[16px] font-semibold text-onbrand transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-brand-400 active:scale-[0.98]">

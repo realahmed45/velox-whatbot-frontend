@@ -46,7 +46,7 @@ const { months } = agentProgram;
 const STEPS = [
   { Icon: ClipboardList, title: "Apply", body: "Sign up and fill in a short application. We review it within a day or two." },
   { Icon: KeyRound, title: "Get your code", body: "Once approved, we email you a personal code and link. Hotels enter the code during setup, or sign up from your link." },
-  { Icon: Building2, title: "Sign hotels", body: "Show hotels Booking.com, Airbnb, Trip.com and Expedia on one calendar, with an AI that answers every guest." },
+  { Icon: Building2, title: "Sign hotels", body: "Show hotels Booking.com, Airbnb, Expedia and Trip.com on one calendar, with an AI that answers their Booking.com and Airbnb guests." },
   { Icon: Banknote, title: "Get paid monthly", body: `${AGENT_RATE_LABEL} of every payment each of your hotels makes, for its first ${months} paid months, sent via Wise or bank transfer every month.` },
 ];
 
@@ -97,7 +97,7 @@ export default function ConsultantsLandingPage() {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-600">
               For the first {months} paid months of every hotel. Visit, call or email hotels, show them their booking sites synced
-              on one calendar and an AI that answers every guest, and get paid every month for each one that signs up with your code.
+              on one calendar and an AI that answers their Booking.com and Airbnb guests, and get paid every month for each one that signs up with your code.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link

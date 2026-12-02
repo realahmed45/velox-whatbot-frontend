@@ -41,8 +41,8 @@ export function AuthDivider({ children = "or" }) {
 }
 
 const POINTS = [
-  "Rooms, rates & availability in sync on Booking.com, Airbnb, Trip.com & Expedia",
-  "AI answers every guest inside their inbox, 24/7, in their language",
+  "Rooms, rates & availability in sync on Booking.com, Airbnb, Expedia & Trip.com",
+  "AI answers your Booking.com and Airbnb guests inside their inbox, 24/7",
   "No booking fees · live in about 10 minutes",
 ];
 
@@ -55,11 +55,11 @@ const AGENT_POINTS = [
 const STREAM = [
   { key: "booking", site: "Booking.com", guest: "Lukas", q: "Is there parking for a van?", a: "Yes! Free covered parking, we'll hold a spot for you." },
   { key: "airbnb", site: "Airbnb", guest: "Maya", q: "Our ferry lands at 1am, can we still check in?", a: "Of course! Night reception is open 24/7. See you tonight." },
-  { key: "trip", site: "Trip.com", guest: "Chen", q: "可以延迟退房吗？", a: "可以，周日延迟到下午2点免费。" },
-  { key: "expedia", site: "Expedia", guest: "Aisha", q: "Is breakfast included?", a: "Yes, served 7:30–10:30 on our terrace." },
+  { key: "booking", site: "Booking.com", guest: "Chen", q: "可以延迟退房吗？", a: "可以，周日延迟到下午2点免费。" },
+  { key: "airbnb", site: "Airbnb", guest: "Aisha", q: "Is breakfast included?", a: "Yes, served 7:30–10:30 on our terrace." },
 ];
 
-/** A guest message, then the orange AI reply — cycling through the four sites. */
+/** A guest message, then the orange AI reply — Booking.com and Airbnb only (the inboxes the AI answers in). */
 function MiniChat() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);

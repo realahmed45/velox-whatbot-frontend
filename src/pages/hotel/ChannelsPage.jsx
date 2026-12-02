@@ -40,7 +40,6 @@ import FacebookPagePicker from "@/components/FacebookPagePicker";
 import WhatsAppConnectModal from "@/components/WhatsAppConnectModal";
 import WhatsAppHealthStrip from "@/components/WhatsAppHealthStrip";
 import WubookConnectCard from "@/components/WubookConnectCard";
-import EmailRelayCard from "@/components/EmailRelayCard";
 import useChannelCallbackParams from "@/hooks/useChannelCallbackParams";
 import { CHANNEL_COUNT_PHRASE, OTA_CHANNELS } from "@/data/otaChannels";
 import { Magnetic, PulseDot, Reveal, Spotlight } from "@/components/fx";
@@ -473,11 +472,10 @@ export default function ChannelsPage({ hideHeader = false }) {
                   Booking <span className="text-brand-600">sites</span>
                 </h2>
                 <p className="text-sm text-ink-500 mt-1 max-w-xl">
-                  Sync + AI replies in their inbox. One connection keeps your
-                  rooms, rates and availability in step across{" "}
-                  {CHANNEL_COUNT_PHRASE} — and your AI answers every guest
-                  message from Airbnb, Booking.com, Expedia and Trip.com right
-                  inside their inbox.
+                  One connection keeps your rooms, rates, availability and
+                  bookings in step across {CHANNEL_COUNT_PHRASE}. AI replies
+                  inside Booking.com and Airbnb; Expedia and Trip.com replies
+                  are coming soon.
                 </p>
               </div>
             </div>
@@ -497,9 +495,6 @@ export default function ChannelsPage({ hideHeader = false }) {
           onConfigured={setWubookConfigured}
           onConnected={load}
         />
-        <div className="mt-4">
-          <EmailRelayCard />
-        </div>
 
         {wubookConfigured === false && <ZodomusConnectCard onConnected={load} />}
 
@@ -510,9 +505,9 @@ export default function ChannelsPage({ hideHeader = false }) {
         </Reveal>
 
         <p className="text-xs text-ink-400 mt-4">
-          Your OTA asks you to approve the connection from its own extranet —
-          that screen belongs to them, so it can only come from you. Airbnb is
-          one click; the rest take about a minute.
+          Each booking site asks you to approve the connection once, from its
+          own extranet or login. That screen belongs to them, so it can only
+          come from you; we tell you exactly where to click.
         </p>
       </div>
 

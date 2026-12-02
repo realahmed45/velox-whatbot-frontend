@@ -8,7 +8,7 @@ const SECTIONS = [
   },
   {
     h: "Description of Service",
-    p: "Botlify is an AI channel manager for hotels and other accommodation businesses. It syncs rooms, rates and availability across the online travel agencies you connect (Booking.com, Airbnb, Trip.com and Expedia), brings their reservations onto one calendar, and answers your guests' messages inside those platforms' inboxes with AI. Botlify is not affiliated with or endorsed by any online travel agency.",
+    p: "Botlify is an AI channel manager for hotels and other accommodation businesses. It syncs rooms, rates and availability across the online travel agencies you connect (Booking.com, Airbnb, Expedia and Trip.com), brings their reservations onto one calendar, and answers your guests' messages inside the Booking.com and Airbnb inboxes with AI. Botlify is not affiliated with or endorsed by any online travel agency.",
   },
   {
     h: "Account Requirements",

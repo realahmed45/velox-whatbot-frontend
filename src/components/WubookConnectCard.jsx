@@ -59,7 +59,12 @@ const SITES = [
     placeholder: "e.g. 12345678",
   },
   { ota: "trip_com", logo: "trip", name: "Trip.com", needsId: false },
+  { ota: "agoda", logo: "agoda", name: "Agoda", needsId: false },
+  { ota: "hostelworld", logo: "hostelworld", name: "Hostelworld", needsId: false },
 ];
+
+// Where the AI replies to guests. The other sites sync rooms, rates and bookings.
+const AI_SITES = ["booking_com", "airbnb"];
 
 const NAME = Object.fromEntries(SITES.map((s) => [s.ota, s.name]));
 
@@ -97,6 +102,7 @@ function byOta(list) {
 export default function WubookConnectCard({ onConfigured, onConnected }) {
   const [configured, setConfigured] = useState(null); // null = loading
   const [catalog, setCatalog] = useState(null); // GET /hotel/channels/catalog
+  const [managed, setManaged] = useState(null); // { linked, lastSyncAt, lastError } when our team connects the sites
   const [params, setParams] = useSearchParams();
   const [sites, setSites] = useState({}); // ota → site
   const [conn, setConn] = useState(null);
@@ -163,6 +169,7 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
         cbRef.current.onConfigured?.(ok);
       }
       if (ok) applySites(data?.sites);
+      setManaged(data?.managed ? { linked: !!data.linked, lastSyncAt: data.lastSyncAt, lastError: data.lastError } : null);
       return ok;
     } catch {
       // Keep what we had on a transient poll failure; only settle first load.
@@ -242,7 +249,8 @@ export default function WubookConnectCard({ onConfigured, onConnected }) {
       if (data?.site) applySites([data.site], { replace: false });
       else await loadSites();
       setRetrying((r) => ({ ...r, [site.ota]: false }));
-      toast.success(`Connecting ${site.name} — one step left for you below.`);
+      toast.success(data?.managed ? `${site.name} requested. Our team is connecting it.` : `Connecting ${site.name} — one step left for you below.`);
+      loadCatalog();
     } catch (err) {
       const d = err?.response?.data || {};
       // Starter's 3rd / 4th main site: a $10/month extra channel.
@@ -325,10 +333,16 @@ Add ${site.name} for $10/month now?`)) {
               {liveSites.length ? "Your booking sites" : "Connect your booking sites"}
             </h3>
             <p className="mt-0.5 text-[13px] text-ink-500">
-              Just enter your hotel ID — Botlify does the rest. Rooms, rates and
-              availability stay in sync and your AI answers guests in each
-              site's inbox.
+              Pick the sites you sell on. Rooms, rates, availability and bookings stay in sync on all of them, so a room is
+              never sold twice. Your AI answers guests inside Booking.com and Airbnb.
             </p>
+            {catalog?.usage && !catalog.usage.unlimited && (
+              <p className="mt-1.5 text-[12.5px] font-semibold text-ink-700">
+                {catalog.plan?.name} plan: {Math.min(catalog.usage.core, catalog.usage.included)} of {catalog.usage.included} booking sites used
+                {catalog.usage.extraPaid ? ` · ${catalog.usage.extraPaid} extra paid` : ""}
+                {catalog.usage.included < SITES.length ? ` · more for $${catalog.extraPrice || 10}/month each` : ""}
+              </p>
+            )}
             {liveSites.length > 0 && (
               <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-emerald-800">
                 <span className="inline-flex items-center gap-1.5">
@@ -345,6 +359,22 @@ Add ${site.name} for $10/month now?`)) {
             )}
           </div>
         </div>
+
+        {managed && !managed.linked && (
+          <div className="relative mt-4 flex gap-2.5 rounded-xl bg-peach p-3 ring-1 ring-inset ring-ink-950/15">
+            <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+            <p className="text-[13px] text-ink-800">
+              Our team is setting up your connection. Your rooms, rates and bookings appear here automatically, usually within
+              one working day. We'll email you when it's ready.
+            </p>
+          </div>
+        )}
+        {managed?.linked && (
+          <p className="relative mt-3 text-[12.5px] text-ink-500">
+            {managed.lastSyncAt ? `Bookings last checked ${new Date(managed.lastSyncAt).toLocaleString()}` : "Connected"}
+            {managed.lastError ? <span className="ml-2 font-semibold text-rose-600">{managed.lastError}</span> : null}
+          </p>
+        )}
 
         {/* Not switched on for this account yet */}
         {!configured && (
@@ -407,7 +437,7 @@ Add ${site.name} for $10/month now?`)) {
             })}
         </ul>
 
-        {configured && catalog && (
+        {configured && catalog?.other?.length > 0 && (
           <ExtraSitesPanel
             catalog={catalog}
             sites={sites}
@@ -461,7 +491,12 @@ function SiteRow({
         <div className="min-w-0 flex-1 p-3 sm:p-3.5">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14px] font-semibold text-ink-900">{site.name}</p>
+          <p className="truncate text-[14px] font-semibold text-ink-900">
+            {site.name}
+            <span className="ml-2 text-[11px] font-medium text-ink-500">
+              {AI_SITES.includes(site.ota) ? "Sync + AI replies" : "Sync · AI replies coming soon"}
+            </span>
+          </p>
           <span
             className={`${badge.cls} mt-0.5 inline-flex items-center gap-1 text-[11px]`}
             aria-live="polite"
@@ -548,7 +583,7 @@ function SiteRow({
                 {message ||
                   (state === "needs_host_login"
                     ? `Log in to ${site.name} once to let Botlify connect.`
-                    : `Approve Botlify (via WuBook) as your channel manager in your ${site.name} extranet.`)}
+                    : `Approve the connection in your ${site.name} extranet.`)}
               </p>
             </div>
           </div>

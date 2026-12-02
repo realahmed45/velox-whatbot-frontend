@@ -21,6 +21,7 @@ import DriversPanel from "@/components/DriversPanel";
 import AdminPickups from "./AdminPickups";
 import AdminMoney from "./AdminMoney";
 import AdminChannelRequests from "./AdminChannelRequests";
+import AdminBeds24 from "./AdminBeds24";
 import AdminAgentPayouts from "./AdminAgentPayouts";
 import AdminAgentQueries from "./AdminAgentQueries";
 import AdminBillingStatus from "./AdminBillingStatus";
@@ -692,7 +693,12 @@ function AdminDashboard({ onLogout }) {
 
             {/* ── MONEY ── guest payments + automatic payouts */}
             {tab === "money" && <AdminMoney client={adminApi} />}
-            {tab === "channels" && <AdminChannelRequests client={adminApi} />}
+            {tab === "channels" && (
+              <div className="space-y-5">
+                <AdminBeds24 client={adminApi} />
+                <AdminChannelRequests client={adminApi} />
+              </div>
+            )}
 
             {/* ── SUBS ── */}
             {tab === "subs" && (

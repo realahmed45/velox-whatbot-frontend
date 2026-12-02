@@ -245,7 +245,7 @@ function RateEditor({ room, currency, onSaved, onClose }) {
     <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4 ring-1 ring-brand-500/25 shadow-[0_12px_30px_-18px_rgb(var(--brand-500)/0.5)]">
       <div className="min-w-[160px]">
         <label className="label text-xs" htmlFor={`rate-${room._id}`}>
-          Base rate ({currency || "USD"} per night)
+          Standard price the AI quotes ({currency || "USD"} per night)
         </label>
         <input
           id={`rate-${room._id}`}
@@ -277,6 +277,111 @@ function RateEditor({ room, currency, onSaved, onClose }) {
       >
         <X className="w-3.5 h-3.5" /> Close
       </button>
+      <DateRangeRates room={room} currency={currency} />
+    </div>
+  );
+}
+
+/**
+ * What the booking sites sell for a date range: nightly price, minimum stay,
+ * and closing / reopening dates. Saved straight to every connected site
+ * (POST /hotel/rooms/:id/rates). Shown only once the room is connected.
+ */
+function DateRangeRates({ room, currency }) {
+  const today = isoDay(new Date());
+  const [f, setF] = useState({ from: today, to: today, price: "", minStay: "" });
+  const [days, setDays] = useState(null); // null = loading, false = not connected
+  const [busy, setBusy] = useState(null);
+
+  const load = async (from = f.from, to = f.to) => {
+    try {
+      const { data } = await api.get(`/hotel/rooms/${room._id}/rates`, { params: { from, to } });
+      setDays(data.connected ? data.days : false);
+    } catch {
+      setDays([]);
+    }
+  };
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [room._id]);
+
+  const send = async (body, label) => {
+    if (f.to < f.from) return toast.error("The end date is before the start date");
+    setBusy(label);
+    try {
+      await api.post(`/hotel/rooms/${room._id}/rates`, { from: f.from, to: f.to, ...body });
+      toast.success(`${label} on your booking sites`);
+      await load();
+    } catch (e) {
+      toast.error(errMsg(e, "Couldn't save that"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  if (days === false) {
+    return (
+      <p className="basis-full text-xs text-ink-500">
+        Once your booking sites are connected, you can set prices, minimum stay and closed dates for any date range here.
+      </p>
+    );
+  }
+
+  const price = Number(f.price);
+  const minStay = Number(f.minStay);
+  return (
+    <div className="basis-full border-t border-ink-950/10 pt-3">
+      <p className="text-xs font-semibold text-ink-900">Prices and rules on your booking sites, by date</p>
+      <div className="mt-2 flex flex-wrap items-end gap-2">
+        <label className="text-xs text-ink-600">
+          From
+          <input type="date" min={today} value={f.from} onChange={(e) => setF({ ...f, from: e.target.value, to: e.target.value > f.to ? e.target.value : f.to })} className="input mt-1 block py-2" />
+        </label>
+        <label className="text-xs text-ink-600">
+          To (last night)
+          <input type="date" min={f.from} value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} className="input mt-1 block py-2" />
+        </label>
+        <label className="text-xs text-ink-600">
+          Price per night ({currency || "USD"})
+          <input type="number" min="1" step="1" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} className="input mt-1 block w-32 py-2" />
+        </label>
+        <label className="text-xs text-ink-600">
+          Minimum nights
+          <input type="number" min="1" step="1" value={f.minStay} onChange={(e) => setF({ ...f, minStay: e.target.value })} className="input mt-1 block w-24 py-2" />
+        </label>
+        <button
+          type="button"
+          disabled={!!busy || (!(price > 0) && !(minStay >= 1))}
+          onClick={() => send({ ...(price > 0 ? { price } : {}), ...(minStay >= 1 ? { minStay } : {}) }, "Saved")}
+          className="btn bg-brand-500 px-3.5 py-2 text-xs text-onbrand hover:bg-brand-600 disabled:opacity-50"
+        >
+          {busy === "Saved" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} Save for these dates
+        </button>
+        <button type="button" disabled={!!busy} onClick={() => send({ closed: true }, "Dates closed")} className="btn-secondary px-3.5 py-2 text-xs disabled:opacity-50">
+          Close these dates
+        </button>
+        <button type="button" disabled={!!busy} onClick={() => send({ closed: false }, "Dates reopened")} className="btn-ghost px-3.5 py-2 text-xs disabled:opacity-50">
+          Reopen
+        </button>
+        <button type="button" onClick={() => load()} className="btn-ghost px-3 py-2 text-xs">
+          Show current
+        </button>
+      </div>
+      {Array.isArray(days) && days.length > 0 && (
+        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+          {days.slice(0, 31).map((d) => (
+            <div key={d.date} className={`min-w-[76px] rounded-lg border px-2 py-1.5 text-center text-[11px] ${d.closed ? "border-rose-300 bg-rose-50 text-rose-700" : "border-ink-950/20 bg-white text-ink-700"}`}>
+              <p className="font-semibold">{d.date.slice(5)}</p>
+              <p>{d.closed ? "Closed" : d.price != null ? `${d.price}` : "no price"}</p>
+              <p className="text-ink-500">
+                {d.available != null ? `${d.available} left` : ""}
+                {d.minStay > 1 ? ` · min ${d.minStay}` : ""}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

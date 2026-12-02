@@ -355,8 +355,8 @@ export default function IgAiBotPage({ paramKey = "aiTab" } = {}) {
                 </span>
               </div>
               <p className="text-sm text-ink-500 mt-1">
-                Answers guests inside Booking.com, Airbnb, Trip.com and Expedia,
-                in your voice.
+                Answers guests inside Booking.com and Airbnb, in your voice.
+                Expedia and Trip.com replies are coming soon.
               </p>
             </div>
           </div>

@@ -121,7 +121,12 @@ const ID_HINT = {
   airbnb: "The number at the end of your listing's web address",
   expedia: "From Expedia Partner Central",
   trip: "Your Trip.com hotel ID, from the Trip.com eBooking portal",
+  agoda: "Your Agoda property ID, from the Agoda extranet (YCS)",
+  hostelworld: "Your Hostelworld property number",
 };
+
+// Onboarding site keys → the keys the backend's booking-site catalog uses.
+const SITE_KEY = { booking: "booking_com", airbnb: "airbnb", expedia: "expedia", trip: "trip_com", agoda: "agoda", hostelworld: "hostelworld" };
 
 /**
  * The screens, in order. `phase` drives the three-part progress bar; `intro`
@@ -158,15 +163,17 @@ const indexOf = (id) => SCREENS.findIndex((x) => x.id === id);
 function nextOf(s) {
   switch (s.screen) {
     case "welcome": return "phase1";
-    case "phase1": return "start";
-    case "start": return s.path === "import" ? "import" : "type";
+    // No manual room setup: the hotel says who it is and where it's listed;
+    // rooms, rates and bookings arrive from the booking sites automatically.
+    case "phase1": return "type";
+    case "start": return "type";
     case "import": return "review";
     case "review": return "phase3"; // fast lane: straight to the website
     case "type": return "name";
     case "name": return "location";
-    case "location": return "phase2";
-    case "phase2": return "rooms";
-    case "rooms": return "phase3";
+    case "location": return "import";
+    case "phase2": return "import";
+    case "rooms": return "import";
     case "phase3": return "photos";
     case "photos": return "referral";
     case "referral": return "done";
@@ -233,7 +240,7 @@ export default function HotelOnboarding() {
   const [s, setS] = useState(() => {
     const saved = load();
     // Hidden screens (WhatsApp, pickup, website…) can never be resumed.
-    const hiddenIds = SCREENS.filter((x) => x.hidden).map((x) => x.id);
+    const hiddenIds = [...SCREENS.filter((x) => x.hidden).map((x) => x.id), "start", "phase2", "rooms"];
     return hiddenIds.includes(saved.screen) ? { ...saved, screen: "welcome", trail: [] } : saved;
   });
   const [busy, setBusy] = useState(false);
@@ -510,6 +517,19 @@ export default function HotelOnboarding() {
         ...(providerPropertyId ? { providerPropertyId } : { otaPropertyId }),
         requestedOtas,
       });
+      if (data.resolved === false && data.managed) {
+        // Our team links the hotel; queue every site it picked so the Channels
+        // page shows each one's status. (A site over the plan's limit is
+        // offered there as a $10/month extra.)
+        for (const [key, id] of Object.entries(s.otas)) {
+          await api
+            .post("/hotel/wubook/sites", { ota: SITE_KEY[key] || key, otaHotelId: String(id || "").trim() })
+            .catch(() => {});
+        }
+        set({ managed: true });
+        go("referral");
+        return;
+      }
       if (data.resolved === false) {
         setImportChoices(data.choices || []);
         if (!data.choices?.length) setImportError(data.message);
@@ -664,11 +684,7 @@ export default function HotelOnboarding() {
       case "start":
         return !!s.path;
       case "import":
-        return (
-          Object.keys(s.otas).length > 0 &&
-          Object.values(s.otas).some((v) => String(v).trim()) &&
-          !importChoices
-        );
+        return Object.keys(s.otas).length > 0 && !importChoices;
       case "review":
         return s.name.trim().length > 1 && s.city.trim() && roomsOk;
       case "type":
@@ -790,7 +806,7 @@ export default function HotelOnboarding() {
         {screen.id === "import" && (
           <Question
             title="Where are you listed?"
-            sub="Pick every site you're on and add your listing ID. Bookings from them will land in Botlify on one calendar."
+sub="Pick every site you're on and add your listing ID if you have it. Your rooms, rates and bookings come across automatically, with no retyping."
           >
             {!importChoices ? (
               <OtaPicker otas={s.otas} onChange={(otas) => set({ otas })} />
@@ -835,22 +851,22 @@ export default function HotelOnboarding() {
                   exit={{ opacity: 0, y: 10 }}
                   className="mt-5 rounded-2xl bg-amber-50 ring-1 ring-amber-200 p-4"
                 >
-                  <p className="font-semibold text-amber-800">We couldn't import it automatically</p>
+                  <p className="font-semibold text-amber-800">We'll finish this for you</p>
                   <p className="text-sm text-ink-600 mt-1">
-                    {importError} We've noted where you're listed and will connect those channels for you —
-                    meanwhile, set up your place in two minutes.
+                    {importError} We've noted where you're listed and our team will connect those sites for you.
+                    Your rooms and bookings then appear automatically.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setImportError("");
                       setImportChoices(null);
-                      set({ path: "manual" });
-                      go("type");
+                      set({ managed: true });
+                      go("referral");
                     }}
                     className="btn-secondary mt-3 text-sm"
                   >
-                    Set it up manually
+                    Continue
                   </button>
                 </motion.div>
               )}
@@ -1194,7 +1210,7 @@ export default function HotelOnboarding() {
               </motion.button>
             )}
             <p className="text-xs text-ink-500 mt-4">
-              Your AI also answers guests inside your Airbnb, Booking.com, Expedia and Trip.com inboxes once those are connected.
+              Your AI also answers guests inside your Booking.com and Airbnb inboxes once those are connected. Expedia and Trip.com replies are coming soon.
             </p>
           </Question>
         )}
@@ -1247,15 +1263,17 @@ export default function HotelOnboarding() {
               <span className="font-serif italic font-normal text-sunset pr-1">ready</span>
             </h1>
             <p className="text-base sm:text-lg text-ink-600 mt-4 max-w-md mx-auto">
-              Your calendar is ready and your AI knows your rooms and prices.
-              {" Next, connect your booking sites so rooms and guest messages sync."}
+              {s.managed
+                ? "We're connecting your booking sites now. Your rooms, rates and bookings appear here automatically, usually within one working day, and we'll email you when they do."
+                : "Your calendar is ready and your AI knows your rooms and prices."}
+              {" Next: check each site's status on the Channels page."}
             </p>
             <div className="mt-9 grid sm:grid-cols-3 gap-3 text-left">
-              <Summary i={0} label="Rooms" value={`${s.rooms.reduce((n, r) => n + (Number(r.units) || 0), 0)} across ${s.rooms.length} type${s.rooms.length === 1 ? "" : "s"}`} />
+              <Summary i={0} label="Rooms" value={s.managed ? "Imported automatically" : `${s.rooms.reduce((n, r) => n + (Number(r.units) || 0), 0)} across ${s.rooms.length} type${s.rooms.length === 1 ? "" : "s"}`} />
               <Summary
                 i={1}
                 label="Photos"
-                value={`${(s.photos || []).filter((p) => p.url).length} of your place`}
+                value={s.managed ? "Add them any time" : `${(s.photos || []).filter((p) => p.url).length} of your place`}
               />
               <Summary
                 i={2}

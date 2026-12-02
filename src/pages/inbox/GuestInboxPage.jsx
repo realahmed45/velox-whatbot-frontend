@@ -1109,7 +1109,7 @@ export default function GuestInboxPage() {
               </div>
             </div>
             <p className="font-geist text-[28px] font-semibold leading-tight tracking-[-0.04em] text-ink-950">
-              Every guest, <span className="text-brand-600">every booking site</span>
+              Booking.com and Airbnb guests, <span className="text-brand-600">one inbox</span>
             </p>
             <p className="mt-2 text-sm leading-relaxed text-ink-500">
               Pick a conversation to reply, take over from the AI, tag, and

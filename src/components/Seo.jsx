@@ -97,11 +97,11 @@ export const HOME_JSONLD = [
     operatingSystem: "Web",
     url: SITE_URL,
     description:
-      "The AI channel manager for hotels: syncs rooms, rates and availability across Booking.com, Airbnb, Trip.com and Expedia, and answers every guest message inside those inboxes 24/7.",
+      "The AI channel manager for hotels. Syncs Booking.com, Airbnb, Expedia and Trip.com, and answers your Booking.com and Airbnb guests 24/7.",
     offers: [
-      { "@type": "Offer", name: "Starter", price: "49", priceCurrency: "USD", description: "Up to 10 rooms, 2 booking channels, billed monthly" },
-      { "@type": "Offer", name: "Pro", price: "89", priceCurrency: "USD", description: "Up to 30 rooms, all 4 booking channels, billed monthly" },
-      { "@type": "Offer", name: "Business", price: "139", priceCurrency: "USD", description: "Up to 60 rooms, all 4 booking channels, billed monthly" },
+      { "@type": "Offer", name: "Starter", price: "49", priceCurrency: "USD", description: "Up to 10 rooms, 2 booking sites, billed monthly" },
+      { "@type": "Offer", name: "Pro", price: "89", priceCurrency: "USD", description: "Up to 30 rooms, up to 5 booking sites, billed monthly" },
+      { "@type": "Offer", name: "Business", price: "139", priceCurrency: "USD", description: "Up to 60 rooms, all 6 booking sites, billed monthly" },
     ],
   },
 ];

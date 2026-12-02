@@ -955,12 +955,18 @@ function RoomsSection({ property }) {
           </span>
           <p className="font-geist text-[18px] font-semibold tracking-[-0.03em] text-ink-950">Rooms</p>
         </div>
-        <button
-          onClick={() => setEditing({})}
-          className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] px-3.5 py-2 text-xs"
-        >
-          <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add room
-        </button>
+        {property?.channel?.provider === "beds24" ? (
+          <span className="max-w-[260px] text-right text-[12px] text-ink-500">
+            Rooms come from your booking sites automatically. Need a room added or changed? Ask us from Help.
+          </span>
+        ) : (
+          <button
+            onClick={() => setEditing({})}
+            className="btn bg-brand-500 text-onbrand hover:bg-brand-600 hover:-translate-y-0.5 active:scale-[0.97] group min-h-[40px] px-3.5 py-2 text-xs"
+          >
+            <Plus className="w-4 h-4 transition-transform duration-500 ease-spring group-hover:rotate-90" /> Add room
+          </button>
+        )}
       </div>
 
       {loading ? (

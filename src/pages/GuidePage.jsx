@@ -213,7 +213,7 @@ export default function GuidePage() {
               </Reveal>
               <Reveal delay={0.05}>
                 <Card Icon={Bot} title="AI guest messaging">
-                  The AI answers guests inside each booking site's inbox, 24/7, in their language, using your hotel's real details.
+                  The AI answers guests inside your Booking.com and Airbnb inboxes, 24/7, in their language, using your hotel's real details. Expedia and Trip.com replies are coming soon.
                 </Card>
               </Reveal>
             </div>
@@ -250,11 +250,11 @@ export default function GuidePage() {
               ))}
             </div>
             <p className="mt-5 rounded-2xl border border-brand-200 bg-brand-50 px-5 py-4 text-[14.5px] text-ink-800">
-              Starter includes 2 booking channels. Add a 3rd or 4th for $10/month each, or upgrade to Pro for all 4.
+              Starter includes 2 booking sites, Pro up to 5 and Business all 6. Extra sites are $10/month each.
             </p>
           </Section>
 
-          <Section id="ai" n={4} title="AI guest messaging" intro="Guests write on Booking.com, Airbnb, Trip.com or Expedia. Your AI answers right there.">
+          <Section id="ai" n={4} title="AI guest messaging" intro="AI replies inside Booking.com and Airbnb. Rates, availability and bookings sync with Expedia and Trip.com too.">
             <div className="grid gap-4 md:grid-cols-3">
               <Reveal>
                 <Card Icon={Languages} title="Every language">Replies in the language the guest writes in.</Card>
@@ -293,7 +293,7 @@ export default function GuidePage() {
             <div className="grid gap-4 md:grid-cols-2">
               <Reveal>
                 <Card Icon={CalendarDays} title="One calendar">
-                  Availability per room type, day by day. Reservations from all four sites arrive automatically.
+                  Availability per room type, day by day. Reservations from every connected site arrive automatically.
                 </Card>
               </Reveal>
               <Reveal delay={0.05}>
@@ -316,8 +316,8 @@ export default function GuidePage() {
             <div className="grid gap-4 md:grid-cols-3">
               {[
                 ["Starter", "$49", "$490/yr", "Up to 10 rooms · 2 channels · 1 login"],
-                ["Pro", "$89", "$890/yr", "Up to 30 rooms · all 4 channels · 3 logins · setup call"],
-                ["Business", "$139", "$1,390/yr", "Up to 60 rooms · all 4 channels · unlimited logins · done-for-you setup"],
+                ["Pro", "$89", "$890/yr", "Up to 30 rooms · up to 5 booking sites · 3 logins · setup call"],
+                ["Business", "$139", "$1,390/yr", "Up to 60 rooms · all 6 booking sites · unlimited logins · done-for-you setup"],
               ].map(([n, m, y, d], i) => (
                 <Reveal key={n} delay={i * 0.05}>
                   <div className={`h-full rounded-2xl border bg-white p-6 ${n === "Pro" ? "border-brand-500 shadow-[0_24px_48px_-30px_rgba(255,90,31,0.6)]" : "border-ink-200"}`}>

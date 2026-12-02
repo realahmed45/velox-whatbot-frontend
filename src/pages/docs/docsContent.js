@@ -25,13 +25,13 @@ export const DOC_GROUPS = [
         summary: "The AI channel manager for hotels: channel sync plus AI guest messaging.",
         blocks: [
           {
-            p: "Botlify is the AI channel manager for hotels. It keeps your rooms, rates and availability in sync across **Booking.com, Airbnb, Trip.com and Expedia** on one calendar, and its AI answers every guest message **inside those booking-site inboxes**, 24/7, in the guest's own language.",
+            p: "Botlify is the AI channel manager for hotels. It keeps your rooms, rates and availability in sync across **Booking.com, Airbnb, Trip.com and Expedia** on one calendar, and its AI answers guest messages **inside your Booking.com and Airbnb inboxes**, 24/7, in the guest's own language. AI replies on Expedia and Trip.com are coming soon.",
           },
           { h: "What you get" },
           {
             list: [
               "**Channel sync** — rates, availability and reservations kept in step with Booking.com, Airbnb, Trip.com and Expedia through a certified channel-manager connection.",
-              "**AI guest messaging** — fast, accurate replies inside each booking site's inbox, written from your hotel's real details.",
+              "**AI guest messaging** — Booking.com ✓ Airbnb ✓ Expedia (coming soon) Trip.com (coming soon). Fast, accurate replies inside the inbox, written from your hotel's real details.",
               "**One calendar** — a sale on any site closes the room on every other site, so you never double-book.",
               "**Train your AI** — a short list of questions about your hotel, answered in your own words.",
             ],
@@ -125,7 +125,7 @@ export const DOC_GROUPS = [
             },
           },
           {
-            note: "Starter includes 2 booking channels. Add a 3rd or 4th for $10/month each in Settings → Billing, or upgrade to Pro for all 4.",
+            note: "Starter includes 2 booking sites, Pro up to 5 and Business all 6 (Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld). Extra sites are $10/month each.",
             tone: "tip",
           },
         ],
@@ -159,7 +159,7 @@ export const DOC_GROUPS = [
         summary: "Where the AI answers, and how you stay in control.",
         blocks: [
           {
-            p: "Messages from guests on Booking.com, Airbnb, Trip.com and Expedia appear in **Messages**. The AI replies inside the same booking-site inbox, in the guest's language.",
+            p: "Messages from guests on Booking.com and Airbnb appear in **Messages**. The AI replies inside the same booking-site inbox, in the guest's language. Expedia and Trip.com sync your rooms, rates and bookings now; AI replies there are coming.",
           },
           {
             list: [
@@ -185,8 +185,8 @@ export const DOC_GROUPS = [
               head: ["Plan", "Monthly", "Yearly", "Rooms", "Booking channels", "Staff logins"],
               rows: [
                 ["Starter", "$49", "$490", "Up to 10", "2", "1"],
-                ["Pro", "$89", "$890", "Up to 30", "All 4", "3"],
-                ["Business", "$139", "$1,390", "Up to 60", "All 4", "Unlimited"],
+                ["Pro", "$89", "$890", "Up to 30", "Up to 5", "3"],
+                ["Business", "$139", "$1,390", "Up to 60", "All 6", "Unlimited"],
               ],
             },
           },

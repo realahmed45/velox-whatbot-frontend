@@ -15,18 +15,18 @@
 import { AGENT_DEAL } from "@/config/agentProgram";
 
 const PLANS_LINE =
-  "Starter is $49 a month for up to 10 rooms and 2 booking channels, Pro is $89 for up to 30 rooms and all 4 channels, and Business is $139 for up to 60 rooms. Yearly billing gives you 2 months free.";
+  "Starter is $49 a month for up to 10 rooms and 2 booking sites, Pro is $89 for up to 30 rooms and 5 booking sites, and Business is $139 for up to 60 rooms and all 6 sites. Yearly billing gives you 2 months free.";
 
 export const SEO_PAGES = [
   {
     path: "/features",
     title: "Features — Botlify, the AI channel manager for hotels",
     description:
-      "Channel sync for Booking.com, Airbnb, Trip.com and Expedia, an AI that answers guests in every language, one calendar and a clean dashboard. See every Botlify feature.",
+      "Channel sync for Booking.com, Airbnb, Expedia and Trip.com, an AI that answers your Booking.com and Airbnb guests in every language, one calendar and a clean dashboard. See every Botlify feature.",
     kicker: "Features",
     h1: "Everything a hotel needs to sell rooms and answer guests",
     intro:
-      "Botlify combines a channel manager and an AI guest assistant in one product. Your rooms, rates and availability stay in step across the big booking sites, and every guest message gets a fast, accurate reply.",
+      "Botlify combines a channel manager and an AI guest assistant in one product. Your rooms, rates and availability stay in step across the big booking sites, and every Booking.com and Airbnb guest message gets a fast, accurate reply.",
     sections: [
       { title: "Channel sync", body: "Connect Booking.com, Airbnb, Trip.com and Expedia. A booking on one site closes the room everywhere else, so you never double-book.", bullets: ["Rooms, rates and availability in sync", "Reservations land on one calendar", "Connect with just your hotel ID"] },
       { title: "AI guest messaging", body: "The AI reads each guest message inside the booking site's inbox and replies with your hotel's real details: check-in times, parking, breakfast, policies.", bullets: ["Replies in the guest's own language", "Works day and night", "Hands over to you when it should"] },
@@ -45,7 +45,7 @@ export const SEO_PAGES = [
     path: "/channel-manager",
     title: "Hotel channel manager for Booking.com, Airbnb, Trip.com & Expedia | Botlify",
     description:
-      "Botlify is a hotel channel manager that syncs rooms, rates and availability across Booking.com, Airbnb, Trip.com and Expedia, with an AI that answers your guests.",
+      "Botlify is a hotel channel manager that syncs rooms, rates and availability across Booking.com, Airbnb, Expedia and Trip.com, with an AI that answers your Booking.com and Airbnb guests.",
     kicker: "Channel manager",
     h1: "A channel manager that keeps every booking site in sync",
     intro:
@@ -67,19 +67,20 @@ export const SEO_PAGES = [
     path: "/ai-guest-messaging",
     title: "AI guest messaging for hotels — replies in every language | Botlify",
     description:
-      "Botlify's AI answers guest messages inside Booking.com, Airbnb, Trip.com and Expedia inboxes 24/7, in the guest's language, using your hotel's real details.",
+      "Botlify's AI answers guest messages inside your Booking.com and Airbnb inboxes 24/7, in the guest's language, using your hotel's real details.",
     kicker: "AI guest messaging",
-    h1: "Answer every guest message, in seconds, in their language",
+    h1: "Answer Booking.com and Airbnb guests in seconds, in their language",
     intro:
-      "Guests ask the same questions every day: early check-in, parking, breakfast, directions. Botlify's AI answers them inside the booking site's own inbox, at any hour, so your team can focus on the stay itself.",
+      "Guests ask the same questions every day: early check-in, parking, breakfast, directions. Botlify's AI answers them inside the Booking.com and Airbnb inboxes, at any hour, so your team can focus on the stay itself.",
     sections: [
-      { title: "Inside the booking site inbox", body: "Guests keep messaging where they booked. The AI replies right there, so nothing gets lost between apps." },
+      { title: "Inside the booking site inbox", body: "Guests keep messaging where they booked. The AI replies right there on Booking.com and Airbnb, so nothing gets lost between apps." },
+      { title: "Where it works", body: "AI guest messaging: Booking.com ✓ Airbnb ✓ Expedia (coming soon) Trip.com (coming soon)." },
       { title: "Your hotel's real answers", body: "The AI uses what you teach it: your check-in times, policies, facilities and contacts. When it doesn't know, it doesn't guess." },
       { title: "Any language", body: "A guest writing in Spanish, German, Chinese or Arabic gets a reply in that language." },
       { title: "You stay in control", body: "Switch AI replies on or off, set rules for tricky moments and let it hand a conversation to your team when needed." },
     ],
     faqs: [
-      { q: "Which inboxes does the AI answer?", a: "Guest messages from Booking.com, Airbnb, Trip.com and Expedia." },
+      { q: "Which booking sites does the AI reply on?", a: "Booking.com and Airbnb today. Expedia and Trip.com sync your rooms, rates and bookings now; AI replies there are coming." },
       { q: "Will the AI make things up?", a: "It answers from the details you give it. If something isn't covered, it tells the guest the team will follow up." },
       { q: "Can I test it first?", a: "Yes. Train AI has a private test chat where you write like a guest and see the exact reply. Nothing is sent to anyone." },
     ],
@@ -102,7 +103,7 @@ export const SEO_PAGES = [
     faqs: [
       { q: "Where do I find my Booking.com hotel ID?", a: "It's the number shown at the top of your Booking.com extranet." },
       { q: "Do I need to change my Booking.com contract?", a: "No. You keep your own Booking.com account and contract; Botlify connects to it." },
-      { q: "Which plan includes Booking.com?", a: "All plans. Starter includes 2 booking channels, Pro and Business include all 4." },
+      { q: "Which plan includes Booking.com?", a: "All plans. Starter includes 2 booking sites, Pro up to 5 and Business all 6." },
     ],
     related: ["/channel-manager", "/airbnb-channel-manager"],
   },
@@ -131,7 +132,7 @@ export const SEO_PAGES = [
     path: "/trip-com-channel-manager",
     title: "Trip.com channel manager for hotels | Botlify",
     description:
-      "Connect Trip.com to Botlify to keep availability in sync with Booking.com, Airbnb and Expedia and answer Trip.com guests with AI.",
+      "Connect Trip.com to Botlify to keep rooms, rates, availability and bookings in sync with Booking.com, Airbnb and Expedia.",
     kicker: "Trip.com",
     h1: "Reach Trip.com travellers without the extra work",
     intro:
@@ -139,27 +140,27 @@ export const SEO_PAGES = [
     sections: [
       { title: "Connected by our team", body: "Trip.com connections are switched on by the Botlify team, usually within a working day." },
       { title: "Shared availability", body: "Trip.com sells from the same inventory as Booking.com, Airbnb and Expedia, so a sale on any site closes the room on the rest." },
-      { title: "Guest messages answered", body: "Questions from Trip.com guests get a clear reply with your hotel's details." },
+      { title: "AI replies: coming soon", body: "Today the AI replies inside Booking.com and Airbnb. Trip.com syncs your rooms, rates and bookings now; AI replies to Trip.com guests are coming." },
     ],
     faqs: [
-      { q: "Which plan includes Trip.com?", a: "Pro and Business include all 4 channels. On Starter you can add a third or fourth channel for $10 a month each." },
+      { q: "Which plan includes Trip.com?", a: "Every plan: you choose which sites to connect. Starter includes 2 sites, Pro 5 and Business all 6; extra sites are $10 a month each." },
       { q: "Do I need a Trip.com account?", a: "Yes. You keep your own Trip.com account; Botlify connects to it." },
     ],
     related: ["/channel-manager", "/expedia-channel-manager", "/worldwide-hotel-channel-manager"],
   },
   {
     path: "/expedia-channel-manager",
-    title: "Expedia channel manager with AI replies | Botlify",
+    title: "Expedia channel manager for hotels | Botlify",
     description:
-      "Connect Expedia to Botlify to sync rooms, rates and availability with Booking.com, Airbnb and Trip.com and answer Expedia guests automatically.",
+      "Connect Expedia to Botlify to sync rooms, rates, availability and bookings with Booking.com, Airbnb and Trip.com.",
     kicker: "Expedia",
     h1: "Expedia, in step with every other site you sell on",
     intro:
-      "Expedia brings travellers from the US, Europe and Australia. Botlify connects it to the same calendar and AI as your other booking sites.",
+      "Expedia brings travellers from the US, Europe and Australia. Botlify connects it to the same calendar as your other booking sites.",
     sections: [
       { title: "Connect from Partner Central", body: "Enter your Expedia hotel ID in Botlify, then choose Botlify's connectivity provider in Expedia Partner Central. Botlify finishes the mapping." },
       { title: "Availability everywhere", body: "A booking on Expedia closes the room on your other connected sites, and the other way round." },
-      { title: "Guests answered", body: "Expedia guest questions get a fast reply with your hotel's details." },
+      { title: "AI replies: coming soon", body: "Today the AI replies inside Booking.com and Airbnb. Expedia syncs your rooms, rates and bookings now; AI replies to Expedia guests are coming." },
     ],
     faqs: [
       { q: "Where is my Expedia hotel ID?", a: "In Expedia Partner Central." },
@@ -171,11 +172,11 @@ export const SEO_PAGES = [
     path: "/ai-concierge-for-hotels",
     title: "AI concierge for hotels — 24/7 guest answers | Botlify",
     description:
-      "An AI concierge that knows your hotel: check-in, parking, breakfast, policies and contacts. It answers guests on every booking site, day and night.",
+      "An AI concierge that knows your hotel: check-in, parking, breakfast, policies and contacts. It answers your Booking.com and Airbnb guests, day and night.",
     kicker: "AI concierge",
     h1: "A concierge that never sleeps, trained on your hotel",
     intro:
-      "Your best front-desk person knows every answer. Botlify's AI learns those answers from you once, then gives them to every guest who asks, at any hour, on every booking site.",
+      "Your best front-desk person knows every answer. Botlify's AI learns those answers from you once, then gives them to every Booking.com and Airbnb guest who asks, at any hour.",
     sections: [
       { title: "Learns from your words", body: "Answer the questions guests ask most, one at a time. The AI uses your answers, not generic text." },
       { title: "Knows who to contact", body: "Add reception, manager and other contacts, and decide which ones the AI may share." },
@@ -192,7 +193,7 @@ export const SEO_PAGES = [
     path: "/for-boutique-hotels",
     title: "Channel manager & AI messaging for boutique hotels | Botlify",
     description:
-      "Botlify gives boutique hotels one calendar for Booking.com, Airbnb, Trip.com and Expedia and an AI that answers guests with your hotel's personality.",
+      "Botlify gives boutique hotels one calendar for Booking.com, Airbnb, Trip.com and Expedia and an AI that answers your Booking.com and Airbnb guests with your hotel's personality.",
     kicker: "Boutique hotels",
     h1: "Big-hotel tools, sized for a boutique hotel",
     intro:
@@ -203,7 +204,7 @@ export const SEO_PAGES = [
       { title: "Staff logins", body: "Pro includes 3 logins and Business unlimited, each with their own permissions." },
     ],
     faqs: [
-      { q: "Which plan suits a 20-room boutique hotel?", a: "Pro covers up to 30 rooms and all 4 booking channels." },
+      { q: "Which plan suits a 20-room boutique hotel?", a: "Pro covers up to 30 rooms and up to 5 booking sites." },
       { q: "Can I try it first?", a: "Yes, there's a 3-day free trial on every plan." },
     ],
     related: ["/for-villas", "/for-guesthouses", "/pricing"],
@@ -212,18 +213,18 @@ export const SEO_PAGES = [
     path: "/for-villas",
     title: "Villa channel manager with AI guest replies | Botlify",
     description:
-      "Manage villa bookings from Airbnb, Booking.com, Trip.com and Expedia on one calendar and let AI answer guest questions about check-in, directions and house rules.",
+      "Manage villa bookings from Airbnb, Booking.com, Trip.com and Expedia on one calendar and let AI answer your Airbnb and Booking.com guests about check-in, directions and house rules.",
     kicker: "Villas",
     h1: "Your villas on every booking site, without the juggling",
     intro:
       "Villas often sell on Airbnb and Booking.com at once. Botlify keeps both in sync and answers the questions villa guests always ask.",
     sections: [
-      { title: "Starter fits small villa businesses", body: "Up to 10 units and 2 booking channels for $49 a month, with extra channels for $10 each." },
+      { title: "Starter fits small villa businesses", body: "Up to 10 units and 2 booking sites for $49 a month, with extra sites for $10 each." },
       { title: "House rules, answered", body: "Pets, parties, quiet hours, pool rules: teach the AI once and it answers every guest the same way." },
       { title: "Directions and arrival", body: "Villas can be hard to find. Teach the AI your directions and arrival steps and it shares them at the right time." },
     ],
     faqs: [
-      { q: "I have three villas. Which plan?", a: "Starter covers up to 10 units. If you need more than 2 booking channels, add an extra channel or choose Pro." },
+      { q: "I have three villas. Which plan?", a: "Starter covers up to 10 units. If you need more than 2 booking sites, add an extra site for $10 a month or choose Pro." },
       { q: "Can it handle different villas with different rules?", a: "Each unit is set up as a room type with its own details, and the AI uses the right details for each booking." },
     ],
     related: ["/airbnb-channel-manager", "/worldwide-hotel-channel-manager", "/for-boutique-hotels"],
@@ -232,7 +233,7 @@ export const SEO_PAGES = [
     path: "/for-guesthouses",
     title: "Channel manager for guesthouses and homestays | Botlify",
     description:
-      "An easy channel manager for guesthouses: sync Booking.com, Airbnb, Trip.com and Expedia and let AI answer guests while you look after the house.",
+      "An easy channel manager for guesthouses: sync Booking.com, Airbnb, Trip.com and Expedia and let AI answer your Booking.com and Airbnb guests while you look after the house.",
     kicker: "Guesthouses",
     h1: "Run your guesthouse from your phone, not four extranets",
     intro:
@@ -252,7 +253,7 @@ export const SEO_PAGES = [
     path: "/for-hostels",
     title: "Channel manager & AI guest messaging for hostels | Botlify",
     description:
-      "Sync hostel rooms across Booking.com, Airbnb, Trip.com and Expedia and let AI answer the questions backpackers ask most, in their language.",
+      "Sync hostel rooms across Booking.com, Airbnb, Trip.com and Expedia and let AI answer the questions Booking.com and Airbnb guests ask most, in their language.",
     kicker: "Hostels",
     h1: "More guests, more questions, one calm inbox",
     intro:
@@ -272,14 +273,14 @@ export const SEO_PAGES = [
     path: "/worldwide-hotel-channel-manager",
     title: "Hotel channel manager for any country | Botlify",
     description:
-      "Botlify works for hotels in every country: sync Booking.com, Airbnb, Trip.com and Expedia, add any other booking site, and answer guests in their own language.",
+      "Botlify works for hotels in every country: sync Booking.com, Airbnb, Trip.com and Expedia, add any other booking site, and answer Booking.com and Airbnb guests in their own language.",
     kicker: "Worldwide",
     h1: "One channel manager, for hotels in every country",
     intro:
-      "Wherever your hotel is, your guests come from everywhere. Botlify keeps your booking sites in sync and replies to every guest in their language, in your time zone and your currency.",
+      "Wherever your hotel is, your guests come from everywhere. Botlify keeps your booking sites in sync and replies to your Booking.com and Airbnb guests in their language, in your time zone and your currency.",
     sections: [
       { title: "Your currency, your time zone", body: "Set rates in the currency you work in. Replies and reminders follow your local time." },
-      { title: "Any booking site", body: "Booking.com, Airbnb, Trip.com and Expedia are built in. Search for any other site and add it for $10/month." },
+      { title: "Any booking site", body: "Choose from Booking.com, Airbnb, Expedia, Trip.com, Agoda and Hostelworld." },
       { title: "Guests from everywhere", body: "Replies in English, Spanish, Chinese, Arabic, French, German and every other language guests write in." },
     ],
     faqs: [
@@ -298,7 +299,7 @@ export const SEO_PAGES = [
     intro:
       "Small and mid-size hotels sell on several booking sites and answer the same questions all day. Botlify puts channel sync and AI guest messaging in one simple product, so hotel teams can focus on their guests.",
     sections: [
-      { title: "What we build", body: "A channel manager for Booking.com, Airbnb, Trip.com and Expedia, an AI that answers guests in their inboxes, and a clean dashboard to run it all." },
+      { title: "What we build", body: "A channel manager for Booking.com, Airbnb, Expedia and Trip.com, an AI that answers guests in their Booking.com and Airbnb inboxes, and a clean dashboard to run it all." },
       { title: "How we price", body: "Three flat plans by room count, a 3-day trial and no booking fees." },
       { title: "Where we work", body: "Everywhere. Botlify is built for hotels in every country, and our agents come from all over the world." },
       { title: "Get in touch", body: "Email contactus@botlify.site. We read every message." },
@@ -317,7 +318,7 @@ export const PAGE_SEO = {
   "/": {
     title: "Botlify — The AI channel manager for hotels",
     description:
-      "Botlify syncs rooms, rates and availability across Booking.com, Airbnb, Trip.com and Expedia, and its AI answers every guest message inside those inboxes, 24/7.",
+      "The AI channel manager for hotels. Syncs Booking.com, Airbnb, Expedia and Trip.com, and answers your Booking.com and Airbnb guests 24/7.",
   },
   "/pricing": {
     title: "Pricing — Botlify plans from $49/month, no booking fees",

@@ -23,7 +23,7 @@ const CHANNELS = [
     field: "otaAiEnabled",
     title: "Booking-site AI replies",
     onText:
-      "Answers guests inside their Booking.com, Airbnb, Trip.com and Expedia inboxes.",
+      "Answers guests inside their Booking.com and Airbnb inboxes. Expedia and Trip.com: coming soon.",
     Icon: Globe2,
     tint: "bg-peach text-brand-600",
   },

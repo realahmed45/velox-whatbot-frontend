@@ -1,9 +1,9 @@
 /**
  * Pricing — three plans, no per-booking charges (Dec 2026):
  *   Starter  $49/mo · $490/yr    up to 10 rooms, 2 channels, 1 login
- *   Pro      $89/mo · $890/yr    11–30 rooms, all 4 channels, 3 logins (most popular)
- *   Business $139/mo · $1,390/yr 31–60 rooms, all 4 channels, unlimited logins
- * 60+ rooms → contact us. Add-on: extra booking channel, $10/mo, any plan.
+ *   Pro      $89/mo · $890/yr    11–30 rooms, up to 5 booking sites, 3 logins (most popular)
+ *   Business $139/mo · $1,390/yr 31–60 rooms, all 6 booking sites, unlimited logins
+ * 60+ rooms → contact us. Add-on: extra booking site beyond the plan's count, $10/mo.
  *
  * Used as the public /pricing page and embedded (Billing, Reactivate,
  * /dashboard/pricing). Picking a plan starts a Creem checkout (3-day trial,
@@ -25,8 +25,13 @@ const COMPARE = [
   ["Rooms / units", "Up to 10", "11–30", "31–60"],
   ["Monthly", "$49", "$89", "$139"],
   ["Yearly (2 months free)", "$490", "$890", "$1,390"],
-  ["Booking channels", "2 (e.g. Booking.com + Airbnb)", "All 4", "All 4"],
-  ["AI guest messaging", "Drafts + auto-reply", "Drafts + auto-reply", "Drafts + auto-reply"],
+  ["Booking sites", "2 of your choice", "Up to 5 of your choice", "All 6"],
+  ["Sites to choose from", "Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld", "Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld", "Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld"],
+  ["Extra booking site", "$10/month each", "$10/month for the 6th", "Included"],
+  ["Live sync, no double bookings", "✓", "✓", "✓"],
+  ["Bookings from every site on one calendar", "✓", "✓", "✓"],
+  ["AI guest messaging", "Booking.com ✓ Airbnb ✓ · Expedia, Trip.com (coming soon)", "Booking.com ✓ Airbnb ✓ · Expedia, Trip.com (coming soon)", "Booking.com ✓ Airbnb ✓ · Expedia, Trip.com (coming soon)"],
+  ["AI reply mode", "Drafts + auto-reply", "Drafts + auto-reply", "Drafts + auto-reply"],
   ["Languages", "All", "All", "All"],
   ["Staff logins", "1", "3", "Unlimited"],
   ["Onboarding", "Self-serve", "Self-serve + setup call", "Done-for-you setup"],
@@ -35,9 +40,10 @@ const COMPARE = [
 
 const FAQ = [
   ["Do you take a cut of my bookings?", "No. You pay the plan fee only. Booking.com, Airbnb, Trip.com and Expedia charge their own commission as usual; Botlify adds nothing on top."],
-  ["Which booking sites can I connect?", "Booking.com, Airbnb, Trip.com and Expedia are built in: rooms, rates and availability stay in sync, and your AI answers guests inside each site's inbox. Use another site, like Agoda or Vrbo? Search for it on the Channels page and add it for $10/month."],
+  ["Which booking sites can I connect?", "Booking.com, Airbnb, Expedia, Trip.com, Agoda and Hostelworld. Rooms, rates, availability and bookings stay in sync on every site you connect. Starter includes 2 sites, Pro up to 5 and Business all 6."],
+  ["Which booking sites does the AI reply on?", "Booking.com and Airbnb today. Expedia and Trip.com sync your rooms, rates and bookings now; AI replies there are coming."],
   ["What happens after the 3-day trial?", "Your card is charged for the plan you picked. Cancel any time before the trial ends and you won't pay anything."],
-  ["I'm on Starter but need a 3rd channel.", "Add it as an extra channel for $10/month from the Channels page. Two extras give you all 4 main sites, or move to Pro."],
+  ["I need more booking sites than my plan includes.", "Add each extra site for $10/month from the Channels page, or move up a plan: Pro includes 5 sites and Business all 6."],
   ["I have more than 60 rooms.", "Contact us at contactus@botlify.site and we'll put together custom pricing."],
 ];
 

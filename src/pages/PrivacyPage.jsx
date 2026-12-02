@@ -5,7 +5,7 @@ import { ArrowLeft, Check, Mail, ShieldCheck } from "lucide-react";
 const SECTIONS = [
   {
     h: "Introduction",
-    p: 'Botlify ("we", "our", "us") operates the Botlify platform at botlify.site: an AI channel manager that lets hotels and other accommodation businesses keep their rooms, rates and availability in sync across online travel agencies (Booking.com, Airbnb, Trip.com and Expedia) and answer guest messages in those platforms\' inboxes with AI. This policy explains what data we collect, how we use it, and the choices you have.',
+    p: 'Botlify ("we", "our", "us") operates the Botlify platform at botlify.site: an AI channel manager that lets hotels and other accommodation businesses keep their rooms, rates and availability in sync across online travel agencies (Booking.com, Airbnb, Expedia and Trip.com) and answer guest messages in the Booking.com and Airbnb inboxes with AI. This policy explains what data we collect, how we use it, and the choices you have.',
   },
   {
     h: "Who the Data Belongs To",

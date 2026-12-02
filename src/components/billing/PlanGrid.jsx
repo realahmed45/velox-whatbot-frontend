@@ -30,8 +30,8 @@ export const FALLBACK_PLANS = [
     trialDays: 3,
     highlights: [
       "Up to 10 rooms",
-      "2 booking channels (e.g. Booking.com + Airbnb)",
-      "AI guest messaging: drafts + auto-reply",
+      "2 booking sites (e.g. Booking.com + Airbnb), more for $10/month each",
+      "AI replies: Booking.com ✓ Airbnb ✓ · Expedia, Trip.com (coming soon)",
       "Replies in every language",
       "1 staff login",
       "Self-serve onboarding · email support",
@@ -48,8 +48,8 @@ export const FALLBACK_PLANS = [
     recommended: true,
     highlights: [
       "Up to 30 rooms",
-      "All 4 channels: Booking.com, Airbnb, Trip.com, Expedia",
-      "AI guest messaging: drafts + auto-reply",
+      "Up to 5 booking sites, your choice of Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld",
+      "AI replies: Booking.com ✓ Airbnb ✓ · Expedia, Trip.com (coming soon)",
       "Replies in every language",
       "3 staff logins",
       "Setup call · priority email support",
@@ -65,8 +65,8 @@ export const FALLBACK_PLANS = [
     trialDays: 3,
     highlights: [
       "Up to 60 rooms",
-      "All 4 channels: Booking.com, Airbnb, Trip.com, Expedia",
-      "AI guest messaging: drafts + auto-reply",
+      "All 6 booking sites: Booking.com, Airbnb, Expedia, Trip.com, Agoda, Hostelworld",
+      "AI replies: Booking.com ✓ Airbnb ✓ · Expedia, Trip.com (coming soon)",
       "Replies in every language",
       "Unlimited staff logins",
       "Done-for-you setup · priority + WhatsApp/phone support",

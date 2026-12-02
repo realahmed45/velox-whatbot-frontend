@@ -157,7 +157,7 @@ export default function SettingsPage() {
           label: "Channels",
           icon: MessageCircle,
           subtitle:
-            "Connect Booking.com, Airbnb, Trip.com and Expedia, and set when your AI answers.",
+            "Connect Booking.com, Airbnb, Expedia and Trip.com, and set when your AI answers on Booking.com and Airbnb.",
         },
         {
           id: "assistant",

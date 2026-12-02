@@ -58,7 +58,7 @@ export function ChannelMarquee() {
 
 /* ── The key rack ────────────────────────────────────────────────────── */
 const TAGS = [
-  { n: "01", t: "AI replies inside every inbox", b: "Guests write on Booking.com, Airbnb, Trip.com or Expedia. Your AI answers right there, with your real rooms, prices and rules.", c: "bg-brand-500 text-ink-950", r: -4 },
+  { n: "01", t: "AI replies inside the inbox", b: "Guests write on Booking.com or Airbnb. Your AI answers right there, with your real rooms, prices and rules. Expedia and Trip.com replies are coming soon.", c: "bg-brand-500 text-ink-950", r: -4 },
   { n: "02", t: "Channel sync", b: "Sold on one site, closed on all the others. No double bookings, ever.", c: "bg-white text-ink-950", r: 2 },
   { n: "03", t: "Every language", b: "Hallo, Bonjour, Ciao, 你好. Replies in the guest's own language, automatically.", c: "bg-peach text-ink-950", r: -1 },
   { n: "04", t: "One calendar", b: "Every booking from every site, on one live calendar.", c: "bg-white text-ink-950", r: 3 },
@@ -237,7 +237,8 @@ export function Pricing() {
 
 /* ── FAQ ─────────────────────────────────────────────────────────────── */
 const FAQS = [
-  ["Which booking sites does Botlify connect?", "Booking.com, Airbnb, Trip.com and Expedia. Rooms, rates and availability stay in sync, and your AI answers guests inside each site's inbox."],
+  ["Which booking sites does Botlify connect?", "Booking.com, Airbnb, Expedia, Trip.com, Agoda and Hostelworld. Rooms, rates, availability and bookings stay in sync on every site you connect, so a room is never sold twice."],
+  ["Which booking sites does the AI reply on?", "Booking.com and Airbnb today. Expedia and Trip.com sync your rooms, rates and bookings now; AI replies there are coming."],
   ["Does Botlify take a cut of my bookings?", "No. You pay a flat plan: Starter $49, Pro $89 or Business $139 a month. The booking sites charge their own commission as usual; Botlify adds nothing on top."],
   ["Will the AI say something wrong?", "It only answers from what you've taught it about your hotel. Anything it isn't sure about is handed to you, and you can take over any conversation in one tap."],
   ["How long does connecting a booking site take?", "Entering your hotel ID takes a minute. The site asks you to approve the connection in its extranet, and Botlify finishes the rest automatically, usually within a day."],
