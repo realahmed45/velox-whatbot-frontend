@@ -136,9 +136,6 @@ const SITE_KEY = { booking: "booking_com", airbnb: "airbnb", expedia: "expedia",
 const SCREENS = [
   { id: "welcome", phase: 0 },
   { id: "phase1", phase: 1, intro: true },
-  { id: "start", phase: 1 },
-  { id: "import", phase: 1 },
-  { id: "review", phase: 1 },
   { id: "type", phase: 1 },
   { id: "name", phase: 1 },
   { id: "location", phase: 1 },
@@ -146,16 +143,21 @@ const SCREENS = [
   { id: "rooms", phase: 2 },
   { id: "phase3", phase: 3, intro: true },
   { id: "photos", phase: 3 },
+  { id: "messaging", phase: 3 },
   { id: "referral", phase: 3 },
   { id: "done", phase: 3 },
   // Hidden for now (Dec 2026 focus: OTA channel manager + AI messaging). The
   // screens' code stays below so they can be switched back on.
+  // The import lane is parked: hotels type their rooms in here and connect
+  // booking sites from the Channels page afterwards.
+  { id: "start", phase: 1, hidden: true },
+  { id: "import", phase: 1, hidden: true },
+  { id: "review", phase: 1, hidden: true },
   { id: "pickup", phase: 2, hidden: true },
   { id: "services", phase: 3, hidden: true },
   { id: "whatsapp", phase: 3, hidden: true },
   { id: "template", phase: 3, hidden: true },
   { id: "sitelive", phase: 3, hidden: true },
-  { id: "messaging", phase: 3, hidden: true },
 ];
 const indexOf = (id) => SCREENS.findIndex((x) => x.id === id);
 
@@ -163,19 +165,20 @@ const indexOf = (id) => SCREENS.findIndex((x) => x.id === id);
 function nextOf(s) {
   switch (s.screen) {
     case "welcome": return "phase1";
-    // No manual room setup: the hotel says who it is and where it's listed;
-    // rooms, rates and bookings arrive from the booking sites automatically.
+    // The hotel types in who it is, its rooms and prices, then connects
+    // WhatsApp. Booking sites are connected from the Channels page.
     case "phase1": return "type";
     case "start": return "type";
     case "import": return "review";
     case "review": return "phase3"; // fast lane: straight to the website
     case "type": return "name";
     case "name": return "location";
-    case "location": return "import";
-    case "phase2": return "import";
-    case "rooms": return "import";
+    case "location": return "phase2";
+    case "phase2": return "rooms";
+    case "rooms": return "phase3";
     case "phase3": return "photos";
-    case "photos": return "referral";
+    case "photos": return "messaging";
+    case "messaging": return "referral";
     case "referral": return "done";
     default: return "done";
   }
@@ -240,7 +243,7 @@ export default function HotelOnboarding() {
   const [s, setS] = useState(() => {
     const saved = load();
     // Hidden screens (WhatsApp, pickup, website…) can never be resumed.
-    const hiddenIds = [...SCREENS.filter((x) => x.hidden).map((x) => x.id), "start", "phase2", "rooms"];
+    const hiddenIds = SCREENS.filter((x) => x.hidden).map((x) => x.id);
     return hiddenIds.includes(saved.screen) ? { ...saved, screen: "welcome", trail: [] } : saved;
   });
   const [busy, setBusy] = useState(false);
@@ -636,8 +639,8 @@ export default function HotelOnboarding() {
       /* ignore */
     }
     if (activeWorkspace) await fetchWorkspace(activeWorkspace, { force: true });
-    // Next stop: connect the booking sites so rooms and guest messages sync.
-    navigate("/dashboard/settings?tab=channels", { replace: true });
+    // Straight to the dashboard; booking sites are connected from Channels.
+    navigate("/dashboard", { replace: true });
   };
 
   // Next, with whatever saving this screen needs first.
@@ -741,7 +744,7 @@ export default function HotelOnboarding() {
     s.screen === "welcome"
       ? "Get started"
       : s.screen === "done"
-        ? "Connect my booking sites"
+        ? "Go to my dashboard"
         : s.screen === "import"
           ? "Import my listing"
           : s.screen === "review"
@@ -1266,7 +1269,7 @@ sub="Pick every site you're on and add your listing ID if you have it. Your room
               {s.managed
                 ? "We're connecting your booking sites now. Your rooms, rates and bookings appear here automatically, usually within one working day, and we'll email you when they do."
                 : "Your calendar is ready and your AI knows your rooms and prices."}
-              {" Next: check each site's status on the Channels page."}
+              {s.managed ? " Next: check each site's status on the Channels page." : " Connect your booking sites from the Channels page whenever you are ready."}
             </p>
             <div className="mt-9 grid sm:grid-cols-3 gap-3 text-left">
               <Summary i={0} label="Rooms" value={s.managed ? "Imported automatically" : `${s.rooms.reduce((n, r) => n + (Number(r.units) || 0), 0)} across ${s.rooms.length} type${s.rooms.length === 1 ? "" : "s"}`} />
@@ -1432,7 +1435,7 @@ function Welcome() {
 const PHASES = {
   1: {
     title: "Tell us about your hotel",
-    body: "We import your hotel, rooms and prices from Booking.com, Airbnb, Trip.com or Expedia, or you can type them in yourself.",
+    body: "Your hotel's name, type and where it is. It takes about a minute.",
   },
   2: {
     title: "Make it stand out",
@@ -1440,7 +1443,7 @@ const PHASES = {
   },
   3: {
     title: "Photos & finish",
-    body: "Add a few photos of your place and rooms. Then you're ready to connect your booking sites and let your AI answer guests.",
+    body: "Add a few photos of your place, connect WhatsApp so your AI can answer guests, and you're ready to connect your booking sites.",
   },
 };
 

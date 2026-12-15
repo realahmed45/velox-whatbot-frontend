@@ -3,7 +3,7 @@
  * Creem billing). Hidden features keep their code; set the Vercel env var to
  * "true" to bring one back. Mirrors backend/src/config/features.js.
  *
- *   VITE_FEATURE_WHATSAPP        WhatsApp as a guest channel
+ *   VITE_FEATURE_WHATSAPP        WhatsApp as a guest channel (ON by default; "false" hides it)
  *   VITE_FEATURE_TRANSFERS       airport pickup / taxi service
  *   VITE_FEATURE_WEBSITE         hotel websites
  *   VITE_FEATURE_GUEST_PAYMENTS  guests pay online
@@ -13,7 +13,8 @@ const on = (v) => String(v || "").toLowerCase() === "true";
 const env = import.meta.env;
 
 export const FEATURES = {
-  whatsapp: on(env.VITE_FEATURE_WHATSAPP),
+  // On unless VITE_FEATURE_WHATSAPP is set to "false".
+  whatsapp: String(env.VITE_FEATURE_WHATSAPP || "true").toLowerCase() !== "false",
   transfers: on(env.VITE_FEATURE_TRANSFERS),
   website: on(env.VITE_FEATURE_WEBSITE),
   guestPayments: on(env.VITE_FEATURE_GUEST_PAYMENTS),
