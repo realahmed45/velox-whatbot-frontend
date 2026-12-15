@@ -102,7 +102,7 @@ export function usePlans() {
     api
       .get("/billing/plans")
       .then(({ data }) => {
-        if (alive && data?.plans?.length) setState({ plans: data.plans, sandbox: !!data.sandbox, loaded: true });
+        if (alive && data?.plans?.length) setState({ plans: data.plans, sandbox: !!data.sandbox, freePlan: !!data.freePlan, loaded: true });
       })
       .catch(() => alive && setState((s) => ({ ...s, loaded: true })));
     return () => {

@@ -13,7 +13,7 @@ import api from "@/services/api";
 import { useAuthStore } from "@/store/authStore";
 import { useWorkspaceStore } from "@/store/workspaceStore";
 import { Reveal } from "@/components/fx";
-import PlanGrid from "@/components/billing/PlanGrid";
+import PlanGrid, { usePlans } from "@/components/billing/PlanGrid";
 
 export default function OnboardingPricingPage() {
   const navigate = useNavigate();
@@ -23,6 +23,7 @@ export default function OnboardingPricingPage() {
   const { activeWorkspace, user, setActiveWorkspace } = useAuthStore();
   const { fetchWorkspace } = useWorkspaceStore();
   const [busy, setBusy] = useState(null);
+  const { freePlan } = usePlans();
   const [wsReady, setWsReady] = useState(!!activeWorkspace);
   const autoTried = useRef(false);
 
@@ -93,6 +94,23 @@ export default function OnboardingPricingPage() {
         </Reveal>
 
         <PlanGrid onPick={(p, cycle) => startCheckout(p.key, cycle)} busyKey={busy} currentCycle={cycleHint} />
+
+        {freePlan && (
+          <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-3 rounded-2xl border border-ink-950 bg-white px-5 py-5 text-center sm:flex-row sm:text-left">
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[17px] font-semibold text-ink-950">Just trying it out?</p>
+              <p className="text-sm text-ink-600">Start on the free plan. No card needed; pick a paid plan later.</p>
+            </div>
+            <button
+              type="button"
+              disabled={!!busy}
+              onClick={() => startCheckout("hotel_free", "monthly")}
+              className="btn-secondary min-h-[44px] shrink-0 px-5"
+            >
+              {busy === "hotel_free" ? "Starting…" : "Start free"}
+            </button>
+          </div>
+        )}
 
         <p className="mt-8 flex items-center justify-center gap-1.5 text-center text-[11px] text-ink-500">
           <ShieldCheck className="h-3 w-3 shrink-0" />
