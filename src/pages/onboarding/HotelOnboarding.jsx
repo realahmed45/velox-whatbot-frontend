@@ -136,9 +136,12 @@ const SITE_KEY = { booking: "booking_com", airbnb: "airbnb", expedia: "expedia",
 const SCREENS = [
   { id: "welcome", phase: 0 },
   { id: "phase1", phase: 1, intro: true },
+  { id: "start", phase: 1 },
   { id: "type", phase: 1 },
   { id: "name", phase: 1 },
   { id: "location", phase: 1 },
+  { id: "import", phase: 1 },
+  { id: "review", phase: 1 },
   { id: "phase2", phase: 2, intro: true },
   { id: "rooms", phase: 2 },
   { id: "phase3", phase: 3, intro: true },
@@ -148,11 +151,6 @@ const SCREENS = [
   { id: "done", phase: 3 },
   // Hidden for now (Dec 2026 focus: OTA channel manager + AI messaging). The
   // screens' code stays below so they can be switched back on.
-  // The import lane is parked: hotels type their rooms in here and connect
-  // booking sites from the Channels page afterwards.
-  { id: "start", phase: 1, hidden: true },
-  { id: "import", phase: 1, hidden: true },
-  { id: "review", phase: 1, hidden: true },
   { id: "pickup", phase: 2, hidden: true },
   { id: "services", phase: 3, hidden: true },
   { id: "whatsapp", phase: 3, hidden: true },
@@ -165,15 +163,15 @@ const indexOf = (id) => SCREENS.findIndex((x) => x.id === id);
 function nextOf(s) {
   switch (s.screen) {
     case "welcome": return "phase1";
-    // The hotel types in who it is, its rooms and prices, then connects
-    // WhatsApp. Booking sites are connected from the Channels page.
-    case "phase1": return "type";
+    // Two lanes, chosen on "start": import from the booking sites, or type
+    // the rooms in by hand. Both end with photos / WhatsApp / done.
+    case "phase1": return "start";
     case "start": return "type";
     case "import": return "review";
     case "review": return "phase3"; // fast lane: straight to the website
     case "type": return "name";
     case "name": return "location";
-    case "location": return "phase2";
+    case "location": return s.path === "import" ? "import" : "phase2";
     case "phase2": return "rooms";
     case "rooms": return "phase3";
     case "phase3": return "photos";
@@ -530,7 +528,7 @@ export default function HotelOnboarding() {
             .catch(() => {});
         }
         set({ managed: true });
-        go("referral");
+        go("messaging");
         return;
       }
       if (data.resolved === false) {
@@ -783,7 +781,7 @@ export default function HotelOnboarding() {
         {screen.id === "start" && (
           <Question
             title="Bring your hotel across from your booking site"
-            sub="We import your hotel, rooms and prices from Booking.com, Airbnb, Trip.com or Expedia. No retyping."
+            sub="We import your rooms, prices and bookings from Booking.com, Airbnb, Expedia and the other sites you're on. Or type your rooms in yourself."
           >
             <Choice
               active={s.path === "import"}
@@ -865,11 +863,23 @@ sub="Pick every site you're on and add your listing ID if you have it. Your room
                       setImportError("");
                       setImportChoices(null);
                       set({ managed: true });
-                      go("referral");
+                      go("messaging");
                     }}
                     className="btn-secondary mt-3 text-sm"
                   >
                     Continue
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImportError("");
+                      setImportChoices(null);
+                      set({ path: "manual", managed: false });
+                      go("phase2");
+                    }}
+                    className="btn-ghost mt-3 ml-2 text-sm"
+                  >
+                    Set up my rooms manually
                   </button>
                 </motion.div>
               )}
@@ -1435,7 +1445,7 @@ function Welcome() {
 const PHASES = {
   1: {
     title: "Tell us about your hotel",
-    body: "Your hotel's name, type and where it is. It takes about a minute.",
+    body: "We bring your rooms, prices and bookings across from your booking sites, or you can type your rooms in yourself.",
   },
   2: {
     title: "Make it stand out",
